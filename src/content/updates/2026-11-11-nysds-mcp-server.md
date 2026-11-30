@@ -35,7 +35,7 @@ Most assistants take the same configuration block:
   "mcpServers": {
     "nysds": {
       "command": "npx",
-      "args": ["-y", "@nysds/mcp-server"]
+      "args": ["-y", "@nysds/mcp-server@latest"]
     }
   }
 }
@@ -46,6 +46,8 @@ Most assistants take the same configuration block:
 {% include "partials/code-preview.njk" %}
 
 {% set code = "" %}{% set accordionLabel = "" %}{% set codeExpanded = false %}{% set codeLanguage = "" %}
+
+The `@latest` tag makes `npx` check for a new release each time your assistant starts the server. Without it, `npx` can quietly keep running an older copy. If your project pins an older version of `@nysds/components`, pin the server to the same version (for example, `@nysds/mcp-server@1.24.0`), so its answers match the components you use.
 
 Where that block lives depends on your tool:
 
