@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-11-16T13:41:51.261Z -->
+    <!-- Latest Build: 2026-11-30T22:16:12.834Z -->
   </head>
   
   <body class="single-page page-developers section-get-started">
@@ -291,6 +291,35 @@
 <span class="token property">"css.customData"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">".vscode/vscode.css-custom-data.json"</span><span class="token punctuation">]</span></code></pre>
 <h2 id="ai-assisted-coding">AI-Assisted Coding</h2>
 <p>If you use an AI coding assistant, connect it to the NYSDS MCP server. The server gives your assistant our components, design tokens, and usage guidance, so it builds with <code>nys-*</code> components instead of guessing at markup. It works with Claude Code, GitHub Copilot, Cursor, Gemini CLI, and most other tools that support MCP.</p>
+<p>After you connect the server, give your assistant the recommended prompt. It tells the assistant to use NYSDS components wherever they fit. When nothing fits, the assistant builds with NYSDS tokens and logs what was missing. Add the prompt to your project's instructions file (like <code>AGENTS.md</code>, <code>CLAUDE.md</code>, or <code>.github/copilot-instructions.md</code>) so it applies to every session.</p>
+<div class="code-preview-container" data-pagefind-ignore="all">
+  <div class="code-preview__source">
+    <div class="code-preview__buttons">
+      <button class="code-preview__dropdown" onClick="showSourceCode(this)">
+        <nys-icon class="code-preview__dropdown-icon" name="chevron_down" size="xl"></nys-icon>
+        <p>Recommended prompt</p>
+      </button>
+      <div class="copy-button-wrapper" data-pagefind-ignore="all">
+        <nys-button class="copy-btn" prefixIcon="content_copy" label="Copy" variant="ghost" size="xl" onClick="copyCode(this)"></nys-button>
+        <div class="copy-tooltip">Copy Code</div>
+      </div>
+    </div>
+    <div class="code-preview__code-container expanded">
+      <div class="code-preview__code-block">
+        <pre class="language-text"><code class="language-text">Build the front end with the latest @nysds/components and @nysds/styles, pinned to exact versions.&#10;
+The NYSDS MCP is the only source for NYSDS facts:&#10;
+1. find_components before building any element; try two or three synonyms.
+2. get_component for props, slots, and events. Run validate_component_api on every NYSDS tag before saving.
+3. get_guide page-structure for the page shell and any stepper or sidebar layout.
+4. get_utility_classes before writing layout CSS; find_tokens before any color, spacing, or type value.&#10;
+Don't read node_modules/@nysds, CDN builds, or shadow DOM to learn how a component behaves. If the MCP doesn't answer, stop and tell me.&#10;
+Compose existing NYSDS components first. If nothing fits, build a Lit component that follows NYSDS conventions, styled with NYSDS tokens. Don't hard-code colors, spacing, or font sizes.&#10;
+Meet WCAG 2.2 AA. Before you finish, list every element that isn't an NYSDS component or utility, with the reason. Log it in NYSDS-GAPS.md: what you needed, what you searched for, and what you built. Then remind me to send NYSDS-GAPS.md to designsystem@its.ny.gov.</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+<p>Send your <code>NYSDS-GAPS.md</code> file to <a href="mailto:designsystem@its.ny.gov">designsystem@its.ny.gov</a>. It tells us which components and patterns to build next.</p>
 <p>Before you use AI tools for agency work, check with your supervisor about your agency's AI policy.</p>
 <p>For setup steps and the tools the server provides, read <a href="/about/updates/nysds-mcp-server/">Assembling, Not Guessing: The NYS Design System MCP Server</a>.</p>
 <h2 id="essential-links">Essential Links</h2>
@@ -306,7 +335,7 @@
     
   <div class="edit-page-link" data-pagefind-ignore="all">
     <p><a href="https://github.com/its-hcd/nysds-site/edit/main/src/content/pages/get-started/developers.md">Edit this page on GitHub</a> (Permissions required)</p>
-    <p>Last updated: November 16, 2026</p>
+    <p>Last updated: November 30, 2026</p>
   </div>
 
   </div>

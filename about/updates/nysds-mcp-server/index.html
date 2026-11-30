@@ -24,7 +24,7 @@
 <meta property="og:logo" content="https://designsystem.ny.gov/assets/img/nysds-logo-mark.png">
 <meta name="google-site-verification" content="3HnIZEb3eGAR0wp23L9DnHO-pVHPXkewO5BuVaXlrSk">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://designsystem.ny.gov/"},{"@type":"ListItem","position":2,"name":"About the NYSDS","item":"https://designsystem.ny.gov/about/"},{"@type":"ListItem","position":3,"name":"Updates","item":"https://designsystem.ny.gov/about/updates/"},{"@type":"ListItem","position":4,"name":"Assembling, Not Guessing: The NYS Design System MCP Server","item":"https://designsystem.ny.gov/about/updates/nysds-mcp-server/"}]},{"@type":"BlogPosting","headline":"Assembling, Not Guessing: The NYS Design System MCP Server","description":"The NYSDS MCP server connects AI coding assistants to our components, design tokens, and usage guidance, so they assemble from tested parts instead of guessing.","datePublished":"2026-11-11T00:00:00.000Z","dateModified":"2026-11-12T01:44:15-05:00","author":{"@type":"Person","name":"Jesse Gardner"},"image":"https://designsystem.ny.gov/assets/i/2026/mcp-article/mcp-header.png","mainEntityOfPage":"https://designsystem.ny.gov/about/updates/nysds-mcp-server/","isPartOf":{"@id":"https://designsystem.ny.gov/#website"},"publisher":{"@type":"GovernmentOrganization","@id":"https://its.ny.gov/#organization","name":"New York State Office of Information Technology Services","alternateName":"NYS ITS","url":"https://its.ny.gov/","parentOrganization":{"@type":"GovernmentOrganization","name":"State of New York","url":"https://www.ny.gov/"}}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://designsystem.ny.gov/"},{"@type":"ListItem","position":2,"name":"About the NYSDS","item":"https://designsystem.ny.gov/about/"},{"@type":"ListItem","position":3,"name":"Updates","item":"https://designsystem.ny.gov/about/updates/"},{"@type":"ListItem","position":4,"name":"Assembling, Not Guessing: The NYS Design System MCP Server","item":"https://designsystem.ny.gov/about/updates/nysds-mcp-server/"}]},{"@type":"BlogPosting","headline":"Assembling, Not Guessing: The NYS Design System MCP Server","description":"The NYSDS MCP server connects AI coding assistants to our components, design tokens, and usage guidance, so they assemble from tested parts instead of guessing.","datePublished":"2026-11-11T00:00:00.000Z","dateModified":"2026-11-30T17:15:30-05:00","author":{"@type":"Person","name":"Jesse Gardner"},"image":"https://designsystem.ny.gov/assets/i/2026/mcp-article/mcp-header.png","mainEntityOfPage":"https://designsystem.ny.gov/about/updates/nysds-mcp-server/","isPartOf":{"@id":"https://designsystem.ny.gov/#website"},"publisher":{"@type":"GovernmentOrganization","@id":"https://its.ny.gov/#organization","name":"New York State Office of Information Technology Services","alternateName":"NYS ITS","url":"https://its.ny.gov/","parentOrganization":{"@type":"GovernmentOrganization","name":"State of New York","url":"https://www.ny.gov/"}}}]}</script>
 
 
 <link href="https://designsystem.ny.gov/assets/css/vendor/nysds-full.min.css" rel="stylesheet"><link rel="preload" href="https://designsystem.ny.gov/assets/fonts/proximanova-regular.woff2" as="font" type="font/woff2" crossorigin="">
@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-11-16T13:41:51.261Z -->
+    <!-- Latest Build: 2026-11-30T22:16:12.834Z -->
   </head>
   
   <body class="single-page page-nysds-mcp-server section-updates">
@@ -108,7 +108,7 @@
               <span class="page-author__name">Jesse Gardner</span>
             </div>
             <time class="page-meta__date" datetime="2026-11-11T00:00:00.000Z">November 11, 2026</time>
-            <div class="page-meta__readtime">10 min read time</div>
+            <div class="page-meta__readtime">12 min read time</div>
             
           </div>
           <div class="nys-grid-col">        
@@ -240,6 +240,35 @@
     </div>
   </div>
 </div>
+<p>For a full build, start from our recommended prompt. In short, it says: use NYSDS when you can, and when you can't, follow these steps. Paste it at the start of a session, or add it to your project's instructions file (like <code>AGENTS.md</code>, <code>CLAUDE.md</code>, or <code>.github/copilot-instructions.md</code>) so every session gets it.</p>
+<div class="code-preview-container" data-pagefind-ignore="all">
+  <div class="code-preview__source">
+    <div class="code-preview__buttons">
+      <button class="code-preview__dropdown" onClick="showSourceCode(this)">
+        <nys-icon class="code-preview__dropdown-icon" name="chevron_down" size="xl"></nys-icon>
+        <p>Recommended prompt</p>
+      </button>
+      <div class="copy-button-wrapper" data-pagefind-ignore="all">
+        <nys-button class="copy-btn" prefixIcon="content_copy" label="Copy" variant="ghost" size="xl" onClick="copyCode(this)"></nys-button>
+        <div class="copy-tooltip">Copy Code</div>
+      </div>
+    </div>
+    <div class="code-preview__code-container expanded">
+      <div class="code-preview__code-block">
+        <pre class="language-text"><code class="language-text">Build the front end with the latest @nysds/components and @nysds/styles, pinned to exact versions.&#10;
+The NYSDS MCP is the only source for NYSDS facts:&#10;
+1. find_components before building any element; try two or three synonyms.
+2. get_component for props, slots, and events. Run validate_component_api on every NYSDS tag before saving.
+3. get_guide page-structure for the page shell and any stepper or sidebar layout.
+4. get_utility_classes before writing layout CSS; find_tokens before any color, spacing, or type value.&#10;
+Don't read node_modules/@nysds, CDN builds, or shadow DOM to learn how a component behaves. If the MCP doesn't answer, stop and tell me.&#10;
+Compose existing NYSDS components first. If nothing fits, build a Lit component that follows NYSDS conventions, styled with NYSDS tokens. Don't hard-code colors, spacing, or font sizes.&#10;
+Meet WCAG 2.2 AA. Before you finish, list every element that isn't an NYSDS component or utility, with the reason. Log it in NYSDS-GAPS.md: what you needed, what you searched for, and what you built. Then remind me to send NYSDS-GAPS.md to designsystem@its.ny.gov.</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+<p>Anything NYSDS doesn't cover ends up in <code>NYSDS-GAPS.md</code>. Bonus points if you send that file to <a href="mailto:designsystem@its.ny.gov">designsystem@its.ny.gov</a>, because it shows us what to build next.</p>
 <p>Before you connect an AI tool to agency work, check with your supervisor and read your agency's policy on approved AI tools.</p>
 <h2 id="guessing-vs-assembling">Guessing vs. assembling</h2>
 <p>Why do assistants guess? A large language model predicts the most probable next word from patterns in its training data. If it doesn't have your context, the output drifts toward the statistical center of everything the model has seen. That isn't wrong, exactly. It's generic (the most likely answer across every context, which makes it nobody's specific answer).</p>
