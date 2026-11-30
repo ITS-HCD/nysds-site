@@ -36,7 +36,7 @@
   <span class="token property">"mcpServers"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
     <span class="token property">"nysds"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
       <span class="token property">"command"</span><span class="token operator">:</span> <span class="token string">"npx"</span><span class="token punctuation">,</span>
-      <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"-y"</span><span class="token punctuation">,</span> <span class="token string">"@nysds/mcp-server"</span><span class="token punctuation">]</span>
+      <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"-y"</span><span class="token punctuation">,</span> <span class="token string">"@nysds/mcp-server@latest"</span><span class="token punctuation">]</span>
     <span class="token punctuation">}</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
@@ -44,6 +44,7 @@
     </div>
   </div>
 </div>
+<p>The <code>@latest</code> tag makes <code>npx</code> check for a new release each time your assistant starts the server. Without it, <code>npx</code> can quietly keep running an older copy. If your project pins an older version of <code>@nysds/components</code>, pin the server to the same version (for example, <code>@nysds/mcp-server@1.24.0</code>), so its answers match the components you use.</p>
 <p>Where that block lives depends on your tool:</p>
 <ul>
 <li><strong>Claude Code:</strong> <code>.mcp.json</code> in your project root</li>
@@ -410,7 +411,7 @@ Meet WCAG 2.2 AA. Before you finish, list every element that isn't an NYSDS comp
   <span class="token property">"mcpServers"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
     <span class="token property">"nysds"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
       <span class="token property">"command"</span><span class="token operator">:</span> <span class="token string">"npx"</span><span class="token punctuation">,</span>
-      <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"-y"</span><span class="token punctuation">,</span> <span class="token string">"@nysds/mcp-server"</span><span class="token punctuation">]</span>
+      <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"-y"</span><span class="token punctuation">,</span> <span class="token string">"@nysds/mcp-server@latest"</span><span class="token punctuation">]</span>
     <span class="token punctuation">}</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
@@ -418,6 +419,7 @@ Meet WCAG 2.2 AA. Before you finish, list every element that isn't an NYSDS comp
     </div>
   </div>
 </div>
+<p>The <code>@latest</code> tag makes <code>npx</code> check for a new release each time your assistant starts the server. Without it, <code>npx</code> can quietly keep running an older copy. If your project pins an older version of <code>@nysds/components</code>, pin the server to the same version (for example, <code>@nysds/mcp-server@1.24.0</code>), so its answers match the components you use.</p>
 <p>Where that block lives depends on your tool:</p>
 <ul>
 <li><strong>Claude Code:</strong> <code>.mcp.json</code> in your project root</li>

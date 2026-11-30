@@ -24,7 +24,7 @@
 <meta property="og:logo" content="https://designsystem.ny.gov/assets/img/nysds-logo-mark.png">
 <meta name="google-site-verification" content="3HnIZEb3eGAR0wp23L9DnHO-pVHPXkewO5BuVaXlrSk">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://designsystem.ny.gov/"},{"@type":"ListItem","position":2,"name":"About the NYSDS","item":"https://designsystem.ny.gov/about/"},{"@type":"ListItem","position":3,"name":"Updates","item":"https://designsystem.ny.gov/about/updates/"},{"@type":"ListItem","position":4,"name":"Assembling, Not Guessing: The NYS Design System MCP Server","item":"https://designsystem.ny.gov/about/updates/nysds-mcp-server/"}]},{"@type":"BlogPosting","headline":"Assembling, Not Guessing: The NYS Design System MCP Server","description":"The NYSDS MCP server connects AI coding assistants to our components, design tokens, and usage guidance, so they assemble from tested parts instead of guessing.","datePublished":"2026-11-11T00:00:00.000Z","dateModified":"2026-11-30T17:15:30-05:00","author":{"@type":"Person","name":"Jesse Gardner"},"image":"https://designsystem.ny.gov/assets/i/2026/mcp-article/mcp-header.png","mainEntityOfPage":"https://designsystem.ny.gov/about/updates/nysds-mcp-server/","isPartOf":{"@id":"https://designsystem.ny.gov/#website"},"publisher":{"@type":"GovernmentOrganization","@id":"https://its.ny.gov/#organization","name":"New York State Office of Information Technology Services","alternateName":"NYS ITS","url":"https://its.ny.gov/","parentOrganization":{"@type":"GovernmentOrganization","name":"State of New York","url":"https://www.ny.gov/"}}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://designsystem.ny.gov/"},{"@type":"ListItem","position":2,"name":"About the NYSDS","item":"https://designsystem.ny.gov/about/"},{"@type":"ListItem","position":3,"name":"Updates","item":"https://designsystem.ny.gov/about/updates/"},{"@type":"ListItem","position":4,"name":"Assembling, Not Guessing: The NYS Design System MCP Server","item":"https://designsystem.ny.gov/about/updates/nysds-mcp-server/"}]},{"@type":"BlogPosting","headline":"Assembling, Not Guessing: The NYS Design System MCP Server","description":"The NYSDS MCP server connects AI coding assistants to our components, design tokens, and usage guidance, so they assemble from tested parts instead of guessing.","datePublished":"2026-11-11T00:00:00.000Z","dateModified":"2026-11-30T17:50:10-05:00","author":{"@type":"Person","name":"Jesse Gardner"},"image":"https://designsystem.ny.gov/assets/i/2026/mcp-article/mcp-header.png","mainEntityOfPage":"https://designsystem.ny.gov/about/updates/nysds-mcp-server/","isPartOf":{"@id":"https://designsystem.ny.gov/#website"},"publisher":{"@type":"GovernmentOrganization","@id":"https://its.ny.gov/#organization","name":"New York State Office of Information Technology Services","alternateName":"NYS ITS","url":"https://its.ny.gov/","parentOrganization":{"@type":"GovernmentOrganization","name":"State of New York","url":"https://www.ny.gov/"}}}]}</script>
 
 
 <link href="https://designsystem.ny.gov/assets/css/vendor/nysds-full.min.css" rel="stylesheet"><link rel="preload" href="https://designsystem.ny.gov/assets/fonts/proximanova-regular.woff2" as="font" type="font/woff2" crossorigin="">
@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-11-30T22:18:51.434Z -->
+    <!-- Latest Build: 2026-11-30T22:52:46.714Z -->
   </head>
   
   <body class="single-page page-nysds-mcp-server section-updates">
@@ -165,7 +165,7 @@
   <span class="token property">"mcpServers"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
     <span class="token property">"nysds"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
       <span class="token property">"command"</span><span class="token operator">:</span> <span class="token string">"npx"</span><span class="token punctuation">,</span>
-      <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"-y"</span><span class="token punctuation">,</span> <span class="token string">"@nysds/mcp-server"</span><span class="token punctuation">]</span>
+      <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"-y"</span><span class="token punctuation">,</span> <span class="token string">"@nysds/mcp-server@latest"</span><span class="token punctuation">]</span>
     <span class="token punctuation">}</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
@@ -173,6 +173,7 @@
     </div>
   </div>
 </div>
+<p>The <code>@latest</code> tag makes <code>npx</code> check for a new release each time your assistant starts the server. Without it, <code>npx</code> can quietly keep running an older copy. If your project pins an older version of <code>@nysds/components</code>, pin the server to the same version (for example, <code>@nysds/mcp-server@1.24.0</code>), so its answers match the components you use.</p>
 <p>Where that block lives depends on your tool:</p>
 <ul>
 <li><strong>Claude Code:</strong> <code>.mcp.json</code> in your project root</li>
