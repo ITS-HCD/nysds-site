@@ -19,24 +19,28 @@ The `<nys-onthispage>` component builds a list of links from the headings on a p
 
 {% block example %}
 {% set preview %}
-<div style="display: flex; gap: 2rem; align-items: flex-start;">
-  <nys-onthispage scope="#onthispage-example" style="flex: 0 0 220px;"></nys-onthispage>
+<div class="nys-grid-container">
+  <div class="nys-grid-row nys-grid-gap">
+    <article id="onthispage-example" class="nys-desktop:nys-grid-col-9">
+      <h3>Apply for a permit</h3>
 
-  <article id="onthispage-example" style="flex: 1; min-width: 0;">
-    <h3>Apply for a permit</h3>
+      <h2>Eligibility</h2>
+      <p>You must be a New York State resident aged 18 or older.</p>
 
-    <h2>Eligibility</h2>
-    <p>You must be a New York State resident aged 18 or older.</p>
+      <h2>How to apply</h2>
+      <p>Complete the online form and upload your supporting documents.</p>
 
-    <h2>How to apply</h2>
-    <p>Complete the online form and upload your supporting documents.</p>
+      <h2>Required documents</h2>
+      <p>Bring a valid proof of identity and proof of address.</p>
 
-    <h2>Required documents</h2>
-    <p>Bring a valid proof of identity and proof of address.</p>
+      <h2>What happens next</h2>
+      <p>We review applications within 10 business days.</p>
+    </article>
 
-    <h2>What happens next</h2>
-    <p>We review applications within 10 business days.</p>
-  </article>
+    <aside class="nys-desktop:nys-grid-col-3 nys-order-first">
+      <nys-onthispage scope="#onthispage-example"></nys-onthispage>
+    </aside>
+  </div>
 </div>
 {% endset %}
 {% set showTip = true %}
@@ -83,19 +87,19 @@ By default, the component tracks headings inside `main`. Set `scope` to any CSS 
 
 The component tracks `h2` headings by default. Set `headingTracker` to `h3`, `h4`, `h5`, or `h6` to track a different level. The `h1` is never tracked.
 {% set preview %}
-<div style="display: flex; gap: 2rem; align-items: flex-start;">
-  <nys-onthispage
-    headingTracker="h3"
-    scope="#onthispage-level"
-    style="flex: 0 0 220px;"
-  ></nys-onthispage>
+<div class="nys-grid-container">
+  <div class="nys-grid-row nys-grid-gap">
+    <article id="onthispage-level" class="nys-desktop:nys-grid-col-9">
+      <h1>This is a &lt;h1&gt; tag</h1>
+      <h2>This is a &lt;h2&gt; tag</h2>
+      <h3>This is a &lt;h3&gt; tag</h3>
+      <h3>This is a &lt;h3&gt; tag</h3>
+    </article>
 
-  <article id="onthispage-level" style="flex: 1; min-width: 0;">
-    <h1>This is a &lt;h1&gt; tag</h1>
-    <h2>This is a &lt;h2&gt; tag</h2>
-    <h3>This is a &lt;h3&gt; tag</h3>
-    <h3>This is a &lt;h3&gt; tag</h3>
-  </article>
+    <aside class="nys-desktop:nys-grid-col-3 nys-order-first">
+      <nys-onthispage headingTracker="h3" scope="#onthispage-level"></nys-onthispage>
+    </aside>
+  </div>
 </div>
 {% endset %}
 {% set codeLanguage = "html" %}
@@ -108,23 +112,23 @@ The component tracks `h2` headings by default. Set `headingTracker` to `h3`, `h4
 
 Set `heading` to change the title above the list. The default is "On this page".
 {% set preview %}
-<div style="display: flex; gap: 2rem; align-items: flex-start;">
-  <nys-onthispage
-    heading="In this guide"
-    scope="#onthispage-heading"
-    style="flex: 0 0 220px;"
-  ></nys-onthispage>
+<div class="nys-grid-container">
+  <div class="nys-grid-row nys-grid-gap">
+    <article id="onthispage-heading" class="nys-desktop:nys-grid-col-9">
+      <h2>Eligibility</h2>
+      <p>You must be a New York State resident aged 18 or older.</p>
 
-  <article id="onthispage-heading" style="flex: 1; min-width: 0;">
-    <h2>Eligibility</h2>
-    <p>You must be a New York State resident aged 18 or older.</p>
+      <h2>How to apply</h2>
+      <p>Complete the online form and upload your supporting documents.</p>
 
-    <h2>How to apply</h2>
-    <p>Complete the online form and upload your supporting documents.</p>
+      <h2>What happens next</h2>
+      <p>We review applications within 10 business days.</p>
+    </article>
 
-    <h2>What happens next</h2>
-    <p>We review applications within 10 business days.</p>
-  </article>
+    <aside class="nys-desktop:nys-grid-col-3 nys-order-first">
+      <nys-onthispage heading="In this guide" scope="#onthispage-heading"></nys-onthispage>
+    </aside>
+  </div>
 </div>
 {% endset %}
 {% set codeLanguage = "html" %}
@@ -137,19 +141,23 @@ Set `heading` to change the title above the list. The default is "On this page".
 
 Add `data-nys-onthispage-ignore` to a heading to leave it out of the list.
 {% set preview %}
-<div style="display: flex; gap: 2rem; align-items: flex-start;">
-  <nys-onthispage scope="#onthispage-ignore" style="flex: 0 0 220px;"></nys-onthispage>
+<div class="nys-grid-container">
+  <div class="nys-grid-row nys-grid-gap">
+    <article id="onthispage-ignore" class="nys-desktop:nys-grid-col-9">
+      <h2>Eligibility</h2>
+      <p>You must be a New York State resident aged 18 or older.</p>
 
-  <article id="onthispage-ignore" style="flex: 1; min-width: 0;">
-    <h2>Eligibility</h2>
-    <p>You must be a New York State resident aged 18 or older.</p>
+      <h2>How to apply</h2>
+      <p>Complete the online form and upload your supporting documents.</p>
 
-    <h2>How to apply</h2>
-    <p>Complete the online form and upload your supporting documents.</p>
+      <h2 data-nys-onthispage-ignore>Related links</h2>
+      <p>This heading does not appear in the list.</p>
+    </article>
 
-    <h2 data-nys-onthispage-ignore>Related links</h2>
-    <p>This heading does not appear in the list.</p>
-  </article>
+    <aside class="nys-desktop:nys-grid-col-3 nys-order-first">
+      <nys-onthispage scope="#onthispage-ignore"></nys-onthispage>
+    </aside>
+  </div>
 </div>
 {% endset %}
 {% set codeLanguage = "html" %}
@@ -369,13 +377,16 @@ You can listen to this event using JavaScript:
 {% set code %}
 // Select the onthispage component
 const toc = document.querySelector("nys-onthispage");
+
 // Listen for link activation
 toc.addEventListener("nys-click", (event) => {
   const { id, label, index } = event.detail;
   console.log(`Clicked "${label}" (#${id}, position ${index})`);
 });
-// Clicking "How to apply" logs:
-// Clicked "How to apply" (#how-to-apply, position 1)
+/**
+ * In the first example on this page, clicking "How to apply" logs:
+ * Clicked "How to apply" (#how-to-apply, position 1)
+ */
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}
