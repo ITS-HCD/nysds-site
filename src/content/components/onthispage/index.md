@@ -20,21 +20,17 @@ The `<nys-onthispage>` component builds a list of links from the headings on a p
 {% block example %}
 {% set preview %}
 <div style="display: flex; gap: 2rem; align-items: flex-start;">
-  <nys-onthispage scope="#onthispage-example" style="flex: 0 0 220px;"></nys-onthispage>
+  <nys-onthispage scope="#onthispage-example" headingTracker="h4"></nys-onthispage>
 
   <article id="onthispage-example" style="flex: 1; min-width: 0;">
     <h3>Apply for a permit</h3>
-
-    <h2>Eligibility</h2>
+    <h4>Eligibility</h4>
     <p>You must be a New York State resident aged 18 or older.</p>
-
-    <h2>How to apply</h2>
+    <h4>How to apply</h4>
     <p>Complete the online form and upload your supporting documents.</p>
-
-    <h2>Required documents</h2>
+    <h4>Required documents</h4>
     <p>Bring a valid proof of identity and proof of address.</p>
-
-    <h2>What happens next</h2>
+    <h4>What happens next</h4>
     <p>We review applications within 10 business days.</p>
   </article>
 </div>
@@ -67,11 +63,11 @@ The `<nys-onthispage>` component includes the following accessibility features:
 
 By default, the component tracks headings inside `main`. Set `scope` to any CSS selector to track a different container. If the selector matches more than one element, the first one is used.
 {% set code %}
-<nys-onthispage scope="#guide"></nys-onthispage>
+<nys-onthispage scope="#guide" headingTracker="h4"></nys-onthispage>
 
 <article id="guide">
-  <h2>Eligibility</h2>
-  <h2>How to apply</h2>
+  <h4>Eligibility</h4>
+  <h4>How to apply</h4>
 </article>
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
@@ -85,16 +81,16 @@ The component tracks `h2` headings by default. Set `headingTracker` to `h3`, `h4
 {% set preview %}
 <div style="display: flex; gap: 2rem; align-items: flex-start;">
   <nys-onthispage
-    headingTracker="h3"
+    headingTracker="h4"
     scope="#onthispage-level"
     style="flex: 0 0 220px;"
   ></nys-onthispage>
 
   <article id="onthispage-level" style="flex: 1; min-width: 0;">
     <h1>This is a &lt;h1&gt; tag</h1>
-    <h2>This is a &lt;h2&gt; tag</h2>
     <h3>This is a &lt;h3&gt; tag</h3>
-    <h3>This is a &lt;h3&gt; tag</h3>
+    <h4>This is a &lt;h4&gt; tag</h4>
+    <h4>This is a &lt;h4&gt; tag</h4>
   </article>
 </div>
 {% endset %}
@@ -111,18 +107,17 @@ Set `heading` to change the title above the list. The default is "On this page".
 <div style="display: flex; gap: 2rem; align-items: flex-start;">
   <nys-onthispage
     heading="In this guide"
+    headingTracker="h4"
     scope="#onthispage-heading"
     style="flex: 0 0 220px;"
   ></nys-onthispage>
 
   <article id="onthispage-heading" style="flex: 1; min-width: 0;">
-    <h2>Eligibility</h2>
+    <h4>Eligibility</h4>
     <p>You must be a New York State resident aged 18 or older.</p>
-
-    <h2>How to apply</h2>
+    <h4>How to apply</h4>
     <p>Complete the online form and upload your supporting documents.</p>
-
-    <h2>What happens next</h2>
+    <h4>What happens next</h4>
     <p>We review applications within 10 business days.</p>
   </article>
 </div>
@@ -138,16 +133,14 @@ Set `heading` to change the title above the list. The default is "On this page".
 Add `data-nys-onthispage-ignore` to a heading to leave it out of the list.
 {% set preview %}
 <div style="display: flex; gap: 2rem; align-items: flex-start;">
-  <nys-onthispage scope="#onthispage-ignore" style="flex: 0 0 220px;"></nys-onthispage>
+  <nys-onthispage headingTracker="h4" scope="#onthispage-ignore" style="flex: 0 0 220px;"></nys-onthispage>
 
   <article id="onthispage-ignore" style="flex: 1; min-width: 0;">
-    <h2>Eligibility</h2>
+    <h4>Eligibility</h4>
     <p>You must be a New York State resident aged 18 or older.</p>
-
-    <h2>How to apply</h2>
+    <h4>How to apply</h4>
     <p>Complete the online form and upload your supporting documents.</p>
-
-    <h2 data-nys-onthispage-ignore>Related links</h2>
+    <h4 data-nys-onthispage-ignore>Related links</h4>
     <p>This heading does not appear in the list.</p>
   </article>
 </div>
@@ -162,9 +155,9 @@ Add `data-nys-onthispage-ignore` to a heading to leave it out of the list.
 
 Link targets come from the heading `id`. If a heading has no `id`, the component generates one from its text, such as `#how-to-apply`. Duplicate text gets a numbered suffix, such as `#how-to-apply-2`. Ids you set yourself are never changed.
 {% set code %}
-<h2 id="eligibility">Eligibility</h2>  <!-- #eligibility -->
-<h2>How to apply</h2>                  <!-- #how-to-apply -->
-<h2>How to apply</h2>                  <!-- #how-to-apply-2 -->
+<h4 id="eligibility">Eligibility</h4>  <!-- #eligibility -->
+<h4>How to apply</h4>                  <!-- #how-to-apply -->
+<h4>How to apply</h4>                  <!-- #how-to-apply-2 -->
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}
@@ -179,6 +172,18 @@ Link targets come from the heading `id`. If a heading has no `id`, the component
 ### Disable Sticky
 
 The navigation is sticky by default. It stays at the top of the viewport while the user scrolls. Sticky only applies on viewports 480px wide or larger. Set `disableSticky` to let the navigation scroll with the page. Use `offset` to set the gap from the top of the viewport.
+
+{% set preview %}
+<div style="display: flex; gap: 2rem; align-items: flex-start;">
+  <nys-onthispage disableSticky headingTracker="h4" scope="#onthispage-ignore" style="flex: 0 0 220px;"></nys-onthispage>
+<article id="onthispage-ignore" style="flex: 1; min-width: 0;">
+  <h4>Eligibility</h4>
+  <p>You must be a New York State resident aged 18 or older.</p>
+  <h4>How to apply</h4>
+  <p>Complete the online form and upload your supporting documents.</p>
+</article>
+</div>
+{% endset %}
 {% set code %}
 <nys-onthispage disableSticky offset="24"></nys-onthispage>
 {% endset %}
@@ -199,6 +204,18 @@ Set `hashBehavior` to control what happens to the URL when a link is clicked.
 - `none`: leaves the URL alone _(default)_
 - `hash`: adds a history entry for each click
 - `replace`: updates the URL without adding a history entry
+
+{% set preview %}
+<div style="display: flex; gap: 2rem; align-items: flex-start;">
+  <nys-onthispage headingTracker="h4" scope="#update-url"  hashBehavior="replace" style="flex: 0 0 220px;"></nys-onthispage>
+  <article id="update-url" style="flex: 1; min-width: 0;">
+    <h4>Eligibility</h4>
+    <p>You must be a New York State resident aged 18 or older.</p>
+    <h4>How to apply</h4>
+    <p>Complete the online form and upload your supporting documents.</p>
+  </article>
+</div>
+{% endset %}
 {% set code %}
 <nys-onthispage hashBehavior="replace"></nys-onthispage>
 {% endset %}
@@ -210,6 +227,7 @@ Set `hashBehavior` to control what happens to the URL when a link is clicked.
 ### Smooth scrolling
 
 Links scroll smoothly by default. Set `disableSmoothScroll` to jump straight to the section. Users with `prefers-reduced-motion` enabled always get instant scrolling.
+{% set preview %}{% endset %}
 {% set code %}
 <nys-onthispage disableSmoothScroll></nys-onthispage>
 {% endset %}
@@ -234,24 +252,38 @@ Links scroll smoothly by default. Set `disableSmoothScroll` to jump straight to 
 </nys-alert>
 
 On mobile and tablet, the navigation stacks above the content. From desktop, it moves to a side column. Keep `<main>` first in the source so screen readers reach the content before the navigation, and use the `order` utility classes to set the visual position.
+{% set preview %}
+<div class="nys-grid-container">
+  <div class="nys-grid-row nys-grid-gap">
+    <main id="onthispage-layout" class="nys-desktop:nys-grid-col-9">
+      <h1>Welcome to the Empire State of Mind</h1>
+      <h4>Apple picking season</h4>
+      <p>Orchards from the Hudson Valley to the Finger Lakes are open.</p>
+      <h4>Pizza by the slice</h4>
+      <p>Fold it. Do not eat it with a fork!</p>
+      <h4>Road trip to Niagara Falls</h4>
+      <p>Pack snacks and enjoy one of the most beautiful natural wonders in the world.</p>
+    </main>
+    <aside class="nys-desktop:nys-grid-col-3 nys-order-first nys-desktop:nys-order-last">
+      <nys-onthispage offset="24" headingTracker="h4" scope="#onthispage-layout"></nys-onthispage>
+    </aside>
+  </div>
+</div>
+{% endset %}
 {% set code %}
 <div class="nys-grid-container">
   <div class="nys-grid-row nys-grid-gap">
-    <main class="nys-desktop:nys-grid-col-9">
+    <main id="page-layout" class="nys-desktop:nys-grid-col-9">
       <h1>Welcome to the Empire State of Mind</h1>
-
-      <h2>Apple picking season</h2>
+      <h4>Apple picking season</h4>
       <p>Orchards from the Hudson Valley to the Finger Lakes are open.</p>
-
-      <h2>Pizza by the slice</h2>
+      <h4>Pizza by the slice</h4>
       <p>Fold it. Do not eat it with a fork!</p>
-
-      <h2>Road trip to Niagara Falls</h2>
+      <h4>Road trip to Niagara Falls</h4>
       <p>Pack snacks and enjoy one of the most beautiful natural wonders in the world.</p>
     </main>
-
     <aside class="nys-desktop:nys-grid-col-3 nys-order-first nys-desktop:nys-order-last">
-      <nys-onthispage offset="24"></nys-onthispage>
+      <nys-onthispage offset="24" headingTracker="h4" scope="#page-layout"></nys-onthispage>
     </aside>
   </div>
 </div>
