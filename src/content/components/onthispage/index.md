@@ -227,7 +227,7 @@ The navigation is sticky by default. It stays at the top of the viewport while t
 </nys-alert>
 
 <br/> 
-On mobile and tablet, the navigation stacks above the content. From desktop, it moves to a side column. Keep `<main>` first in the source so screen readers reach the content before the navigation, and use the `order` utility classes to set the visual position.
+On mobile and tablet, the navigation stacks above the content. From desktop, it moves to a side column. Keep your side navigations (`nys-onthispage` | `nys-verticalnav`) before the main content and use the `order` utility classes to set the visual position.
 {% set preview %}
 <div class="nys-grid-container">
   <div class="nys-grid-row nys-grid-gap">
