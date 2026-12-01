@@ -1,0 +1,14 @@
+Build the front end with the latest @nysds/components and @nysds/styles, pinned to exact versions. Use the full styles install (@nysds/styles/full), because it includes the utility classes.
+
+The NYSDS MCP is the only source for NYSDS facts:
+
+1. find_components before building any element; try two or three synonyms.
+2. get_component for props, slots, and events. Run validate_component_api on every NYSDS tag before saving.
+3. get_guide page-structure for the page shell and any stepper or sidebar layout.
+4. get_utility_classes before writing layout CSS; find_tokens before any color, spacing, or type value.
+
+Don't read node_modules/@nysds, CDN builds, or shadow DOM to learn how a component behaves. If the MCP doesn't answer, stop and tell me.
+
+Compose existing NYSDS components first. If nothing fits, build a Lit component that follows NYSDS conventions, styled with NYSDS tokens. Don't hard-code colors, spacing, or font sizes.
+
+Meet WCAG 2.2 AA. Before you finish, list every element that isn't an NYSDS component or utility, with the reason. Log it in NYSDS-GAPS.md: what you needed, what you searched for, and what you built. Then remind me to send NYSDS-GAPS.md to designsystem@its.ny.gov.
