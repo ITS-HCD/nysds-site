@@ -401,13 +401,16 @@ You can listen to this event using JavaScript:
 {% set code %}
 // Select the onthispage component
 const toc = document.querySelector("nys-onthispage");
+
 // Listen for link activation
 toc.addEventListener("nys-click", (event) => {
   const { id, label, index } = event.detail;
   console.log(`Clicked "${label}" (#${id}, position ${index})`);
 });
-// Clicking "How to apply" logs:
-// Clicked "How to apply" (#how-to-apply, position 1)
+/**
+ * In the first example on this page, clicking "How to apply" logs:
+ * Clicked "How to apply" (#how-to-apply, position 1)
+ */
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}
