@@ -31,7 +31,7 @@ The `<nys-stepper>` is a reusable web component for use in New York State digita
   </nys-stepper>
   <div class="nys-desktop:nys-grid-col-8" id="nys-stepper-content">
     <div style="padding: 2rem; background-color: #fff;">
-      <h2>Team Information</h2>
+      <h3>Team Information</h3>
       <p>Provide details about your team. Who are you working with? What is your role?</p>
       <nys-textinput label="Agency Name" required width="md"></nys-textinput>
       <nys-textinput label="Team Name" required width="md"></nys-textinput>

@@ -20,7 +20,7 @@ The `<nys-verticalnav>` component renders a side navigation menu on desktop and 
 
 {% block example %}
 {% set preview %}
-<nys-verticalnav heading="Freshwater Fishing" headingLevel="h2">
+<nys-verticalnav heading="Freshwater Fishing" headingLevel="h3">
   <ul>
     <li><a href="/">Home</a></li>
     <li><a href="/services">Services</a></li>
@@ -77,9 +77,9 @@ Replace the default heading with custom markup using the `header` slot.
     margin: 0;
   }
 </style>
-<nys-verticalnav heading="Freshwater Fishing" headingLevel="h2">
+<nys-verticalnav heading="Freshwater Fishing" headingLevel="h3">
   <div slot="header">
-    <h2>Freshwater Fishing</h2>
+    <h3>Freshwater Fishing</h3>
     <p>2026 Season Open</p>
   </div>
   <ul>
