@@ -135,9 +135,9 @@ On screens below 768px, the component automatically switches to a condensed layo
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-pagination>` component emits **one** custom Javascript event:
+The `<nys-pagination>` component emits **one** custom event:
 
 ### Event details
 
@@ -169,7 +169,7 @@ You can listen to these events using JavaScript:
 const pagination = document.querySelector("nys-pagination");
 // Listen for the 'nys-change' event
 pagination.addEventListener("nys-change", (event) => {
-  console.log("Pagination is changed to page ${event.detail.page}");
+console.log("Pagination is changed to page ${event.detail.page}");
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

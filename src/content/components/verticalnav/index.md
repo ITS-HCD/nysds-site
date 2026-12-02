@@ -49,7 +49,8 @@ The `<nys-verticalnav>` component includes the following accessibility-focused f
 - A link with `aria-current="page"` automatically gets active styling, and any containing `nys-verticalnavgroup` auto-expands so the active link is visible on load.
 - `nys-verticalnavgroup` triggers are real `<button>` elements with `aria-expanded` reflecting open/closed state.
 
-**Note:** `<a>` elements have no native `disabled` attribute, so `<nys-verticalnavgroup disabled>` only disables the group's own toggle button — it doesn't affect the links inside. To mark an individual link as disabled, add `aria-disabled="true"` to that `<a>` directly:
+**Note:** `<a>` elements have no native `disabled` attribute, so `<nys-verticalnavgroup disabled>` only disables the group's own toggle button. It doesn't affect the links inside. To mark an individual link as disabled, add `aria-disabled="true"` to that `<a>` directly (see [Disabled state](#disabled-state)).
+
 
 {% endblock %}
 
@@ -204,7 +205,7 @@ Add `disabled` to `nys-verticalnavgroup` to prevent the whole group from being t
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
 
-### Hidden heading 
+### Hidden heading
 
 A `heading` is required for the vertical navigation. If a visible heading is not needed on desktop, use `hideHeading` to visually hide it.
 
@@ -220,12 +221,21 @@ A `heading` is required for the vertical navigation. If a visible heading is not
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
 
-
 ### Page layout
 
-Use `<nys-verticalnav>` alongside a global header and footer to build a full page layout. On screens below 1024px, the nav collapses into an accordion automatically.
+<nys-alert heading="Placement on desktop" type="info">
+  <p>On desktop, place the component in a left side column (for left-to-right languages). If the page also uses <code>&lt;nys-onthispage&gt;</code>, that goes in the right column. See its <a href="/components/onthispage/#page-layout">page layout</a>.</p>
+</nys-alert>
+<br/>
+<nys-alert heading="Always show this component on mobile and tablet" type="warning">
+  <p>Don't hide it on small screens. Put it in an <code>&lt;aside&gt;</code> before <code>&lt;main&gt;</code> so it sits above the content, below the page heading, and the tab order matches. Below 1024px it collapses into an accordion on its own.</p>
+</nys-alert>
 
-This example uses the [NYSDS grid](/utilities/grid/) to lay out the nav and main content side by side, switching to a stacked layout at the `nys-desktop` breakpoint (1024px). This approach matches the width at which `<nys-verticalnav>` itself collapses into an accordion.
+<br/>
+
+Use `<nys-verticalnav>` alongside a global header and footer to build a full page layout.
+
+This example uses the [NYSDS grid](/utilities/grid/) to lay out the nav and main content side by side, switching to a stacked layout at the `nys-desktop` breakpoint (1024px). This matches the width at which `<nys-verticalnav>` itself collapses into an accordion.
 
 **Note:** The example below is for guidance only. Adjust the styles to fit your application's layout needs. `<nys-verticalnav>` doesn't add its own outer spacing, so wrap it (like `.page-layout__nav` below) and add padding yourself to match your site's layout.
 
@@ -249,10 +259,11 @@ This example uses the [NYSDS grid](/utilities/grid/) to lay out the nav and main
       <li><a href="https://its.ny.gov/get-help">Help Center</a></li>
     </ul>
   </nys-globalheader>
+
   <div class="page-layout__body">
     <div class="nys-grid-container nys-grid-gap-400">
       <div class="nys-grid-row">
-        <div class="nys-desktop:nys-grid-col page-layout__nav">
+        <aside class="nys-desktop:nys-grid-col page-layout__nav">
           <nys-verticalnav heading="NYS Design System" headingLevel="h2">
             <ul>
               <li><a href="/">Foundations</a></li>
@@ -275,13 +286,15 @@ This example uses the [NYSDS grid](/utilities/grid/) to lay out the nav and main
               </li>
             </ul>
           </nys-verticalnav>
-        </div>
+        </aside>
+
         <main class="nys-desktop:nys-grid-col page-layout__main">
           <p>Place content here.</p>
         </main>
       </div>
     </div>
   </div>
+
   <nys-globalfooter agencyName="Agency Name" homepageLink="https://ny.gov">
     <ul>
       <li><a href="https://"> Privacy Policy </a></li>
@@ -295,6 +308,7 @@ This example uses the [NYSDS grid](/utilities/grid/) to lay out the nav and main
 {% include "partials/code-preview.njk" %}
 
 ### Mobile controls
+
 Call `open()`, `close()`, or `toggle()` on the mobile version of `nys-verticalnav` to control the mobile accordion programmatically.
 
 **Note:** useful for a hamburger button or other trigger placed outside the nav itself. These methods only have a visible effect below the 1024px breakpoint, where the nav renders as an accordion; at desktop widths the nav is always visible.
@@ -351,7 +365,6 @@ Call `open()`, `close()`, or `toggle()` on the mobile version of `nys-verticalna
 <nys-button label="Toggle navigation (mobile view only)" onclick="document.querySelector('#my-nav').toggle()"></nys-button>
 {% endset %}
 {% include "partials/code-preview.njk" %}
-
 
 {% endblock %}
 
@@ -430,9 +443,9 @@ Call `open()`, `close()`, or `toggle()` on the mobile version of `nys-verticalna
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-verticalnav>` component emits **one** custom Javascript event:
+The `<nys-verticalnav>` component emits **one** custom event:
 
 ### Event details
 
@@ -458,12 +471,13 @@ The `<nys-verticalnav>` component emits **one** custom Javascript event:
 
 <br/>
 
-You can listen to these events using JavaScript:
+You can listen to this event using JavaScript:
 {% set code %}
 // Select the vertical nav component
-const verticalnav = document.querySelector('nys-verticalnav');
+const verticalnav = document.querySelector("nys-verticalnav");
+
 // Listen for the 'nys-verticalnav-toggle' event (mobile accordion only)
-verticalnav.addEventListener('nys-verticalnav-toggle', (event) => {
+verticalnav.addEventListener("nys-verticalnav-toggle", (event) => {
   const { id, expanded } = event.detail;
   console.log(`Vertical nav with id="${id}" is now ${expanded ? "expanded" : "collapsed"}.`);
 });
