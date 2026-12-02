@@ -71,7 +71,7 @@ The `<nys-onthispage>` component includes the following accessibility features:
 
 By default, the component tracks headings inside `main`. Set `scope` to any CSS selector to track a different container. If the selector matches more than one element, the first one is used.
 {% set code %}
-<nys-onthispage scope="#guide" headingTracker="h4"></nys-onthispage>
+<nys-onthispage scope="#guide"></nys-onthispage>
 
 <article id="guide">
   <h2>Eligibility</h2>
@@ -97,15 +97,17 @@ The component tracks `h2` headings by default. Set `headingTracker` to `h3`, `h4
       <h1>This is a &lt;h1&gt; tag</h1>
       <h2>This is a &lt;h2&gt; tag</h2>
       <h3>This is a &lt;h3&gt; tag</h3>
-      <h3>This is a &lt;h3&gt; tag</h3>
+      <h3>This is also a &lt;h3&gt; tag</h3>
     </article>
   </div>
 </div>
 {% endset %}
+{% set code %}
+<nys-onthispage headingTracker="h3"></nys-onthispage>
+{% endset %}
 {% set codeLanguage = "html" %}
 {% set codeExpanded = false %}
 {% set backgroundSolid = true %}
-{% set code = preview %}
 {% include "partials/code-preview.njk" %}
 
 ### Custom heading
@@ -131,15 +133,21 @@ Set `heading` to change the title above the list. The default is "On this page".
   </div>
 </div>
 {% endset %}
+{% set code %}
+<nys-onthispage heading="In this guide"></nys-onthispage>
+{% endset %}
 {% set codeLanguage = "html" %}
 {% set codeExpanded = false %}
 {% set backgroundSolid = true %}
-{% set code = preview %}
 {% include "partials/code-preview.njk" %}
 
 ### Excluding a heading
 
-Add `data-nys-onthispage-ignore` to a heading to leave it out of the list.
+Add `data-nys-onthispage-ignore` to a heading to leave it out of the navigation. 
+This also excludes headings nested inside that heading's container, including child and grandchild containers.
+
+For example, adding the attribute to a heading inside a section excludes that heading and any tracked headings within the same section.
+
 {% set preview %}
 <div class="nys-grid-container">
   <div class="nys-grid-row nys-grid-gap">
@@ -147,16 +155,18 @@ Add `data-nys-onthispage-ignore` to a heading to leave it out of the list.
       <nys-onthispage scope="#onthispage-ignore"></nys-onthispage>
     </aside>
 
-    <article id="onthispage-ignore" class="nys-desktop:nys-grid-col-fill">
+    <section>
       <h2>Eligibility</h2>
-      <p>You must be a New York State resident aged 18 or older.</p>
+
+      <div data-nys-onthispage-ignore>
+        <h2>Related links</h2>
+        <div>
+          <h2>External resources</h2>
+        </div>
+      </div>
 
       <h2>How to apply</h2>
-      <p>Complete the online form and upload your supporting documents.</p>
-
-      <h2 data-nys-onthispage-ignore>Related links</h2>
-      <p>This heading does not appear in the list.</p>
-    </article>
+    </section>
   </div>
 </div>
 {% endset %}
@@ -218,7 +228,7 @@ The navigation is sticky by default. It stays at the top of the viewport while t
   <p>On desktop, place the component in a side column. Where it goes depends on the site (i.e., ltr languages):</p>
   <ul>
     <li><strong>Left</strong> by default.</li>
-    <li><strong>Right</strong> if the site has vertical navigation. Keep `nys-onthispage` on the right on every page, even when the vertical navigation isn't shown. Remain consistent!</li>
+    <li><strong>Right</strong> if the site has vertical navigation. Keep <code>&lt;nys-onthispage&gt;</code> on the right on every page, even when the vertical navigation isn't shown. Remain consistent!</li>
   </ul>
 </nys-alert>
 <br/>
@@ -227,8 +237,11 @@ The navigation is sticky by default. It stays at the top of the viewport while t
 </nys-alert>
 
 <br/> 
+
 On mobile and tablet, the navigation stacks above the content. From desktop, it moves to a side column. Keep your side navigations (`nys-onthispage` | `nys-verticalnav`) before the main content and use the `order` utility classes to set the visual position.
-{% set preview %}
+
+{% set preview = "" %}
+{% set code %}
 <div class="nys-grid-container">
   <div class="nys-grid-row nys-grid-gap">
     <aside class="nys-desktop:nys-grid-col-2 nys-order-first">
@@ -265,7 +278,6 @@ On mobile and tablet, the navigation stacks above the content. From desktop, it 
   </div>
 </div>
 {% endset %}
-{% set code = preview %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}
 {% set codeLanguage = "html" %}
