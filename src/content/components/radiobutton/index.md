@@ -231,23 +231,6 @@ Both `<nys-radiobutton>` and `<nys-radiogroup>` support the description slot.
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
 
-### Inverted
-
-Set the `inverted` on `<nys-radiogroup>` when the component is on a dark background.
-{% set preview %}
-<nys-radiogroup label="What is your primary work location?" inverted>
-  <label slot="description">This is the location you use for your in office days.<a href="https://www.ny.gov/" target="__blank">(slot)</a></label>
-  <nys-radiobutton name="office" label="Albany" description="Upstate New York (prop)" value="albany"></nys-radiobutton>
-  <nys-radiobutton name="office" label="Manhattan" value="manhattan">
-    <label slot="description"> New York City <a href="https://www.ny.gov/" target="__blank">(slot)</a></label>
-  </nys-radiobutton>
-</nys-radiogroup>
-{% endset %}
-{% set backgroundSolid = true %}
-{% set code = preview %}
-{% set inverted = true %}
-{% include "partials/code-preview.njk" %}
-
 {% endblock %}
 
 {% block properties %}
