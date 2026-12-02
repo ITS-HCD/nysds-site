@@ -2,7 +2,7 @@
 permalink: /foundations/breakpoints/
 title: "How NYSDS Breakpoints Work"
 navTitle: "Breakpoints"
-description: "Understand how NYSDS web components work — custom elements, shadow DOM, slots, CSS custom properties, and the patterns you need to use them effectively."
+description: "Understand how NYSDS breakpoints work, how to configure them, and where they break."
 layout: layouts/3-col.njk
 ---
 
