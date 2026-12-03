@@ -21,23 +21,29 @@ The `<nys-radiobutton>` provides users with the ability to choose from a group o
 
 {% block example %}
 {% set preview %}
-<nys-radiogroup 
-  label="What is your primary work location?" 
-  description="This is the location you use for your in office days." 
+<nys-radiogroup
+label="What is your primary work location?"
+description="This is the location you use for your in office days."
+
 >
-  <nys-radiobutton 
-    name="office" 
-    label="Albany" 
-    description="Upstate New York" 
-    value="albany" 
-    checked
-  ></nys-radiobutton>
-  <nys-radiobutton 
-    name="office" 
-    label="Manhattan" 
-    description="New York City" 
-    value="manhattan"
-  ></nys-radiobutton>
+
+<nys-radiobutton
+name="office"
+label="Albany"
+description="Upstate New York"
+value="albany"
+checked
+
+> </nys-radiobutton>
+
+<nys-radiobutton
+name="office"
+label="Manhattan"
+description="New York City"
+value="manhattan"
+
+> </nys-radiobutton>
+
 </nys-radiogroup>
 {% endset %}
 {% set code = preview %}
@@ -145,7 +151,7 @@ Set the `size` prop of the `<nys-radiogroup>` to have all `<nys-radiobutton>` be
 ### Tile
 
 The `tile` prop will change the styling of the radio button to a tile. This is useful when you want a larger clickable area for the user.\
- **Note:** The `tile` prop is applied to the `<nys-radiogroup>` component, not the `<nys-radiobutton>`. Each `<nys-radiobutton>` in the `<nys-radiogroup>` will be set to tile.
+**Note:** The `tile` prop is applied to the `<nys-radiogroup>` component, not the `<nys-radiobutton>`. Each `<nys-radiobutton>` in the `<nys-radiogroup>` will be set to tile.
 
 {% set preview %}
 <nys-radiogroup label="Select your agency" description="This is the agency, department, or office you work for." tile>
@@ -196,15 +202,17 @@ To display an error message, pass in the `showError` property to the `<nys-radio
 Note: The `showError` attribute is a boolean that toggles automatically based on other validation. setting `showError` to `true` manually will only set the error message to be visible on initial render, once the user interacts with the component, `showError` will toggle based on validation rules (e.g., required, pattern, etc.)
 
 {% set preview %}
-<nys-radiogroup 
-  label="What is your primary work location?" 
-  description="This is the location you use for your in office days." 
-  required 
-  showError 
-  errorMessage="You must select one of the above options to continue"
+<nys-radiogroup
+label="What is your primary work location?"
+description="This is the location you use for your in office days."
+required
+showError
+errorMessage="You must select one of the above options to continue"
+
 >
-  <nys-radiobutton name="office" label="Albany" description="Upstate New York" value="albany" ></nys-radiobutton>
-  <nys-radiobutton name="office" label="Manhattan" description="New York City"  value="manhattan"></nys-radiobutton>
+
+<nys-radiobutton name="office" label="Albany" description="Upstate New York" value="albany" ></nys-radiobutton>
+<nys-radiobutton name="office" label="Manhattan" description="New York City"  value="manhattan"></nys-radiobutton>
 </nys-radiogroup>
 {% endset %}
 {% set backgroundSolid = true %}
@@ -363,7 +371,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 The `<nys-radiogroup>` component emits **three** custom Javascript events:
 
@@ -409,8 +417,8 @@ You can listen to these events using JavaScript:
 const radiogroup = document.querySelector('nys-radiogroup');
 // Listen for the 'nys-change' event
 radiogroup.addEventListener('nys-change', (event) => {
-  const { id, checked, name, value } = event.detail;
-  console.log(`Radiobutton with id="${id}" in group "${name}" was selected. Value="${value}", checked=${checked}`);
+const { id, checked, name, value } = event.detail;
+console.log(`Radiobutton with id="${id}" in group "${name}" was selected. Value="${value}", checked=${checked}`);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
@@ -418,7 +426,6 @@ radiogroup.addEventListener('nys-change', (event) => {
 {% set codeLanguage = "js" %}
 {% include "partials/code-preview.njk" %}
 {% endblock %}
-
 
 {% block dependencies %}
 

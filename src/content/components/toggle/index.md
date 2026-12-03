@@ -19,12 +19,13 @@ The `<nys-toggle>` allows users to toggle a toggle switch "on" or "off".
 
 {% block example %}
 {% set preview %}
-<nys-toggle 
-  label="Dark Mode"
-  description="Enable dark mode for a more comfortable viewing experience."
-  name="toggle-switch"
-  value="access"
-></nys-toggle>{% endset %}
+<nys-toggle
+label="Dark Mode"
+description="Enable dark mode for a more comfortable viewing experience."
+name="toggle-switch"
+value="access"
+
+> </nys-toggle>{% endset %}
 {% set code = preview %}
 {% set backgroundSolid = true %}
 {% set showTip = true %}
@@ -205,7 +206,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 The `<nys-toggle>` component emits **three** custom Javascript events:
 
@@ -249,8 +250,8 @@ You can listen to these events using JavaScript:
 const toggle = document.querySelector('nys-toggle');
 // Listen for the 'nys-change' event
 toggle.addEventListener('nys-change', (event) => {
-  const { checked } = event.detail;
-  console.log('Toggle changed. Checked:', checked);
+const { checked } = event.detail;
+console.log('Toggle changed. Checked:', checked);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
