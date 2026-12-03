@@ -63,12 +63,6 @@ All utility classes use the `nys-` prefix. Most support [responsive variants](/u
 ></nys-card>
 <nys-card
   class="nys-grid-col-4"
-  heading="Grid"
-  description="Structure content with a responsive 12-column flexbox grid"
-  href="/utilities/grid/"
-></nys-card>
-<nys-card
-  class="nys-grid-col-4"
   heading="Margin &amp; Padding"
   description="Add consistent spacing inside and outside elements"
   href="/utilities/margin-padding/"
