@@ -63,4 +63,6 @@ Files use [JSON5](https://json5.org/), so you can add comments.
 
 ## Recording test results
 
+For the full release process, including how the tests to run are chosen, see [Accessibility testing for each release](../../../docs/a11y-release-scoping.md).
+
 After a test run, open a pull request that updates each tested component's `status` values and its `lastTested` version and date. File each failure in [ITS-HCD/nysds](https://github.com/ITS-HCD/nysds/issues/new/choose) with the Accessibility Bug template, and give the test's anchor in the bug.
