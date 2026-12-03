@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-03T16:28:35.073Z -->
+    <!-- Latest Build: 2026-12-03T16:30:22.867Z -->
   </head>
   
   <body class="single-page page-datepicker section-components">
@@ -728,13 +728,12 @@
 </nys-alert>
 <h3 id="value-and-form-output">Value and form output</h3>
 <p>The <code>value</code> prop accepts a <code>Date</code> object or an ISO date string (<code>YYYY-MM-DD</code>). The input displays the date in <code>MM/DD/YYYY</code> format. Internally, the component stores and submits the value as a string in ISO format (<code>YYYY-MM-DD</code>).
-<nys-alert heading="Date object warning" type="info"></nys-alert></p>
+<br><br>
+<nys-alert heading="Date object warning" type="warning"></nys-alert></p>
   <p>
-    Passing <code>new Date("YYYY-MM-DD")</code> to <code>value</code> can result in an off-by-one-day error due to UTC versus local time conversion. The component handles this internally when you pass an ISO string attribute.
+    Passing <code>new Date("YYYY-MM-DD")</code> to <code>value</code> can shift the date by one day. JavaScript parses that format as UTC midnight, then displays it in local time, so users west of UTC see the previous day. The component avoids this when you pass an ISO string attribute.
     <br>
-    <a href="https://stackoverflow.com/questions/7556591/is-the-javascript-date-object-always-one-day-off">
-      Why this happens
-    </a>
+    <a href="https://stackoverflow.com/questions/7556591/is-the-javascript-date-object-always-one-day-off">Read more about the off-by-one date issue</a>.
   </p>
   <p>
     Prefer setting the value as an ISO string attribute: <code>&lt;nys-datepicker value="2025-06-01"&gt;</code>. If you must use a <code>Date</code> object in JavaScript, construct it with explicit year/month/day to avoid UTC shifting: <code>new Date(2025, 5, 1)</code>.
@@ -872,6 +871,38 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
 <span class="token attr-name">description</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Select the first day of the fiscal year<span class="token punctuation">"</span></span>
 <span class="token attr-name">startDate</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2026-04-01<span class="token punctuation">"</span></span>&#10;
 <span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+<h3 id="date-range">Date Range</h3>
+<p>Set <code>minDate</code> and <code>maxDate</code> to limit which dates a user can pick. Both use <code>YYYY-MM-DD</code> format, and the dates you set are included. Anything outside the range is disabled in the calendar.</p>
+<p>The input doesn't show the range on its own, so state it in <code>description</code>.</p>
+<div class="code-preview-container" data-pagefind-ignore="all">
+  <div class="code-preview__preview  solid" data-pagefind-ignore="all">
+<div class="code-preview__preview-root-inner"><nys-datepicker label="Application submission date" description="Select a date between 04/05/2026 and 07/15/2026" minDate="2026-04-05" maxDate="2026-07-15" startDate="2026-04-05"></nys-datepicker>
+</div>
+  </div>
+  <div class="code-preview__source">
+    <div class="code-preview__buttons">
+      <button class="code-preview__dropdown" onClick="showSourceCode(this)">
+        <nys-icon class="code-preview__dropdown-icon" name="chevron_right" size="xl"></nys-icon>
+        <p>Sample Code</p>
+      </button>
+      <div class="copy-button-wrapper" data-pagefind-ignore="all">
+        <nys-button class="copy-btn" prefixIcon="content_copy" label="Copy" variant="ghost" size="xl" onClick="copyCode(this)"></nys-button>
+        <div class="copy-tooltip">Copy Code</div>
+      </div>
+    </div>
+    <div class="code-preview__code-container ">
+      <div class="code-preview__code-block">
+        <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-datepicker</span>
+  <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Application submission date<span class="token punctuation">"</span></span>
+  <span class="token attr-name">description</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Select a date between 04/05/2026 and 07/15/2026<span class="token punctuation">"</span></span>
+  <span class="token attr-name">minDate</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2026-04-05<span class="token punctuation">"</span></span>
+  <span class="token attr-name">maxDate</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2026-07-15<span class="token punctuation">"</span></span>
+  <span class="token attr-name">startDate</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2026-04-05<span class="token punctuation">"</span></span>
+<span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -1137,6 +1168,16 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
     </tr>
     <tr>
       <td><code>startDate</code></td>
+      <td>string (format <code>YYYY-MM-DD</code>)</td>
+      <td><code>""</code></td>
+    </tr>
+    <tr>
+      <td><code>minDate</code></td>
+      <td>string (format <code>YYYY-MM-DD</code>)</td>
+      <td><code>""</code></td>
+    </tr>
+    <tr>
+      <td><code>maxDate</code></td>
       <td>string (format <code>YYYY-MM-DD</code>)</td>
       <td><code>""</code></td>
     </tr>
