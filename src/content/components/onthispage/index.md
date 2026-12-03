@@ -22,22 +22,22 @@ The `<nys-onthispage>` component builds a list of links from the headings on a p
 <div class="nys-grid-container">
   <div class="nys-grid-row nys-grid-gap">
     <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
-      <nys-onthispage scope="#onthispage-example"></nys-onthispage>
+      <nys-onthispage scope="#onthispage-example" headingTracker="h4"></nys-onthispage>
     </aside>
 
     <article id="onthispage-example" class="nys-desktop:nys-grid-col-fill">
       <h3>Apply for a permit</h3>
 
-      <h2>Eligibility</h2>
+      <h4>Eligibility</h4>
       <p>You must be a New York State resident aged 18 or older.</p>
 
-      <h2>How to apply</h2>
+      <h4>How to apply</h4>
       <p>Complete the online form and upload your supporting documents.</p>
 
-      <h2>Required documents</h2>
+      <h4>Required documents</h4>
       <p>Bring a valid proof of identity and proof of address.</p>
 
-      <h2>What happens next</h2>
+      <h4>What happens next</h4>
       <p>We review applications within 10 business days.</p>
     </article>
 
@@ -101,6 +101,28 @@ The component creates the list from your page's headings and updates it as they 
 ### Scope
 
 Headings inside `<main>` are tracked by default. Set `scope` to a CSS selector, like `#guide`, to track a different container. If it matches more than one element, the first is used.
+{% set showTip = true %}
+{% set backgroundSolid = true %}
+{% set preview %}
+<div class="nys-grid-container">
+  <div class="nys-grid-row nys-grid-gap">
+    <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
+      <nys-onthispage scope="#scope-example" headingTracker="h4"></nys-onthispage>
+    </aside>
+
+    <article id="scope-example" class="nys-desktop:nys-grid-col-fill">
+      <h3>Apply for a permit</h3>
+
+      <h4>Eligibility</h4>
+      <p>You must be a New York State resident aged 18 or older.</p>
+
+      <h4>How to apply</h4>
+      <p>Complete the online form and upload your supporting documents.</p>
+    </article>
+
+  </div>
+</div>
+{% endset %}
 {% set code %}
 <nys-onthispage scope="#guide"></nys-onthispage>
 
@@ -123,14 +145,12 @@ Headings inside `<main>` are tracked by default. Set `scope` to a CSS selector, 
     <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
       <nys-onthispage headingTracker="h3" scope="#onthispage-level"></nys-onthispage>
     </aside>
-
     <article id="onthispage-level" class="nys-desktop:nys-grid-col-fill">
-      <h1>This is a &lt;h1&gt; tag</h1>
-      <h2>This is a &lt;h2&gt; tag</h2>
       <h3>This is a &lt;h3&gt; tag</h3>
+      <h3>This is another &lt;h3&gt; tag</h3>
       <h3>This is also a &lt;h3&gt; tag</h3>
+      <h4>This is a &lt;h4&gt; tag</h4>
     </article>
-
   </div>
 </div>
 {% endset %}
@@ -144,29 +164,25 @@ Headings inside `<main>` are tracked by default. Set `scope` to a CSS selector, 
 
 ### Excluding a heading
 
-Add `data-nys-onthispage-ignore` to a heading, or to a parent or grandparent container, to leave it out of the navigation. Every heading inside that container is excluded too.
+Add `data-nys-onthispage-ignore` to a heading, <!-- or to a parent or grandparent container, --> to leave it out of the navigation. <!-- Every heading inside that container is excluded too.-->
 
-For example, adding it to a `<div>` excludes every heading inside it.
+<!-- For example, adding it to a `<div>` excludes every heading inside it. -->
 {% set preview %}
 <div class="nys-grid-container">
   <div class="nys-grid-row nys-grid-gap">
     <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
-      <nys-onthispage scope="#onthispage-ignore"></nys-onthispage>
+      <nys-onthispage scope="#onthispage-ignore" headingTracker="h4"></nys-onthispage>
     </aside>
-
     <section id="onthispage-ignore">
-      <h2>Eligibility</h2>
-
-      <div data-nys-onthispage-ignore>
-        <h2>Related links</h2>
+      <h3>Eligibility</h3>
+      <div>
+        <h4 data-nys-onthispage-ignore>Related links</h4>
         <div>
-          <h2>External resources</h2>
+          <h4>External resources</h4>
         </div>
       </div>
-
-      <h2>How to apply</h2>
+      <h4>How to apply</h4>
     </section>
-
   </div>
 </div>
 {% endset %}
@@ -174,10 +190,10 @@ For example, adding it to a `<div>` excludes every heading inside it.
 <nys-onthispage></nys-onthispage>
 
 <main>
-  <h2>Eligibility</h2>
+  <h1>Eligibility</h1>
 
-  <div data-nys-onthispage-ignore>
-    <h2>Related links</h2>
+  <div>
+    <h2 data-nys-onthispage-ignore>Related links</h2>
     <div>
       <h2>External resources</h2>
     </div>
@@ -266,16 +282,14 @@ The navigation is sticky by default and stays at the top of the viewport as the 
 <div class="nys-grid-container">
   <div class="nys-grid-row nys-grid-gap">
     <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
-      <nys-onthispage disableSticky scope="#onthispage-sticky"></nys-onthispage>
+      <nys-onthispage disableSticky scope="#onthispage-sticky" headingTracker="h3"></nys-onthispage>
     </aside>
-
     <article id="onthispage-sticky">
-      <h2>Eligibility</h2>
+      <h3>Eligibility</h3>
       <p>You must be a New York State resident aged 18 or older.</p>
-      <h2>How to apply</h2>
+      <h3>How to apply</h3>
       <p>Complete the online form and upload your supporting documents.</p>
     </article>
-
   </div>
 </div>
 {% endset %}
@@ -300,20 +314,16 @@ Set `heading` to change the title above the list. The default is "On this page".
 <div class="nys-grid-container">
   <div class="nys-grid-row nys-grid-gap">
     <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
-      <nys-onthispage heading="In this guide" scope="#onthispage-heading"></nys-onthispage>
+      <nys-onthispage heading="In this guide" scope="#onthispage-heading" headingTracker="h3"></nys-onthispage>
     </aside>
-
     <article id="onthispage-heading" class="nys-desktop:nys-grid-col-fill">
-      <h2>Eligibility</h2>
+      <h3>Eligibility</h3>
       <p>You must be a New York State resident aged 18 or older.</p>
-
-      <h2>How to apply</h2>
+      <h3>How to apply</h3>
       <p>Complete the online form and upload your supporting documents.</p>
-
-      <h2>What happens next</h2>
+      <h3>What happens next</h3>
       <p>We review applications within 10 business days.</p>
     </article>
-
   </div>
 </div>
 {% endset %}
