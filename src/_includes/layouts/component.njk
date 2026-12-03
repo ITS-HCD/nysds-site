@@ -24,10 +24,13 @@
 
 <section>
     <h2>Accessibility</h2>
-    {% if hasA11yPages %}<nys-table bordered>
-        <table aria-labelledby="{{ pattern | lower }}-test-status">
+    {%- set a11yData = a11yTests[page.fileSlug] %}
+    {% if a11yData %}
+    {%- set a11yCounts = a11yData | a11yTestCounts %}
+    <nys-table bordered>
+        <table>
             <caption>
-                {{ pattern | capitalize }} test status
+                {{ title }} test status
             </caption>
             <tr>
                 <th>Total tests</th>
@@ -36,29 +39,28 @@
                 <th>To do</th>
             </tr>
             <tr>
-                <td>{{ tests.total }}</td>
-                <td>{{ tests.pass }}</td>
-                <td>{{ tests.fail }}</td>
-                <td>{{ tests.toDo }}</td>
+                <td>{{ a11yCounts.total }}</td>
+                <td>{{ a11yCounts.pass }}</td>
+                <td>{{ a11yCounts.fail }}</td>
+                <td>{{ a11yCounts.todo }}</td>
             </tr>
         </table>
     </nys-table>
 
     <p>
-        For comprehensive insight and guidance, please see
-        <a href="./accessibility-tests/">Accessibility Checklists</a> and
-        <a href="./accessibility-build/">Build Accessibly</a>.
+        To build and test an accessible {{ title | lower }}, use the
+        <a href="./accessibility-tests/">{{ title | lower }} accessibility checklist</a>.
     </p>
     {% endif %}
     {%- block accessibility %}{% endblock -%}
-    {% if not hasA11yPages %}
+    {% if not a11yData %}
     <p class="p-adorned is nys-margin-t-150">
         <mark>
             <nys-badge label="Note" strong prefixIcon></nys-badge>
         </mark>
         <span class="nys-font-h6">
-            Additional accessibility test and build content is coming soon,
-            in a <a href="/components/accordion/accessibility-tests/">new format</a>.
+            An accessibility checklist for this component is coming soon.
+            For an example, see the <a href="/components/accordion/accessibility-tests/">accordion accessibility checklist</a>.
         </span>
     </p>
     {% endif %}

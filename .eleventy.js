@@ -3,6 +3,8 @@
 
 // Collections
 const components = require("./src/_11ty/collections/components");
+const a11yTests = require("./src/_11ty/a11yTests");
+const a11yTestCounts = require("./src/_11ty/filters/a11yTestCounts");
 const sections = require("./src/_11ty/collections/sections");
 const tokens = require("./src/_11ty/collections/tokens");
 const updates = require("./src/_11ty/collections/updates");
@@ -97,8 +99,11 @@ module.exports = async function (eleventyConfig) {
 
   // Data
   eleventyConfig.addDataExtension("json5", (contents) => JSON5.parse(contents));
+  eleventyConfig.addGlobalData("a11yCategories", a11yTests.CATEGORIES);
+  eleventyConfig.addGlobalData("a11yChecklistGroups", a11yTests.CHECKLIST_GROUPS);
 
   // Filters
+  eleventyConfig.addFilter("a11yTestCounts", a11yTestCounts);
   eleventyConfig.addFilter("authorAvatar", authorAvatar);
   eleventyConfig.addFilter("breadcrumbList", breadcrumbList);
   eleventyConfig.addFilter("byCategory", byCategory);
@@ -161,6 +166,7 @@ module.exports = async function (eleventyConfig) {
   // Image compression on watch
   // Runs before every build (including watch rebuilds)
   eleventyConfig.on("eleventy.before", async () => {
+    a11yTests.validateA11yTests();
     await import("./scripts/compress-images.js");
   });
 
