@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-11-30T22:52:46.714Z -->
+    <!-- Latest Build: 2026-12-03T16:21:16.105Z -->
   </head>
   
   <body class="single-page page-dropdownmenu section-components">
@@ -89,7 +89,7 @@
       
 <div class="nys-grid-container-widescreen">
 <div class="nys-grid-row nys-grid-gap">
-  <aside class="nys-desktop:nys-grid-col-auto">
+  <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
     
 
   
@@ -407,6 +407,17 @@
 
         
           <li>
+            <a href="/components/onthispage/">
+              On this page
+            </a>
+          </li>
+        
+      
+          
+          
+
+        
+          <li>
             <a href="/components/pagination/">
               Pagination
             </a>
@@ -629,7 +640,7 @@
   </div>
 
   </aside>
-  <div class="nys-desktop:nys-grid-col-fill">  
+  <div class="nys-desktop:nys-grid-col-fill nys-order-1 nys-desktop:nys-order-0">  
     <section id="overview">
     <h1 id="dropdown-menu">Dropdown Menu</h1>
 <p>The <code>&lt;nys-dropdownmenu&gt;</code> and <code>&lt;nys-dropdownmenuitem&gt;</code> components are a list of actions or options that appears when a user interacts with a trigger, and disappears after a selection or clicking away.</p>
@@ -645,10 +656,10 @@
   <div class="code-preview__preview  solid" data-pagefind-ignore="all">
 <div class="code-preview__preview-root-inner"><nys-button id="my-trigger-id" label="Dropdown Trigger"></nys-button>
 <nys-dropdownmenu id="my-dropdownmenu" for="my-trigger-id">
-  <nys-dropdownmenuitem label="Profile" href="/profile"></nys-dropdownmenuitem>
-  <nys-dropdownmenuitem label="Repositories & Github Pages" href="/repos"></nys-dropdownmenuitem>
-  <nys-dropdownmenuitem label="Organizations" href="/organizations"></nys-dropdownmenuitem>
-  <nys-dropdownmenuitem label="Sign out" href="/logout"></nys-dropdownmenuitem>
+<nys-dropdownmenuitem label="Profile" href="/profile"></nys-dropdownmenuitem>
+<nys-dropdownmenuitem label="Repositories & Github Pages" href="/repos"></nys-dropdownmenuitem>
+<nys-dropdownmenuitem label="Organizations" href="/organizations"></nys-dropdownmenuitem>
+<nys-dropdownmenuitem label="Sign out" href="/logout"></nys-dropdownmenuitem>
 </nys-dropdownmenu>
 </div>
   </div>
@@ -667,10 +678,10 @@
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-button</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>my-trigger-id<span class="token punctuation">"</span></span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Dropdown Trigger<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-button</span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenu</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>my-dropdownmenu<span class="token punctuation">"</span></span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>my-trigger-id<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenuitem</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Profile<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/profile<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenuitem</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenuitem</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Repositories &amp; Github Pages<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/repos<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenuitem</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenuitem</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Organizations<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/organizations<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenuitem</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenuitem</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Sign out<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/logout<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenuitem</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenuitem</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Profile<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/profile<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenuitem</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenuitem</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Repositories &amp; Github Pages<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/repos<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenuitem</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenuitem</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Organizations<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/organizations<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenuitem</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenuitem</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Sign out<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/logout<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenuitem</span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenu</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
@@ -724,8 +735,8 @@
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-button</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>my-trigger-id<span class="token punctuation">"</span></span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Open Menu<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-button</span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenu</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>my-trigger-id<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenuitem</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Profile<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/profile<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenuitem</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenuitem</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Sign out<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/logout<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenuitem</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenuitem</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Profile<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/profile<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenuitem</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-dropdownmenuitem</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Sign out<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/logout<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenuitem</span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-dropdownmenu</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
@@ -1079,8 +1090,8 @@ Proposal</a>.
 </section>
 <section>
     <h2 id="events">Events</h2>
-<p><nys-alert type="info"><span>Some components emit <code>nys-</code> events with a <code>detail</code> object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and <code>nys-</code> listeners for the same thing.</span></nys-alert></p>
-<p>The <code>&lt;nys-dropdownmenuitem&gt;</code> component emits <strong>one</strong> custom Javascript event:</p>
+<p><nys-alert type="info"><span>Some components emit <code>nys-</code> events with a <code>detail</code> object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and <code>nys-</code> listeners for the same thing.</span></nys-alert></p>
+<p>The <code>&lt;nys-dropdownmenuitem&gt;</code> component emits <strong>one</strong> custom event:</p>
 <h3 id="event-details">Event details</h3>
 <nys-table striped="">
   <table>
@@ -1122,12 +1133,12 @@ Proposal</a>.
 <span class="token keyword">const</span> dropdownmenu <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"nys-dropdownmenu"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token comment">// Listen for the 'nys-click' event</span>
 dropdownmenu<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'nys-click'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
-  <span class="token keyword">const</span> <span class="token punctuation">{</span> id<span class="token punctuation">,</span> label<span class="token punctuation">,</span> href <span class="token punctuation">}</span> <span class="token operator">=</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">;</span>
-  <span class="token keyword">if</span> <span class="token punctuation">(</span>href<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Link item clicked (</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>id<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">): </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>label<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> with href = </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>href<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
-    console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Action item clicked (</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>id<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">): </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>label<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token punctuation">}</span>
+<span class="token keyword">const</span> <span class="token punctuation">{</span> id<span class="token punctuation">,</span> label<span class="token punctuation">,</span> href <span class="token punctuation">}</span> <span class="token operator">=</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">;</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span>href<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Link item clicked (</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>id<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">): </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>label<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> with href = </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>href<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Action item clicked (</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>id<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">): </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>label<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
 <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
       </div>
     </div>
@@ -1157,77 +1168,15 @@ dropdownmenu<span class="token punctuation">.</span><span class="token function"
     
   <div class="edit-page-link" data-pagefind-ignore="all">
     <p><a href="https://github.com/its-hcd/nysds-site/edit/main/src/content/components/dropdownmenu/index.md">Edit this page on GitHub</a> (Permissions required)</p>
-    <p>Last updated: November 30, 2026</p>
+    <p>Last updated: December 3, 2026</p>
   </div>
 
   </div>
-  <aside class="nys-desktop:nys-grid-col-2">
-    <div id="onpage-nav" class="onpage-nav" data-pagefind-ignore="all">
-  <p><strong>On this page</strong></p>
+  <aside class="nys-desktop:nys-grid-col-2 nys-order-0 nys-desktop:nys-order-1">
+    <div class="onpage-nav" data-pagefind-ignore="all">
+  <nys-onthispage></nys-onthispage>
 </div>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
 
-  const NAV_CONTAINER_ID = "onpage-nav"; // ID of the div for the nav placeholder
-  const HEADINGS_SELECTOR = "h2"; // Which heading levels should we included in the nav?
-  const OFFSET = 50; // How many pixels scrolling until we activate consider a section "active"
-
-  /*** Populate On-page Nav ***/
-  const onPageNav = document.getElementById(NAV_CONTAINER_ID);
-  if (!onPageNav) return;
-
-  const navContainer = document.createElement("nav");
-  navContainer.classList.add("onpage-nav__nav");
-
-  const navList = document.createElement("ul");
-  navList.classList.add("onpage-nav__list");
-  navContainer.appendChild(navList);
-
-  const sections = [];
-
-  document.querySelectorAll(HEADINGS_SELECTOR).forEach((heading) => {
-    // Exclude all headings inside of code preview containers
-    if (heading.closest(".code-preview-container")) return;
-    
-    const id = heading.id || heading.textContent.toLowerCase().replace(/\s+/g, "-");
-    heading.id = id;
-
-    const navItem = document.createElement("li");
-    navItem.classList.add("onpage-nav__item");
-
-    const navLink = document.createElement("a");
-    navLink.href = `#${id}`;
-    navLink.textContent = heading.textContent;
-    navLink.classList.add("onpage-nav__link");
-
-    navItem.appendChild(navLink);
-    navList.appendChild(navItem);
-    sections.push({ id, navItem });
-  });
-
-  onPageNav.appendChild(navContainer);
-
-  /*** Update active state on scroll ***/
-  function updateActiveNav() {
-    let activeId = sections[0]?.id;
-
-    sections.forEach(({ id }) => {
-      if (window.scrollY + OFFSET >= document.getElementById(id).offsetTop) {
-        activeId = id;
-      }
-    });
-
-    sections.forEach(({ id, navItem }) => {
-      const isActive = id === activeId;
-      navItem.classList.toggle("onpage-nav__item--active", isActive);
-      navItem.querySelector("a").setAttribute("aria-current", isActive ? "true" : "false");
-    });
-  }
-
-  updateActiveNav();
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
-});
-</script>
   </aside>
 </div>
 </div>

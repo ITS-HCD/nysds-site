@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Utilities - New York State Design System</title>
 
-<meta name="description" content="CSS utility classes for layout, spacing, visibility, and responsive behavior in the NYS Design System.">
+<meta name="description" content="CSS utility classes for grid, layout, spacing, visibility, and responsive behavior in the NYS Design System.">
 <link rel="canonical" href="https://designsystem.ny.gov/utilities/">
 <link rel="icon" type="image/svg+xml" href="https://designsystem.ny.gov/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="https://designsystem.ny.gov/apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:title" content="Utilities">
 <meta property="og:site_name" content="New York State Design System">
 <meta property="og:url" content="https://designsystem.ny.gov/utilities/">
-<meta property="og:description" content="CSS utility classes for layout, spacing, visibility, and responsive behavior in the NYS Design System.">
+<meta property="og:description" content="CSS utility classes for grid, layout, spacing, visibility, and responsive behavior in the NYS Design System.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 
@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-11-30T22:52:46.714Z -->
+    <!-- Latest Build: 2026-12-03T16:21:16.105Z -->
   </head>
   
   <body class="single-page page-utilities section-utilities">
@@ -89,7 +89,7 @@
       
 <div class="nys-grid-container-widescreen">
 <div class="nys-grid-row nys-grid-gap">
-  <aside class="nys-desktop:nys-grid-col-auto">
+  <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
     
 
   
@@ -261,105 +261,58 @@
   </div>
 
   </aside>
-  <div class="nys-desktop:nys-grid-col-fill">  
-    <style>
-#onpage-nav {display: none;}
-</style>
-<section id="overview">
+  <div class="nys-desktop:nys-grid-col-fill nys-order-1 nys-desktop:nys-order-0">  
+    <section id="overview">
 <h1 id="utilities">Utilities</h1>
 <p>Utility classes are single-purpose CSS classes that apply one specific style — like hiding an element, adding spacing, or controlling layout direction. They're available through <code>@nysds/styles</code> and complement NYSDS components by handling the layout and spacing between them.</p>
 <p>All utility classes use the <code>nys-</code> prefix. Most support <a href="/utilities/responsive/">responsive variants</a> that let you apply styles at specific breakpoints.</p>
 </section>
 <section id="utility-categories">
-<ul>
-<li><strong><a href="/utilities/display/">Display</a></strong> — Control element visibility and display behavior</li>
-<li><strong><a href="/utilities/flex/">Flexbox</a></strong> — Build flexible one-dimensional layouts with alignment and ordering</li>
-<li><strong><a href="/utilities/float/">Float</a></strong> — Float elements left or right within a container</li>
-<li><strong><a href="/utilities/grid/">Grid</a></strong> — Structure content with a responsive 12-column flexbox grid</li>
-<li><strong><a href="/utilities/margin-padding/">Margin &amp; Padding</a></strong> — Add consistent spacing inside and outside elements</li>
-<li><strong><a href="/utilities/opacity/">Opacity</a></strong> — Control element transparency</li>
-<li><strong><a href="/utilities/overflow/">Overflow</a></strong> — Manage content overflow and scrolling behavior</li>
-<li><strong><a href="/utilities/position/">Position</a></strong> — Control element positioning (static, relative, absolute, fixed, sticky)</li>
-<li><strong><a href="/utilities/responsive/">Responsive</a></strong> — Apply utility classes at specific screen-width breakpoints</li>
-<li><strong><a href="/utilities/typography/">Typography</a></strong> — Apply font size, weight, and style presets</li>
-<li><strong><a href="/utilities/zindex/">Z-index</a></strong> — Control stacking order of overlapping elements</li>
-</ul>
-</section>
+<a class="card card--horizontal" href="/utilities/grid">
+    <div class="card__inner">
+    <div class="card__media">
+        <img src="/assets/img/components/grid.svg" alt="">
+    </div>
+    <div class="card__content">
+        <div class="card__eyebrow">
+            Utilities
+        </div>
+        <div class="card__title">
+            Layout Grid
+        </div>
+        <div class="card__desc">
+        Use our flexible grid system to structure website content. The grid is mobile-first, powered by flexbox, and based on a 12-column system.<br>
+        <nys-icon name="arrow_forward" size="5xl"></nys-icon>
+        </div>
+    </div>
+    </div>
+</a>
+<div class="nys-grid-row nys-grid-gap" style="--nys-card-height: 100%">
+<nys-card class="nys-grid-col-4" heading="Display" description="Control element visibility and display behavior" href="/utilities/display/"></nys-card>
+<nys-card class="nys-grid-col-4" heading="Flexbox" description="Build flexible one-dimensional layouts with alignment and ordering" href="/utilities/flex/"></nys-card>
+<nys-card class="nys-grid-col-4" heading="Float" description="Float elements left or right within a container" href="/utilities/float/"></nys-card>
+<nys-card class="nys-grid-col-4" heading="Grid" description="Structure content with a responsive 12-column flexbox grid" href="/utilities/grid/"></nys-card>
+<nys-card class="nys-grid-col-4" heading="Margin &amp; Padding" description="Add consistent spacing inside and outside elements" href="/utilities/margin-padding/"></nys-card>
+<nys-card class="nys-grid-col-4" heading="Opacity" description="Control element transparency" href="/utilities/opacity/"></nys-card>
+<nys-card class="nys-grid-col-4" heading="Overflow" description="Manage content overflow and scrolling behavior" href="/utilities/overflow/"></nys-card>
+<nys-card class="nys-grid-col-4" heading="Position" description="Control element positioning (static, relative, absolute, fixed, sticky)" href="/utilities/position/"></nys-card>
+<nys-card class="nys-grid-col-4" heading="Responsive" description="Apply utility classes at specific screen-width breakpoints" href="/utilities/responsive/"></nys-card>
+<nys-card class="nys-grid-col-4" heading="Typography" description="Apply font size, weight, and style presets" href="/utilities/typography/"></nys-card>
+<nys-card class="nys-grid-col-4" heading="Z-index" description="Control stacking order of overlapping elements" href="/utilities/zindex/"></nys-card>
+</div></section>
 
     
   <div class="edit-page-link" data-pagefind-ignore="all">
     <p><a href="https://github.com/its-hcd/nysds-site/edit/main/src/content/pages/utilities/index.md">Edit this page on GitHub</a> (Permissions required)</p>
-    <p>Last updated: November 30, 2026</p>
+    <p>Last updated: December 3, 2026</p>
   </div>
 
   </div>
-  <aside class="nys-desktop:nys-grid-col-2">
-    <div id="onpage-nav" class="onpage-nav" data-pagefind-ignore="all">
-  <p><strong>On this page</strong></p>
+  <aside class="nys-desktop:nys-grid-col-2 nys-order-0 nys-desktop:nys-order-1">
+    <div class="onpage-nav" data-pagefind-ignore="all">
+  <nys-onthispage></nys-onthispage>
 </div>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
 
-  const NAV_CONTAINER_ID = "onpage-nav"; // ID of the div for the nav placeholder
-  const HEADINGS_SELECTOR = "h2"; // Which heading levels should we included in the nav?
-  const OFFSET = 50; // How many pixels scrolling until we activate consider a section "active"
-
-  /*** Populate On-page Nav ***/
-  const onPageNav = document.getElementById(NAV_CONTAINER_ID);
-  if (!onPageNav) return;
-
-  const navContainer = document.createElement("nav");
-  navContainer.classList.add("onpage-nav__nav");
-
-  const navList = document.createElement("ul");
-  navList.classList.add("onpage-nav__list");
-  navContainer.appendChild(navList);
-
-  const sections = [];
-
-  document.querySelectorAll(HEADINGS_SELECTOR).forEach((heading) => {
-    // Exclude all headings inside of code preview containers
-    if (heading.closest(".code-preview-container")) return;
-    
-    const id = heading.id || heading.textContent.toLowerCase().replace(/\s+/g, "-");
-    heading.id = id;
-
-    const navItem = document.createElement("li");
-    navItem.classList.add("onpage-nav__item");
-
-    const navLink = document.createElement("a");
-    navLink.href = `#${id}`;
-    navLink.textContent = heading.textContent;
-    navLink.classList.add("onpage-nav__link");
-
-    navItem.appendChild(navLink);
-    navList.appendChild(navItem);
-    sections.push({ id, navItem });
-  });
-
-  onPageNav.appendChild(navContainer);
-
-  /*** Update active state on scroll ***/
-  function updateActiveNav() {
-    let activeId = sections[0]?.id;
-
-    sections.forEach(({ id }) => {
-      if (window.scrollY + OFFSET >= document.getElementById(id).offsetTop) {
-        activeId = id;
-      }
-    });
-
-    sections.forEach(({ id, navItem }) => {
-      const isActive = id === activeId;
-      navItem.classList.toggle("onpage-nav__item--active", isActive);
-      navItem.querySelector("a").setAttribute("aria-current", isActive ? "true" : "false");
-    });
-  }
-
-  updateActiveNav();
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
-});
-</script>
   </aside>
 </div>
 </div>

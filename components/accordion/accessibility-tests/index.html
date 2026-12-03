@@ -50,7 +50,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-11-30T22:52:46.714Z -->
+    <!-- Latest Build: 2026-12-03T16:21:16.105Z -->
   </head>
   
   <body class="single-page page-a11y-tests section-components">
@@ -93,7 +93,7 @@
       
 <div class="nys-grid-container-widescreen">
 <div class="nys-grid-row nys-grid-gap">
-  <aside class="nys-desktop:nys-grid-col-auto">
+  <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
     
 
   
@@ -413,6 +413,17 @@
 
         
           <li>
+            <a href="/components/onthispage/">
+              On this page
+            </a>
+          </li>
+        
+      
+          
+          
+
+        
+          <li>
             <a href="/components/pagination/">
               Pagination
             </a>
@@ -635,7 +646,7 @@
   </div>
 
   </aside>
-  <div class="nys-desktop:nys-grid-col-fill">  
+  <div class="nys-desktop:nys-grid-col-fill nys-order-1 nys-desktop:nys-order-0">  
     
 <article data-template="a11yTests" data-pattern="accordion">
     <section id="overview">
@@ -1225,77 +1236,15 @@
     
   <div class="edit-page-link" data-pagefind-ignore="all">
     <p><a href="https://github.com/its-hcd/nysds-site/edit/main/src/content/components/accordion/a11y-tests.njk">Edit this page on GitHub</a> (Permissions required)</p>
-    <p>Last updated: November 30, 2026</p>
+    <p>Last updated: December 3, 2026</p>
   </div>
 
   </div>
-  <aside class="nys-desktop:nys-grid-col-2">
-    <div id="onpage-nav" class="onpage-nav" data-pagefind-ignore="all">
-  <p><strong>On this page</strong></p>
+  <aside class="nys-desktop:nys-grid-col-2 nys-order-0 nys-desktop:nys-order-1">
+    <div class="onpage-nav" data-pagefind-ignore="all">
+  <nys-onthispage></nys-onthispage>
 </div>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
 
-  const NAV_CONTAINER_ID = "onpage-nav"; // ID of the div for the nav placeholder
-  const HEADINGS_SELECTOR = "h2"; // Which heading levels should we included in the nav?
-  const OFFSET = 50; // How many pixels scrolling until we activate consider a section "active"
-
-  /*** Populate On-page Nav ***/
-  const onPageNav = document.getElementById(NAV_CONTAINER_ID);
-  if (!onPageNav) return;
-
-  const navContainer = document.createElement("nav");
-  navContainer.classList.add("onpage-nav__nav");
-
-  const navList = document.createElement("ul");
-  navList.classList.add("onpage-nav__list");
-  navContainer.appendChild(navList);
-
-  const sections = [];
-
-  document.querySelectorAll(HEADINGS_SELECTOR).forEach((heading) => {
-    // Exclude all headings inside of code preview containers
-    if (heading.closest(".code-preview-container")) return;
-    
-    const id = heading.id || heading.textContent.toLowerCase().replace(/\s+/g, "-");
-    heading.id = id;
-
-    const navItem = document.createElement("li");
-    navItem.classList.add("onpage-nav__item");
-
-    const navLink = document.createElement("a");
-    navLink.href = `#${id}`;
-    navLink.textContent = heading.textContent;
-    navLink.classList.add("onpage-nav__link");
-
-    navItem.appendChild(navLink);
-    navList.appendChild(navItem);
-    sections.push({ id, navItem });
-  });
-
-  onPageNav.appendChild(navContainer);
-
-  /*** Update active state on scroll ***/
-  function updateActiveNav() {
-    let activeId = sections[0]?.id;
-
-    sections.forEach(({ id }) => {
-      if (window.scrollY + OFFSET >= document.getElementById(id).offsetTop) {
-        activeId = id;
-      }
-    });
-
-    sections.forEach(({ id, navItem }) => {
-      const isActive = id === activeId;
-      navItem.classList.toggle("onpage-nav__item--active", isActive);
-      navItem.querySelector("a").setAttribute("aria-current", isActive ? "true" : "false");
-    });
-  }
-
-  updateActiveNav();
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
-});
-</script>
   </aside>
 </div>
 </div>

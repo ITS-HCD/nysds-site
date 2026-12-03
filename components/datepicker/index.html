@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-11-30T22:52:46.714Z -->
+    <!-- Latest Build: 2026-12-03T16:21:16.105Z -->
   </head>
   
   <body class="single-page page-datepicker section-components">
@@ -89,7 +89,7 @@
       
 <div class="nys-grid-container-widescreen">
 <div class="nys-grid-row nys-grid-gap">
-  <aside class="nys-desktop:nys-grid-col-auto">
+  <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
     
 
   
@@ -407,6 +407,17 @@
 
         
           <li>
+            <a href="/components/onthispage/">
+              On this page
+            </a>
+          </li>
+        
+      
+          
+          
+
+        
+          <li>
             <a href="/components/pagination/">
               Pagination
             </a>
@@ -629,7 +640,7 @@
   </div>
 
   </aside>
-  <div class="nys-desktop:nys-grid-col-fill">  
+  <div class="nys-desktop:nys-grid-col-fill nys-order-1 nys-desktop:nys-order-0">  
     <section id="overview">
     <h1 id="datepicker">Datepicker</h1>
 <p>The <code>&lt;nys-datepicker&gt;</code> component lets users select a single date by typing into the input field or choosing from a calendar popup. On Safari and mobile devices, it falls back to the native date picker.</p>
@@ -643,7 +654,7 @@
 <section>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  solid" data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-datepicker id="appointment-date" name="appointment-date" label="Schedule your DMV appointment" description="Enter in MM/DD/YYYY format" required=""></nys-datepicker>
+<div class="code-preview__preview-root-inner"><nys-datepicker id="appointment-date" name="appointment-date" label="Schedule your DMV appointment" description="Enter in MM/DD/YYYY format" required=""> </nys-datepicker>
 </div>
   </div>
   <div class="code-preview__source">
@@ -660,12 +671,12 @@
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-datepicker</span>
-  <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>appointment-date<span class="token punctuation">"</span></span>
-  <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>appointment-date<span class="token punctuation">"</span></span>
-  <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Schedule your DMV appointment<span class="token punctuation">"</span></span>
-  <span class="token attr-name">description</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Enter in MM/DD/YYYY format<span class="token punctuation">"</span></span>
-  <span class="token attr-name">required</span>
-<span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
+<span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>appointment-date<span class="token punctuation">"</span></span>
+<span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>appointment-date<span class="token punctuation">"</span></span>
+<span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Schedule your DMV appointment<span class="token punctuation">"</span></span>
+<span class="token attr-name">description</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Enter in MM/DD/YYYY format<span class="token punctuation">"</span></span>
+<span class="token attr-name">required</span>&#10;
+<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   <div class="code-preview__code-tip">
@@ -767,9 +778,9 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
     <div class="code-preview__code-container expanded">
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-datepicker</span>
-  <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Benefits enrollment deadline<span class="token punctuation">"</span></span>
-  <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2025-06-01<span class="token punctuation">"</span></span>
-<span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
+<span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Benefits enrollment deadline<span class="token punctuation">"</span></span>
+<span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2025-06-01<span class="token punctuation">"</span></span>&#10;
+<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -840,7 +851,7 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
 <p>Set <code>startDate</code> to open the calendar to a specific month. This is helpful when the expected date is far from today, such as a fiscal year start or a future project deadline. The value must be in <code>YYYY-MM-DD</code> format.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  solid" data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-datepicker label="Fiscal year start date" description="Select the first day of the fiscal year" startDate="2026-04-01"></nys-datepicker>
+<div class="code-preview__preview-root-inner"><nys-datepicker label="Fiscal year start date" description="Select the first day of the fiscal year" startDate="2026-04-01"> </nys-datepicker>
 </div>
   </div>
   <div class="code-preview__source">
@@ -860,7 +871,7 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
 <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Fiscal year start date<span class="token punctuation">"</span></span>
 <span class="token attr-name">description</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Select the first day of the fiscal year<span class="token punctuation">"</span></span>
 <span class="token attr-name">startDate</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2026-04-01<span class="token punctuation">"</span></span>&#10;
-<span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
+<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -869,7 +880,7 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
 <p>The calendar popup includes &quot;Today&quot; and &quot;Clear&quot; buttons by default. Hide them with <code>hideTodayButton</code> and <code>hideClearButton</code> when you need users to intentionally select a specific date.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  solid" data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-datepicker label="Court appearance date" hideTodayButton="" hideClearButton=""></nys-datepicker>
+<div class="code-preview__preview-root-inner"><nys-datepicker label="Court appearance date" hideTodayButton="" hideClearButton=""> </nys-datepicker>
 </div>
   </div>
   <div class="code-preview__source">
@@ -886,10 +897,10 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-datepicker</span>
-  <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Court appearance date<span class="token punctuation">"</span></span>
-  <span class="token attr-name">hideTodayButton</span>
-  <span class="token attr-name">hideClearButton</span>
-<span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
+<span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Court appearance date<span class="token punctuation">"</span></span>
+<span class="token attr-name">hideTodayButton</span>
+<span class="token attr-name">hideClearButton</span>&#10;
+<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -898,7 +909,7 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
 <p>Set <code>required</code> to make the date field mandatory. The component displays a &quot;Required&quot; flag next to the label and validates on blur.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  solid" data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-datepicker label="Application submission date" description="Only dates within April 4/5/2026 - 4/15/2026 are selectable" minDate="2026-04-05" maxDate="2026-04-15"></nys-datepicker>
+<div class="code-preview__preview-root-inner"><nys-datepicker label="Application submission date" description="Only dates within April 4/5/2026 - 4/15/2026 are selectable" minDate="2026-04-05" maxDate="2026-04-15"> </nys-datepicker>
 </div>
   </div>
   <div class="code-preview__source">
@@ -915,11 +926,11 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-datepicker</span>
-  <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Application submission date<span class="token punctuation">"</span></span>
-  <span class="token attr-name">description</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Only dates within April 4/5/2026 - 4/15/2026 are selectable<span class="token punctuation">"</span></span>
-  <span class="token attr-name">minDate</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2026-04-05<span class="token punctuation">"</span></span>
-  <span class="token attr-name">maxDate</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2026-04-15<span class="token punctuation">"</span></span>
-<span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
+<span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Application submission date<span class="token punctuation">"</span></span>
+<span class="token attr-name">description</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Only dates within April 4/5/2026 - 4/15/2026 are selectable<span class="token punctuation">"</span></span>
+<span class="token attr-name">minDate</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2026-04-05<span class="token punctuation">"</span></span>
+<span class="token attr-name">maxDate</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2026-04-15<span class="token punctuation">"</span></span>&#10;
+<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -928,7 +939,7 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
 <p>Set <code>optional</code> to display an &quot;Optional&quot; flag. Use this when most fields in the form are required and you need to call out the few that are not.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  solid" data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-datepicker label="Preferred callback date" optional=""></nys-datepicker>
+<div class="code-preview__preview-root-inner"><nys-datepicker label="Preferred callback date" optional=""> </nys-datepicker>
 </div>
   </div>
   <div class="code-preview__source">
@@ -945,9 +956,9 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-datepicker</span>
-  <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Preferred callback date<span class="token punctuation">"</span></span>
-  <span class="token attr-name">optional</span>
-<span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
+<span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Preferred callback date<span class="token punctuation">"</span></span>
+<span class="token attr-name">optional</span>&#10;
+<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -956,7 +967,7 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
 <p>Set <code>tooltip</code> to display an info icon with hover text that provides additional context about the field.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  solid" data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-datepicker label="Inspection date" tooltip="The date your vehicle was last inspected by an authorized station"></nys-datepicker>
+<div class="code-preview__preview-root-inner"><nys-datepicker label="Inspection date" tooltip="The date your vehicle was last inspected by an authorized station"> </nys-datepicker>
 </div>
   </div>
   <div class="code-preview__source">
@@ -973,9 +984,9 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-datepicker</span>
-  <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Inspection date<span class="token punctuation">"</span></span>
-  <span class="token attr-name">tooltip</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>The date your vehicle was last inspected by an authorized station<span class="token punctuation">"</span></span>
-<span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
+<span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Inspection date<span class="token punctuation">"</span></span>
+<span class="token attr-name">tooltip</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>The date your vehicle was last inspected by an authorized station<span class="token punctuation">"</span></span>&#10;
+<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -984,7 +995,7 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
 <p>Set <code>errorMessage</code> to define custom error text. The message only appears when <code>showError</code> is also set. When used with <code>required</code>, the component automatically validates on blur and shows errors after the first interaction.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  solid" data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-datepicker label="Permit expiration date" showError="" errorMessage="A valid expiration date is required to continue"></nys-datepicker>
+<div class="code-preview__preview-root-inner"><nys-datepicker label="Permit expiration date" showError="" errorMessage="A valid expiration date is required to continue"> </nys-datepicker>
 </div>
   </div>
   <div class="code-preview__source">
@@ -1001,10 +1012,10 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-datepicker</span>
-  <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Permit expiration date<span class="token punctuation">"</span></span>
-  <span class="token attr-name">showError</span>
-  <span class="token attr-name">errorMessage</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>A valid expiration date is required to continue<span class="token punctuation">"</span></span>
-<span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
+<span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Permit expiration date<span class="token punctuation">"</span></span>
+<span class="token attr-name">showError</span>
+<span class="token attr-name">errorMessage</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>A valid expiration date is required to continue<span class="token punctuation">"</span></span>&#10;
+<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -1013,7 +1024,7 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
 <p>Set <code>disabled</code> to prevent interaction. The calendar button and input are both disabled, and the field is excluded from form submission.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  solid" data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-datepicker label="Registration date" disabled="" value="2025-01-15"></nys-datepicker>
+<div class="code-preview__preview-root-inner"><nys-datepicker label="Registration date" disabled="" value="2025-01-15"> </nys-datepicker>
 </div>
   </div>
   <div class="code-preview__source">
@@ -1030,10 +1041,10 @@ datepicker<span class="token punctuation">.</span>value <span class="token opera
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-datepicker</span>
-  <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Registration date<span class="token punctuation">"</span></span>
-  <span class="token attr-name">disabled</span>
-  <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2025-01-15<span class="token punctuation">"</span></span>
-<span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
+<span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Registration date<span class="token punctuation">"</span></span>
+<span class="token attr-name">disabled</span>
+<span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2025-01-15<span class="token punctuation">"</span></span>&#10;
+<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-datepicker</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -1197,7 +1208,7 @@ Proposal</a>.
 </section>
 <section>
     <h2 id="events">Events</h2>
-<p><nys-alert type="info"><span>Some components emit <code>nys-</code> events with a <code>detail</code> object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and <code>nys-</code> listeners for the same thing.</span></nys-alert></p>
+<p><nys-alert type="info"><span>Some components emit <code>nys-</code> events with a <code>detail</code> object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and <code>nys-</code> listeners for the same thing.</span></nys-alert></p>
 <p>The <code>&lt;nys-datepicker&gt;</code> component emits <strong>two</strong> custom JavaScript events:</p>
 <h3 id="event-details">Event details</h3>
 <nys-table striped="">
@@ -1244,12 +1255,12 @@ Proposal</a>.
 <span class="token keyword">const</span> datepicker <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"nys-datepicker"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token comment">// Listen for date selection</span>
 datepicker<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"nys-input"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
-  <span class="token keyword">const</span> <span class="token punctuation">{</span> id<span class="token punctuation">,</span> value <span class="token punctuation">}</span> <span class="token operator">=</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">;</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Datepicker (</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>id<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">) date selected:</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span> value<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token punctuation">{</span> id<span class="token punctuation">,</span> value <span class="token punctuation">}</span> <span class="token operator">=</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">;</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Datepicker (</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>id<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">) date selected:</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span> value<span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token comment">// Listen for blur (triggers validation)</span>
 datepicker<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"nys-blur"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
-  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"Datepicker lost focus"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"Datepicker lost focus"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
       </div>
     </div>
@@ -1282,77 +1293,15 @@ datepicker<span class="token punctuation">.</span><span class="token function">a
     
   <div class="edit-page-link" data-pagefind-ignore="all">
     <p><a href="https://github.com/its-hcd/nysds-site/edit/main/src/content/components/datepicker/index.md">Edit this page on GitHub</a> (Permissions required)</p>
-    <p>Last updated: November 30, 2026</p>
+    <p>Last updated: December 3, 2026</p>
   </div>
 
   </div>
-  <aside class="nys-desktop:nys-grid-col-2">
-    <div id="onpage-nav" class="onpage-nav" data-pagefind-ignore="all">
-  <p><strong>On this page</strong></p>
+  <aside class="nys-desktop:nys-grid-col-2 nys-order-0 nys-desktop:nys-order-1">
+    <div class="onpage-nav" data-pagefind-ignore="all">
+  <nys-onthispage></nys-onthispage>
 </div>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
 
-  const NAV_CONTAINER_ID = "onpage-nav"; // ID of the div for the nav placeholder
-  const HEADINGS_SELECTOR = "h2"; // Which heading levels should we included in the nav?
-  const OFFSET = 50; // How many pixels scrolling until we activate consider a section "active"
-
-  /*** Populate On-page Nav ***/
-  const onPageNav = document.getElementById(NAV_CONTAINER_ID);
-  if (!onPageNav) return;
-
-  const navContainer = document.createElement("nav");
-  navContainer.classList.add("onpage-nav__nav");
-
-  const navList = document.createElement("ul");
-  navList.classList.add("onpage-nav__list");
-  navContainer.appendChild(navList);
-
-  const sections = [];
-
-  document.querySelectorAll(HEADINGS_SELECTOR).forEach((heading) => {
-    // Exclude all headings inside of code preview containers
-    if (heading.closest(".code-preview-container")) return;
-    
-    const id = heading.id || heading.textContent.toLowerCase().replace(/\s+/g, "-");
-    heading.id = id;
-
-    const navItem = document.createElement("li");
-    navItem.classList.add("onpage-nav__item");
-
-    const navLink = document.createElement("a");
-    navLink.href = `#${id}`;
-    navLink.textContent = heading.textContent;
-    navLink.classList.add("onpage-nav__link");
-
-    navItem.appendChild(navLink);
-    navList.appendChild(navItem);
-    sections.push({ id, navItem });
-  });
-
-  onPageNav.appendChild(navContainer);
-
-  /*** Update active state on scroll ***/
-  function updateActiveNav() {
-    let activeId = sections[0]?.id;
-
-    sections.forEach(({ id }) => {
-      if (window.scrollY + OFFSET >= document.getElementById(id).offsetTop) {
-        activeId = id;
-      }
-    });
-
-    sections.forEach(({ id, navItem }) => {
-      const isActive = id === activeId;
-      navItem.classList.toggle("onpage-nav__item--active", isActive);
-      navItem.querySelector("a").setAttribute("aria-current", isActive ? "true" : "false");
-    });
-  }
-
-  updateActiveNav();
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
-});
-</script>
   </aside>
 </div>
 </div>

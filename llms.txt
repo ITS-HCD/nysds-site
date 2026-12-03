@@ -42,6 +42,7 @@ Key facts:
 - [Icon](https://designsystem.ny.gov/components/icon/): Visual symbols are used to concisely convey information and increase visual appearance.
 - [Icon List](https://designsystem.ny.gov/components/iconlist/): Displays a collection of items paired with visual icons to create structured, scannable lists.
 - [Modal](https://designsystem.ny.gov/components/modal/): Displays content in a dialog that appears over the page and requires user interaction before returning to the main content.
+- [On this page](https://designsystem.ny.gov/components/onthispage/): An in-page navigation that lists the headings on a page and links to each section.
 - [Pagination](https://designsystem.ny.gov/components/pagination/): Enables users to navigate through large sets of content or data divided into smaller, more manageable pages.
 - [Process List](https://designsystem.ny.gov/components/processlist/): Displays a sequence of numbered steps to communicate a multi-step process.
 - [Radio Button](https://designsystem.ny.gov/components/radiobutton/): Form input for selecting one option from a group.
@@ -85,7 +86,7 @@ Key facts:
 
 ## Utility classes
 
-- [Utilities](https://designsystem.ny.gov/utilities/): CSS utility classes for layout, spacing, visibility, and responsive behavior in the NYS Design System.
+- [Utilities](https://designsystem.ny.gov/utilities/): CSS utility classes for grid, layout, spacing, visibility, and responsive behavior in the NYS Design System.
 - [Display](https://designsystem.ny.gov/utilities/display/): Utility classes for controlling element display behavior in the NYS Design System.
 - [Flexbox](https://designsystem.ny.gov/utilities/flex/): Utility classes for building flexible one-dimensional layouts with alignment, wrapping, and ordering in the NYS Design System.
 - [Float](https://designsystem.ny.gov/utilities/float/): Utility classes for floating elements left, right, or clearing floats in the NYS Design System.
@@ -108,6 +109,7 @@ Key facts:
 
 ## Optional
 
+- [NYS Design System Release 1.24.0 “Cliff”](https://designsystem.ny.gov/about/updates/1.24.0-release/): <nys-onthispage> is in the house! A new page-level navigation block that reads headings and creates your navigation dynamically.
 - [Assembling, Not Guessing: The NYS Design System MCP Server](https://designsystem.ny.gov/about/updates/nysds-mcp-server/): The NYSDS MCP server connects AI coding assistants to our components, design tokens, and usage guidance, so they assemble from tested parts instead of guessing.
 - [NYS Design System Release 1.23.0 “Big Slide”](https://designsystem.ny.gov/about/updates/1.23.0-release/): We're migrating to a new translation platform, so we made some updates to <nys-unavheader> to accomodate that transition. We also shipped a new bundle component @nysds/nys-unavbundle. We spent quite a bit of time on accessible and assistive tech access to the Design System this release. We also updated all vulnerable Node.js modules due to the CVE that came out last week.
 - [NYS Design System Release 1.22.0 “Sawteeth”](https://designsystem.ny.gov/about/updates/1.22.0-release/): Added official support for Angular, React, and Vue. Setup instructions have been updated for each package and in our MCP server. Our new codegen package generates our framework-specific implementations from the source Typescript files. We also fixed a few bugs.
@@ -117,7 +119,6 @@ Key facts:
 - [Our 2026 Global Accessibility Awareness Day (GAAD) Campaign](https://designsystem.ny.gov/about/updates/a11y/): A collaboration between the NYS Digital Accessibility and NYS Design System Teams
 - [NYS Design System Release 1.19.3](https://designsystem.ny.gov/about/updates/1.19.3-release/): Responsive margin and padding, <nys-accordionitem> style overrides, MCP server updates, added more native functionality to <nys-button> and <nys-icon>, fixes to <nys-fileinput>, and continuing our automation journey!
 - [NYS Design System Release 1.19.2](https://designsystem.ny.gov/about/updates/1.19.2-release/): BREAKING CHANGES! We added a subheading to nys-globalfooter, added two new icons, and performed our quarterly audit.
-- [NYS Design System Release 1.19.0 “Upper Wolf Jaw”](https://designsystem.ny.gov/about/updates/1.19.0-release/): BREAKING CHANGES! We upgraded the <nys-icon> to load external icon libraries which caused some breaking changes. Vertical space gaps available with new vertical grid-gap classes. Check your layouts as there is potential vertical padding breaking changes with grid-gap. Lastly, we added a subtle variant to the <nys-divider>
 
 - [Accordion Accessibility Checklist](https://designsystem.ny.gov/components/accordion/accessibility-tests/): How to test the accessibility of an accordion.
 - [Breadcrumb Accessibility Checklist](https://designsystem.ny.gov/components/breadcrumbs/accessibility-tests/): How to test the accessibility of a breadcrumbs.
