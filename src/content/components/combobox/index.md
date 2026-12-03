@@ -832,7 +832,7 @@ The form attribute associates the `nys-combobox` component with a specific `<for
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 The `<nys-combobox>` component emits **four** custom Javascript events:
 
@@ -886,13 +886,13 @@ You can listen to these events using JavaScript:
 const combobox = document.querySelector('nys-combobox');
 // Listen for the 'nys-change' event
 combobox.addEventListener('nys-change', (event) => {
-  const { id, value } = event.detail;
-  console.log(`Combobox ${id} changed: value=${value}`);
+const { id, value } = event.detail;
+console.log(`Combobox ${id} changed: value=${value}`);
 });
 // Listen for the 'nys-input' event
 combobox.addEventListener('nys-input', (event) => {
-  const { id, value } = event.detail;
-  console.log(`Combobox ${id} input: value=${value}`);
+const { id, value } = event.detail;
+console.log(`Combobox ${id} input: value=${value}`);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

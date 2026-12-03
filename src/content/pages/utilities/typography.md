@@ -18,7 +18,7 @@ This page is a quick reference for the `.nys-font-*` utility classes available i
 For font concepts, tokens, installation, and best practices, see [Typography Foundations](/foundations/typography/).
 
 </section>
-<section id="utility-classes">
+<section>
 
 ## Utility Classes
 

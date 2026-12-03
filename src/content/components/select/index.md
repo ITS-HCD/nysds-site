@@ -336,7 +336,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 The `<nys-select>` component emits **three** custom Javascript events:
 
@@ -380,8 +380,8 @@ You can listen to these events using JavaScript:
 const select = document.querySelector('nys-select');
 // Listen for the 'nys-change' event
 select.addEventListener('nys-change', (event) => {
-  const { id, value } = event.detail;
-  console.log(`Select (${id}) changed to: ${value}`);
+const { id, value } = event.detail;
+console.log(`Select (${id}) changed to: ${value}`);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

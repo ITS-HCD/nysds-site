@@ -20,10 +20,11 @@ The `<nys-textarea>` is a reusable web component for use in New York State digit
 {% block example %}
 {% set preview %}
 <nys-textarea
-  id="quote"
-  label="Enter your favorite quote:"
-  value="Majorities, of course, start with minorities."
-></nys-textarea>
+id="quote"
+label="Enter your favorite quote:"
+value="Majorities, of course, start with minorities."
+
+> </nys-textarea>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -292,7 +293,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 The `<nys-textarea>` component emits **four** custom Javascript events:
 
@@ -346,8 +347,8 @@ You can listen to these events using JavaScript:
 const textarea = document.querySelector('nys-textarea');
 // Listen for the 'nys-input' event
 textarea.addEventListener('nys-input', (event) => {
-  const { id, value } = event.detail;
-  console.log(`Textarea (${id}) changed:`, value);
+const { id, value } = event.detail;
+console.log(`Textarea (${id}) changed:`, value);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
