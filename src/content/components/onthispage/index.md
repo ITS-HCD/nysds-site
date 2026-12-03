@@ -101,7 +101,7 @@ The component creates the list from your page's headings and updates it as they 
 ### Scope
 
 Headings inside `<main>` are tracked by default. Set `scope` to a CSS selector, like `#guide`, to track a different container. If it matches more than one element, the first is used.
-{% set showTip = true %}
+{% set showTip = false %}
 {% set backgroundSolid = true %}
 {% set preview %}
 <div class="nys-grid-container">
