@@ -58,7 +58,7 @@ Files use [JSON5](https://json5.org/), so you can add comments.
 - **Keep IDs stable.** Don't renumber existing tests. Give a new test the next unused number in its category.
 - **Status.** Use `pass`, `fail`, or `todo`. A new test starts as `todo`. The page counts statuses, so there's no total to update.
 - **Scenarios and requirements.** Write scenarios as `WHEN …` and requirements as `THEN …`. For a condition, wrap the line in `<mark>`, such as `<mark>If there is no focusable element in the active tabpanel</mark>`. Use `<kbd>` for keys.
-- **Checklist groups.** Use only `blindness`, `cognitive`, `color perception`, `low vision`, and `motor`.
+- **Checklist groups.** Use only `blindness`, `cognitive`, `color perception`, `deaf and hard of hearing`, `low vision`, and `motor`. Leave out a group that doesn't apply.
 - **Success criteria.** Give `sc` as the number only, such as `"1.4.12"`. The page looks up the title, level, and link in `src/_data/wcag.json`. Leave out `sc` for an item that doesn't map to one success criterion.
 
 ## Recording test results

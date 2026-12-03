@@ -1,0 +1,360 @@
+// Accessibility tests for the universal header component. Format and rules: src/_data/a11yTests/README.md
+{
+  // nys-unavheader ships in the nys-unavbundle package.
+  // REVIEW: MCP doesn't document which other nys-* packages the universal header renders.
+  // nys-icon, nys-button, and nys-textinput are inferred from its icons, buttons, and search field.
+  "watch": [
+    "nys-unavbundle",
+    "nys-icon",
+    "nys-button",
+    "nys-textinput"
+  ],
+  "lastTested": null,
+  "keyboard": [
+    {
+      "id": "kb-1",
+      "scenario": "WHEN I use the <kbd>Tab</kbd> key to move past the skip link into the universal header",
+      "requirements": [
+        "THEN I see focus moves through the trust bar, NY.gov logo, translate button, and search in visual order",
+        "THEN I see focus is strongly visually indicated on each one"
+      ],
+      "status": "todo"
+    },
+    {
+      // REVIEW: MCP mentions an "official site" trust indicator but doesn't say whether it expands.
+      "id": "kb-2",
+      "scenario": "WHEN focus is on the trust bar toggle, such as <q>Here's how you know</q>, and I use the <kbd>Enter</kbd> or <kbd>Space</kbd> key",
+      "requirements": [
+        "<mark>If the trust bar has a toggle</mark>",
+        "THEN I see the explanation opens, or closes if it was open",
+        "THEN I see focus stays on the toggle"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-3",
+      "scenario": "WHEN focus is on the translate button and I use the <kbd>Enter</kbd> or <kbd>Space</kbd> key",
+      "requirements": [
+        "THEN I see the language list opens, or closes if it was open",
+        "THEN I see focus stays on the translate button, and my next <kbd>Tab</kbd> moves into the list"
+      ],
+      "status": "todo"
+    },
+    {
+      // REVIEW: MCP doesn't document the language list's keyboard pattern or Escape. These
+      // tests use the shared disclosure requirements.
+      "id": "kb-4",
+      "scenario": "WHEN the language list is open and I use the <kbd>Escape</kbd> key",
+      "requirements": [
+        "THEN I see the language list closes",
+        "THEN I see focus returns to the translate button"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-5",
+      "scenario": "WHEN focus is on a language, such as <q>Español</q>, and I use the <kbd>Enter</kbd> key",
+      "requirements": [
+        "THEN I see the site loads in that language"
+      ],
+      "status": "todo"
+    },
+    {
+      // REVIEW: MCP doesn't document whether search sits behind a toggle on narrow screens.
+      "id": "kb-6",
+      "scenario": "WHEN search is behind a search button and I use the <kbd>Enter</kbd> or <kbd>Space</kbd> key on it",
+      "requirements": [
+        "THEN I see the search field opens and focus moves to it, or the field closes and focus stays on the button",
+        "<mark>If the search field is open and I use the <kbd>Escape</kbd> key</mark>",
+        "THEN I see the search field closes and focus returns to the search button"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-7",
+      "scenario": "WHEN focus is in the search field and I type <q>driver license renewal</q> and use the <kbd>Enter</kbd> key",
+      "requirements": [
+        "THEN I see search results load"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-8",
+      "scenario": "WHEN the language list or search closes for any reason",
+      "requirements": [
+        "THEN I see focus is not lost; it's on its button or the next element I moved to, not at the top of the page"
+      ],
+      "status": "todo"
+    }
+  ],
+  "mouse": [
+    {
+      "id": "mouse-1",
+      "scenario": "WHEN I use a mouse and I hover over the logo, translate button, a language, or the search button",
+      "requirements": [
+        "THEN I see hover is strongly visually indicated"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-2",
+      "scenario": "WHEN I click the translate button",
+      "requirements": [
+        "THEN I see the language list opens, or closes if it was open"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-3",
+      "scenario": "WHEN the language list is open and I click outside it",
+      "requirements": [
+        "THEN I see the language list closes and no language is selected"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-4",
+      "scenario": "WHEN I click a language",
+      "requirements": [
+        "THEN I see the site loads in that language"
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReader": [
+    {
+      "id": "sr-1",
+      "scenario": "WHEN I use a desktop screen reader and I list the page's landmarks",
+      "requirements": [
+        "THEN I hear a banner landmark named <q>New York State</q>",
+        "THEN I hear its name is different from the agency's global header"
+      ],
+      "status": "todo"
+    },
+    {
+      // REVIEW: MCP doesn't document the NY.gov logo link's accessible name.
+      "id": "sr-2",
+      "scenario": "WHEN I move focus to the NY.gov logo",
+      "requirements": [
+        "THEN I hear a name that says where it goes, such as <q>NY.gov home</q>",
+        "THEN I hear it identify as a link"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-3",
+      "scenario": "WHEN I use the <kbd>Arrow</kbd> keys to read the trust bar",
+      "requirements": [
+        "THEN I hear that this is an official New York State website",
+        "<mark>If the trust bar has a toggle</mark>",
+        "THEN I hear its name, that it's a button, and its state (expanded/collapsed)"
+      ],
+      "status": "todo"
+    },
+    {
+      // REVIEW: MCP doesn't document the translate button's accessible name or aria-expanded.
+      "id": "sr-4",
+      "scenario": "WHEN I move focus to the translate button",
+      "requirements": [
+        "THEN I hear its name, such as <q>Translate</q>",
+        "THEN I hear it identify as a button",
+        "THEN I hear its state (expanded/collapsed)"
+      ],
+      "status": "todo"
+    },
+    {
+      // REVIEW: MCP lists each language's native label (such as "Español") but doesn't
+      // document a lang attribute on each option.
+      "id": "sr-5",
+      "scenario": "WHEN the language list is open and I move through the languages",
+      "requirements": [
+        "THEN I hear each language name in its own language, such as <q>Español</q> and <q>Русский</q>",
+        "THEN I hear my screen reader switch voices for each language, because each option has a lang attribute"
+      ],
+      "status": "todo"
+    },
+    {
+      // REVIEW: MCP doesn't document the search field's label or a search landmark.
+      "id": "sr-6",
+      "scenario": "WHEN I move focus to the search field",
+      "requirements": [
+        "THEN I hear I am within a search landmark",
+        "THEN I hear the field's label, such as <q>Search</q>, and that it's an edit field"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-7",
+      "scenario": "WHEN I move focus to the search submit button",
+      "requirements": [
+        "THEN I hear a name, such as <q>Search</q>, even though it shows only an icon",
+        "THEN I hear it identify as a button"
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReaderMobile": [
+    {
+      "id": "srm-1",
+      "scenario": "WHEN I use a screen reader and I swipe through the universal header",
+      "requirements": [
+        "THEN I hear the header is discoverable with screen reader shortcuts as a banner landmark",
+        "THEN I hear the logo link's name and the translate and search buttons' names"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-2",
+      "scenario": "WHEN I double-tap with the translate button in focus",
+      "requirements": [
+        "THEN I hear the state has toggled"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-3",
+      "scenario": "WHEN I swipe through the open language list",
+      "requirements": [
+        "THEN I hear each language name pronounced in its own language"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-4",
+      "scenario": "WHEN I swipe to the search field",
+      "requirements": [
+        "THEN I hear its label and that it's an edit field"
+      ],
+      "status": "todo"
+    }
+  ],
+  "voice": [
+    {
+      "id": "voice-1",
+      "scenario": "WHEN I use a voice control system and I command, <q>Click Translate</q>",
+      "requirements": [
+        "THEN I see the language list opens"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-2",
+      "scenario": "WHEN the language list is open and I command, <q>Click Español</q>",
+      "requirements": [
+        "<mark>If my voice software can't match the language name</mark>",
+        "THEN I see I can select it with a <q>Show numbers</q> or grid workflow",
+        "THEN I see the site loads in that language"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-3",
+      "scenario": "WHEN I command, <q>Click Search</q>, then dictate a search",
+      "requirements": [
+        "THEN I see focus moves to the search field and my words appear in it"
+      ],
+      "status": "todo"
+    }
+  ],
+  "zoom": [
+    {
+      "id": "zoom-1",
+      "scenario": "WHEN I magnify the screen to 200%",
+      "requirements": [
+        "THEN I see the trust bar, logo, translate button, and search scale and are readable",
+        "THEN I see text is not cut off or overlapping"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-2",
+      "scenario": "WHEN I set my browser to 320 CSS pixels wide, or magnify the screen to 400%",
+      "requirements": [
+        "THEN I see translate and search collapse to buttons I can open",
+        "THEN I see the page does not scroll horizontally",
+        "THEN I see a focused item is not hidden behind sticky elements"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-3",
+      "scenario": "WHEN the language list is open at 400%",
+      "requirements": [
+        "THEN I see I can reach every language by scrolling vertically"
+      ],
+      "status": "todo"
+    }
+  ],
+  "checklist": {
+    "blindness": [
+      {
+        "text": "Name, role, state is documented",
+        "sc": "4.1.2"
+      },
+      {
+        "text": "The header is a banner landmark with a name distinct from the agency header's",
+        "sc": "1.3.1"
+      },
+      {
+        "text": "The NY.gov logo and icon-only buttons have text alternatives",
+        "sc": "1.1.1"
+      },
+      {
+        "text": "Each language name carries a lang attribute for its language",
+        "sc": "3.1.2"
+      },
+      {
+        "text": "Meets criteria across platforms, devices and viewports"
+      }
+    ],
+    "cognitive": [
+      {
+        "text": "The search field has a visible or programmatic label",
+        "sc": "3.3.2"
+      },
+      {
+        "text": "Each language is listed in its own language, so speakers can find it"
+      },
+      {
+        "text": "The header appears in the same place and order on every NYS site",
+        "sc": "3.2.3"
+      }
+    ],
+    "low vision": [
+      {
+        "text": "Text has a 4.5:1 minimum contrast ratio",
+        "sc": "1.4.3"
+      },
+      {
+        "text": "The search field border and icon-only buttons have a 3:1 minimum contrast ratio",
+        "sc": "1.4.11"
+      },
+      {
+        "text": "Text can resize up to 200% with no loss of information",
+        "sc": "1.4.4"
+      },
+      {
+        "text": "Content reflows at 320 CSS pixels wide without horizontal scrolling",
+        "sc": "1.4.10"
+      }
+    ],
+    "motor": [
+      {
+        "text": "Each link, button, and language is no smaller than 24 pixels square",
+        "sc": "2.5.8"
+      },
+      {
+        "text": "The header follows the skip link in focus order",
+        "sc": "2.4.3"
+      },
+      {
+        "text": "A focused item is not hidden by sticky content",
+        "sc": "2.4.11"
+      },
+      {
+        "text": "The focus indication has a 3:1 minimum contrast ratio against default and adjacent elements",
+        "sc": "2.4.13"
+      }
+    ]
+  }
+}

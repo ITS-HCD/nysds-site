@@ -1,0 +1,85 @@
+// Accessibility tests for the divider component. Format and rules: src/_data/a11yTests/README.md
+// nys-divider is static and never takes focus, so keyboard, mouse, and voice
+// tests are left out.
+{
+  "watch": [
+    "nys-divider"
+  ],
+  "lastTested": null,
+  "screenReader": [
+    {
+      "id": "sr-1",
+      "scenario": "WHEN I use a desktop screen reader and I read past a divider with an <kbd>Arrow</kbd> key",
+      "requirements": [
+        "THEN I hear it identifies its role of separator, once, or I hear nothing.",
+        "THEN I don't hear any extra text, such as a file name or <q>image</q>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-2",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move through a page that contains a divider",
+      "requirements": [
+        "THEN I hear focus skip the divider."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-3",
+      "scenario": "WHEN dividers separate content sections and I list headings",
+      "requirements": [
+        "THEN I hear a heading for each section, so the structure doesn't depend on the dividers."
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReaderMobile": [
+    {
+      "id": "srm-1",
+      "scenario": "WHEN I use a mobile screen reader and I swipe past a divider",
+      "requirements": [
+        "THEN I hear it identifies its role of separator, or the screen reader skips it.",
+        "THEN I don't hear any extra text."
+      ],
+      "status": "todo"
+    }
+  ],
+  "zoom": [
+    {
+      "id": "zoom-1",
+      "scenario": "WHEN a divider is in view and I use various means to magnify the screen to 200% or 400%",
+      "requirements": [
+        "THEN I see the divider spans its container without causing horizontal scrolling.",
+        "THEN I see the divider stays visible between the sections it separates."
+      ],
+      "status": "todo"
+    }
+  ],
+  "checklist": {
+    "blindness": [
+      {
+        "text": "The divider is exposed as a separator, or hidden when purely decorative",
+        "sc": "4.1.2"
+      },
+      {
+        "text": "Section structure is conveyed by headings, not dividers alone",
+        "sc": "1.3.1"
+      }
+    ],
+    "cognitive": [
+      {
+        "text": "Dividers separate distinct sections and aren't overused within one section"
+      }
+    ],
+    "low vision": [
+      {
+        "text": "A divider that separates content has a 3:1 minimum contrast ratio, including subtle and inverted styles",
+        "sc": "1.4.11"
+      },
+      {
+        "text": "Content reflows at 320 CSS pixels wide without horizontal scrolling",
+        "sc": "1.4.10"
+      }
+    ]
+  }
+}

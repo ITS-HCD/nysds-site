@@ -1,0 +1,423 @@
+// Accessibility tests for the text input component. Format and rules: src/_data/a11yTests/README.md
+{
+  "watch": [
+    "nys-textinput",
+    "nys-label",
+    "nys-errormessage",
+    "nys-icon",
+    "nys-tooltip",
+    "nys-button"
+  ],
+  "lastTested": null,
+  "keyboard": [
+    {
+      "id": "kb-1",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move focus to the text input",
+      "requirements": [
+        "THEN I see focus is strongly visually indicated on the text input.",
+        "THEN I see the text input's visible label and any hint text stay visible."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-2",
+      "scenario": "WHEN focus is on a text input and I type",
+      "requirements": [
+        "THEN I see the characters I type appear in the text input.",
+        "THEN I see the label stays visible, because placeholder text doesn't replace it."
+      ],
+      "status": "todo"
+    },
+    // REVIEW: MCP doesn't document an autocomplete attribute on nys-textinput (1.3.5 Identify Input Purpose).
+    {
+      "id": "kb-3",
+      "scenario": "WHEN focus is on a text input that collects personal information, such as an email address, and my browser offers autofill",
+      "requirements": [
+        "THEN I see the browser suggests my saved value for that field."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-4",
+      "scenario": "WHEN I type a phone number in a text input of type <code>tel</code>",
+      "requirements": [
+        "THEN I see the format mask doesn't block, reorder, or drop the digits I type.",
+        "THEN I see I can correct digits with <kbd>Backspace</kbd>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-5",
+      "scenario": "WHEN focus is on a text input of type <code>number</code> and I use <kbd>Up Arrow</kbd> or <kbd>Down Arrow</kbd>",
+      "requirements": [
+        "THEN I see the value goes up or down by one step.",
+        "THEN I see the value stays within the minimum and maximum."
+      ],
+      "status": "todo"
+    },
+    // REVIEW: MCP documents a password visibility toggle but not its keyboard behavior, name, or state.
+    {
+      "id": "kb-6",
+      "scenario": "WHEN focus is on the show password button of a password text input and I use <kbd>Spacebar</kbd> or <kbd>Enter</kbd>",
+      "requirements": [
+        "THEN I see the password text is shown or hidden.",
+        "THEN I see focus remains on the button."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-7",
+      "scenario": "WHEN a text input has a start or end button and I use <kbd>Tab</kbd>",
+      "requirements": [
+        "THEN I see focus moves between the text input and the button in visual order."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-8",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move focus to a read-only text input",
+      "requirements": [
+        "THEN I see focus is strongly visually indicated on the text input.",
+        "THEN I see I can't change its value."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-9",
+      "scenario": "WHEN I leave a required text input empty, or enter a value in the wrong format, and then move focus away or submit the form",
+      "requirements": [
+        "THEN I see an error message appears next to the text input.",
+        "THEN I see the error message says how to fix the problem.",
+        "THEN I see the error is shown with text and an icon, not by color alone."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-10",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move through a form that contains a disabled text input",
+      "requirements": [
+        "THEN I see focus skips the disabled text input.",
+        "THEN I see the disabled text input looks unavailable by more than color alone.",
+        "<mark>If the reason the text input is unavailable isn't obvious</mark>",
+        "THEN I see nearby text explains why."
+      ],
+      "status": "todo"
+    }
+  ],
+  "mouse": [
+    {
+      "id": "mouse-1",
+      "scenario": "WHEN I use a mouse and I hover over the text input",
+      "requirements": [
+        "THEN I see the hover is strongly visually indicated."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-2",
+      "scenario": "WHEN I use a mouse and I click the text input's visible label",
+      "requirements": [
+        "THEN I see focus moves to the text input."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-3",
+      "scenario": "WHEN I use a mouse and I click the show password button",
+      "requirements": [
+        "THEN I see the password text is shown or hidden.",
+        "THEN I see the button's icon or text changes to match."
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReader": [
+    {
+      "id": "sr-1",
+      "scenario": "WHEN I use a desktop screen reader and I use <kbd>Tab</kbd> to move focus to the text input",
+      "requirements": [
+        "THEN I hear its visible label as its name.",
+        "THEN I hear it identifies its role of edit text.",
+        "THEN I hear its current value, if any.",
+        "THEN I hear any hint text after the label.",
+        "<mark>If the text input is required</mark>",
+        "THEN I hear it announces <q>required</q>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-2",
+      "scenario": "WHEN focus is on a text input of type <code>email</code>, <code>tel</code>, <code>number</code>, or <code>password</code>",
+      "requirements": [
+        "THEN I hear the type where my screen reader reports it, such as <q>secure text</q> for a password.",
+        "<mark>If the text input is a number</mark>",
+        "THEN I hear its role of spin button."
+      ],
+      "status": "todo"
+    },
+    // REVIEW: MCP doesn't document the show password button's name, role, or state.
+    {
+      "id": "sr-3",
+      "scenario": "WHEN focus is on the show password button",
+      "requirements": [
+        "THEN I hear a name that says what it does, such as <q>Show password</q>.",
+        "THEN I hear it identifies its role of button.",
+        "THEN I hear its state (pressed or not pressed), or a name that changes to <q>Hide password</q>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-4",
+      "scenario": "WHEN focus is on a start or end button",
+      "requirements": [
+        "THEN I hear a name that says what it does, such as <q>Search</q>.",
+        "THEN I hear it identifies its role of button."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-5",
+      "scenario": "WHEN focus is on a read-only text input",
+      "requirements": [
+        "THEN I hear its label and value.",
+        "THEN I hear it announces <q>read-only</q>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-6",
+      "scenario": "WHEN I use a desktop screen reader and I move focus to a text input that shows an error message",
+      "requirements": [
+        "THEN I hear it announces <q>invalid</q> or <q>invalid entry</q>.",
+        "THEN I hear the error message text."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-7",
+      "scenario": "WHEN an error message appears after I move focus away from the text input or submit the form",
+      "requirements": [
+        "THEN I hear the error message announced once.",
+        "THEN I hear focus does not move unexpectedly."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-8",
+      "scenario": "WHEN I use screen reader browse mode with <kbd>Arrow</kbd> keys to reach a disabled text input",
+      "requirements": [
+        "THEN I hear its label.",
+        "THEN I hear it announces <q>dimmed</q>, <q>unavailable</q>, or <q>disabled</q>."
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReaderMobile": [
+    {
+      "id": "srm-1",
+      "scenario": "WHEN I use a mobile screen reader and I swipe to focus on the text input",
+      "requirements": [
+        "THEN I hear its visible label as its name.",
+        "THEN I hear it identifies its role of text field.",
+        "THEN I hear its current value, if any.",
+        "THEN I hear any hint text after the label.",
+        "<mark>If the text input is required</mark>",
+        "THEN I hear it announces <q>required</q>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-2",
+      "scenario": "WHEN I double-tap with the text input in focus",
+      "requirements": [
+        "THEN I hear the text input is ready for editing.",
+        "THEN I see the on-screen keyboard matches the input type, such as a number pad for <code>tel</code>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-3",
+      "scenario": "WHEN I use a mobile screen reader and I swipe to a text input that shows an error message",
+      "requirements": [
+        "THEN I hear it announces it is invalid.",
+        "THEN I hear the error message text."
+      ],
+      "status": "todo"
+    }
+  ],
+  "voice": [
+    {
+      "id": "voice-1",
+      "scenario": "WHEN I use a voice control system and I command, <q>Click <em>label text</em></q>, such as <q>Click Email address</q>",
+      "requirements": [
+        "<mark>If <em>label text</em> is recognized as unique, or identified via a multiple match workflow</mark>",
+        "THEN I see focus is strongly visually indicated on the text input.",
+        "THEN I see the text input is ready for typing or dictation."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-2",
+      "scenario": "WHEN focus is in the text input and I dictate text, such as <q>Albany</q>",
+      "requirements": [
+        "THEN I see the dictated text is entered in the text input."
+      ],
+      "status": "todo"
+    },
+    // REVIEW: MCP doesn't document the show password button's visible label, so the command may differ.
+    {
+      "id": "voice-3",
+      "scenario": "WHEN focus is in a password text input and I command, <q>Click Show password</q>",
+      "requirements": [
+        "THEN I see the password text is shown."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-4",
+      "scenario": "WHEN I use a voice control system and I command, <q>Show numbers</q>",
+      "requirements": [
+        "THEN I see a number appears on the text input.",
+        "<mark>And if I say that number</mark>",
+        "THEN I see focus is strongly visually indicated on the text input."
+      ],
+      "status": "todo"
+    }
+  ],
+  "zoom": [
+    {
+      "id": "zoom-1",
+      "scenario": "WHEN a text input is in view and I use various means to magnify the screen to 200%",
+      "requirements": [
+        "THEN I see the entire label, hint text, and text input without horizontal scrolling.",
+        "THEN I see no text is clipped, truncated, or overlapping."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-2",
+      "scenario": "GIVEN the browser is configured to test Reflow; WHEN a text input shows an error message",
+      "requirements": [
+        "THEN I see the label, hint text, text input, and error message without horizontal scrolling.",
+        "THEN I see the error message stays next to the text input."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-3",
+      "scenario": "WHEN the text input has focus",
+      "requirements": [
+        "THEN I see focus is strongly visually indicated."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-4",
+      "scenario": "WHEN a text input has a fixed width (sm, md, or lg) and I use various means to magnify the screen to 200%",
+      "requirements": [
+        "THEN I see the text input fits within the viewport.",
+        "THEN I see the value I typed without horizontal scrolling of the page."
+      ],
+      "status": "todo"
+    }
+  ],
+  "checklist": {
+    "blindness": [
+      {
+        "text": "Name, role, state is documented",
+        "sc": "4.1.2"
+      },
+      {
+        "text": "Conveys the correct name, role, state",
+        "sc": "4.1.2"
+      },
+      {
+        "text": "The visible label is programmatically associated with the text input",
+        "sc": "1.3.1"
+      },
+      {
+        "text": "Errors are identified in text and associated with the text input",
+        "sc": "3.3.1"
+      },
+      {
+        "text": "Meets criteria across platforms, devices and viewports"
+      }
+    ],
+    "cognitive": [
+      {
+        "text": "Every text input has a visible label, and hint text gives any format or instructions",
+        "sc": "3.3.2"
+      },
+      {
+        "text": "Error messages suggest how to fix the problem",
+        "sc": "3.3.3"
+      },
+      // REVIEW: MCP doesn't document an autocomplete attribute on nys-textinput.
+      {
+        "text": "Fields that collect personal information identify their purpose with autocomplete",
+        "sc": "1.3.5"
+      },
+      {
+        "text": "Placeholder text isn't used in place of a label"
+      },
+      {
+        "text": "Users can paste into every field, including passwords",
+        "sc": "3.3.8"
+      },
+      {
+        "text": "Users' adjustments to text spacing do not result in loss of content or functionality",
+        "sc": "1.4.12"
+      }
+    ],
+    "color perception": [
+      {
+        "text": "Required and error states are not conveyed by color alone",
+        "sc": "1.4.1"
+      }
+    ],
+    "low vision": [
+      {
+        "text": "Text has a 4.5:1 minimum contrast ratio",
+        "sc": "1.4.3"
+      },
+      {
+        "text": "The text input border has a 3:1 minimum contrast ratio",
+        "sc": "1.4.11"
+      },
+      {
+        "text": "Text can resize up to 200% with no loss of information",
+        "sc": "1.4.4"
+      },
+      {
+        "text": "Content reflows at 320 CSS pixels wide without horizontal scrolling",
+        "sc": "1.4.10"
+      }
+    ],
+    "motor": [
+      {
+        "text": "Keyboard actions are documented",
+        "sc": "2.1.1"
+      },
+      {
+        "text": "The accessible name contains the visible label text",
+        "sc": "2.5.3"
+      },
+      {
+        "text": "The click/tap target area is no smaller than 24 by 24 pixels",
+        "sc": "2.5.8"
+      },
+      {
+        "text": "The click/tap target area is no smaller than 44 by 44 pixels",
+        "sc": "2.5.5"
+      },
+      {
+        "text": "The focus indication is visible (in some way)",
+        "sc": "2.4.7"
+      },
+      {
+        "text": "The focus indication has a 3:1 minimum contrast ratio against default and adjacent elements",
+        "sc": "2.4.13"
+      }
+    ]
+  }
+}

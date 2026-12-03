@@ -1,0 +1,375 @@
+// Accessibility tests for the select component. Format and rules: src/_data/a11yTests/README.md
+{
+  "watch": [
+    "nys-select",
+    "nys-label",
+    "nys-errormessage",
+    "nys-icon",
+    "nys-tooltip"
+  ],
+  "lastTested": null,
+  "keyboard": [
+    {
+      "id": "kb-1",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move focus to the select",
+      "requirements": [
+        "THEN I see focus is strongly visually indicated on the select.",
+        "THEN I see the select's visible label and any hint text stay visible."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-2",
+      "scenario": "WHEN focus is on a select and I use <kbd>Spacebar</kbd>, <kbd>Enter</kbd>, or <kbd>Alt</kbd> + <kbd>Down Arrow</kbd>",
+      "requirements": [
+        "THEN I see the option list opens.",
+        "THEN I see the current option is highlighted."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-3",
+      "scenario": "WHEN the option list is open and I use <kbd>Up Arrow</kbd> or <kbd>Down Arrow</kbd>",
+      "requirements": [
+        "THEN I see the highlight moves to the previous or next option.",
+        "THEN I see disabled options and option group headings are skipped."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-4",
+      "scenario": "WHEN an option is highlighted and I use <kbd>Enter</kbd>",
+      "requirements": [
+        "THEN I see the option is selected and shown in the select.",
+        "THEN I see the option list closes.",
+        "THEN I see focus remains on the select."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-5",
+      "scenario": "WHEN the option list is open and I use <kbd>Escape</kbd>",
+      "requirements": [
+        "THEN I see the option list closes.",
+        "THEN I see the selected option does <strong>not</strong> change.",
+        "THEN I see focus remains on the select."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-6",
+      "scenario": "WHEN focus is on a select and I type the first letters of an option, such as <q>Alb</q>",
+      "requirements": [
+        "THEN I see the first matching option, such as <q>Albany</q>, is highlighted or selected."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-7",
+      "scenario": "WHEN I leave a required select without a selection, and then move focus away or submit the form",
+      "requirements": [
+        "THEN I see an error message appears next to the select.",
+        "THEN I see the error message says how to fix the problem.",
+        "THEN I see the error is shown with text and an icon, not by color alone."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-8",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move through a form that contains a disabled select",
+      "requirements": [
+        "THEN I see focus skips the disabled select.",
+        "THEN I see the disabled select looks unavailable by more than color alone.",
+        "<mark>If the reason the select is unavailable isn't obvious</mark>",
+        "THEN I see nearby text explains why."
+      ],
+      "status": "todo"
+    }
+  ],
+  "mouse": [
+    {
+      "id": "mouse-1",
+      "scenario": "WHEN I use a mouse and I hover over the select",
+      "requirements": [
+        "THEN I see the hover is strongly visually indicated."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-2",
+      "scenario": "WHEN I use a mouse and I click the select's visible label",
+      "requirements": [
+        "THEN I see focus moves to the select."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-3",
+      "scenario": "WHEN I use a mouse and I click the select, then click an option",
+      "requirements": [
+        "THEN I see the option list opens on the first click.",
+        "THEN I see the option I click is selected and the list closes."
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReader": [
+    {
+      "id": "sr-1",
+      "scenario": "WHEN I use a desktop screen reader and I use <kbd>Tab</kbd> to move focus to the select",
+      "requirements": [
+        "THEN I hear its visible label as its name.",
+        "THEN I hear it identifies its role of combo box or pop-up button.",
+        "THEN I hear its selected option.",
+        "THEN I hear any hint text after the label.",
+        "<mark>If the select is required</mark>",
+        "THEN I hear it announces <q>required</q>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-2",
+      "scenario": "WHEN focus is on a select and I change the option with <kbd>Arrow</kbd> keys",
+      "requirements": [
+        "THEN I hear the newly highlighted or selected option.",
+        "<mark>If the option is inside an option group</mark>",
+        "THEN I hear the option group label."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-3",
+      "scenario": "WHEN I use <kbd>Enter</kbd> to choose an option and the list closes",
+      "requirements": [
+        "THEN I hear the selected option.",
+        "THEN I hear that focus remains on the select."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-4",
+      "scenario": "WHEN I use a desktop screen reader and I move focus to a select that shows an error message",
+      "requirements": [
+        "THEN I hear it announces <q>invalid</q> or <q>invalid entry</q>.",
+        "THEN I hear the error message text."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-5",
+      "scenario": "WHEN an error message appears after I move focus away from the select or submit the form",
+      "requirements": [
+        "THEN I hear the error message announced once.",
+        "THEN I hear focus does not move unexpectedly."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-6",
+      "scenario": "WHEN I use screen reader browse mode with <kbd>Arrow</kbd> keys to reach a disabled select",
+      "requirements": [
+        "THEN I hear its label.",
+        "THEN I hear it announces <q>dimmed</q>, <q>unavailable</q>, or <q>disabled</q>."
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReaderMobile": [
+    {
+      "id": "srm-1",
+      "scenario": "WHEN I use a mobile screen reader and I swipe to focus on the select",
+      "requirements": [
+        "THEN I hear its visible label as its name.",
+        "THEN I hear it identifies its role of pop-up button or picker.",
+        "THEN I hear its selected option.",
+        "THEN I hear any hint text after the label.",
+        "<mark>If the select is required</mark>",
+        "THEN I hear it announces <q>required</q>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-2",
+      "scenario": "WHEN I double-tap with the select in focus",
+      "requirements": [
+        "THEN I hear the device's native option picker opens.",
+        "THEN I hear each option as I swipe through the picker.",
+        "<mark>And if I choose an option and close the picker</mark>",
+        "THEN I hear the selected option and focus returns to the select."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-3",
+      "scenario": "WHEN I use a mobile screen reader and I swipe to a select that shows an error message",
+      "requirements": [
+        "THEN I hear it announces it is invalid.",
+        "THEN I hear the error message text."
+      ],
+      "status": "todo"
+    }
+  ],
+  "voice": [
+    {
+      "id": "voice-1",
+      "scenario": "WHEN I use a voice control system and I command, <q>Click <em>label text</em></q>, such as <q>Click County of residence</q>",
+      "requirements": [
+        "<mark>If <em>label text</em> is recognized as unique, or identified via a multiple match workflow</mark>",
+        "THEN I see focus is strongly visually indicated on the select.",
+        "THEN I see the option list opens."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-2",
+      "scenario": "WHEN the option list is open and I command, <q>Click <em>option text</em></q>, such as <q>Click Albany</q>",
+      "requirements": [
+        "THEN I see the option is selected and shown in the select.",
+        "THEN I see the option list closes."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-3",
+      "scenario": "WHEN I use a voice control system and I command, <q>Show numbers</q>",
+      "requirements": [
+        "THEN I see a number appears on the select.",
+        "<mark>And if I say that number</mark>",
+        "THEN I see focus is strongly visually indicated on the select."
+      ],
+      "status": "todo"
+    }
+  ],
+  "zoom": [
+    {
+      "id": "zoom-1",
+      "scenario": "WHEN a select is in view and I use various means to magnify the screen to 200%",
+      "requirements": [
+        "THEN I see the entire label, hint text, and select without horizontal scrolling.",
+        "THEN I see no text is clipped, truncated, or overlapping."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-2",
+      "scenario": "GIVEN the browser is configured to test Reflow; WHEN a select shows an error message",
+      "requirements": [
+        "THEN I see the label, hint text, select, and error message without horizontal scrolling.",
+        "THEN I see the error message stays next to the select."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-3",
+      "scenario": "WHEN the select has focus",
+      "requirements": [
+        "THEN I see focus is strongly visually indicated."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-4",
+      "scenario": "WHEN I open the option list and the screen is magnified to 200%",
+      "requirements": [
+        "THEN I see the options without horizontal scrolling.",
+        "THEN I see long option text is not cut off."
+      ],
+      "status": "todo"
+    }
+  ],
+  "checklist": {
+    "blindness": [
+      {
+        "text": "Name, role, state is documented",
+        "sc": "4.1.2"
+      },
+      {
+        "text": "Conveys the correct name, role, state",
+        "sc": "4.1.2"
+      },
+      {
+        "text": "The visible label is programmatically associated with the select",
+        "sc": "1.3.1"
+      },
+      {
+        "text": "Option groups are exposed with their group label",
+        "sc": "1.3.1"
+      },
+      {
+        "text": "Errors are identified in text and associated with the select",
+        "sc": "3.3.1"
+      },
+      {
+        "text": "Meets criteria across platforms, devices and viewports"
+      }
+    ],
+    "cognitive": [
+      {
+        "text": "Every select has a visible label, and hint text gives any format or instructions",
+        "sc": "3.3.2"
+      },
+      {
+        "text": "Error messages suggest how to fix the problem",
+        "sc": "3.3.3"
+      },
+      {
+        "text": "Choosing an option doesn't cause an unexpected change of context",
+        "sc": "3.2.2"
+      },
+      {
+        "text": "Users' adjustments to text spacing do not result in loss of content or functionality",
+        "sc": "1.4.12"
+      }
+    ],
+    "color perception": [
+      {
+        "text": "Required and error states are not conveyed by color alone",
+        "sc": "1.4.1"
+      }
+    ],
+    "low vision": [
+      {
+        "text": "Text has a 4.5:1 minimum contrast ratio",
+        "sc": "1.4.3"
+      },
+      {
+        "text": "The select border and dropdown arrow have a 3:1 minimum contrast ratio",
+        "sc": "1.4.11"
+      },
+      {
+        "text": "Text can resize up to 200% with no loss of information",
+        "sc": "1.4.4"
+      },
+      {
+        "text": "Content reflows at 320 CSS pixels wide without horizontal scrolling",
+        "sc": "1.4.10"
+      }
+    ],
+    "motor": [
+      {
+        "text": "Keyboard actions are documented",
+        "sc": "2.1.1"
+      },
+      {
+        "text": "The accessible name contains the visible label text",
+        "sc": "2.5.3"
+      },
+      {
+        "text": "The click/tap target area is no smaller than 24 by 24 pixels",
+        "sc": "2.5.8"
+      },
+      {
+        "text": "The click/tap target area is no smaller than 44 by 44 pixels",
+        "sc": "2.5.5"
+      },
+      {
+        "text": "The focus indication is visible (in some way)",
+        "sc": "2.4.7"
+      },
+      {
+        "text": "The focus indication has a 3:1 minimum contrast ratio against default and adjacent elements",
+        "sc": "2.4.13"
+      }
+    ]
+  }
+}

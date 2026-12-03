@@ -77,9 +77,9 @@ layout: layouts/3-col.njk
             </table>
         </nys-table>
         {% if t.lastTested %}
-        <p>Last tested in version {{ t.lastTested.version }} on {{ t.lastTested.date }}.</p>
+        <p class="nys-margin-t-200">Last tested in version {{ t.lastTested.version }} on {{ t.lastTested.date }}.</p>
         {% elif counts.todo == counts.total %}
-        <p>The NYSDS team hasn't run these tests on this component yet.</p>
+        <p class="nys-margin-t-200">The NYSDS team hasn't run these tests on this component yet.</p>
         {% endif %}
     </section>
 

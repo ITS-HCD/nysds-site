@@ -1,0 +1,244 @@
+// Accessibility tests for the card component. Format and rules: src/_data/a11yTests/README.md
+{
+  "watch": [
+    "nys-card"
+  ],
+  "lastTested": null,
+  "keyboard": [
+    {
+      "id": "kb-1",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move through a page that contains cards",
+      "requirements": [
+        "<mark>If the card is not interactive</mark>",
+        "THEN I see focus skips the card and moves to any links or buttons in its footer.",
+        "<mark>If the card is interactive (has an <code>href</code> or click handler)</mark>",
+        "THEN I see focus is strongly visually indicated around the whole card, and the card is one tab stop."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-2",
+      "scenario": "WHEN focus is on a card that has an <code>href</code> and I use <kbd>Enter</kbd>",
+      "requirements": [
+        "THEN I see the browser navigates to the card's destination."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-3",
+      "scenario": "WHEN focus is on a card that has a click handler and I use <kbd>Enter</kbd> or <kbd>Spacebar</kbd>",
+      "requirements": [
+        "THEN I see the card's action occurs."
+      ],
+      "status": "todo"
+    }
+  ],
+  "mouse": [
+    {
+      "id": "mouse-1",
+      "scenario": "WHEN I use a mouse and I hover over an interactive card",
+      "requirements": [
+        "<mark>If the card is interactive</mark>",
+        "THEN I see the hover is strongly visually indicated on the card.",
+        "THEN I see my cursor changes to a pointer anywhere on the card."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-2",
+      "scenario": "WHEN I use a mouse and I click anywhere on an interactive card",
+      "requirements": [
+        "THEN I see the card's link or action occurs."
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReader": [
+    {
+      "id": "sr-1",
+      "scenario": "WHEN I use a desktop screen reader and I list headings on a page of cards",
+      "requirements": [
+        "THEN I hear each card heading, such as <q>Renew your license</q>, at a level that fits the page outline, not skipping levels."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-2",
+      "scenario": "WHEN I read a non-interactive card with an <kbd>Arrow</kbd> key",
+      "requirements": [
+        "THEN I hear the preheading, heading, subheading, description, and footer content in visual order."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-3",
+      "scenario": "WHEN I read a card's media image",
+      "requirements": [
+        "<mark>If the image adds information</mark>",
+        "THEN I hear alt text that describes it.",
+        "<mark>If the image is decorative</mark>",
+        "THEN I don't hear the image."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-4",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move to an interactive card",
+      "requirements": [
+        "THEN I hear a name led by the card heading, such as <q>Renew your license</q>, not the full card text run together.",
+        "THEN I hear it identifies its role of link (with <code>href</code>) or button (with a click handler).",
+        "THEN I hear only one link or button for the card, not repeated links to the same place."
+      ],
+      // REVIEW: MCP doesn't document how an interactive card's accessible name is computed.
+      "status": "todo"
+    },
+    {
+      "id": "sr-5",
+      "scenario": "WHEN I read a card that has a date accent over its media, such as <q>Mar 14</q>",
+      "requirements": [
+        "THEN I hear the date in an understandable form, such as <q>March 14</q>, next to the content it belongs to."
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReaderMobile": [
+    {
+      "id": "srm-1",
+      "scenario": "WHEN I use a mobile screen reader and I swipe through a card",
+      "requirements": [
+        "THEN I hear the heading and content in visual order.",
+        "<mark>If the card is interactive</mark>",
+        "THEN I hear one link or button with a name led by the card heading."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-2",
+      "scenario": "WHEN I double-tap with an interactive card in focus",
+      "requirements": [
+        "THEN I hear the intended action occurs."
+      ],
+      "status": "todo"
+    }
+  ],
+  "voice": [
+    {
+      "id": "voice-1",
+      "scenario": "WHEN I use a voice control system and I command, <q>Click <em>card heading</em></q>",
+      "requirements": [
+        "<mark>If the card is interactive and <em>card heading</em> is recognized as unique, or identified via a multiple match workflow</mark>",
+        "THEN I see the card's link or action occurs."
+      ],
+      "status": "todo"
+    }
+  ],
+  "zoom": [
+    {
+      "id": "zoom-1",
+      "scenario": "WHEN a row of cards is in view and I use various means to magnify the screen to 200%",
+      "requirements": [
+        "THEN I see each card's heading and text without truncation or overlap.",
+        "THEN I see the cards stack or wrap without horizontal scrolling."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-2",
+      "scenario": "WHEN I magnify the screen to 400% at 1280 pixels wide",
+      "requirements": [
+        "THEN I see the cards in one column with media, text, and footer in order."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-3",
+      "scenario": "WHEN an interactive card has focus",
+      "requirements": [
+        "THEN I see focus is strongly visually indicated around the whole card."
+      ],
+      "status": "todo"
+    }
+  ],
+  "checklist": {
+    "blindness": [
+      {
+        "text": "The heading level fits the page outline (set headingLevel; the default is h2)",
+        "sc": "1.3.1"
+      },
+      {
+        "text": "Media images have alt text, or empty alt when decorative",
+        "sc": "1.1.1"
+      },
+      {
+        "text": "An interactive card has no links or buttons nested inside it",
+        "sc": "4.1.2"
+      },
+      {
+        "text": "Each card has one link target, not repeated links to the same destination",
+        "sc": "2.4.4"
+      },
+      {
+        "text": "Reading order matches visual order, with media and accent content in a logical place",
+        "sc": "1.3.2"
+      },
+      {
+        "text": "Meets criteria across platforms, devices and viewports"
+      }
+    ],
+    "cognitive": [
+      {
+        "text": "Headings and footer links say where they go, such as \"Find a DMV office\" instead of \"Read more\"",
+        "sc": "2.4.4"
+      },
+      {
+        "text": "Cards in a group use a consistent structure"
+      },
+      {
+        "text": "Users' adjustments to text spacing do not result in loss of content or functionality",
+        "sc": "1.4.12"
+      }
+    ],
+    "color perception": [
+      {
+        "text": "An interactive card is identifiable without color, such as by border, shadow, or heading style",
+        "sc": "1.4.1"
+      }
+    ],
+    "low vision": [
+      {
+        "text": "All card text has a 4.5:1 minimum contrast ratio",
+        "sc": "1.4.3"
+      },
+      {
+        "text": "Text over media, such as the date accent, has a 4.5:1 minimum contrast ratio",
+        "sc": "1.4.3"
+      },
+      {
+        "text": "Card boundaries that identify interactive cards have a 3:1 minimum contrast ratio",
+        "sc": "1.4.11"
+      },
+      {
+        "text": "Content reflows at 320 CSS pixels wide without horizontal scrolling",
+        "sc": "1.4.10"
+      }
+    ],
+    "motor": [
+      {
+        "text": "An interactive card works with a keyboard",
+        "sc": "2.1.1"
+      },
+      {
+        "text": "The accessible name of an interactive card contains its visible heading text",
+        "sc": "2.5.3"
+      },
+      {
+        "text": "The focus indication is visible (in some way)",
+        "sc": "2.4.7"
+      },
+      {
+        "text": "The focus indication has a 3:1 minimum contrast ratio against default and adjacent elements",
+        "sc": "2.4.13"
+      }
+    ]
+  }
+}

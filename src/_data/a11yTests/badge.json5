@@ -1,0 +1,129 @@
+// Accessibility tests for the badge component. Format and rules: src/_data/a11yTests/README.md
+// The MCP documents no interactive mode for nys-badge (no href, click, or
+// focus), so keyboard, mouse, and voice tests are left out.
+{
+  "watch": [
+    "nys-badge",
+    "nys-icon"
+  ],
+  "lastTested": null,
+  "screenReader": [
+    {
+      "id": "sr-1",
+      "scenario": "WHEN I use a desktop screen reader and I read a badge with an <kbd>Arrow</kbd> key, such as <q>Approved</q> beside an application",
+      "requirements": [
+        "THEN I hear the label in reading order, next to the item it describes.",
+        "THEN I don't hear it as a button, link, or other control."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-2",
+      "scenario": "WHEN I read a badge that has a prefix label, such as <q>Status: Pending</q>",
+      "requirements": [
+        "THEN I hear the prefix label and the label together, in visual order."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-3",
+      "scenario": "WHEN I read a badge that has screen reader text, such as <q>3</q> with <q>new messages</q>",
+      "requirements": [
+        "THEN I hear the label followed by the screen reader text, such as <q>3 new messages</q>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-4",
+      "scenario": "WHEN I read a badge that has a prefix or suffix icon",
+      "requirements": [
+        "THEN I hear the label once, without the icon name or <q>image</q>.",
+        "<mark>If the badge's intent (such as warning or danger) is not in the label text</mark>",
+        "THEN I hear the intent through the label or screen reader text."
+      ],
+      // REVIEW: MCP doesn't document whether badge icons are hidden or whether intent is announced.
+      "status": "todo"
+    }
+  ],
+  "screenReaderMobile": [
+    {
+      "id": "srm-1",
+      "scenario": "WHEN I use a mobile screen reader and I swipe to a badge",
+      "requirements": [
+        "THEN I hear the prefix label, label, and screen reader text as one item, or in order without gaps.",
+        "THEN I don't hear it identify itself as a button or link."
+      ],
+      "status": "todo"
+    }
+  ],
+  "zoom": [
+    {
+      "id": "zoom-1",
+      "scenario": "WHEN a badge is in view and I use various means to magnify the screen to 200%",
+      "requirements": [
+        "THEN I see the entire label without truncation.",
+        "THEN I see the badge stays next to the item it describes."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-2",
+      "scenario": "WHEN I magnify the screen to 400% at 1280 pixels wide",
+      "requirements": [
+        "THEN I see the badge wraps with its content without horizontal scrolling."
+      ],
+      "status": "todo"
+    }
+  ],
+  "checklist": {
+    "blindness": [
+      {
+        "text": "Badge icons are decorative and hidden from screen readers when the label says the same thing",
+        "sc": "1.1.1"
+      },
+      {
+        "text": "Counts and short labels have screen reader text that gives context, such as \"3 new messages\"",
+        "sc": "1.3.1"
+      },
+      {
+        "text": "Badges that update after page load, such as counts, are announced",
+        "sc": "4.1.3"
+      },
+      {
+        "text": "Meets criteria across platforms, devices and viewports"
+      }
+    ],
+    "cognitive": [
+      {
+        "text": "Labels are short and use plain language, such as \"Approved\" or \"Action needed\""
+      },
+      {
+        "text": "Badges look different from buttons so users don't try to click them"
+      },
+      {
+        "text": "Users' adjustments to text spacing do not result in loss of content or functionality",
+        "sc": "1.4.12"
+      }
+    ],
+    "color perception": [
+      {
+        "text": "Intent (success, warning, danger, emergency) is conveyed by label text or icon, not color alone",
+        "sc": "1.4.1"
+      }
+    ],
+    "low vision": [
+      {
+        "text": "Label text has a 4.5:1 minimum contrast ratio in every intent, in default and strong styles",
+        "sc": "1.4.3"
+      },
+      {
+        "text": "Icons have a 3:1 minimum contrast ratio against the badge background",
+        "sc": "1.4.11"
+      },
+      {
+        "text": "Text can resize up to 200% with no loss of information",
+        "sc": "1.4.4"
+      }
+    ]
+  }
+}

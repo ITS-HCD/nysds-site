@@ -1,0 +1,371 @@
+// Accessibility tests for the text area component. Format and rules: src/_data/a11yTests/README.md
+{
+  "watch": [
+    "nys-textarea",
+    "nys-label",
+    "nys-errormessage",
+    "nys-icon",
+    "nys-tooltip"
+  ],
+  "lastTested": null,
+  "keyboard": [
+    {
+      "id": "kb-1",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move focus to the text area",
+      "requirements": [
+        "THEN I see focus is strongly visually indicated on the text area.",
+        "THEN I see the text area's visible label and any hint text stay visible."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-2",
+      "scenario": "WHEN focus is in a text area and I use <kbd>Enter</kbd>",
+      "requirements": [
+        "THEN I see a new line starts in the text area.",
+        "THEN I see the form does <strong>not</strong> submit."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-3",
+      "scenario": "WHEN focus is in a text area and I use <kbd>Tab</kbd>",
+      "requirements": [
+        "THEN I see focus moves to the next focusable element, and no tab character is inserted."
+      ],
+      "status": "todo"
+    },
+    // REVIEW: MCP documents maxlength but no character count on nys-textarea.
+    {
+      "id": "kb-4",
+      "scenario": "WHEN I type up to a text area's maximum length",
+      "requirements": [
+        "THEN I see the limit is stated in the hint text, or in a visible character count, before I reach it.",
+        "THEN I see I can't type past the limit."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-5",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move focus to a read-only text area",
+      "requirements": [
+        "THEN I see focus is strongly visually indicated on the text area.",
+        "THEN I see I can't change its value."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-6",
+      "scenario": "WHEN I leave a required text area empty, and then move focus away or submit the form",
+      "requirements": [
+        "THEN I see an error message appears next to the text area.",
+        "THEN I see the error message says how to fix the problem.",
+        "THEN I see the error is shown with text and an icon, not by color alone."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-7",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move through a form that contains a disabled text area",
+      "requirements": [
+        "THEN I see focus skips the disabled text area.",
+        "THEN I see the disabled text area looks unavailable by more than color alone.",
+        "<mark>If the reason the text area is unavailable isn't obvious</mark>",
+        "THEN I see nearby text explains why."
+      ],
+      "status": "todo"
+    }
+  ],
+  "mouse": [
+    {
+      "id": "mouse-1",
+      "scenario": "WHEN I use a mouse and I hover over the text area",
+      "requirements": [
+        "THEN I see the hover is strongly visually indicated."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-2",
+      "scenario": "WHEN I use a mouse and I click the text area's visible label",
+      "requirements": [
+        "THEN I see focus moves to the text area."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-3",
+      "scenario": "WHEN I use a mouse and I drag the resize handle of a text area",
+      "requirements": [
+        "THEN I see the text area changes height.",
+        "THEN I see the label, hint text, and error message stay in place and readable."
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReader": [
+    {
+      "id": "sr-1",
+      "scenario": "WHEN I use a desktop screen reader and I use <kbd>Tab</kbd> to move focus to the text area",
+      "requirements": [
+        "THEN I hear its visible label as its name.",
+        "THEN I hear it identifies its role of edit text, multi-line.",
+        "THEN I hear its current value, if any.",
+        "THEN I hear any hint text after the label.",
+        "<mark>If the text area is required</mark>",
+        "THEN I hear it announces <q>required</q>."
+      ],
+      "status": "todo"
+    },
+    // REVIEW: MCP doesn't document a character count or how it is announced.
+    {
+      "id": "sr-2",
+      "scenario": "WHEN I type in a text area that has a maximum length",
+      "requirements": [
+        "THEN I hear the limit before I start typing, in the hint text or a character count.",
+        "THEN I hear the remaining character count only at useful points, such as near the limit and at the limit, not after every keystroke."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-3",
+      "scenario": "WHEN focus is on a read-only text area",
+      "requirements": [
+        "THEN I hear its label and value.",
+        "THEN I hear it announces <q>read-only</q>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-4",
+      "scenario": "WHEN I use a desktop screen reader and I move focus to a text area that shows an error message",
+      "requirements": [
+        "THEN I hear it announces <q>invalid</q> or <q>invalid entry</q>.",
+        "THEN I hear the error message text."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-5",
+      "scenario": "WHEN an error message appears after I move focus away from the text area or submit the form",
+      "requirements": [
+        "THEN I hear the error message announced once.",
+        "THEN I hear focus does not move unexpectedly."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-6",
+      "scenario": "WHEN I use screen reader browse mode with <kbd>Arrow</kbd> keys to reach a disabled text area",
+      "requirements": [
+        "THEN I hear its label.",
+        "THEN I hear it announces <q>dimmed</q>, <q>unavailable</q>, or <q>disabled</q>."
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReaderMobile": [
+    {
+      "id": "srm-1",
+      "scenario": "WHEN I use a mobile screen reader and I swipe to focus on the text area",
+      "requirements": [
+        "THEN I hear its visible label as its name.",
+        "THEN I hear it identifies its role of text field.",
+        "THEN I hear its current value, if any.",
+        "THEN I hear any hint text after the label.",
+        "<mark>If the text area is required</mark>",
+        "THEN I hear it announces <q>required</q>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-2",
+      "scenario": "WHEN I double-tap with the text area in focus",
+      "requirements": [
+        "THEN I hear the text area is ready for editing."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-3",
+      "scenario": "WHEN I use a mobile screen reader and I swipe to a text area that shows an error message",
+      "requirements": [
+        "THEN I hear it announces it is invalid.",
+        "THEN I hear the error message text."
+      ],
+      "status": "todo"
+    }
+  ],
+  "voice": [
+    {
+      "id": "voice-1",
+      "scenario": "WHEN I use a voice control system and I command, <q>Click <em>label text</em></q>, such as <q>Click Reason for your appeal</q>",
+      "requirements": [
+        "<mark>If <em>label text</em> is recognized as unique, or identified via a multiple match workflow</mark>",
+        "THEN I see focus is strongly visually indicated on the text area.",
+        "THEN I see the text area is ready for typing or dictation."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-2",
+      "scenario": "WHEN focus is in the text area and I dictate text, such as <q>I moved to Onondaga County in March</q>",
+      "requirements": [
+        "THEN I see the dictated text is entered in the text area."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-3",
+      "scenario": "WHEN focus is in a text area and I command, <q>New line</q>",
+      "requirements": [
+        "THEN I see a new line starts in the text area."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-4",
+      "scenario": "WHEN I use a voice control system and I command, <q>Show numbers</q>",
+      "requirements": [
+        "THEN I see a number appears on the text area.",
+        "<mark>And if I say that number</mark>",
+        "THEN I see focus is strongly visually indicated on the text area."
+      ],
+      "status": "todo"
+    }
+  ],
+  "zoom": [
+    {
+      "id": "zoom-1",
+      "scenario": "WHEN a text area is in view and I use various means to magnify the screen to 200%",
+      "requirements": [
+        "THEN I see the entire label, hint text, and text area without horizontal scrolling.",
+        "THEN I see no text is clipped, truncated, or overlapping."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-2",
+      "scenario": "GIVEN the browser is configured to test Reflow; WHEN a text area shows an error message",
+      "requirements": [
+        "THEN I see the label, hint text, text area, and error message without horizontal scrolling.",
+        "THEN I see the error message stays next to the text area."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-3",
+      "scenario": "WHEN the text area has focus",
+      "requirements": [
+        "THEN I see focus is strongly visually indicated."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-4",
+      "scenario": "WHEN I type more lines than the text area shows",
+      "requirements": [
+        "THEN I see the text area scrolls vertically or grows, and the line I'm typing stays in view."
+      ],
+      "status": "todo"
+    }
+  ],
+  "checklist": {
+    "blindness": [
+      {
+        "text": "Name, role, state is documented",
+        "sc": "4.1.2"
+      },
+      {
+        "text": "Conveys the correct name, role, state",
+        "sc": "4.1.2"
+      },
+      {
+        "text": "The visible label is programmatically associated with the text area",
+        "sc": "1.3.1"
+      },
+      {
+        "text": "If a character count is shown, its updates are announced without interrupting typing",
+        "sc": "4.1.3"
+      },
+      {
+        "text": "Errors are identified in text and associated with the text area",
+        "sc": "3.3.1"
+      },
+      {
+        "text": "Meets criteria across platforms, devices and viewports"
+      }
+    ],
+    "cognitive": [
+      {
+        "text": "Every text area has a visible label, and hint text gives any format or instructions",
+        "sc": "3.3.2"
+      },
+      {
+        "text": "Error messages suggest how to fix the problem",
+        "sc": "3.3.3"
+      },
+      {
+        "text": "Any character limit is stated before the user starts typing",
+        "sc": "3.3.2"
+      },
+      {
+        "text": "Placeholder text isn't used in place of a label"
+      },
+      {
+        "text": "Users' adjustments to text spacing do not result in loss of content or functionality",
+        "sc": "1.4.12"
+      }
+    ],
+    "color perception": [
+      {
+        "text": "Required and error states are not conveyed by color alone",
+        "sc": "1.4.1"
+      }
+    ],
+    "low vision": [
+      {
+        "text": "Text has a 4.5:1 minimum contrast ratio",
+        "sc": "1.4.3"
+      },
+      {
+        "text": "The text area border has a 3:1 minimum contrast ratio",
+        "sc": "1.4.11"
+      },
+      {
+        "text": "Text can resize up to 200% with no loss of information",
+        "sc": "1.4.4"
+      },
+      {
+        "text": "Content reflows at 320 CSS pixels wide without horizontal scrolling",
+        "sc": "1.4.10"
+      }
+    ],
+    "motor": [
+      {
+        "text": "Keyboard actions are documented",
+        "sc": "2.1.1"
+      },
+      {
+        "text": "The accessible name contains the visible label text",
+        "sc": "2.5.3"
+      },
+      {
+        "text": "The click/tap target area is no smaller than 24 by 24 pixels",
+        "sc": "2.5.8"
+      },
+      {
+        "text": "The click/tap target area is no smaller than 44 by 44 pixels",
+        "sc": "2.5.5"
+      },
+      {
+        "text": "The focus indication is visible (in some way)",
+        "sc": "2.4.7"
+      },
+      {
+        "text": "The focus indication has a 3:1 minimum contrast ratio against default and adjacent elements",
+        "sc": "2.4.13"
+      }
+    ]
+  }
+}

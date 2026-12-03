@@ -1,0 +1,118 @@
+// Accessibility tests for the icon component. Format and rules: src/_data/a11yTests/README.md
+// nys-icon is static and never takes focus, so keyboard, mouse, and voice
+// tests are left out. Icons inside buttons and links are covered by those
+// components' tests.
+{
+  "watch": [
+    "nys-icon"
+  ],
+  "lastTested": null,
+  "screenReader": [
+    {
+      "id": "sr-1",
+      "scenario": "WHEN I use a desktop screen reader and I read past an icon that has no <code>ariaLabel</code>, such as a phone icon beside <q>518-555-0100</q>",
+      "requirements": [
+        "THEN I hear the nearby text only, and I don't hear the icon, its name, or <q>image</q>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-2",
+      "scenario": "WHEN I read an icon that has an <code>ariaLabel</code>, such as a warning icon labeled <q>Warning</q>",
+      "requirements": [
+        "THEN I hear the label once.",
+        "THEN I hear it identifies itself as an image or graphic."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-3",
+      "scenario": "WHEN I read an icon that is rotated or flipped",
+      "requirements": [
+        "<mark>If the icon has an <code>ariaLabel</code></mark>",
+        "THEN I hear a label that matches its meaning after rotation, such as <q>Next</q> for a flipped back arrow."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-4",
+      "scenario": "WHEN I read an icon from a custom registered library",
+      "requirements": [
+        "THEN I hear it follows the same rules: hidden without <code>ariaLabel</code>, and announced with it."
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReaderMobile": [
+    {
+      "id": "srm-1",
+      "scenario": "WHEN I use a mobile screen reader and I swipe through content that contains icons",
+      "requirements": [
+        "<mark>If the icon is decorative</mark>",
+        "THEN I don't stop on the icon.",
+        "<mark>If the icon has an <code>ariaLabel</code></mark>",
+        "THEN I hear the label."
+      ],
+      "status": "todo"
+    }
+  ],
+  "zoom": [
+    {
+      "id": "zoom-1",
+      "scenario": "WHEN an icon is in view and I use various means to magnify the screen to 200%",
+      "requirements": [
+        "THEN I see the icon scales with the text around it and stays sharp.",
+        "THEN I see the icon stays aligned with the text it belongs to."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-2",
+      "scenario": "WHEN I use a forced colors or high contrast mode",
+      "requirements": [
+        "THEN I see the icon in the system text color, not hidden or invisible."
+      ],
+      "status": "todo"
+    }
+  ],
+  "checklist": {
+    "blindness": [
+      {
+        "text": "Decorative icons, or icons next to text that says the same thing, have no ariaLabel",
+        "sc": "1.1.1"
+      },
+      {
+        "text": "Icons that convey meaning on their own have an ariaLabel that states the meaning, not the icon name",
+        "sc": "1.1.1"
+      },
+      {
+        "text": "Meets criteria across platforms, devices and viewports"
+      }
+    ],
+    "cognitive": [
+      {
+        "text": "Icons are paired with visible text when their meaning might not be clear"
+      },
+      {
+        "text": "The same icon means the same thing across the site",
+        "sc": "3.2.4"
+      }
+    ],
+    "color perception": [
+      {
+        "text": "Icon color is not the only way meaning is conveyed, such as red for an error",
+        "sc": "1.4.1"
+      }
+    ],
+    "low vision": [
+      {
+        "text": "Icons that convey meaning have a 3:1 minimum contrast ratio against their background",
+        "sc": "1.4.11"
+      },
+      {
+        "text": "Icons scale with text when it resizes up to 200%",
+        "sc": "1.4.4"
+      }
+    ]
+  }
+}

@@ -16,7 +16,7 @@ const CATEGORIES = {
 };
 
 // Design-stage checklist groups, in page order.
-const CHECKLIST_GROUPS = ["blindness", "cognitive", "color perception", "low vision", "motor"];
+const CHECKLIST_GROUPS = ["blindness", "cognitive", "color perception", "deaf and hard of hearing", "low vision", "motor"];
 
 const STATUSES = ["pass", "fail", "todo"];
 
@@ -86,15 +86,14 @@ function validateA11yTests() {
     }
   }
 
-  // Every component should have tests. Warn for now; this becomes an error
-  // once all components have test data.
+  // Every component page needs a test data file.
   const missing = fs
     .readdirSync(componentsDir, { withFileTypes: true })
     .filter((d) => d.isDirectory() && fs.existsSync(path.join(componentsDir, d.name, "index.md")))
     .map((d) => d.name)
     .filter((slug) => !files.includes(`${slug}.json5`));
-  if (missing.length) {
-    console.warn(`[a11y tests] No test data yet for: ${missing.join(", ")}`);
+  for (const slug of missing) {
+    errors.push(`src/content/components/${slug}/ has no test data. Add src/_data/a11yTests/${slug}.json5.`);
   }
 
   if (errors.length) {

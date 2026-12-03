@@ -1,0 +1,351 @@
+// Accessibility tests for the dropdown menu component. Format and rules: src/_data/a11yTests/README.md
+//
+// MCP says the menu renders as <ul role="menu">, so these tests follow the WAI-ARIA
+// Authoring Practices menu button pattern, not disclosure navigation.
+// REVIEW: MCP doesn't document the menu's keyboard support, the item role (menuitem),
+// or the trigger's aria-haspopup and aria-expanded. These tests follow the APG pattern.
+{
+  // nys-dropdownmenuitem ships in the nys-dropdownmenu package. The trigger is usually
+  // a nys-button, and items can show nys-icon prefix and suffix icons.
+  "watch": [
+    "nys-dropdownmenu",
+    "nys-button",
+    "nys-icon"
+  ],
+  "lastTested": null,
+  "keyboard": [
+    {
+      "id": "kb-1",
+      "scenario": "WHEN I use the <kbd>Tab</kbd> key to move focus to the menu button, such as <q>Account</q>",
+      "requirements": [
+        "THEN I see focus is strongly visually indicated on the menu button"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-2",
+      "scenario": "WHEN focus is on the menu button and I use the <kbd>Enter</kbd>, <kbd>Space</kbd>, or <kbd>Down Arrow</kbd> key",
+      "requirements": [
+        "THEN I see the menu opens",
+        "THEN I see focus is strongly visually indicated on the first menu item"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-3",
+      "scenario": "WHEN focus is in the open menu and I use the <kbd>Down Arrow</kbd> and <kbd>Up Arrow</kbd> keys",
+      "requirements": [
+        "THEN I see focus moves to the next or previous item",
+        "THEN I see focus wraps from the last item to the first, and from the first item to the last"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-4",
+      "scenario": "WHEN focus is in the open menu and I use the <kbd>Home</kbd> or <kbd>End</kbd> key",
+      "requirements": [
+        "THEN I see focus moves to the first or last item"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-5",
+      "scenario": "WHEN focus is on a menu item, such as <q>Download tax forms</q>, and I use the <kbd>Enter</kbd> key",
+      "requirements": [
+        "THEN I see the item's action happens or its link opens",
+        "<mark>If the page stays loaded</mark>",
+        "THEN I see the menu closes and focus returns to the menu button"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-6",
+      "scenario": "WHEN the menu is open and I use the <kbd>Escape</kbd> key",
+      "requirements": [
+        "THEN I see the menu closes",
+        "THEN I see focus returns to the menu button"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-7",
+      "scenario": "WHEN the menu is open and I use the <kbd>Tab</kbd> key",
+      "requirements": [
+        "THEN I see the menu closes",
+        "THEN I see focus moves to the next focusable element after the menu button, not into hidden menu items"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-8",
+      "scenario": "WHEN focus moves to a disabled menu item and I use the <kbd>Enter</kbd> or <kbd>Space</kbd> key",
+      "requirements": [
+        "THEN I see the item looks disabled",
+        "THEN I see nothing happens and the menu stays open"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-9",
+      "scenario": "WHEN the menu closes for any reason",
+      "requirements": [
+        "THEN I see focus is not lost; it's on the menu button or the next element I moved to, not at the top of the page"
+      ],
+      "status": "todo"
+    }
+  ],
+  "mouse": [
+    {
+      "id": "mouse-1",
+      "scenario": "WHEN I use a mouse and I hover over the menu button or a menu item",
+      "requirements": [
+        "THEN I see hover is strongly visually indicated"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-2",
+      "scenario": "WHEN I click the menu button",
+      "requirements": [
+        "THEN I see the menu opens, or closes if it was open"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-3",
+      "scenario": "WHEN I press on a menu item without activating it (mouse down, slide off, mouse up)",
+      "requirements": [
+        "THEN I see the item's action does <strong>not</strong> happen"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-4",
+      "scenario": "WHEN I click a menu item",
+      "requirements": [
+        "THEN I see the item's action happens or its link opens",
+        "THEN I see the menu closes"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-5",
+      "scenario": "WHEN the menu is open and I click outside it",
+      "requirements": [
+        "THEN I see the menu closes and no item is activated"
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReader": [
+    {
+      "id": "sr-1",
+      "scenario": "WHEN I use a desktop screen reader and I move focus to the menu button",
+      "requirements": [
+        "THEN I hear its name, such as <q>Account</q>",
+        "THEN I hear it identify as a button that opens a menu",
+        "THEN I hear its state (expanded/collapsed)"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-2",
+      "scenario": "WHEN focus is on the menu button and I use the <kbd>Enter</kbd> or <kbd>Space</kbd> key",
+      "requirements": [
+        "THEN I hear I am in a menu with a name, such as <q>Account options</q>, or <q>Menu</q> if no label is set",
+        "THEN I hear the first item's name, that it's a menu item, and its position, such as <q>1 of 4</q>"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-3",
+      "scenario": "WHEN focus is in the open menu and I use the <kbd>Up Arrow</kbd> or <kbd>Down Arrow</kbd> key",
+      "requirements": [
+        "THEN I hear each item's name and that it's a menu item",
+        "THEN I do <strong>not</strong> hear the names of decorative icons"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-4",
+      "scenario": "WHEN I move to a disabled menu item",
+      "requirements": [
+        "THEN I hear it identify as dimmed or unavailable"
+      ],
+      "status": "todo"
+    },
+    {
+      // REVIEW: MCP doesn't document how an item with target="_blank" tells screen reader users it opens a new tab.
+      "id": "sr-5",
+      "scenario": "WHEN I move to a menu item that opens in a new tab",
+      "requirements": [
+        "THEN I hear that it opens in a new tab"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-6",
+      "scenario": "WHEN the menu is open and I use the <kbd>Escape</kbd> key",
+      "requirements": [
+        "THEN I hear focus is back on the menu button",
+        "THEN I hear its state is collapsed"
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReaderMobile": [
+    {
+      "id": "srm-1",
+      "scenario": "WHEN I use a screen reader and I swipe to focus on the menu button",
+      "requirements": [
+        "THEN I hear its name, that it's a button that opens a menu, and its state (expanded/collapsed)"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-2",
+      "scenario": "WHEN I double-tap with the menu button in focus",
+      "requirements": [
+        "THEN I hear the menu opens",
+        "THEN I hear the first menu item"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-3",
+      "scenario": "WHEN I swipe through the open menu and double-tap an item",
+      "requirements": [
+        "THEN I hear each item's name and that it's a menu item",
+        "THEN I hear the item's action happens or its link opens"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-4",
+      "scenario": "WHEN the menu is open and I swipe back to the menu button and double-tap it",
+      "requirements": [
+        "THEN I hear the menu closes and the button is collapsed"
+      ],
+      "status": "todo"
+    }
+  ],
+  "voice": [
+    {
+      "id": "voice-1",
+      "scenario": "WHEN I use a voice control system and I command, <q>Click <em>button label</em></q>, such as <q>Click Account</q>",
+      "requirements": [
+        "THEN I see the menu opens"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-2",
+      "scenario": "WHEN the menu is open and I command, <q>Click <em>item label</em></q>, such as <q>Click Sign out</q>",
+      "requirements": [
+        "<mark>If <em>item label</em> is recognized as unique, or identified via a multiple match workflow</mark>",
+        "THEN I see the item's action happens or its link opens"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-3",
+      "scenario": "WHEN the menu is open and I command, <q>Press Escape</q>",
+      "requirements": [
+        "THEN I see the menu closes and focus returns to the menu button"
+      ],
+      "status": "todo"
+    }
+  ],
+  "zoom": [
+    {
+      "id": "zoom-1",
+      "scenario": "WHEN I magnify the screen to 200% and open the menu",
+      "requirements": [
+        "THEN I see menu items scale and are readable",
+        "THEN I see long item labels, such as <q>Notification and contact preferences</q>, wrap instead of being cut off"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-2",
+      "scenario": "WHEN I set my browser to 320 CSS pixels wide, or magnify the screen to 400%, and open the menu",
+      "requirements": [
+        "THEN I see the menu stays within the screen and I can reach every item",
+        "THEN I see the page does not scroll horizontally",
+        "THEN I see a focused item is not hidden behind sticky elements"
+      ],
+      "status": "todo"
+    }
+  ],
+  "checklist": {
+    "blindness": [
+      {
+        "text": "Name, role, state is documented",
+        "sc": "4.1.2"
+      },
+      {
+        "text": "Decorative item icons are hidden from assistive technology",
+        "sc": "1.1.1"
+      },
+      {
+        "text": "Meets criteria across platforms, devices and viewports"
+      }
+    ],
+    "cognitive": [
+      {
+        "text": "Item labels describe the action or destination",
+        "sc": "2.4.6"
+      },
+      {
+        "text": "Moving focus through items does not trigger an action",
+        "sc": "3.2.1"
+      },
+      {
+        "text": "Users' adjustments to text spacing do not result in loss of content or functionality",
+        "sc": "1.4.12"
+      }
+    ],
+    "color perception": [
+      {
+        "text": "Disabled items are conveyed by more than color alone",
+        "sc": "1.4.1"
+      }
+    ],
+    "low vision": [
+      {
+        "text": "Text has a 4.5:1 minimum contrast ratio",
+        "sc": "1.4.3"
+      },
+      {
+        "text": "The menu boundary and focus states have a 3:1 minimum contrast ratio",
+        "sc": "1.4.11"
+      },
+      {
+        "text": "Content reflows at 320 CSS pixels wide without horizontal scrolling",
+        "sc": "1.4.10"
+      }
+    ],
+    "motor": [
+      {
+        "text": "Keyboard actions are documented",
+        "sc": "2.1.1"
+      },
+      {
+        "text": "Focus can always leave the menu with Tab or Escape",
+        "sc": "2.1.2"
+      },
+      {
+        "text": "The menu button and each item are no smaller than 24 pixels square",
+        "sc": "2.5.8"
+      },
+      {
+        "text": "A focused item is not hidden by sticky content",
+        "sc": "2.4.11"
+      },
+      {
+        "text": "The focus indication has a 3:1 minimum contrast ratio against default and adjacent elements",
+        "sc": "2.4.13"
+      }
+    ]
+  }
+}

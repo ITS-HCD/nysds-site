@@ -1,0 +1,487 @@
+// Accessibility tests for the date picker component. Format and rules: src/_data/a11yTests/README.md
+{
+  "watch": [
+    "nys-datepicker",
+    "nys-label",
+    "nys-errormessage",
+    "nys-icon",
+    "nys-tooltip"
+  ],
+  "lastTested": null,
+  "keyboard": [
+    {
+      "id": "kb-1",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move focus to the date picker",
+      "requirements": [
+        "THEN I see focus is strongly visually indicated on the date picker.",
+        "THEN I see the date picker's visible label and any hint text stay visible."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-2",
+      "scenario": "WHEN focus is in the date picker's text field and I type a date, such as <q>04/15/2026</q>",
+      "requirements": [
+        "THEN I see the date is entered without opening the calendar.",
+        "THEN I see the expected format, such as MM/DD/YYYY, in the label or hint text."
+      ],
+      "status": "todo"
+    },
+    // REVIEW: MCP doesn't document the calendar button or where focus lands when the calendar opens.
+    {
+      "id": "kb-3",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move focus to the calendar button and use <kbd>Enter</kbd> or <kbd>Spacebar</kbd>",
+      "requirements": [
+        "THEN I see the calendar opens.",
+        "THEN I see focus moves to the selected date, or to today's date if no date is selected."
+      ],
+      "status": "todo"
+    },
+    // REVIEW: MCP doesn't document calendar grid keyboard support; criteria follow the APG date picker dialog pattern.
+    {
+      "id": "kb-4",
+      "scenario": "WHEN focus is on a date in the calendar and I use <kbd>Arrow</kbd> keys",
+      "requirements": [
+        "THEN I see <kbd>Left Arrow</kbd> and <kbd>Right Arrow</kbd> move focus to the previous or next day.",
+        "THEN I see <kbd>Up Arrow</kbd> and <kbd>Down Arrow</kbd> move focus to the same day in the previous or next week.",
+        "THEN I see the calendar changes month when focus moves past the first or last day."
+      ],
+      "status": "todo"
+    },
+    // REVIEW: MCP doesn't document Home/End in the calendar; criteria follow APG.
+    {
+      "id": "kb-5",
+      "scenario": "WHEN focus is on a date in the calendar and I use <kbd>Home</kbd> or <kbd>End</kbd>",
+      "requirements": [
+        "THEN I see focus moves to the first or last day of the week."
+      ],
+      "status": "todo"
+    },
+    // REVIEW: MCP doesn't document Page Up/Page Down in the calendar; criteria follow APG.
+    {
+      "id": "kb-6",
+      "scenario": "WHEN focus is on a date in the calendar and I use <kbd>Page Up</kbd> or <kbd>Page Down</kbd>",
+      "requirements": [
+        "THEN I see the calendar shows the previous or next month, with focus on the same day.",
+        "<mark>And if I hold <kbd>Shift</kbd></mark>",
+        "THEN I see the calendar moves by a year."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-7",
+      "scenario": "WHEN focus is on a date in the calendar and I use <kbd>Enter</kbd> or <kbd>Spacebar</kbd>",
+      "requirements": [
+        "THEN I see the date is selected and appears in the text field.",
+        "THEN I see the calendar closes.",
+        "THEN I see focus returns to the calendar button."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-8",
+      "scenario": "WHEN the calendar is open and I use <kbd>Escape</kbd>",
+      "requirements": [
+        "THEN I see the calendar closes.",
+        "THEN I see the date does <strong>not</strong> change.",
+        "THEN I see focus returns to the calendar button."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-9",
+      "scenario": "WHEN the calendar is open and I use <kbd>Tab</kbd>",
+      "requirements": [
+        "THEN I see focus moves through the calendar's controls, such as the month controls, the date grid, <q>Today</q>, and <q>Clear</q>, in a logical order."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-10",
+      "scenario": "WHEN the date picker has a minimum or maximum date and I move through the calendar",
+      "requirements": [
+        "THEN I see dates outside the range look unavailable by more than color alone.",
+        "THEN I see I can't select them."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-11",
+      "scenario": "WHEN I leave a required date picker empty, or type a date in the wrong format or outside the allowed range, and then move focus away or submit the form",
+      "requirements": [
+        "THEN I see an error message appears next to the date picker.",
+        "THEN I see the error message says how to fix the problem.",
+        "THEN I see the error is shown with text and an icon, not by color alone."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "kb-12",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move through a form that contains a disabled date picker",
+      "requirements": [
+        "THEN I see focus skips the disabled date picker.",
+        "THEN I see the disabled date picker looks unavailable by more than color alone.",
+        "<mark>If the reason the date picker is unavailable isn't obvious</mark>",
+        "THEN I see nearby text explains why."
+      ],
+      "status": "todo"
+    }
+  ],
+  "mouse": [
+    {
+      "id": "mouse-1",
+      "scenario": "WHEN I use a mouse and I hover over the date picker",
+      "requirements": [
+        "THEN I see the hover is strongly visually indicated."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-2",
+      "scenario": "WHEN I use a mouse and I click the date picker's visible label",
+      "requirements": [
+        "THEN I see focus moves to the text field."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-3",
+      "scenario": "WHEN I use a mouse and I click the calendar button, then click a date",
+      "requirements": [
+        "THEN I see the calendar opens on the first click.",
+        "THEN I see the date I click is selected and appears in the text field.",
+        "THEN I see the calendar closes."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-4",
+      "scenario": "WHEN the calendar is open and I click <q>Today</q> or <q>Clear</q>",
+      "requirements": [
+        "THEN I see today's date is entered, or the date is cleared."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-5",
+      "scenario": "WHEN the calendar is open and I click outside it",
+      "requirements": [
+        "THEN I see the calendar closes.",
+        "THEN I see the date does <strong>not</strong> change."
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReader": [
+    {
+      "id": "sr-1",
+      "scenario": "WHEN I use a desktop screen reader and I use <kbd>Tab</kbd> to move focus to the date picker",
+      "requirements": [
+        "THEN I hear its visible label as its name.",
+        "THEN I hear it identifies its role of edit text.",
+        "THEN I hear its current value, if any.",
+        "THEN I hear any hint text after the label.",
+        "<mark>If the date picker is required</mark>",
+        "THEN I hear it announces <q>required</q>."
+      ],
+      "status": "todo"
+    },
+    // REVIEW: MCP doesn't document the calendar button's accessible name.
+    {
+      "id": "sr-2",
+      "scenario": "WHEN focus is on the calendar button",
+      "requirements": [
+        "THEN I hear a name that says what it does and which field it belongs to, such as <q>Choose date of birth</q>.",
+        "THEN I hear it identifies its role of button."
+      ],
+      "status": "todo"
+    },
+    // REVIEW: MCP doesn't document the calendar's role or what is announced when it opens.
+    {
+      "id": "sr-3",
+      "scenario": "WHEN I open the calendar",
+      "requirements": [
+        "THEN I hear it identifies its role of dialog.",
+        "THEN I hear the month and year shown, such as <q>April 2026</q>.",
+        "THEN I hear the focused date."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-4",
+      "scenario": "WHEN I use <kbd>Arrow</kbd> keys to move between dates",
+      "requirements": [
+        "THEN I hear the full date, such as <q>Wednesday, April 15, 2026</q>, not only the day number.",
+        "<mark>If the date is selected</mark>",
+        "THEN I hear <q>selected</q>.",
+        "<mark>If the date is outside the allowed range</mark>",
+        "THEN I hear it is unavailable."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-5",
+      "scenario": "WHEN I use <kbd>Page Up</kbd> or <kbd>Page Down</kbd> to change month",
+      "requirements": [
+        "THEN I hear the new month and year."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-6",
+      "scenario": "WHEN I select a date or use <kbd>Escape</kbd> to close the calendar",
+      "requirements": [
+        "THEN I hear focus return to the calendar button.",
+        "<mark>If I selected a date</mark>",
+        "THEN I hear the selected date when I move to the text field."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-7",
+      "scenario": "WHEN I use a desktop screen reader and I move focus to a date picker that shows an error message",
+      "requirements": [
+        "THEN I hear it announces <q>invalid</q> or <q>invalid entry</q>.",
+        "THEN I hear the error message text."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-8",
+      "scenario": "WHEN an error message appears after I move focus away from the date picker or submit the form",
+      "requirements": [
+        "THEN I hear the error message announced once.",
+        "THEN I hear focus does not move unexpectedly."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-9",
+      "scenario": "WHEN I use screen reader browse mode with <kbd>Arrow</kbd> keys to reach a disabled date picker",
+      "requirements": [
+        "THEN I hear its label.",
+        "THEN I hear it announces <q>dimmed</q>, <q>unavailable</q>, or <q>disabled</q>."
+      ],
+      "status": "todo"
+    }
+  ],
+  "screenReaderMobile": [
+    {
+      "id": "srm-1",
+      "scenario": "WHEN I use a mobile screen reader and I swipe to focus on the date picker",
+      "requirements": [
+        "THEN I hear its visible label as its name.",
+        "THEN I hear it identifies its role of date field or text field.",
+        "THEN I hear its current value, if any.",
+        "THEN I hear any hint text after the label.",
+        "<mark>If the date picker is required</mark>",
+        "THEN I hear it announces <q>required</q>."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-2",
+      "scenario": "WHEN I double-tap with the date picker in focus",
+      "requirements": [
+        "THEN I hear the device's native date picker opens.",
+        "THEN I hear each value as I swipe or adjust the month, day, and year.",
+        "<mark>And if I confirm a date</mark>",
+        "THEN I hear the selected date in the date picker."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-3",
+      "scenario": "WHEN I use a mobile screen reader and I swipe to a date picker that shows an error message",
+      "requirements": [
+        "THEN I hear it announces it is invalid.",
+        "THEN I hear the error message text."
+      ],
+      "status": "todo"
+    }
+  ],
+  "voice": [
+    {
+      "id": "voice-1",
+      "scenario": "WHEN I use a voice control system and I command, <q>Click <em>label text</em></q>, such as <q>Click Date of birth</q>",
+      "requirements": [
+        "<mark>If <em>label text</em> is recognized as unique, or identified via a multiple match workflow</mark>",
+        "THEN I see focus is strongly visually indicated on the date picker.",
+        "THEN I see the text field is ready for typing or dictation."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-2",
+      "scenario": "WHEN focus is in the date picker and I dictate text, such as <q>04/15/2026</q>",
+      "requirements": [
+        "THEN I see the dictated text is entered in the date picker."
+      ],
+      "status": "todo"
+    },
+    // REVIEW: MCP doesn't document the calendar button's name, so the exact command is unknown.
+    {
+      "id": "voice-3",
+      "scenario": "WHEN I command, <q>Click <em>calendar button name</em></q>",
+      "requirements": [
+        "THEN I see the calendar opens."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-4",
+      "scenario": "WHEN the calendar is open and I command, <q>Show numbers</q> or <q>Show grid</q>",
+      "requirements": [
+        "THEN I see I can pick a date by saying its number or grid position.",
+        "<mark>And if I command, <q>Press escape</q></mark>",
+        "THEN I see the calendar closes."
+      ],
+      "status": "todo"
+    }
+  ],
+  "zoom": [
+    {
+      "id": "zoom-1",
+      "scenario": "WHEN a date picker is in view and I use various means to magnify the screen to 200%",
+      "requirements": [
+        "THEN I see the entire label, hint text, and date picker without horizontal scrolling.",
+        "THEN I see no text is clipped, truncated, or overlapping."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-2",
+      "scenario": "GIVEN the browser is configured to test Reflow; WHEN a date picker shows an error message",
+      "requirements": [
+        "THEN I see the label, hint text, date picker, and error message without horizontal scrolling.",
+        "THEN I see the error message stays next to the date picker."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-3",
+      "scenario": "WHEN the date picker has focus",
+      "requirements": [
+        "THEN I see focus is strongly visually indicated."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-4",
+      "scenario": "WHEN I open the calendar and the screen is magnified to 200%",
+      "requirements": [
+        "THEN I see the whole month without horizontal scrolling.",
+        "THEN I see the <q>Today</q> and <q>Clear</q> buttons without horizontal scrolling."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-5",
+      "scenario": "WHEN a date in the calendar has focus or is selected",
+      "requirements": [
+        "THEN I see focus and selection are indicated by more than color alone.",
+        "THEN I see the focused date looks different from the selected date."
+      ],
+      "status": "todo"
+    }
+  ],
+  "checklist": {
+    "blindness": [
+      {
+        "text": "Name, role, state is documented",
+        "sc": "4.1.2"
+      },
+      {
+        "text": "Conveys the correct name, role, state",
+        "sc": "4.1.2"
+      },
+      {
+        "text": "The visible label is programmatically associated with the date picker",
+        "sc": "1.3.1"
+      },
+      {
+        "text": "Errors are identified in text and associated with the date picker",
+        "sc": "3.3.1"
+      },
+      {
+        "text": "Meets criteria across platforms, devices and viewports"
+      }
+    ],
+    "cognitive": [
+      {
+        "text": "Every date picker has a visible label, and hint text gives any format or instructions",
+        "sc": "3.3.2"
+      },
+      {
+        "text": "Error messages suggest how to fix the problem",
+        "sc": "3.3.3"
+      },
+      {
+        "text": "The expected date format is shown in the label or hint text",
+        "sc": "3.3.2"
+      },
+      {
+        "text": "Users' adjustments to text spacing do not result in loss of content or functionality",
+        "sc": "1.4.12"
+      }
+    ],
+    "color perception": [
+      {
+        "text": "Selected, focused, today, and unavailable dates are not conveyed by color alone",
+        "sc": "1.4.1"
+      },
+      {
+        "text": "Required and error states are not conveyed by color alone",
+        "sc": "1.4.1"
+      }
+    ],
+    "low vision": [
+      {
+        "text": "Text has a 4.5:1 minimum contrast ratio",
+        "sc": "1.4.3"
+      },
+      {
+        "text": "The calendar button icon and date focus indicator have a 3:1 minimum contrast ratio",
+        "sc": "1.4.11"
+      },
+      {
+        "text": "Text can resize up to 200% with no loss of information",
+        "sc": "1.4.4"
+      },
+      {
+        "text": "Content reflows at 320 CSS pixels wide without horizontal scrolling",
+        "sc": "1.4.10"
+      }
+    ],
+    "motor": [
+      {
+        "text": "Keyboard actions are documented",
+        "sc": "2.1.1"
+      },
+      {
+        "text": "The accessible name contains the visible label text",
+        "sc": "2.5.3"
+      },
+      {
+        "text": "The click/tap target area is no smaller than 24 by 24 pixels",
+        "sc": "2.5.8"
+      },
+      {
+        "text": "The click/tap target area is no smaller than 44 by 44 pixels",
+        "sc": "2.5.5"
+      },
+      {
+        "text": "Users can type a date, so they never have to use the calendar",
+        "sc": "2.1.1"
+      },
+      {
+        "text": "The focus indication is visible (in some way)",
+        "sc": "2.4.7"
+      },
+      {
+        "text": "The focus indication has a 3:1 minimum contrast ratio against default and adjacent elements",
+        "sc": "2.4.13"
+      }
+    ]
+  }
+}
