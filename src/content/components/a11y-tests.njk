@@ -1,0 +1,26 @@
+---
+# Builds /components/{name}/accessibility-tests/ for every file in
+# src/_data/a11yTests/. To add a component's tests, add its data file there;
+# don't add a page here. Format and rules: src/_data/a11yTests/README.md
+pagination:
+  data: a11yTests
+  size: 1
+  alias: slug
+  resolve: keys
+  addAllPagesToCollections: true
+permalink: "/components/{{ slug }}/accessibility-tests/"
+layout: layouts/component-a11y-tests.njk
+navOrder: 1
+extra_css:
+  - "/assets/nysa11y/checkbox-native.css"
+eleventyComputed:
+  title: "{{ componentMeta[slug].title }} Accessibility Checklist"
+  description: "How to build and test an accessible {{ componentMeta[slug].title | lower }}."
+  parent: "{{ componentMeta[slug].title }}"
+  image: "{{ componentMeta[slug].image }}"
+  image_alt: "{{ componentMeta[slug].image_alt }}"
+  image_header: "{{ componentMeta[slug].image_header }}"
+  stable: "{{ componentMeta[slug].stable }}"
+  # The Build Accessibly pages were retired in favor of these pages.
+  redirect_from: "{% if slug in ['accordion', 'breadcrumbs', 'modal', 'tab', 'table'] %}/components/{{ slug }}/accessibility-build/{% endif %}"
+---

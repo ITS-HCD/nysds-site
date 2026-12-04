@@ -11,6 +11,8 @@
     "clean:site": "rimraf _site && rimraf src/assets/css/vendor && rimraf src/assets/js/vendor",
     "test": "echo \"Error: no test specified\" && exit 1",
     "gen:docs": "node scripts/gen-component-docs.js",
+    "a11y:check": "node src/_11ty/a11yTests.js",
+    "a11y:scope": "node scripts/a11y-release-scope.mjs",
     "link": "npm link @nysds/components @nysds/styles && npm run build && npm run start"
   },
   "keywords": [
