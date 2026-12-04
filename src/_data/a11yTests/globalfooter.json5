@@ -7,20 +7,18 @@
   "keyboard": [
     {
       "id": "kb-1",
-      "scenario": "WHEN I use the <kbd>Tab</kbd> key to move through the global footer",
+      "scenario": "WHEN the footer has a <code>homepageLink</code> and I use <kbd>Tab</kbd> to move into the global footer",
       "requirements": [
-        "<mark>If the footer has a homepage link</mark>",
         "THEN I see focus reaches the agency name link first",
-        "THEN I see focus moves through the footer links in reading order, column by column",
-        "THEN I see focus is strongly visually indicated on each link"
+        "THEN I see focus is strongly visually indicated on the agency name link"
       ],
       "status": "todo"
     },
     {
       "id": "kb-2",
-      "scenario": "WHEN focus is on a link and I use the <kbd>Enter</kbd> key",
+      "scenario": "WHEN the footer has column headings and I use <kbd>Tab</kbd> to move through its links",
       "requirements": [
-        "THEN I see my browser navigates"
+        "THEN I see focus moves through the links column by column, in the same order as the columns appear"
       ],
       "status": "todo"
     }
@@ -28,25 +26,9 @@
   "mouse": [
     {
       "id": "mouse-1",
-      "scenario": "WHEN I use a mouse and I hover over a link",
+      "scenario": "WHEN I use a mouse and I hover over a footer link",
       "requirements": [
         "THEN I see hover is strongly visually indicated"
-      ],
-      "status": "todo"
-    },
-    {
-      "id": "mouse-2",
-      "scenario": "WHEN I focus a link without activating it (mouse down, slide off, mouse up)",
-      "requirements": [
-        "THEN I see focus is strongly visually indicated and the link is <strong>not</strong> followed"
-      ],
-      "status": "todo"
-    },
-    {
-      "id": "mouse-3",
-      "scenario": "WHEN I click a link",
-      "requirements": [
-        "THEN I see my browser navigates"
       ],
       "status": "todo"
     }
@@ -54,49 +36,54 @@
   "screenReader": [
     {
       "id": "sr-1",
-      "scenario": "WHEN I use a desktop screen reader and I list the page's landmarks",
+      "scenario": "WHEN I use a desktop screen reader on a page with the global footer and the universal footer, and I list the page's landmarks",
       "requirements": [
-        "THEN I hear a contentinfo landmark named after the agency, such as <q>Department of Motor Vehicles</q>",
-        "THEN I hear its name is different from the universal footer's <q>New York State</q> contentinfo landmark"
+        "THEN I hear a contentinfo landmark named after the <code>agencyName</code>, such as <q>Department of Motor Vehicles</q>",
+        "THEN I hear a second contentinfo landmark named <q>New York State</q>"
       ],
       "status": "todo"
     },
     {
-      // REVIEW: MCP doesn't document the heading level of the agency name.
       "id": "sr-2",
+      "scenario": "WHEN the footer has <code>landmarkLabel=\"DMV contact information\"</code> and I list the page's landmarks",
+      "requirements": [
+        "THEN I hear the footer's contentinfo landmark named <q>DMV contact information</q>"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-3",
+      "scenario": "WHEN the footer has no <code>agencyName</code> and no <code>landmarkLabel</code>, and I list the page's landmarks",
+      "requirements": [
+        "THEN I hear the footer's contentinfo landmark named <q>Site</q>"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-4",
       "scenario": "WHEN I use heading navigation to move through the footer",
       "requirements": [
         "THEN I hear the agency name as a heading",
         "<mark>If the footer has column headings, such as <q>Services</q> and <q>About</q></mark>",
         "THEN I hear each one as a heading below the agency name's level"
       ],
-      "status": "todo"
-    },
-    {
-      "id": "sr-3",
-      "scenario": "WHEN I use the <kbd>Arrow</kbd> keys to read a column of links",
-      "requirements": [
-        "THEN I hear the links as a list and the number of items in it",
-        "THEN I hear each link's name says where it goes, such as <q>Renew a driver license</q>"
-      ],
-      "status": "todo"
-    },
-    {
-      "id": "sr-4",
-      "scenario": "WHEN I move to a social media link that shows only an icon",
-      "requirements": [
-        "<mark>If the footer has social media links</mark>",
-        "THEN I hear a name that says where it goes, such as <q>DMV on Facebook</q>",
-        "THEN I hear it identify as a link",
-        "THEN I do <strong>not</strong> hear the icon's file name or a duplicate name"
-      ],
+      // REVIEW: MCP doesn't document the heading level of the agency name.
       "status": "todo"
     },
     {
       "id": "sr-5",
-      "scenario": "WHEN I move to a link that opens in a new tab",
+      "scenario": "WHEN I use <kbd>Arrow</kbd> to read a column of links",
       "requirements": [
-        "THEN I hear that it opens in a new tab"
+        "THEN I hear the links as a list with the number of items in it"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-6",
+      "scenario": "WHEN the footer has social media links that show only an icon, and I use <kbd>Tab</kbd> to move to one",
+      "requirements": [
+        "THEN I hear a name that says where it goes, such as <q>DMV on Facebook</q>",
+        "THEN I hear it identifies its role of link"
       ],
       "status": "todo"
     }
@@ -104,38 +91,17 @@
   "screenReaderMobile": [
     {
       "id": "srm-1",
-      "scenario": "WHEN I use a screen reader and I swipe through the global footer",
+      "scenario": "WHEN I use a mobile screen reader and I use the landmarks rotor or menu",
       "requirements": [
-        "THEN I hear the footer is discoverable with screen reader shortcuts as a contentinfo landmark",
-        "THEN I hear each link's name, including icon-only social media links"
+        "THEN I hear the global footer listed with the agency name"
       ],
       "status": "todo"
     },
     {
       "id": "srm-2",
-      "scenario": "WHEN I double-tap with a link in focus",
+      "scenario": "WHEN the footer has social media links that show only an icon, and I swipe to one",
       "requirements": [
-        "THEN I hear my browser navigates"
-      ],
-      "status": "todo"
-    }
-  ],
-  "voice": [
-    {
-      "id": "voice-1",
-      "scenario": "WHEN I use a voice control system and I command, <q>Click <em>link text</em></q>, such as <q>Click Contact us</q>",
-      "requirements": [
-        "<mark>If <em>link text</em> is recognized as unique, or identified via a multiple match workflow</mark>",
-        "THEN I see my browser navigates"
-      ],
-      "status": "todo"
-    },
-    {
-      "id": "voice-2",
-      "scenario": "WHEN I command, <q>Click Facebook</q>, for a social media link that shows only an icon",
-      "requirements": [
-        "<mark>If the footer has social media links</mark>",
-        "THEN I see my browser navigates, because the link's accessible name includes the platform name"
+        "THEN I hear a name that says where it goes, such as <q>DMV on Facebook</q>"
       ],
       "status": "todo"
     }
@@ -155,8 +121,7 @@
       "scenario": "WHEN I set my browser to 320 CSS pixels wide, or magnify the screen to 400%",
       "requirements": [
         "THEN I see the columns stack in the same order as the reading order",
-        "THEN I see the page does not scroll horizontally",
-        "THEN I see a focused item is not hidden behind sticky elements"
+        "THEN I see the page does not scroll horizontally"
       ],
       "status": "todo"
     }
@@ -164,28 +129,25 @@
   "checklist": {
     "blindness": [
       {
-        "text": "The footer is a contentinfo landmark with a name distinct from the universal footer's",
+        "text": "Set agencyName so the footer's contentinfo landmark has a name distinct from the universal footer's New York State",
         "sc": "1.3.1"
       },
       {
-        "text": "Icon-only social media links have a text alternative that names the platform",
+        "text": "Give icon-only social media links a text alternative that names the agency and platform",
         "sc": "1.1.1"
       },
       {
-        "text": "Each link's purpose is clear from its text",
+        "text": "Write link text that says where each footer link goes",
         "sc": "2.4.4"
-      },
-      {
-        "text": "Meets criteria across platforms, devices and viewports"
       }
     ],
     "cognitive": [
       {
-        "text": "Links are grouped under headings that describe them",
+        "text": "Group links under h4 column headings that describe them",
         "sc": "2.4.6"
       },
       {
-        "text": "Footer links appear in the same order on every page",
+        "text": "Keep footer links in the same order on every page",
         "sc": "3.2.3"
       },
       {
@@ -195,34 +157,34 @@
     ],
     "low vision": [
       {
-        "text": "Text has a 4.5:1 minimum contrast ratio",
+        "text": "The agency name, column headings, and link text meet 4.5:1 against the footer background",
         "sc": "1.4.3"
       },
       {
-        "text": "Social media icons have a 3:1 minimum contrast ratio",
+        "text": "Social media icons meet 3:1 against the footer background",
         "sc": "1.4.11"
       },
       {
-        "text": "Text can resize up to 200% with no loss of information",
+        "text": "Footer text resizes to 200% without being cut off",
         "sc": "1.4.4"
       },
       {
-        "text": "Content reflows at 320 CSS pixels wide without horizontal scrolling",
+        "text": "Footer columns reflow at 320 CSS pixels wide without horizontal scrolling",
         "sc": "1.4.10"
       }
     ],
     "motor": [
       {
-        "text": "Each link, including social media icons, is no smaller than 24 pixels square",
+        "text": "Each link, including social media icons, is no smaller than 24 by 24 CSS pixels",
         "sc": "2.5.8"
       },
       {
-        "text": "The focus indication is visible (in some way)",
+        "text": "Footer links show a visible focus indicator",
         "sc": "2.4.7"
       },
       {
-        "text": "The focus indication has a 3:1 minimum contrast ratio against default and adjacent elements",
-        "sc": "2.4.13"
+        "text": "The link focus indicator meets 3:1 against the footer background",
+        "sc": "1.4.11"
       }
     ]
   }

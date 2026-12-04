@@ -8,7 +8,7 @@
   "keyboard": [
     {
       "id": "kb-1",
-      "scenario": "WHEN I use the <kbd>tab</kbd> key to move focus to a link",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move focus to a link",
       "requirements": [
         "THEN I see focus is strongly visually indicated on that link"
       ],
@@ -16,7 +16,7 @@
     },
     {
       "id": "kb-2",
-      "scenario": "WHEN I use the <kbd>enter</kbd> key to activate a link",
+      "scenario": "WHEN I use <kbd>Enter</kbd> to activate a link",
       "requirements": [
         "THEN I see focus is strongly visually indicated on that button"
       ],
@@ -24,7 +24,7 @@
     },
     {
       "id": "kb-3",
-      "scenario": "WHEN the Breadcrumb is in a collapsed state and I use the <kbd>tab</kbd> key to move focus to the revealer button",
+      "scenario": "WHEN the Breadcrumb is in a collapsed state and I use <kbd>Tab</kbd> to move focus to the revealer button",
       "requirements": [
         "THEN I see focus is strongly visually indicated on that button"
       ],
@@ -32,7 +32,7 @@
     },
     {
       "id": "kb-4",
-      "scenario": "WHEN I use the <kbd>space</kbd> or <kbd>enter</kbd> key to activate the button",
+      "scenario": "WHEN I use <kbd>Spacebar</kbd> or <kbd>Enter</kbd> to activate the button",
       "requirements": [
         "THEN I see intermediate links appear and focus is strongly visually indicated on the first of them"
       ],
@@ -76,7 +76,7 @@
   "screenReader": [
     {
       "id": "sr-1",
-      "scenario": "WHEN I use a desktop screen reader and I use the <kbd>tab</kbd> key to move focus to, or an <kbd>arrow</kbd> key to navigate into, a Breadcrumb component",
+      "scenario": "WHEN I use a desktop screen reader and I use <kbd>Tab</kbd> to move focus to, or an <kbd>Arrow</kbd> key to navigate into, a Breadcrumb component",
       "requirements": [
         "THEN I hear I am within a navigation landmark that is unique on this page",
         "THEN I hear a link identify as a link"
@@ -85,7 +85,7 @@
     },
     {
       "id": "sr-2",
-      "scenario": "WHEN I use the <kbd>tab</kbd> or <kbd>arrow</kbd> keys to navigate between Breadcrumb items",
+      "scenario": "WHEN I use <kbd>Tab</kbd> or an <kbd>Arrow</kbd> key to navigate between Breadcrumb items",
       "requirements": [
         "THEN I hear link names correspond to their destinations"
       ],
@@ -93,17 +93,17 @@
     },
     {
       "id": "sr-3",
-      "scenario": "WHEN I use the <kbd>tab</kbd> or <kbd>arrow</kbd> keys to navigate to the final Breadcrumb item",
+      "scenario": "WHEN I use <kbd>Tab</kbd> or an <kbd>Arrow</kbd> key to navigate to the final Breadcrumb item",
       "requirements": [
         "THEN I hear either the plain text name of the current page or a link to the parent page",
         "<mark>And if I hear it is a link to the current page</mark>",
-        "THEN I hear it identify as <q>current</q>"
+        "THEN I hear it announced as <q>current</q>"
       ],
       "status": "pass"
     },
     {
       "id": "sr-4",
-      "scenario": "WHEN I use the <kbd>tab</kbd> or <kbd>arrow</kbd> keys to navigate to the revealer button",
+      "scenario": "WHEN I use <kbd>Tab</kbd> or an <kbd>Arrow</kbd> key to navigate to the revealer button",
       "requirements": [
         "THEN I hear the button identify as <q>show more links</q>"
       ],
@@ -111,7 +111,7 @@
     },
     {
       "id": "sr-5",
-      "scenario": "WHEN focus is on the revealer button and I activate it with the <kbd>Space</kbd> or <kbd>enter</kbd> keys",
+      "scenario": "WHEN focus is on the revealer button and I activate it with <kbd>Spacebar</kbd> or <kbd>Enter</kbd>",
       "requirements": [
         "THEN focus is moved to the first revealed link and I hear its name"
       ],
@@ -119,7 +119,7 @@
     },
     {
       "id": "sr-6",
-      "scenario": "WHEN I use the <kbd>enter</kbd> key to activate a link",
+      "scenario": "WHEN I use <kbd>Enter</kbd> to activate a link",
       "requirements": [
         "THEN I hear my browser navigates"
       ],
@@ -129,7 +129,7 @@
   "screenReaderMobile": [
     {
       "id": "srm-1",
-      "scenario": "WHEN I use a screen reader and I swipe up or down to focus on a link",
+      "scenario": "WHEN I use a mobile screen reader and I swipe up or down to focus on a link",
       "requirements": [
         "THEN I hear the component is discoverable with screen reader shortcuts as a navigation landmark",
         "THEN I hear the link names correspond to their destinations"
@@ -166,7 +166,7 @@
       "requirements": [
         "THEN I hear either the plain text name of the current page or a link to the parent page",
         "<mark>And if I hear it is a link to the current page</mark>",
-        "THEN I hear it identify as <q>current</q>"
+        "THEN I hear it announced as <q>current</q>"
       ],
       "status": "pass"
     }
@@ -207,15 +207,6 @@
     }
   ],
   "checklist": {
-    "blindness": [
-      {
-        "text": "Name, role, state is documented",
-        "sc": "4.1.2"
-      },
-      {
-        "text": "Meets criteria across platforms, devices and viewports"
-      }
-    ],
     "cognitive": [
       {
         "text": "Users' adjustments to text spacing do not result in loss of content or functionality",
@@ -239,11 +230,7 @@
       },
       {
         "text": "The focus indication has a 3:1 minimum contrast ratio against default and adjacent elements",
-        "sc": "2.4.13"
-      },
-      {
-        "text": "The focus indication has a minimum area equal to the width of the element and 2px in height",
-        "sc": "2.4.13"
+        "sc": "1.4.11"
       }
     ]
   }

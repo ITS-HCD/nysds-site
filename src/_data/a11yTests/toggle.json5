@@ -11,8 +11,7 @@
       "id": "kb-1",
       "scenario": "WHEN I use <kbd>Tab</kbd> to move focus to the toggle",
       "requirements": [
-        "THEN I see focus is strongly visually indicated on the toggle.",
-        "THEN I see the toggle's visible label and any hint text stay visible."
+        "THEN I see focus is strongly visually indicated on the toggle."
       ],
       "status": "todo"
     },
@@ -25,7 +24,6 @@
       ],
       "status": "todo"
     },
-    // REVIEW: MCP doesn't document keyboard support; Enter follows the APG switch pattern.
     {
       "id": "kb-3",
       "scenario": "WHEN focus is on a toggle and I use <kbd>Enter</kbd>",
@@ -33,15 +31,16 @@
         "THEN I see the toggle switches between on and off.",
         "THEN I see focus remains on the toggle."
       ],
+      // REVIEW: MCP doesn't document Enter on a toggle; APG lists Enter as optional for a switch.
       "status": "todo"
     },
     {
       "id": "kb-4",
-      "scenario": "WHEN I switch a toggle on or off",
+      "scenario": "WHEN a script calls <code>focus()</code> on the <code>nys-toggle</code> element",
       "requirements": [
-        "THEN I see the setting takes effect right away, without a separate submit step.",
-        "THEN I see focus does not move and the page does not change context."
+        "THEN I see focus moves to the toggle."
       ],
+      // REVIEW: MCP doesn't document that the host element passes focus to its inner control.
       "status": "todo"
     },
     {
@@ -49,9 +48,7 @@
       "scenario": "WHEN I use <kbd>Tab</kbd> to move through a form that contains a disabled toggle",
       "requirements": [
         "THEN I see focus skips the disabled toggle.",
-        "THEN I see the disabled toggle looks unavailable by more than color alone.",
-        "<mark>If the reason the toggle is unavailable isn't obvious</mark>",
-        "THEN I see nearby text explains why."
+        "THEN I see the disabled toggle looks unavailable by more than color alone."
       ],
       "status": "todo"
     }
@@ -78,15 +75,23 @@
       "scenario": "WHEN I use a mouse and I click the toggle",
       "requirements": [
         "THEN I see the toggle switches between on and off.",
-        "THEN I see the knob moves and its icon changes, so the state isn't shown by color alone."
+        "THEN I see the knob moves to the other side of the track."
       ],
       "status": "todo"
     },
     {
       "id": "mouse-4",
-      "scenario": "WHEN I use a mouse and I press on the toggle without activating it (mouse down, slide off, mouse up)",
+      "scenario": "WHEN I use a mouse and I press on the toggle, slide off, and release",
       "requirements": [
         "THEN I see the toggle's state does <strong>not</strong> change."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "mouse-5",
+      "scenario": "WHEN I measure the target of a toggle that has <code>size=\"sm\"</code>",
+      "requirements": [
+        "THEN I see the toggle is at least 24 by 24 CSS pixels."
       ],
       "status": "todo"
     }
@@ -99,17 +104,16 @@
         "THEN I hear its visible label as its name.",
         "THEN I hear it identifies its role of switch.",
         "THEN I hear its state (on or off).",
-        "THEN I hear any hint text after the label."
+        "THEN I hear its hint text after its name."
       ],
+      // REVIEW: MCP doesn't document the switch role or how the on and off state is exposed.
       "status": "todo"
     },
-    // REVIEW: MCP doesn't document the switch role or how on/off state is exposed.
     {
       "id": "sr-2",
       "scenario": "WHEN focus is on a toggle and I use <kbd>Spacebar</kbd>",
       "requirements": [
-        "THEN I hear the new state (on or off).",
-        "THEN I hear that focus remains on the toggle."
+        "THEN I hear the new state (on or off)."
       ],
       "status": "todo"
     },
@@ -118,7 +122,7 @@
       "scenario": "WHEN I use screen reader browse mode with <kbd>Arrow</kbd> keys to reach a disabled toggle",
       "requirements": [
         "THEN I hear its label.",
-        "THEN I hear it announces <q>dimmed</q>, <q>unavailable</q>, or <q>disabled</q>."
+        "THEN I hear its disabled state, such as <q>unavailable</q> or <q>dimmed</q>."
       ],
       "status": "todo"
     }
@@ -126,12 +130,11 @@
   "screenReaderMobile": [
     {
       "id": "srm-1",
-      "scenario": "WHEN I use a mobile screen reader and I swipe to focus on the toggle",
+      "scenario": "WHEN I use a mobile screen reader and I swipe to the toggle",
       "requirements": [
         "THEN I hear its visible label as its name.",
         "THEN I hear it identifies its role of switch.",
-        "THEN I hear its state (on or off).",
-        "THEN I hear any hint text after the label."
+        "THEN I hear its state (on or off)."
       ],
       "status": "todo"
     },
@@ -150,18 +153,7 @@
       "scenario": "WHEN I use a voice control system and I command, <q>Click <em>label text</em></q>, such as <q>Click Receive text alerts</q>",
       "requirements": [
         "<mark>If <em>label text</em> is recognized as unique, or identified via a multiple match workflow</mark>",
-        "THEN I see focus is strongly visually indicated on the toggle.",
         "THEN I see the toggle switches between on and off."
-      ],
-      "status": "todo"
-    },
-    {
-      "id": "voice-2",
-      "scenario": "WHEN I use a voice control system and I command, <q>Show numbers</q>",
-      "requirements": [
-        "THEN I see a number appears on the toggle.",
-        "<mark>And if I say that number</mark>",
-        "THEN I see focus is strongly visually indicated on the toggle."
       ],
       "status": "todo"
     }
@@ -178,18 +170,30 @@
     },
     {
       "id": "zoom-2",
-      "scenario": "GIVEN the browser is configured to test Reflow; WHEN a toggle is in view",
+      "scenario": "WHEN I view a toggle that has <code>noIcon</code> in the on state and in the off state",
       "requirements": [
-        "THEN I see the label, hint text, and toggle without horizontal scrolling.",
-        "THEN I see no text is clipped, truncated, or overlapping."
+        "THEN I see the knob is on a different side of the track in each state, so the state isn't shown by color alone."
       ],
       "status": "todo"
     },
     {
       "id": "zoom-3",
-      "scenario": "WHEN the toggle has focus",
+      "scenario": "WHEN I turn on a Windows contrast theme (forced colors) and view toggles that are on, off, and focused",
       "requirements": [
-        "THEN I see focus is strongly visually indicated."
+        "THEN I see each toggle's track and knob.",
+        "THEN I see which side of the track the knob is on.",
+        "THEN I see the focus indicator on the focused toggle."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-4",
+      "scenario": "WHEN I view a toggle that has <code>inverted</code> on a dark background",
+      "requirements": [
+        "THEN I see the label and hint text meet 4.5:1 contrast against the background.",
+        "THEN I see the track and knob meet 3:1 contrast against the background in the on and off states.",
+        "<mark>And if I use <kbd>Tab</kbd> to move focus to it</mark>",
+        "THEN I see the focus indicator meets 3:1 contrast against the background."
       ],
       "status": "todo"
     }
@@ -197,87 +201,78 @@
   "checklist": {
     "blindness": [
       {
-        "text": "Name, role, state is documented",
+        "text": "The toggle exposes its label as its name, its role of switch, and its on or off state",
         "sc": "4.1.2"
       },
       {
-        "text": "Conveys the correct name, role, state",
-        "sc": "4.1.2"
-      },
-      {
-        "text": "The visible label is programmatically associated with the toggle",
+        "text": "The label and hint text are programmatically tied to the toggle",
         "sc": "1.3.1"
-      },
-      {
-        "text": "Meets criteria across platforms, devices and viewports"
       }
     ],
     "cognitive": [
       {
-        "text": "Every toggle has a visible label, and hint text gives any format or instructions",
+        "text": "Give every toggle a visible label, and put format rules or instructions in the description",
         "sc": "3.3.2"
       },
       {
-        "text": "Switching a toggle doesn't cause an unexpected change of context",
+        "text": "Use a toggle only for a setting that takes effect right away; in a form that submits later, use a checkbox"
+      },
+      {
+        "text": "Don't change the page context, such as going to a new page, when a toggle switches",
         "sc": "3.2.2"
       },
       {
-        "text": "Users' adjustments to text spacing do not result in loss of content or functionality",
+        "text": "If you disable a toggle, explain why in nearby text"
+      },
+      {
+        "text": "The label and hint text stay readable when users increase text spacing",
         "sc": "1.4.12"
       }
     ],
     "color perception": [
       {
-        "text": "The on/off state is conveyed by knob position and icon, not color alone",
+        "text": "The knob position, not color alone, shows the on and off states, including with noIcon",
         "sc": "1.4.1"
       }
     ],
     "low vision": [
       {
-        "text": "Text has a 4.5:1 minimum contrast ratio",
+        "text": "The label and hint text meet 4.5:1 contrast against the background, including inverted",
         "sc": "1.4.3"
       },
       {
-        "text": "The toggle track and knob have a 3:1 minimum contrast ratio in both states",
+        "text": "The toggle track and knob meet 3:1 contrast against the background in on, off, and inverted states",
         "sc": "1.4.11"
       },
       {
-        "text": "Text can resize up to 200% with no loss of information",
+        "text": "The label, hint text, and toggle resize to 200% without loss of content",
         "sc": "1.4.4"
       },
       {
-        "text": "Content reflows at 320 CSS pixels wide without horizontal scrolling",
+        "text": "The toggle, its label, and its hint text reflow at 320 CSS pixels wide without horizontal scrolling",
         "sc": "1.4.10"
       }
     ],
     "motor": [
       {
-        "text": "Keyboard actions are documented",
-        "sc": "2.1.1"
-      },
-      {
-        "text": "The accessible name contains the visible label text",
+        "text": "The toggle's accessible name contains its visible label text",
         "sc": "2.5.3"
       },
       {
-        "text": "The click/tap target area is no smaller than 24 by 24 pixels",
+        "text": "The toggle target is at least 24 by 24 CSS pixels, including size sm",
         "sc": "2.5.8"
-      },
-      {
-        "text": "The click/tap target area is no smaller than 44 by 44 pixels",
-        "sc": "2.5.5"
       },
       {
         "text": "Pressing and sliding off the toggle doesn't change its state",
         "sc": "2.5.2"
       },
       {
-        "text": "The focus indication is visible (in some way)",
+        "text": "The toggle shows a visible focus indicator",
         "sc": "2.4.7"
       },
       {
-        "text": "The focus indication has a 3:1 minimum contrast ratio against default and adjacent elements",
-        "sc": "2.4.13"
+        "text": "The focus indicator meets 3:1 contrast against the background and the toggle's border",
+        "sc": "1.4.11"
       }
     ]
   }

@@ -11,7 +11,7 @@
   "keyboard": [
     {
       "id": "kb-1",
-      "scenario": "WHEN I use the <kbd>Tab</kbd> key to move focus into the pagination",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move focus into the pagination",
       "requirements": [
         "THEN I see focus is strongly visually indicated on the first available control",
         "THEN I see focus moves through Previous, each page number, and Next in visual order"
@@ -20,37 +20,31 @@
     },
     {
       "id": "kb-2",
-      "scenario": "WHEN focus is on a page number and I use the <kbd>Enter</kbd> or <kbd>Space</kbd> key",
+      "scenario": "WHEN focus is on page number 3 and I use <kbd>Enter</kbd> or <kbd>Spacebar</kbd>",
       "requirements": [
-        "THEN I see that page of results loads",
-        "THEN I see focus stays on the page number I activated",
-        "THEN I see that page number shows as the current page"
+        "THEN I see page 3 shows as the current page",
+        "THEN I see <code>nys-change</code> fires with <code>{page: 3}</code>",
+        "THEN I see focus stays on page number 3"
       ],
       "status": "todo"
     },
     {
       "id": "kb-3",
-      "scenario": "WHEN I am on page 2 and I use the <kbd>Enter</kbd> key to activate Previous",
+      "scenario": "WHEN I am on page 2 and I use <kbd>Enter</kbd> to activate Previous",
       "requirements": [
-        "THEN I see page 1 loads and Previous is disabled",
-        "THEN I see focus moves to the current page number, not to the top of the page"
+        "THEN I see page 1 shows as the current page",
+        "THEN I see Previous is disabled",
+        "THEN I see focus moves to the page 1 button"
       ],
       "status": "todo"
     },
     {
       "id": "kb-4",
-      "scenario": "WHEN I am on the second-to-last page and I use the <kbd>Enter</kbd> key to activate Next",
+      "scenario": "WHEN I am on the second-to-last page and I use <kbd>Enter</kbd> to activate Next",
       "requirements": [
-        "THEN I see the last page loads and Next is disabled",
-        "THEN I see focus moves to the current page number, not to the top of the page"
-      ],
-      "status": "todo"
-    },
-    {
-      "id": "kb-5",
-      "scenario": "WHEN I use the <kbd>Tab</kbd> key to move past an ellipsis between page numbers",
-      "requirements": [
-        "THEN I see focus skips the ellipsis and moves to the next page number"
+        "THEN I see the last page shows as the current page",
+        "THEN I see Next is disabled",
+        "THEN I see focus moves to the last page button"
       ],
       "status": "todo"
     }
@@ -66,27 +60,18 @@
     },
     {
       "id": "mouse-2",
-      "scenario": "WHEN I focus a page number without activating it (mouse down, slide off, mouse up)",
+      "scenario": "WHEN I click page number 4",
       "requirements": [
-        "THEN I see focus is strongly visually indicated and the page does <strong>not</strong> change"
+        "THEN I see page 4 shows as the current page",
+        "THEN I see <code>nys-change</code> fires with <code>{page: 4}</code>"
       ],
       "status": "todo"
     },
     {
       "id": "mouse-3",
-      "scenario": "WHEN I click a page number",
+      "scenario": "WHEN I am on the first page and I click the disabled Previous control",
       "requirements": [
-        "THEN I see that page of results loads",
-        "THEN I see that page number shows as the current page"
-      ],
-      "status": "todo"
-    },
-    {
-      "id": "mouse-4",
-      "scenario": "WHEN I am on the first or last page and I click the disabled Previous or Next control",
-      "requirements": [
-        "THEN I see the control looks disabled",
-        "THEN I see nothing happens"
+        "THEN I see <code>nys-change</code> does <strong>not</strong> fire"
       ],
       "status": "todo"
     }
@@ -94,56 +79,70 @@
   "screenReader": [
     {
       "id": "sr-1",
-      "scenario": "WHEN I use a desktop screen reader and I use the <kbd>Tab</kbd> key or an <kbd>Arrow</kbd> key to move into the pagination",
+      "scenario": "WHEN I use a desktop screen reader and I use <kbd>Tab</kbd> or an <kbd>Arrow</kbd> key to move into the pagination",
       "requirements": [
-        "THEN I hear I am within a navigation landmark named <q>Pagination</q> that is unique on this page"
+        "THEN I hear I am within a navigation landmark named <q>Pagination</q>"
       ],
       "status": "todo"
     },
     {
-      // REVIEW: MCP doesn't document the accessible name of page number buttons ("Page 3").
       "id": "sr-2",
-      "scenario": "WHEN I use the <kbd>Tab</kbd> or <kbd>Arrow</kbd> keys to move between page numbers",
+      "scenario": "WHEN I use <kbd>Tab</kbd> or <kbd>Arrow</kbd> to move between page numbers",
       "requirements": [
         "THEN I hear each page number by its full name, such as <q>Page 3</q>, not only <q>3</q>",
-        "THEN I hear each page number identify as a button or link"
+        "THEN I hear each page number identify as a button"
       ],
+      // REVIEW: MCP doesn't document the accessible name of page number buttons ("Page 3").
       "status": "todo"
     },
     {
       "id": "sr-3",
-      "scenario": "WHEN I use the <kbd>Tab</kbd> or <kbd>Arrow</kbd> keys to move to the current page number",
+      "scenario": "WHEN I use <kbd>Tab</kbd> or <kbd>Arrow</kbd> to move to the current page number",
       "requirements": [
-        "THEN I hear it identify as <q>current page</q>"
+        "THEN I hear it announced as <q>current page</q>"
       ],
       "status": "todo"
     },
     {
-      // REVIEW: MCP doesn't document the accessible names of Previous and Next, or whether
-      // the disabled control stays focusable.
       "id": "sr-4",
-      "scenario": "WHEN I use the <kbd>Tab</kbd> or <kbd>Arrow</kbd> keys to move to Previous or Next",
+      "scenario": "WHEN I use <kbd>Tab</kbd> or <kbd>Arrow</kbd> to move to Previous or Next",
       "requirements": [
-        "THEN I hear a name that says where it goes, such as <q>Previous page</q> or <q>Next page</q>",
-        "<mark>If I am on the first or last page</mark>",
-        "THEN I hear the matching control identify as dimmed or unavailable, or I don't reach it at all"
+        "THEN I hear a name that says where it goes, such as <q>Previous page</q> or <q>Next page</q>"
       ],
+      // REVIEW: MCP doesn't document the accessible names of Previous and Next.
       "status": "todo"
     },
     {
       "id": "sr-5",
-      "scenario": "WHEN I use the <kbd>Enter</kbd> key to activate a page number",
+      "scenario": "WHEN I am on the first page and I use <kbd>Arrow</kbd> to read to Previous",
       "requirements": [
-        "THEN I hear focus stays on the page number I activated",
-        "THEN I hear it identify as <q>current page</q>"
+        "THEN I hear it announced as dimmed or unavailable"
       ],
+      // REVIEW: MCP doesn't document how the disabled control exposes its state.
       "status": "todo"
     },
     {
       "id": "sr-6",
-      "scenario": "WHEN I use the <kbd>Arrow</kbd> keys to read through the page numbers",
+      "scenario": "WHEN I use <kbd>Enter</kbd> to activate a page number",
+      "requirements": [
+        "THEN I hear focus stays on the page number I activated",
+        "THEN I hear it announced as <q>current page</q>"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-7",
+      "scenario": "WHEN there are enough pages to show an ellipsis and I use <kbd>Arrow</kbd> to read through the page numbers",
       "requirements": [
         "THEN I do <strong>not</strong> hear the ellipsis between page numbers"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "sr-8",
+      "scenario": "WHEN the pagination has <code>totalPages=\"1\"</code> and I list the page's landmarks",
+      "requirements": [
+        "THEN I do <strong>not</strong> hear a navigation landmark named <q>Pagination</q>"
       ],
       "status": "todo"
     }
@@ -151,37 +150,45 @@
   "screenReaderMobile": [
     {
       "id": "srm-1",
-      "scenario": "WHEN I use a screen reader and I swipe to move through the pagination",
+      "scenario": "WHEN I use a mobile screen reader and I use the landmarks rotor or menu",
       "requirements": [
-        "THEN I hear the component is discoverable with screen reader shortcuts as a navigation landmark named <q>Pagination</q>",
-        "THEN I hear each page number by its full name, such as <q>Page 3</q>",
-        "THEN I hear the current page identify as <q>current page</q>"
+        "THEN I hear a navigation landmark named <q>Pagination</q>"
       ],
       "status": "todo"
     },
     {
       "id": "srm-2",
-      "scenario": "WHEN I double-tap with a page number in focus",
+      "scenario": "WHEN I swipe to the current page number",
       "requirements": [
-        "THEN I hear focus stays on that page number and it identifies as <q>current page</q>"
+        "THEN I hear it announced as <q>current page</q>"
       ],
       "status": "todo"
     },
     {
       "id": "srm-3",
+      "scenario": "WHEN I double-tap with a page number in focus",
+      "requirements": [
+        "THEN I hear focus stays on that page number",
+        "THEN I hear it announced as <q>current page</q>"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "srm-4",
       "scenario": "WHEN I am on the first page and I swipe to Previous",
       "requirements": [
-        "THEN I hear it identify as dimmed or unavailable, or I don't reach it at all"
+        "THEN I hear it announced as dimmed or unavailable"
       ],
+      // REVIEW: MCP doesn't document how the disabled control exposes its state.
       "status": "todo"
     }
   ],
   "voice": [
     {
       "id": "voice-1",
-      "scenario": "WHEN I use a voice control system and I command, <q>Click Next</q> or <q>Click Previous</q>",
+      "scenario": "WHEN I use a voice control system and I command, <q>Click Next</q>",
       "requirements": [
-        "THEN I see the next or previous page of results loads"
+        "THEN I see the next page shows as the current page"
       ],
       "status": "todo"
     },
@@ -190,7 +197,7 @@
       "scenario": "WHEN I command, <q>Click 3</q>",
       "requirements": [
         "<mark>If <em>3</em> is recognized as unique, or identified via a multiple match workflow</mark>",
-        "THEN I see page 3 loads, because the visible number is part of its accessible name"
+        "THEN I see page 3 shows as the current page"
       ],
       "status": "todo"
     }
@@ -210,8 +217,17 @@
       "scenario": "WHEN I set my browser to 320 CSS pixels wide, or magnify the screen to 400%",
       "requirements": [
         "THEN I see the pagination switches to its compact controls",
-        "THEN I see the page does not scroll horizontally",
-        "THEN I see a focused item is not hidden behind sticky elements"
+        "THEN I see the page does not scroll horizontally"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-3",
+      "scenario": "WHEN I turn on a Windows contrast theme (forced colors) and use <kbd>Tab</kbd> to move through the pagination",
+      "requirements": [
+        "THEN I see the border of each page number",
+        "THEN I see the current page indicator",
+        "THEN I see the focus indicator"
       ],
       "status": "todo"
     }
@@ -219,54 +235,47 @@
   "checklist": {
     "blindness": [
       {
-        "text": "Name, role, state is documented",
-        "sc": "4.1.2"
-      },
-      {
-        "text": "The controls sit in a navigation landmark with a unique accessible name",
+        "text": "Use one pagination per results list. Every pagination landmark is named Pagination, so two on one page can't be told apart",
         "sc": "1.3.1"
       },
       {
-        "text": "Meets criteria across platforms, devices and viewports"
+        "text": "When nys-change fires, update the results and currentPage together, so the current page announced matches the content shown",
+        "sc": "4.1.2"
       }
     ],
     "cognitive": [
       {
-        "text": "Focus stays on or near the control I used after the page changes",
-        "sc": "2.4.3"
-      },
-      {
-        "text": "Users' adjustments to text spacing do not result in loss of content or functionality",
+        "text": "Page numbers stay readable when users increase text spacing",
         "sc": "1.4.12"
       }
     ],
     "color perception": [
       {
-        "text": "Current page is conveyed with aria-current and a visual indicator other than color alone",
+        "text": "The current page indicator uses a visual cue other than color alone",
         "sc": "1.4.1"
       }
     ],
     "low vision": [
       {
-        "text": "Text has a 4.5:1 minimum contrast ratio",
+        "text": "Page numbers and the Previous and Next labels meet 4.5:1 against their backgrounds, including the current page",
         "sc": "1.4.3"
       },
       {
-        "text": "The current page indicator and control boundaries have a 3:1 minimum contrast ratio",
+        "text": "The current page indicator and page number borders meet 3:1 against the background",
         "sc": "1.4.11"
       },
       {
-        "text": "Text can resize up to 200% with no loss of information",
+        "text": "Page numbers resize to 200% without overlapping",
         "sc": "1.4.4"
       },
       {
-        "text": "Content reflows at 320 CSS pixels wide without horizontal scrolling",
+        "text": "The compact controls reflow at 320 CSS pixels wide without horizontal scrolling",
         "sc": "1.4.10"
       }
     ],
     "motor": [
       {
-        "text": "Each page number, Previous, and Next is no smaller than 24 pixels square",
+        "text": "Each page number, Previous, and Next is no smaller than 24 by 24 CSS pixels",
         "sc": "2.5.8"
       },
       {
@@ -274,12 +283,8 @@
         "sc": "2.5.3"
       },
       {
-        "text": "The focus indication is visible (in some way)",
-        "sc": "2.4.7"
-      },
-      {
-        "text": "The focus indication has a 3:1 minimum contrast ratio against default and adjacent elements",
-        "sc": "2.4.13"
+        "text": "The focus indicator meets 3:1 against the page number and the background",
+        "sc": "1.4.11"
       }
     ]
   }

@@ -9,7 +9,7 @@
   "keyboard": [
     {
       "id": "kb-1",
-      "scenario": "WHEN I use the <kbd>tab</kbd> key to move focus to a button programmed to launch a dialog, and use <kbd>spacebar</kbd> or <kbd>enter</kbd> key to activate the button",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move focus to a button programmed to launch a dialog, and use <kbd>Spacebar</kbd> or <kbd>Enter</kbd> key to activate the button",
       "requirements": [
         "THEN I see a dialog opens",
         "THEN I see focus moves to a <em>landing point</em> either on the boundary of the dialog, or its heading, or a close-X button, or else the first focusable element in dialog content",
@@ -21,27 +21,27 @@
     },
     {
       "id": "kb-2",
-      "scenario": "WHEN focus is on the dialog landing point and I repeatedly activate <kbd>tab</kbd>",
+      "scenario": "WHEN focus is on the dialog landing point and I repeatedly activate <kbd>Tab</kbd>",
       "requirements": [
         "THEN I see focus descends along the logical tabindex of interactive elements within the dialog",
-        "<mark>And if I <kbd>tab</kbd> past the last interactive element within the dialog</mark>",
+        "<mark>And if I <kbd>Tab</kbd> past the last interactive element within the dialog</mark>",
         "THEN I see focus <em>either</em> returns to the first interactive element in the dialog <em>or</em> passes through the browser toolbar chrome before returning to the first interactive element in the dialog. Either way, focus does <strong>not</strong> re-enter main page content"
       ],
       "status": "pass"
     },
     {
       "id": "kb-3",
-      "scenario": "WHEN focus is on the dialog landing point and I repeatedly activate <kbd>shift</kbd> + <kbd>tab</kbd>",
+      "scenario": "WHEN focus is on the dialog landing point and I repeatedly activate <kbd>Shift</kbd> + <kbd>Tab</kbd>",
       "requirements": [
         "THEN I see focus ascends along the logical tabindex of interactive elements within the dialog",
-        "<mark>And if I <kbd>shift</kbd> + <kbd>tab</kbd> past the first interactive element within the dialog</mark>",
+        "<mark>And if I <kbd>Shift</kbd> + <kbd>Tab</kbd> past the first interactive element within the dialog</mark>",
         "THEN I see focus <em>either</em> returns to the last interactive element in the dialog <em>or</em> passes through the browser toolbar chrome before returning to the last interactive element in the dialog. Either way, focus does <strong>not</strong> re-enter main page content"
       ],
       "status": "pass"
     },
     {
       "id": "kb-4",
-      "scenario": "GIVEN the dialog contains an HTML <code class='element'>select</code> or any UI element that responds to the <kbd>escape</kbd> key; WHEN I <kbd>tab</kbd> to the element, open it with <kbd>spacebar</kbd> or <kbd>enter</kbd>, and activate <kbd>escape</kbd>",
+      "scenario": "GIVEN the dialog contains an HTML <code class='element'>select</code> or any UI element that responds to <kbd>Escape</kbd>; WHEN I <kbd>Tab</kbd> to the element, open it with <kbd>Spacebar</kbd> or <kbd>Enter</kbd>, and activate <kbd>Escape</kbd>",
       "requirements": [
         "THEN I see the UI component closes",
         "THEN I see focus remains on the UI component",
@@ -51,7 +51,7 @@
     },
     {
       "id": "kb-5",
-      "scenario": "WHEN focus is within the dialog but <strong>not</strong> within an interactive element that responds to <kbd>escape</kbd>, and I activate <kbd>escape</kbd>",
+      "scenario": "WHEN focus is within the dialog but <strong>not</strong> within an interactive element that responds to <kbd>Escape</kbd>, and I activate <kbd>Escape</kbd>",
       "requirements": [
         "THEN I see the dialog closes",
         "THEN I see the main content is no longer dimmed",
@@ -61,7 +61,7 @@
     },
     {
       "id": "kb-6",
-      "scenario": "WHEN focus is on a dialog dismiss button and I activate it with <kbd>enter</kbd> or <kbd>spacebar</kbd>",
+      "scenario": "WHEN focus is on a dialog dismiss button and I activate it with <kbd>Enter</kbd> or <kbd>Spacebar</kbd>",
       "requirements": [
         "THEN I see the dialog closes",
         "THEN I see the main content is no longer dimmed",
@@ -114,7 +114,7 @@
   "screenReader": [
     {
       "id": "sr-1",
-      "scenario": "WHEN I move focus to a button programmed to launch a dialog, and use <kbd>spacebar</kbd> or <kbd>enter</kbd> key to activate the button",
+      "scenario": "WHEN I move focus to a button programmed to launch a dialog, and use <kbd>Spacebar</kbd> or <kbd>Enter</kbd> key to activate the button",
       "requirements": [
         "THEN I hear a dialog announces itself as a dialog",
         "THEN I hear the dialog announces its title or description"
@@ -123,27 +123,27 @@
     },
     {
       "id": "sr-2",
-      "scenario": "WHEN I navigate forward through dialog content by <kbd>tab</kbd>",
+      "scenario": "WHEN I navigate forward through dialog content by <kbd>Tab</kbd>",
       "requirements": [
         "THEN I hear focus descends along the logical tabindex of interactive elements within the dialog",
-        "<mark>And if while within the dialog I <kbd>tab</kbd> past the last interactive element</mark>",
+        "<mark>And if while within the dialog I <kbd>Tab</kbd> past the last interactive element</mark>",
         "THEN I hear focus <em>either</em> returns to the first interactive element in the dialog <em>or</em> passes through the browser toolbar chrome before returning to the first interactive element in the dialog. Either way, focus does <strong>not</strong> re-enter main page content"
       ],
       "status": "pass"
     },
     {
       "id": "sr-3",
-      "scenario": "WHEN I navigate backward through dialog content by <kbd>shift</kbd> + <kbd>tab</kbd>",
+      "scenario": "WHEN I navigate backward through dialog content by <kbd>Shift</kbd> + <kbd>Tab</kbd>",
       "requirements": [
         "THEN I hear focus ascends along the logical tabindex of interactive elements within the dialog",
-        "<mark>And if while within the dialog I <kbd>shift</kbd> + <kbd>tab</kbd> past the first interactive element</mark>",
+        "<mark>And if while within the dialog I <kbd>Shift</kbd> + <kbd>Tab</kbd> past the first interactive element</mark>",
         "THEN I hear focus <em>either</em> returns to the last interactive element in the dialog <em>or</em> passes through the browser toolbar chrome before returning to the last interactive element in the dialog. Either way, focus does <strong>not</strong> re-enter main page content"
       ],
       "status": "pass"
     },
     {
       "id": "sr-4",
-      "scenario": "WHEN I navigate both forward and back through dialog content by <kbd>arrow</kbd>, link, form element, region, or any other idiomatic non-<kbd>tab</kbd> means",
+      "scenario": "WHEN I navigate both forward and back through dialog content by <kbd>Arrow</kbd>, link, form element, region, or any other idiomatic non-<kbd>Tab</kbd> means",
       "requirements": [
         "THEN I hear my screen reader cursor is stopped at both ends of the dialog content, is fully contained within the dialog, and does <strong>not</strong> re-enter main page content"
       ],
@@ -159,7 +159,7 @@
     },
     {
       "id": "sr-6",
-      "scenario": "GIVEN the dialog contains an HTML <code class='element'>select</code> or any UI element that responds to the <kbd>escape</kbd> key; WHEN I navigate to the element, interactively enter it, and activate <kbd>escape</kbd>",
+      "scenario": "GIVEN the dialog contains an HTML <code class='element'>select</code> or any UI element that responds to <kbd>Escape</kbd>; WHEN I navigate to the element, interactively enter it, and activate <kbd>Escape</kbd>",
       "requirements": [
         "THEN I hear the UI component closes",
         "THEN I hear focus remains on the UI component",
@@ -170,7 +170,7 @@
     },
     {
       "id": "sr-7",
-      "scenario": "WHEN focus is within the dialog but <strong>not</strong> within an interactive element that responds to <kbd>escape</kbd>, and I activate <kbd>escape</kbd>",
+      "scenario": "WHEN focus is within the dialog but <strong>not</strong> within an interactive element that responds to <kbd>Escape</kbd>, and I activate <kbd>Escape</kbd>",
       "requirements": [
         "THEN I hear focus returns to the launch button"
       ],
@@ -178,7 +178,7 @@
     },
     {
       "id": "sr-8",
-      "scenario": "WHEN focus is on a dialog dismiss button and I activate it with <kbd>enter</kbd> or <kbd>spacebar</kbd>",
+      "scenario": "WHEN focus is on a dialog dismiss button and I activate it with <kbd>Enter</kbd> or <kbd>Spacebar</kbd>",
       "requirements": [
         "THEN I hear focus returns to the launch button"
       ],
@@ -288,15 +288,6 @@
     }
   ],
   "checklist": {
-    "blindness": [
-      {
-        "text": "Name and role is documented",
-        "sc": "4.1.2"
-      },
-      {
-        "text": "Meets criteria across platforms, devices and viewports"
-      }
-    ],
     "cognitive": [
       {
         "text": "Users' adjustments to text spacing do not result in loss of content or functionality",
@@ -315,16 +306,8 @@
     ],
     "motor": [
       {
-        "text": "Keyboard actions are documented",
-        "sc": "2.1.1"
-      },
-      {
         "text": "The focus indication has a 3:1 minimum contrast ratio against default and adjacent elements",
-        "sc": "2.4.13"
-      },
-      {
-        "text": "The focus indication has a minimum area equal to the width of the element and 2px in height",
-        "sc": "2.4.13"
+        "sc": "1.4.11"
       }
     ]
   }

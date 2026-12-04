@@ -59,7 +59,30 @@ Files use [JSON5](https://json5.org/), so you can add comments.
 - **Status.** Use `pass`, `fail`, or `todo`. A new test starts as `todo`. The page counts statuses, so there's no total to update.
 - **Scenarios and requirements.** Write scenarios as `WHEN …` and requirements as `THEN …`. For a condition, wrap the line in `<mark>`, such as `<mark>If there is no focusable element in the active tabpanel</mark>`. Use `<kbd>` for keys.
 - **Checklist groups.** Use only `blindness`, `cognitive`, `color perception`, `deaf and hard of hearing`, `low vision`, and `motor`. Leave out a group that doesn't apply.
-- **Success criteria.** Give `sc` as the number only, such as `"1.4.12"`. The page looks up the title, level, and link in `src/_data/wcag.json`. Leave out `sc` for an item that doesn't map to one success criterion.
+- **Success criteria.** Give `sc` as the number only, such as `"1.4.12"`. The page looks up the title, level, and link in `src/_data/wcag.json`. Leave out `sc` for an item that doesn't map to one success criterion. Cite WCAG 2.2 level A and AA criteria only.
+
+## Writing good tests
+
+A tester runs these tests on the component's own docs page. Write tests that can fail when NYSDS breaks something.
+
+- **Test what NYSDS controls.** Test the component's roles, names, states, keyboard behavior, focus movement, announcements, and visual states. Leave out browser behavior, such as Enter following a link, and host page behavior, such as search results loading. Test the component's own output instead, such as a `nys-change` event or an updated current page.
+- **Give each requirement one outcome.** A requirement that passes either way, such as "the screen reader announces a separator, or nothing," can't fail. Decide which outcome the component should have, and test that.
+- **Skip categories that don't apply.** A static component, such as a divider, may need only a few tests. Don't add a test to a category only to fill it.
+- **Mark unconfirmed behavior.** When the component's documentation doesn't describe a behavior a test depends on, add a `// REVIEW:` comment before `status`. The first test run confirms it.
+- **Put author duties in the checklist.** Choices that belong to the team building a page, such as writing a heading for each section, go in `checklist`, not in a test.
+- **Name the part in checklist rows.** "The toggle track meets 3:1 against the background in on, off, and inverted states" tells a designer what to check. "Non-text contrast is 3:1" doesn't.
+
+## Wording
+
+Every test page reads as one voice. Follow these conventions:
+
+- **Keys.** Write the key name alone in `<kbd>`: "use `<kbd>Tab</kbd>`," not "use the Tab key." Write `<kbd>Spacebar</kbd>`, not "Space."
+- **Roles.** Write "THEN I hear it identifies its role of button." For a state, write "THEN I hear it announced as `<q>current page</q>`."
+- **Requirements.** Start with "THEN I see" or "THEN I hear," followed directly by the outcome. Don't add "that."
+- **Screen readers.** Say "a desktop screen reader" or "a mobile screen reader."
+- **Length.** Keep each scenario, requirement, and checklist row under 26 words. Split a long requirement into two THEN lines.
+- **No slashes.** Write "click or tap" and "expanded or collapsed."
+- **Examples.** Use realistic New York State content, such as `<q>Renew your license</q>` or the Department of Labor.
 
 ## Recording test results
 

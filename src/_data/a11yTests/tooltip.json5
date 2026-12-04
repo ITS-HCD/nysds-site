@@ -9,7 +9,6 @@
       "id": "kb-1",
       "scenario": "WHEN I use <kbd>Tab</kbd> to move focus to a tooltip's trigger, such as a help icon beside <q>Client ID number</q>",
       "requirements": [
-        "THEN I see focus is strongly visually indicated on the trigger.",
         "THEN I see the tooltip appears next to the trigger."
       ],
       "status": "todo"
@@ -25,18 +24,18 @@
     },
     {
       "id": "kb-3",
-      "scenario": "WHEN the tooltip is showing and I use <kbd>Tab</kbd> or <kbd>Shift</kbd> + <kbd>Tab</kbd>",
+      "scenario": "WHEN the tooltip is showing and I use <kbd>Tab</kbd>",
       "requirements": [
         "THEN I see the tooltip closes.",
-        "THEN I see focus moves to the next or previous focusable element, not into the tooltip."
+        "THEN I see focus moves to the next focusable element after the trigger, not into the tooltip."
       ],
       "status": "todo"
     },
     {
       "id": "kb-4",
-      "scenario": "WHEN I use <kbd>Tab</kbd> to move through the page",
+      "scenario": "WHEN I use <kbd>Tab</kbd> to move through a page where the tooltip's <code>for</code> points to an <code>nys-icon</code> trigger",
       "requirements": [
-        "THEN I see the trigger is reachable by keyboard, even when it's an icon and not a button or link."
+        "THEN I see focus lands on the icon trigger."
       ],
       // REVIEW: MCP doesn't document whether nys-tooltip makes a non-focusable trigger focusable.
       "status": "todo"
@@ -75,6 +74,14 @@
         "THEN I see the tooltip stays open and doesn't close on a timer."
       ],
       "status": "todo"
+    },
+    {
+      "id": "mouse-5",
+      "scenario": "WHEN I hover over the trigger to show the tooltip and I use <kbd>Escape</kbd> without moving the pointer",
+      "requirements": [
+        "THEN I see the tooltip closes."
+      ],
+      "status": "todo"
     }
   ],
   "screenReader": [
@@ -92,24 +99,7 @@
       "id": "sr-2",
       "scenario": "WHEN I read through the page with an <kbd>Arrow</kbd> key",
       "requirements": [
-        "THEN I hear the tooltip text once, with its trigger, and not again as a separate, unlabeled item."
-      ],
-      "status": "todo"
-    },
-    {
-      "id": "sr-3",
-      "scenario": "WHEN the tooltip is showing and I use <kbd>Escape</kbd>",
-      "requirements": [
-        "THEN I hear focus remains on the trigger.",
-        "THEN I hear the screen reader isn't interrupted or moved to another place on the page."
-      ],
-      "status": "todo"
-    },
-    {
-      "id": "sr-4",
-      "scenario": "WHEN I list links or form controls",
-      "requirements": [
-        "THEN I don't hear any link or control that lives inside the tooltip."
+        "THEN I hear the tooltip text once, with its trigger, and not again as a separate item."
       ],
       "status": "todo"
     }
@@ -128,7 +118,7 @@
       "id": "srm-2",
       "scenario": "WHEN I swipe past the trigger",
       "requirements": [
-        "THEN I hear the next item on the page, and the tooltip doesn't trap or repeat."
+        "THEN I hear the next item on the page, not the tooltip text again."
       ],
       "status": "todo"
     }
@@ -139,7 +129,6 @@
       "scenario": "WHEN I use a voice control system and I command, <q>Click <em>trigger name</em></q>",
       "requirements": [
         "<mark>If <em>trigger name</em> is recognized as unique, or identified via a multiple match workflow</mark>",
-        "THEN I see focus is strongly visually indicated on the trigger.",
         "THEN I see the tooltip appears."
       ],
       "status": "todo"
@@ -170,6 +159,22 @@
         "THEN I see the tooltip text wraps without horizontal scrolling."
       ],
       "status": "todo"
+    },
+    {
+      "id": "zoom-4",
+      "scenario": "WHEN I show an <code>inverted</code> tooltip",
+      "requirements": [
+        "THEN I see the tooltip text meets a 4.5:1 contrast ratio against the tooltip background."
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-5",
+      "scenario": "WHEN I turn on a Windows contrast theme (forced colors) and show the tooltip",
+      "requirements": [
+        "THEN I see the tooltip's border separating it from the page."
+      ],
+      "status": "todo"
     }
   ],
   "checklist": {
@@ -181,12 +186,6 @@
       {
         "text": "An icon-only trigger has its own accessible name, separate from the tooltip text",
         "sc": "4.1.2"
-      },
-      {
-        "text": "The tooltip holds supplementary text only, never links, buttons, or other interactive content"
-      },
-      {
-        "text": "Meets criteria across platforms, devices and viewports"
       }
     ],
     "cognitive": [
@@ -198,7 +197,7 @@
         "text": "Tooltip text is short and plain, such as \"Office hours: 9 a.m. to 5 p.m.\""
       },
       {
-        "text": "Users' adjustments to text spacing do not result in loss of content or functionality",
+        "text": "Tooltip text stays inside the tooltip with increased text spacing",
         "sc": "1.4.12"
       }
     ],
@@ -210,15 +209,15 @@
     ],
     "low vision": [
       {
-        "text": "Tooltip text has a 4.5:1 minimum contrast ratio, including the inverted style",
+        "text": "Tooltip text has a 4.5:1 minimum contrast ratio against the tooltip background, default and inverted",
         "sc": "1.4.3"
       },
       {
-        "text": "Content on hover or focus is dismissible, hoverable, and persistent",
+        "text": "The tooltip can be dismissed with Escape, stays open while the pointer is over it, and doesn't close on a timer",
         "sc": "1.4.13"
       },
       {
-        "text": "Text can resize up to 200% with no loss of information",
+        "text": "Tooltip text resizes to 200% without clipping",
         "sc": "1.4.4"
       },
       {
@@ -232,12 +231,8 @@
         "sc": "2.1.1"
       },
       {
-        "text": "The trigger's click/tap target area is no smaller than 24 by 24 pixels",
+        "text": "The trigger's click or tap target area is no smaller than 24 by 24 pixels",
         "sc": "2.5.8"
-      },
-      {
-        "text": "The focus indication on the trigger is visible (in some way)",
-        "sc": "2.4.7"
       },
       {
         "text": "The tooltip doesn't hide the focused trigger",

@@ -11,7 +11,7 @@
   "keyboard": [
     {
       "id": "kb-1",
-      "scenario": "WHEN the back to top button is hidden and I use the <kbd>Tab</kbd> key to move through the page",
+      "scenario": "WHEN the back to top button is hidden and I use <kbd>Tab</kbd> to move through the page",
       "requirements": [
         "THEN I see focus never lands on the hidden button"
       ],
@@ -19,19 +19,18 @@
     },
     {
       "id": "kb-2",
-      "scenario": "WHEN the back to top button is showing and I use the <kbd>Tab</kbd> key to move to it",
+      "scenario": "WHEN the back to top button is showing and I use <kbd>Tab</kbd> to move to it",
       "requirements": [
-        "THEN I see focus reaches it after the main content and before the footer content",
         "THEN I see focus is strongly visually indicated on the button"
       ],
       "status": "todo"
     },
     {
       "id": "kb-3",
-      "scenario": "WHEN focus is on the back to top button and I use the <kbd>Enter</kbd> or <kbd>Space</kbd> key",
+      "scenario": "WHEN focus is on the back to top button and I use <kbd>Enter</kbd> or <kbd>Spacebar</kbd>",
       "requirements": [
         "THEN I see the page scrolls to the top",
-        "THEN I see focus moves to the top of the page, so my next <kbd>Tab</kbd> lands on the skip link"
+        "THEN I see focus moves to the top of the document, before the first focusable element on the page"
       ],
       "status": "todo"
     }
@@ -65,19 +64,18 @@
   "screenReader": [
     {
       "id": "sr-1",
-      "scenario": "WHEN I use a desktop screen reader and I use the <kbd>Tab</kbd> key to move to the back to top button",
+      "scenario": "WHEN I use a desktop screen reader and I use <kbd>Tab</kbd> to move to the back to top button",
       "requirements": [
         "THEN I hear <q>Back to top</q>",
-        "THEN I hear it identify as a button"
+        "THEN I hear it identifies its role of button"
       ],
       "status": "todo"
     },
     {
       "id": "sr-2",
-      "scenario": "WHEN focus is on the back to top button and I use the <kbd>Enter</kbd> key",
+      "scenario": "WHEN focus is on the back to top button and I use <kbd>Enter</kbd>",
       "requirements": [
-        "THEN I hear focus moves to the top of the page",
-        "THEN I hear the skip link when I next use the <kbd>Tab</kbd> key"
+        "THEN I hear focus moves to the top of the document"
       ],
       "status": "todo"
     },
@@ -85,7 +83,7 @@
       "id": "sr-3",
       "scenario": "WHEN the back to top button appears as I scroll",
       "requirements": [
-        "THEN I hear nothing interrupt what I'm reading, and focus does not move"
+        "THEN I hear the screen reader keep reading from where I was, with no announcement from the button"
       ],
       "status": "todo"
     }
@@ -93,9 +91,10 @@
   "screenReaderMobile": [
     {
       "id": "srm-1",
-      "scenario": "WHEN I use a screen reader on a phone and I swipe to the back to top button",
+      "scenario": "WHEN I use a screen reader on a phone and I swipe to the back to top button in its circle form",
       "requirements": [
-        "THEN I hear <q>Back to top</q> and that it's a button, even though it shows only an icon"
+        "THEN I hear <q>Back to top</q>",
+        "THEN I hear it identifies its role of button"
       ],
       "status": "todo"
     },
@@ -103,7 +102,7 @@
       "id": "srm-2",
       "scenario": "WHEN I double-tap with the back to top button in focus",
       "requirements": [
-        "THEN I hear focus moves to the top of the page"
+        "THEN I hear focus moves to the top of the document"
       ],
       "status": "todo"
     }
@@ -113,9 +112,15 @@
       "id": "voice-1",
       "scenario": "WHEN I use a voice control system and I command, <q>Click Back to top</q>",
       "requirements": [
-        "THEN I see the page scrolls to the top",
-        "<mark>If the button shows only an icon</mark>",
-        "THEN I see the command still works, because the button's accessible name is <q>Back to top</q>"
+        "THEN I see the page scrolls to the top"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "voice-2",
+      "scenario": "WHEN the button shows only its circle icon and I command, <q>Click Back to top</q>",
+      "requirements": [
+        "THEN I see the page scrolls to the top"
       ],
       "status": "todo"
     }
@@ -135,8 +140,25 @@
       "scenario": "WHEN I set my browser to 320 CSS pixels wide, or magnify the screen to 400%",
       "requirements": [
         "THEN I see the button switches to its compact circle form",
-        "THEN I see the page does not scroll horizontally",
-        "THEN I see a focused item is not hidden behind sticky elements, including the back to top button"
+        "THEN I see the page does not scroll horizontally"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-3",
+      "scenario": "WHEN I magnify the screen to 400% and use <kbd>Tab</kbd> to move through content near the bottom of the screen",
+      "requirements": [
+        "THEN I see the back to top button never completely hides the focused element"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "zoom-4",
+      "scenario": "WHEN I turn on a Windows contrast theme (forced colors) and use <kbd>Tab</kbd> to move to the back to top button",
+      "requirements": [
+        "THEN I see the button border",
+        "THEN I see the arrow icon",
+        "THEN I see the focus indicator"
       ],
       "status": "todo"
     }
@@ -144,53 +166,46 @@
   "checklist": {
     "blindness": [
       {
-        "text": "Name, role, state is documented",
-        "sc": "4.1.2"
-      },
-      {
-        "text": "The icon-only form has the accessible name Back to top",
+        "text": "The circle form of the button keeps the accessible name Back to top",
         "sc": "1.1.1"
       }
     ],
     "cognitive": [
       {
-        "text": "Scrolling to the top respects the reduced motion setting",
-        "sc": "2.3.3"
-      },
-      {
-        "text": "The button appears in the same place on every page"
+        "text": "Place the button in the same spot on every page, and keep the same position setting site-wide",
+        "sc": "3.2.3"
       }
     ],
     "low vision": [
       {
-        "text": "Text has a 4.5:1 minimum contrast ratio",
+        "text": "The Back to top label meets 4.5:1 against the button background",
         "sc": "1.4.3"
       },
       {
-        "text": "The button boundary has a 3:1 minimum contrast ratio against any content it floats over",
+        "text": "The button boundary and arrow icon meet 3:1 against any content the button floats over",
         "sc": "1.4.11"
       },
       {
-        "text": "Content reflows at 320 CSS pixels wide without horizontal scrolling",
+        "text": "The page reflows at 320 CSS pixels wide without the button causing horizontal scrolling",
         "sc": "1.4.10"
       }
     ],
     "motor": [
       {
-        "text": "The button is no smaller than 24 pixels square",
+        "text": "The button, in both its full and circle forms, is no smaller than 24 by 24 CSS pixels",
         "sc": "2.5.8"
       },
       {
-        "text": "The button follows the main content in focus order",
+        "text": "Place the button as the first focusable element in the footer, so it follows the main content in focus order",
         "sc": "2.4.3"
       },
       {
-        "text": "The floating button does not hide a focused element",
+        "text": "If a chat widget shares the corner, set position to left, so the button hides neither the widget nor a focused element",
         "sc": "2.4.11"
       },
       {
-        "text": "The focus indication has a 3:1 minimum contrast ratio against default and adjacent elements",
-        "sc": "2.4.13"
+        "text": "The button's focus indicator meets 3:1 against the button and the content behind it",
+        "sc": "1.4.11"
       }
     ]
   }
