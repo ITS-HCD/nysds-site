@@ -2523,3 +2523,11 @@ body[class*="page-a11y-"]:has(article[data-template*="a11y"]) {
 .verticalnav-container {
   margin-top: var(--nys-space-600);
 }
+
+/* Components nav: the component name is a link, and its accessibility
+   checklist is nested beneath it. Indent the nested link to match the
+   children of nys-verticalnavgroup so it reads as a subpage. */
+.verticalnav-container nys-verticalnav li > a + ul a {
+  padding-inline-start: var(--nys-space-300);
+  font-weight: var(--nys-font-weight-regular);
+}
