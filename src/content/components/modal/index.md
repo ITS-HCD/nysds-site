@@ -23,6 +23,7 @@ The `<nys-modal>` component appears centered on the page and requires the user t
 {% set preview %}
 <div>
   <nys-button label="Open Modal" onClick="showModal('modal1')"></nys-button>
+
   <nys-modal
     id="modal1"
     heading="Update Available"
@@ -298,15 +299,17 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the modal component
 const modal = document.querySelector("nys-modal");
+
 // Listen for the 'nys-open' event
 modal.addEventListener("nys-open", (event) => {
-const { id } = event.detail;
-console.log(`Modal (${id}) is opened`);
+  const { id } = event.detail;
+  console.log(`Modal (${id}) is opened`);
 });
+
 // Listen for the 'nys-close' event
 modal.addEventListener("nys-close", (event) => {
-const { id, reason } = event.detail;
-console.log(`Modal (${id}) is closed.`);
+  const { id, reason } = event.detail;
+  console.log(`Modal (${id}) is closed.`);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

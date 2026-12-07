@@ -258,9 +258,10 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the breadcrumbs component
 const breadcrumbs = document.querySelector('nys-breadcrumbs');
+
 // Listen for the 'nys-expand' event
 breadcrumbs.addEventListener("nys-expand", () => {
-console.log("Breadcrumbs expanded");
+  console.log("Breadcrumbs expanded");
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

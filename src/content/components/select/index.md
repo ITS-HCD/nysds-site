@@ -73,9 +73,7 @@ You can separate the options by using the `<optgroup>` tag.
 <nys-select
 label="Which New York State service are you contacting us about?"
 description="This is for demo purposes and the list might not be exhaustive."
-
 >
-
   <optgroup label="Transportation Services">
     <option value="mta">MTA / Public Transit</option>
     <option value="dmv">Department of Motor Vehicles (DMV)</option>
@@ -124,7 +122,6 @@ Set `required` to `<nys-select>` to make selecting an option mandatory.
 
 {% set preview %}
 <nys-select label="Select your favorite borough" required>
-
   <option value="bronx" label="The Bronx"></option>
   <option value="brooklyn" label="Brooklyn"></option>
   <option value="manhattan" label="Manhattan"></option>
@@ -141,7 +138,6 @@ Adding the `optional` prop will add an optional flag to the input.
 
 {% set preview %}
 <nys-select label="Select your favorite borough" optional>
-
   <option value="bronx" label="The Bronx"></option>
   <option value="brooklyn" label="Brooklyn"></option>
   <option value="manhattan" label="Manhattan"></option>
@@ -163,7 +159,6 @@ The following `width` options are available:
 
 {% set preview %}
 <nys-select label="Select your favorite width" description="Valid widths are sm, md, lg, and full" width="sm">
-
   <option value="sm" label="sm"></option>
   <option value="md" label="md"></option>
   <option value="lg" label="lg"></option>
@@ -179,8 +174,7 @@ Add a description using the `description` prop for plain text, or use the descri
 
 {% set preview %}
 <nys-select label="Select your favorite borough">
-<label slot="description">This is a slot</label>
-
+  <label slot="description">This is a slot</label>
   <option value="bronx">The Bronx</option>
   <option value="brooklyn">Brooklyn</option>
   <option value="manhattan">Manhattan</option>
@@ -199,7 +193,6 @@ Note: The `showError` attribute is a boolean that toggles automatically based on
 
 {% set preview %}
 <nys-select label="Select your favorite borough" errorMessage="You did not select a borough" showError>
-
   <option value="bronx" label="The Bronx"></option>
   <option value="brooklyn" label="Brooklyn"></option>
   <option value="manhattan" label="Manhattan"></option>
@@ -378,10 +371,11 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the select component
 const select = document.querySelector('nys-select');
+
 // Listen for the 'nys-change' event
 select.addEventListener('nys-change', (event) => {
-const { id, value } = event.detail;
-console.log(`Select (${id}) changed to: ${value}`);
+  const { id, value } = event.detail;
+  console.log(`Select (${id}) changed to: ${value}`);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

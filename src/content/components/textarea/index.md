@@ -20,11 +20,10 @@ The `<nys-textarea>` is a reusable web component for use in New York State digit
 {% block example %}
 {% set preview %}
 <nys-textarea
-id="quote"
-label="Enter your favorite quote:"
-value="Majorities, of course, start with minorities."
-
-> </nys-textarea>
+  id="quote"
+  label="Enter your favorite quote:"
+  value="Majorities, of course, start with minorities."
+></nys-textarea>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -345,10 +344,11 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the textarea component
 const textarea = document.querySelector('nys-textarea');
+
 // Listen for the 'nys-input' event
 textarea.addEventListener('nys-input', (event) => {
-const { id, value } = event.detail;
-console.log(`Textarea (${id}) changed:`, value);
+  const { id, value } = event.detail;
+  console.log(`Textarea (${id}) changed:`, value);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

@@ -235,9 +235,10 @@ The `<nys-tab>` component emits **three** custom JavaScript events:
 You can listen to these events using JavaScript:
 {% set code %}
 const tabgroup = document.querySelector('nys-tabgroup');
+
 tabgroup.addEventListener('nys-tab-select', (event) => {
-const { id, label } = event.detail;
-console.log(`Tab selected — id: ${id}, label: ${label}`);
+  const { id, label } = event.detail;
+  console.log(`Tab selected — id: ${id}, label: ${label}`);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
