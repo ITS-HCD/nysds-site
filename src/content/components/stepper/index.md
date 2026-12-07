@@ -31,7 +31,7 @@ The `<nys-stepper>` is a reusable web component for use in New York State digita
   </nys-stepper>
   <div class="nys-desktop:nys-grid-col-8" id="nys-stepper-content">
     <div style="padding: 2rem; background-color: #fff;">
-      <h2>Team Information</h2>
+      <h3>Team Information</h3>
       <p>Provide details about your team. Who are you working with? What is your role?</p>
       <nys-textinput label="Agency Name" required width="md"></nys-textinput>
       <nys-textinput label="Team Name" required width="md"></nys-textinput>
@@ -47,6 +47,7 @@ The `<nys-stepper>` is a reusable web component for use in New York State digita
 {% block accessibility %}
 
 The `nys-stepper` component includes the following accessibility-focused features:
+
 - Proper ARIA roles and attributes to ensure screen readers can interpret the steps correctly.
 - Keyboard navigation support, allowing users to iterate the steps using the keyboard.
 - Visual focus indicators to help users navigate the component.
@@ -55,12 +56,17 @@ The `nys-stepper` component includes the following accessibility-focused feature
 {% block options %}
 
 ### Multi Page vs. Single Page Stepper
+
 The `nys-stepper` can be used in both multi-page and single-page applications.
+
 #### Multi-Page
+
 - The `href` should contain the URL of the page to navigate to when the step is clicked.
 - You will be responsible for managing the `current` and `selected` states of the steps as the user progresses through the pages.
 - Be sure to add the `nys-stepper` to each page of the multi-page application, since each step will be a separate page load.
+
 #### Single-Page
+
 - The `href` should contain only the inner HTML of the step, not a full page URL.
 - The `selected` step will dynamically update as the user clicks on different steps.
 - You will be responsible for managing the `current` state of the steps as the user progresses through the steps.
@@ -240,10 +246,11 @@ Each step is represented by a `<nys-step>` element inside the `<nys-stepper>`.
 Add a `href` if the content of the step is plain html:
 
 {% set code %}
-<nys-step 
-  label="Personal Details"
-  href="/nys-stepper/personal.html"
-></nys-step>
+<nys-step
+label="Personal Details"
+href="/nys-stepper/personal.html"
+
+> </nys-step>
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}
@@ -253,10 +260,11 @@ Add a `href` if the content of the step is plain html:
 Add an `onClick` if the content of the step is retrieved from an API or a function needs to be called:
 
 {% set code %}
-<nys-step 
-  label="Personal Details" 
-  onClick="yourFunction()"
-></nys-step>
+<nys-step
+label="Personal Details"
+onClick="yourFunction()"
+
+> </nys-step>
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}
@@ -347,9 +355,9 @@ Add an `onClick` if the content of the step is retrieved from an API or a functi
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-stepper>` component emits **one** custom Javascript event:
+The `<nys-stepper>` component emits **one** custom event:
 
 ### Event details
 
@@ -379,7 +387,7 @@ You can listen to these events using JavaScript:
 const stepper = document.querySelector("nys-stepper");
 // Listen for the 'nys-step-click' event
 stepper.addEventListener("nys-step-click", () => {
-  console.log("nys-step clicked");
+console.log("nys-step clicked");
 });{% endset %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}

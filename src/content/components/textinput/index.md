@@ -184,18 +184,22 @@ You can add a button to the input by adding a `slot="startButton"` or `slot="end
 
 {% set preview %}
 <nys-textinput
-  name="searchInput"
-  type="search"
-  placeholder="Search"
-  id="searchInput"
+name="searchInput"
+type="search"
+placeholder="Search"
+id="searchInput"
+
 >
-  <nys-button
-    slot="endButton"
-    type="submit"
-    label="Search"
-    prefixIcon="search"
-    id="searchButton"
-  ></nys-button>
+
+<nys-button
+slot="endButton"
+type="submit"
+label="Search"
+prefixIcon="search"
+id="searchButton"
+
+> </nys-button>
+
 </nys-textinput>
 {% endset %}
 {% set code = preview %}
@@ -374,7 +378,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 The `<nys-textinput>` component emits **three** custom Javascript events:
 
@@ -418,8 +422,8 @@ You can listen to these events using JavaScript:
 const textinput = document.querySelector('nys-textinput');
 // Listen for the 'nys-input' event
 textinput.addEventListener('nys-input', (event) => {
-  const { id, value } = event.detail;
-  console.log(`Text input (${id}) changed:`, value);
+const { id, value } = event.detail;
+console.log(`Text input (${id}) changed:`, value);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

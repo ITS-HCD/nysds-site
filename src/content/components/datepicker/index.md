@@ -20,12 +20,13 @@ The `<nys-datepicker>` component lets users select a single date by typing into 
 {% block example %}
 {% set preview %}
 <nys-datepicker
-  id="appointment-date"
-  name="appointment-date"
-  label="Schedule your DMV appointment"
-  description="Enter in MM/DD/YYYY format"
-  required
-></nys-datepicker>
+id="appointment-date"
+name="appointment-date"
+label="Schedule your DMV appointment"
+description="Enter in MM/DD/YYYY format"
+required
+
+> </nys-datepicker>
 {% endset %}
 {% set showTip = true %}
 {% set backgroundSolid = true %}
@@ -37,6 +38,7 @@ The `<nys-datepicker>` component lets users select a single date by typing into 
 {% block accessibility %}
 
 The `<nys-datepicker>` component includes the following accessibility features:
+
 - Built on a native `<input type="date">`, so screen readers announce the field correctly
 - The calendar button has `aria-haspopup="dialog"` and `aria-expanded` to communicate popup state
 - The calendar popup uses `role="dialog"` with `aria-modal` and traps focus when open
@@ -53,14 +55,14 @@ The `<nys-datepicker>` component includes the following accessibility features:
 </nys-alert>
 
 ### Value and form output
+
 The `value` prop accepts a `Date` object or an ISO date string (`YYYY-MM-DD`). The input displays the date in `MM/DD/YYYY` format. Internally, the component stores and submits the value as a string in ISO format (`YYYY-MM-DD`).
-<nys-alert heading="Date object warning" type="info">
+<br /><br />
+<nys-alert heading="Date object warning" type="warning">
   <p>
-    Passing <code>new Date("YYYY-MM-DD")</code> to <code>value</code> can result in an off-by-one-day error due to UTC versus local time conversion. The component handles this internally when you pass an ISO string attribute.
+    Passing <code>new Date("YYYY-MM-DD")</code> to <code>value</code> can shift the date by one day. JavaScript parses that format as UTC midnight, then displays it in local time, so users west of UTC see the previous day. The component avoids this when you pass an ISO string attribute.
     <br />
-    <a href="https://stackoverflow.com/questions/7556591/is-the-javascript-date-object-always-one-day-off">
-      Why this happens
-    </a>
+    <a href="https://stackoverflow.com/questions/7556591/is-the-javascript-date-object-always-one-day-off">Read more about the off-by-one date issue</a>.
   </p>
   <p>
     Prefer setting the value as an ISO string attribute: <code>&lt;nys-datepicker value="2025-06-01"&gt;</code>. If you must use a <code>Date</code> object in JavaScript, construct it with explicit year/month/day to avoid UTC shifting: <code>new Date(2025, 5, 1)</code>.
@@ -80,9 +82,10 @@ datepicker.value = "2025-06-01";
 {% include "partials/code-preview.njk" %}
 {% set code %}
 <nys-datepicker
-  label="Benefits enrollment deadline"
-  value="2025-06-01"
-></nys-datepicker>
+label="Benefits enrollment deadline"
+value="2025-06-01"
+
+> </nys-datepicker>
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}
@@ -98,18 +101,19 @@ datepicker.value = "2025-06-01";
 {% set codeLanguage = "js" %}
 {% include "partials/code-preview.njk" %}
 
-  ### Width
+### Width
 
   <nys-alert heading="Default Width Changed (version 1.19.2+)" type="warning">
     <p>The default width for datepicker has been changed from <code>md</code> to <code>full</code> starting from v1.19.2</p>
   </nys-alert>
   <br/>
 
-  Set the `width` prop to adjust the width of the input field. Supported values:
-  - `md`: 200px
-  - `lg`: 384px
-  - `full`: takes the full width of the parent container _(default)_
-  {% set preview %}
+Set the `width` prop to adjust the width of the input field. Supported values:
+
+- `md`: 200px
+- `lg`: 384px
+- `full`: takes the full width of the parent container _(default)_
+{% set preview %}
   <div style="display: flex; flex-direction: column; gap: 16px;">
     <nys-datepicker label="Medium width" width="md"></nys-datepicker>
     <nys-datepicker label="Large width" width="lg"></nys-datepicker>
@@ -131,6 +135,24 @@ label="Fiscal year start date"
 description="Select the first day of the fiscal year"
 startDate="2026-04-01"
 
+> </nys-datepicker>
+{% endset %}
+{% set backgroundSolid = true %}
+{% set code = preview %}
+{% include "partials/code-preview.njk" %}
+
+### Date Range
+
+Set `minDate` and `maxDate` to limit which dates a user can pick. Both use `YYYY-MM-DD` format, and the dates you set are included. Anything outside the range is disabled in the calendar.
+
+The input doesn't show the range on its own, so state it in `description`.
+{% set preview %}
+<nys-datepicker
+  label="Application submission date"
+  description="Select a date between 04/05/2026 and 07/15/2026"
+  minDate="2026-04-05"
+  maxDate="2026-07-15"
+  startDate="2026-04-05"
 ></nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
@@ -142,10 +164,11 @@ startDate="2026-04-01"
 The calendar popup includes "Today" and "Clear" buttons by default. Hide them with `hideTodayButton` and `hideClearButton` when you need users to intentionally select a specific date.
 {% set preview %}
 <nys-datepicker
-  label="Court appearance date"
-  hideTodayButton
-  hideClearButton
-></nys-datepicker>
+label="Court appearance date"
+hideTodayButton
+hideClearButton
+
+> </nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -156,11 +179,12 @@ The calendar popup includes "Today" and "Clear" buttons by default. Hide them wi
 Set `required` to make the date field mandatory. The component displays a "Required" flag next to the label and validates on blur.
 {% set preview %}
 <nys-datepicker
-  label="Application submission date"
-  description="Only dates within April 4/5/2026 - 4/15/2026 are selectable"
-  minDate="2026-04-05"
-  maxDate="2026-04-15"
-></nys-datepicker>
+label="Application submission date"
+description="Only dates within April 4/5/2026 - 4/15/2026 are selectable"
+minDate="2026-04-05"
+maxDate="2026-04-15"
+
+> </nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -171,9 +195,10 @@ Set `required` to make the date field mandatory. The component displays a "Requi
 Set `optional` to display an "Optional" flag. Use this when most fields in the form are required and you need to call out the few that are not.
 {% set preview %}
 <nys-datepicker
-  label="Preferred callback date"
-  optional
-></nys-datepicker>
+label="Preferred callback date"
+optional
+
+> </nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -184,9 +209,10 @@ Set `optional` to display an "Optional" flag. Use this when most fields in the f
 Set `tooltip` to display an info icon with hover text that provides additional context about the field.
 {% set preview %}
 <nys-datepicker
-  label="Inspection date"
-  tooltip="The date your vehicle was last inspected by an authorized station"
-></nys-datepicker>
+label="Inspection date"
+tooltip="The date your vehicle was last inspected by an authorized station"
+
+> </nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -197,10 +223,11 @@ Set `tooltip` to display an info icon with hover text that provides additional c
 Set `errorMessage` to define custom error text. The message only appears when `showError` is also set. When used with `required`, the component automatically validates on blur and shows errors after the first interaction.
 {% set preview %}
 <nys-datepicker
-  label="Permit expiration date"
-  showError
-  errorMessage="A valid expiration date is required to continue"
-></nys-datepicker>
+label="Permit expiration date"
+showError
+errorMessage="A valid expiration date is required to continue"
+
+> </nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -211,10 +238,11 @@ Set `errorMessage` to define custom error text. The message only appears when `s
 Set `disabled` to prevent interaction. The calendar button and input are both disabled, and the field is excluded from form submission.
 {% set preview %}
 <nys-datepicker
-  label="Registration date"
-  disabled
-  value="2025-01-15"
-></nys-datepicker>
+label="Registration date"
+disabled
+value="2025-01-15"
+
+> </nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -263,6 +291,16 @@ Set `disabled` to prevent interaction. The calendar button and input are both di
     </tr>
     <tr>
       <td><code>startDate</code></td>
+      <td>string (format <code>YYYY-MM-DD</code>)</td>
+      <td><code>""</code></td>
+    </tr>
+    <tr>
+      <td><code>minDate</code></td>
+      <td>string (format <code>YYYY-MM-DD</code>)</td>
+      <td><code>""</code></td>
+    </tr>
+    <tr>
+      <td><code>maxDate</code></td>
       <td>string (format <code>YYYY-MM-DD</code>)</td>
       <td><code>""</code></td>
     </tr>
@@ -329,7 +367,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 The `<nys-datepicker>` component emits **two** custom JavaScript events:
 
@@ -368,12 +406,12 @@ You can listen to these events using JavaScript:
 const datepicker = document.querySelector("nys-datepicker");
 // Listen for date selection
 datepicker.addEventListener("nys-input", (event) => {
-  const { id, value } = event.detail;
-  console.log(`Datepicker (${id}) date selected:`, value);
+const { id, value } = event.detail;
+console.log(`Datepicker (${id}) date selected:`, value);
 });
 // Listen for blur (triggers validation)
 datepicker.addEventListener("nys-blur", () => {
-  console.log("Datepicker lost focus");
+console.log("Datepicker lost focus");
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

@@ -197,7 +197,7 @@ When New York State publishes an urgent message, such as a severe weather event 
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 This component emits **two** custom Javascript events:
 
@@ -246,7 +246,6 @@ unavheader.addEventListener("nys-search-submit", (event) => {
 {% set codeLanguage = "js" %}
 {% include "partials/code-preview.njk" %}
 {% endblock %}
-
 
 {% block dependencies %}
 

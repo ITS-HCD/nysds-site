@@ -21,10 +21,11 @@ The `<nys-alert>` component is a banner-like component that appears at the top o
 
 {% block example %}
 {% set preview %}
-<nys-alert 
-  heading="Default status" 
-  text="This is an example of an neutral base alert." 
-></nys-alert>
+<nys-alert
+heading="Default status"
+text="This is an example of an neutral base alert."
+
+> </nys-alert>
 {% endset %}
 {% set showTip = true %}
 {% set code = preview %}
@@ -74,30 +75,31 @@ The `<nys-alert>` component includes the following accessibility-focused feature
 Set the `type` property to customize the alert style. Valid options are `base` (default), `info`, `success`, `warning`, `danger`, and `emergency`.
 
 {% set preview %}
-<nys-alert 
-  type="base" 
-  heading="Default status" 
-></nys-alert><br>
-<nys-alert 
-  type="info" 
-  heading="Default status" 
-></nys-alert><br>
-<nys-alert 
-  type="success" 
-  heading="Default status" 
-></nys-alert><br>
-<nys-alert 
-  type="warning" 
-  heading="Default status" 
-></nys-alert><br>
-<nys-alert 
-  type="danger" 
-  heading="Default status" 
-></nys-alert><br>
-<nys-alert 
-  type="emergency" 
-  heading="Emergency status" 
-></nys-alert>
+<nys-alert
+type="base"
+heading="Default status"
+
+> </nys-alert><br>
+> <nys-alert
+> type="info"
+> heading="Default status"
+> </nys-alert><br>
+> <nys-alert
+> type="success"
+> heading="Default status"
+> </nys-alert><br>
+> <nys-alert
+> type="warning"
+> heading="Default status"
+> </nys-alert><br>
+> <nys-alert
+> type="danger"
+> heading="Default status"
+> </nys-alert><br>
+> <nys-alert
+> type="emergency"
+> heading="Emergency status"
+> </nys-alert>
 {% endset %}
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
@@ -110,10 +112,11 @@ Use the `text` prop for simple texts, or leverage the slot by simply putting HTM
 
 {% set preview %}
 <nys-alert
-  type="info"
-  heading="Text passed in through the prop"
-  text="Here is more information that will be very helpful for readers."
-></nys-alert>
+type="info"
+heading="Text passed in through the prop"
+text="Here is more information that will be very helpful for readers."
+
+> </nys-alert>
 {% endset %}
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
@@ -161,12 +164,13 @@ Set the `duration` property to automatically hide the alert after a specified ti
 Override the default theme icon by setting the `icon` property to any name from the icon library.
 
 {% set preview %}
-<nys-alert 
-  type="emergency" 
-  heading="Winter storm warning: Dec 10th, 2024." 
-  text="A major snowfall is expected across the state of New York for the weekend of Dec 7th. Stay home if possible and use extreme caution when driving." 
-  icon="ac_unit"
-></nys-alert>
+<nys-alert
+type="emergency"
+heading="Winter storm warning: Dec 10th, 2024."
+text="A major snowfall is expected across the state of New York for the weekend of Dec 7th. Stay home if possible and use extreme caution when driving."
+icon="ac_unit"
+
+> </nys-alert>
 {% endset %}
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
@@ -177,14 +181,15 @@ Display `primaryAction` and `secondaryAction` as links using the `primaryLabel` 
 
 {% set preview %}
 <nys-alert
-  type="emergency"
-  heading="Winter storm warning: Dec 10th, 2024."
-  text="A major snowfall is expected across the state of New York for the weekend of Dec 7th. Stay home if possible and use extreme caution when driving."
-  primaryAction="https://www.ny.gov/"
-  secondaryAction="https://www.ny.gov/"
-  primaryLabel="Weather Report"
-  secondaryLabel="Plowing Schedule"
-></nys-alert>
+type="emergency"
+heading="Winter storm warning: Dec 10th, 2024."
+text="A major snowfall is expected across the state of New York for the weekend of Dec 7th. Stay home if possible and use extreme caution when driving."
+primaryAction="https://www.ny.gov/"
+secondaryAction="https://www.ny.gov/"
+primaryLabel="Weather Report"
+secondaryLabel="Plowing Schedule"
+
+> </nys-alert>
 {% endset %}
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
@@ -275,10 +280,9 @@ Display `primaryAction` and `secondaryAction` as links using the `primaryLabel` 
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-
-The `<nys-alert>` component emits **one** custom Javascript event:
+The `<nys-alert>` component emits **one** custom event:
 
 ### Event details
 
@@ -311,13 +315,13 @@ You can listen to these events using JavaScript:
 // Select the alert component
 const alert = document.querySelector("nys-alert");
 /*
-  Consider persisting dismissal state (e.g., to localStorage or analytics)
-  This can be used to prevent the alert from appearing again
+Consider persisting dismissal state (e.g., to localStorage or analytics)
+This can be used to prevent the alert from appearing again
 */
 // Listen for the 'nys-close' event
 alert.addEventListener("nys-close", (event) => {
-  const { id, type, label } = event.detail;
-  console.log(\`Alert ${id} closed. Type: ${type}, Label: ${label}\`);
+const { id, type, label } = event.detail;
+console.log(\`Alert ${id} closed. Type: ${type}, Label: ${label}\`);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

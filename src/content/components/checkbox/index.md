@@ -21,22 +21,26 @@ The `<nys-checkbox>` component is a form input for users to select options (zero
 
 {% block example %}
 {% set preview %}
-<nys-checkboxgroup 
-  label="Select your favorite New York landmarks" 
-  description="Last year's winner is not eligible to win again."
+<nys-checkboxgroup
+label="Select your favorite New York landmarks"
+description="Last year's winner is not eligible to win again."
+
 >
-  <nys-checkbox name="landmarks" value="adirondacks" label="Adirondacks" checked></nys-checkbox>
-  <nys-checkbox name="landmarks" value="finger-lakes" label="Finger Lakes" checked></nys-checkbox>
-  <nys-checkbox name="landmarks" value="catskills" label="Catskills"></nys-checkbox>
-  <nys-checkbox name="landmarks" value="niagara-falls" label="Niagara Falls"></nys-checkbox>
-  <nys-checkbox name="landmarks" value="coney-island" label="Coney Island"></nys-checkbox>
-  <nys-checkbox 
-    name="landmarks" 
-    value="statue-liberty" 
-    label="Statue of Liberty (Last Year's Winner)"
-    description="Disabled as it was the winner of the previous year." 
-    disabled
-  ></nys-checkbox>
+
+<nys-checkbox name="landmarks" value="adirondacks" label="Adirondacks" checked></nys-checkbox>
+<nys-checkbox name="landmarks" value="finger-lakes" label="Finger Lakes" checked></nys-checkbox>
+<nys-checkbox name="landmarks" value="catskills" label="Catskills"></nys-checkbox>
+<nys-checkbox name="landmarks" value="niagara-falls" label="Niagara Falls"></nys-checkbox>
+<nys-checkbox name="landmarks" value="coney-island" label="Coney Island"></nys-checkbox>
+<nys-checkbox
+name="landmarks"
+value="statue-liberty"
+label="Statue of Liberty (Last Year's Winner)"
+description="Disabled as it was the winner of the previous year."
+disabled
+
+> </nys-checkbox>
+
 </nys-checkboxgroup>
 {% endset %}
 {% set code = preview %}
@@ -74,14 +78,15 @@ The `<nys-checkboxgroup>` component can be used to group multiple checkboxes, al
 ### Disabled
 
 {% set preview %}
-<nys-checkbox 
-  disabled 
-  checked 
-  label="I agree to the terms and conditions" 
-  description="This option is currently unavailable." 
-  name="earlyVoting" 
-  value="early-voting"
-></nys-checkbox>
+<nys-checkbox
+disabled
+checked
+label="I agree to the terms and conditions"
+description="This option is currently unavailable."
+name="earlyVoting"
+value="early-voting"
+
+> </nys-checkbox>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -127,21 +132,23 @@ Set `required` to make a checkbox or group of checkboxes mandatory. It can be ap
 
 {% set preview %}
 <nys-checkbox
-  label="Subscribe to NYS Government Updates"
-  description="Get notified via email about important updates and services."
-  id="subscribe-checkbox-disabled-checked"
-  name="subscribe"
-  value="email-updates"
-  required
-></nys-checkbox>
+label="Subscribe to NYS Government Updates"
+description="Get notified via email about important updates and services."
+id="subscribe-checkbox-disabled-checked"
+name="subscribe"
+value="email-updates"
+required
+
+> </nys-checkbox>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
 
-  ### Optional
-  Adding the `optional` prop will add an optional flag to the input.
-  {% set preview %}
+### Optional
+
+Adding the `optional` prop will add an optional flag to the input.
+{% set preview %}
   <nys-checkboxgroup label="Select your favorite New York landmarks" description="Choose from the options below" optional>
     <nys-checkbox name="landmarks" value="adirondacks" label="Adirondacks"></nys-checkbox>
     <nys-checkbox name="landmarks" value="finger-lakes" label="Finger Lakes"></nys-checkbox>
@@ -328,8 +335,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
-
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 The `<nys-checkbox>` component emits **three** custom Javascript events:
 
@@ -375,8 +381,8 @@ You can listen to these events using JavaScript:
 const checkbox = document.querySelector('nys-checkbox');
 // Listen for the 'nys-change' event
 checkbox.addEventListener('nys-change', (event) => {
-  const { id, checked, name, value } = event.detail;
-  console.log(`Checkbox ${id} changed: checked=${checked}, name=${name}, value=${value}`);
+const { id, checked, name, value } = event.detail;
+console.log(`Checkbox ${id} changed: checked=${checked}, name=${name}, value=${value}`);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
