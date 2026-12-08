@@ -36,9 +36,9 @@
     "rimraf": "^6.1.4"
   },
   "dependencies": {
-    "@nysds/components": "^1.24.0",
-    "@nysds/styles": "^1.24.0",
-    "@nysds/tokens": "^1.24.0",
+    "@nysds/components": "^1.24.1",
+    "@nysds/styles": "^1.24.1",
+    "@nysds/tokens": "^1.24.1",
     "svgo": "^4.0.1"
   }
 }
