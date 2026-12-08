@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-08T15:07:50.219Z -->
+    <!-- Latest Build: 2026-12-08T15:21:23.121Z -->
   </head>
   
   <body class="single-page page-unavheader section-components">
@@ -818,9 +818,9 @@
 <script>
   const header = document.querySelector('#my-header');
   header.languages = [
-  { code: 'en', label: 'English' },
-  { code: 'es', label: 'Español' , url: '"https://ny.gov/?lang=es"'},
-  { code: 'fr', label: 'Français', url: '"https://ny.gov/?lang=fr"'},
+    { code: 'en', label: 'English' },
+    { code: 'es', label: 'Español' , url: '"https://ny.gov/?lang=es"'},
+    { code: 'fr', label: 'Français', url: '"https://ny.gov/?lang=fr"'},
   ];
 </script>
 </div>
@@ -842,9 +842,9 @@
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span><span class="token punctuation">></span></span><span class="token script"><span class="token language-javascript">
   <span class="token keyword">const</span> header <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">'#my-header'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
   header<span class="token punctuation">.</span>languages <span class="token operator">=</span> <span class="token punctuation">[</span>
-  <span class="token punctuation">{</span> <span class="token literal-property property">code</span><span class="token operator">:</span> <span class="token string">'en'</span><span class="token punctuation">,</span> <span class="token literal-property property">label</span><span class="token operator">:</span> <span class="token string">'English'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
-  <span class="token punctuation">{</span> <span class="token literal-property property">code</span><span class="token operator">:</span> <span class="token string">'es'</span><span class="token punctuation">,</span> <span class="token literal-property property">label</span><span class="token operator">:</span> <span class="token string">'Español'</span> <span class="token punctuation">,</span> <span class="token literal-property property">url</span><span class="token operator">:</span> <span class="token string">'"https://ny.gov/?lang=es"'</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
-  <span class="token punctuation">{</span> <span class="token literal-property property">code</span><span class="token operator">:</span> <span class="token string">'fr'</span><span class="token punctuation">,</span> <span class="token literal-property property">label</span><span class="token operator">:</span> <span class="token string">'Français'</span><span class="token punctuation">,</span> <span class="token literal-property property">url</span><span class="token operator">:</span> <span class="token string">'"https://ny.gov/?lang=fr"'</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">code</span><span class="token operator">:</span> <span class="token string">'en'</span><span class="token punctuation">,</span> <span class="token literal-property property">label</span><span class="token operator">:</span> <span class="token string">'English'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">code</span><span class="token operator">:</span> <span class="token string">'es'</span><span class="token punctuation">,</span> <span class="token literal-property property">label</span><span class="token operator">:</span> <span class="token string">'Español'</span> <span class="token punctuation">,</span> <span class="token literal-property property">url</span><span class="token operator">:</span> <span class="token string">'"https://ny.gov/?lang=es"'</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token literal-property property">code</span><span class="token operator">:</span> <span class="token string">'fr'</span><span class="token punctuation">,</span> <span class="token literal-property property">label</span><span class="token operator">:</span> <span class="token string">'Français'</span><span class="token punctuation">,</span> <span class="token literal-property property">url</span><span class="token operator">:</span> <span class="token string">'"https://ny.gov/?lang=fr"'</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
   <span class="token punctuation">]</span><span class="token punctuation">;</span>
 </span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
       </div>
@@ -857,9 +857,9 @@
 <div class="code-preview__preview-root-inner"><nys-unavheader id="my-header2" hideSearch=""></nys-unavheader>
 <script>
   document.querySelector('#my-header2').addEventListener('nys-language-select', (event) => {
-  event.preventDefault();
-  const selectedLanguage = event.detail.language.label;
-  alert(`Language changed to: ${selectedLanguage}`);
+    event.preventDefault();
+    const selectedLanguage = event.detail.language.label;
+    alert(`Language changed to: ${selectedLanguage}`);
   });
 </script>
 </div>
@@ -880,9 +880,9 @@
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-unavheader</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>my-header2<span class="token punctuation">"</span></span> <span class="token attr-name">hideSearch</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-unavheader</span><span class="token punctuation">></span></span>&#10;
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span><span class="token punctuation">></span></span><span class="token script"><span class="token language-javascript">
   document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">'#my-header2'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'nys-language-select'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
-  event<span class="token punctuation">.</span><span class="token function">preventDefault</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token keyword">const</span> selectedLanguage <span class="token operator">=</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">.</span>language<span class="token punctuation">.</span>label<span class="token punctuation">;</span>
-  <span class="token function">alert</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Language changed to: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>selectedLanguage<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    event<span class="token punctuation">.</span><span class="token function">preventDefault</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> selectedLanguage <span class="token operator">=</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">.</span>language<span class="token punctuation">.</span>label<span class="token punctuation">;</span>
+    <span class="token function">alert</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Language changed to: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>selectedLanguage<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
       </div>
@@ -906,16 +906,16 @@
     <div class="code-preview__code-container expanded">
       <div class="code-preview__code-block">
         <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-<span class="token property">"alert"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
-<span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"off"</span><span class="token punctuation">,</span>
-<span class="token property">"severity"</span><span class="token operator">:</span> <span class="token string">"low"</span><span class="token punctuation">,</span>
-<span class="token property">"headline"</span><span class="token operator">:</span> <span class="token string">"Winter Storm Warning"</span><span class="token punctuation">,</span>
-<span class="token property">"description"</span><span class="token operator">:</span> <span class="token string">"Areas Affected: Bronx; Kings (Brooklyn); New York (Manhattan); Northeast Suffolk; Northern Nassau; Northern Queens; Northern Westchester; Northwest Suffolk; Orange; Putnam; Richmond (Staten Is.); Rockland; Southeast Suffolk; Southern Nassau; Southern Queens; Southern Westchester; Southwest Suffolk"</span><span class="token punctuation">,</span>
-<span class="token property">"linkAriaLabel"</span><span class="token operator">:</span> <span class="token string">"Many areas are affected by the snow in the state. See more details via this link."</span><span class="token punctuation">,</span>
-<span class="token property">"link"</span><span class="token operator">:</span> <span class="token string">"https://governor.ny.gov/"</span><span class="token punctuation">,</span>
-<span class="token property">"linkTitle"</span><span class="token operator">:</span> <span class="token string">"Learn More"</span><span class="token punctuation">,</span>
-<span class="token property">"icon"</span><span class="token operator">:</span> <span class="token string">"Snowflake"</span>
-<span class="token punctuation">}</span>
+  <span class="token property">"alert"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"off"</span><span class="token punctuation">,</span>
+    <span class="token property">"severity"</span><span class="token operator">:</span> <span class="token string">"low"</span><span class="token punctuation">,</span>
+    <span class="token property">"headline"</span><span class="token operator">:</span> <span class="token string">"Winter Storm Warning"</span><span class="token punctuation">,</span>
+    <span class="token property">"description"</span><span class="token operator">:</span> <span class="token string">"Areas Affected: Bronx; Kings (Brooklyn); New York (Manhattan); Northeast Suffolk; Northern Nassau; Northern Queens; Northern Westchester; Northwest Suffolk; Orange; Putnam; Richmond (Staten Is.); Rockland; Southeast Suffolk; Southern Nassau; Southern Queens; Southern Westchester; Southwest Suffolk"</span><span class="token punctuation">,</span>
+    <span class="token property">"linkAriaLabel"</span><span class="token operator">:</span> <span class="token string">"Many areas are affected by the snow in the state. See more details via this link."</span><span class="token punctuation">,</span>
+    <span class="token property">"link"</span><span class="token operator">:</span> <span class="token string">"https://governor.ny.gov/"</span><span class="token punctuation">,</span>
+    <span class="token property">"linkTitle"</span><span class="token operator">:</span> <span class="token string">"Learn More"</span><span class="token punctuation">,</span>
+    <span class="token property">"icon"</span><span class="token operator">:</span> <span class="token string">"Snowflake"</span>
+  <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
       </div>
     </div>
@@ -1085,11 +1085,11 @@ You can listen to these events using JavaScript:
     <div class="code-preview__code-container expanded">
       <div class="code-preview__code-block">
         <pre class="language-js"><code class="language-js"><span class="token comment">// Select the unavheader component</span>
-<span class="token keyword">const</span> unavheader <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"nys-unavheader"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> unavheader <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"nys-unavheader"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>&#10;
 <span class="token comment">// Listen for the 'nys-language-select' event</span>
 unavheader<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"nys-language-select"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
   console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"Language selected:"</span><span class="token punctuation">,</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">.</span>language<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>&#10;
 <span class="token comment">// Listen for the 'nys-search-submit' event</span>
 unavheader<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"nys-search-submit"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
   console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"Search submitted:"</span><span class="token punctuation">,</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">.</span>query<span class="token punctuation">)</span><span class="token punctuation">;</span>

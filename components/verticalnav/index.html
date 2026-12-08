@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-08T15:07:50.219Z -->
+    <!-- Latest Build: 2026-12-08T15:21:23.121Z -->
   </head>
   
   <body class="single-page page-verticalnav section-components">
@@ -789,7 +789,7 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
     <span class="token property">font-weight</span><span class="token punctuation">:</span> 500<span class="token punctuation">;</span>
     <span class="token property">margin</span><span class="token punctuation">:</span> 0<span class="token punctuation">;</span>
   <span class="token punctuation">}</span>
-</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span>
+</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span>&#10;
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-verticalnav</span> <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Freshwater Fishing<span class="token punctuation">"</span></span> <span class="token attr-name">headingLevel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>h3<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">slot</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>header<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span><span class="token punctuation">></span></span>Freshwater Fishing<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">></span></span>
@@ -867,7 +867,7 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
     <span class="token property">font-size</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--nys-font-size-sm<span class="token punctuation">,</span> 0.875rem<span class="token punctuation">)</span><span class="token punctuation">;</span>
     <span class="token property">color</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--nys-color-theme<span class="token punctuation">,</span> #154973<span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token punctuation">}</span>
-</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span>
+</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span>&#10;
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-verticalnav</span> <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Freshwater Fishing<span class="token punctuation">"</span></span> <span class="token attr-name">headingLevel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>h2<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span><span class="token punctuation">></span></span>
     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Home<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
@@ -1360,30 +1360,34 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
 <h3 id="nys-verticalnav">nys-verticalnav</h3>
 <nys-table striped="">
   <table>
-    <tr>
-      <th>Property</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-    <tr>
-      <td><code>heading</code></td>
-      <td>String</td>
-      <td><code>"Page navigation"</code></td>
-      <td>Heading text, and the accessible label when <code>hideHeading</code> is set.</td>
-    </tr>
-    <tr>
-      <td><code>headingLevel</code></td>
-      <td><code>"h1" | "h2" | "h3" | "h4" | "h5" | "h6"</code></td>
-      <td><code>"h2"</code></td>
-      <td>Heading tag used for the auto-generated heading.</td>
-    </tr>
-    <tr>
-      <td><code>hideHeading</code></td>
-      <td>Boolean</td>
-      <td><code>false</code></td>
-      <td>Hides the visible heading. <code>heading</code> is still used as the nav's accessible label.</td>
-    </tr>
+    <thead>
+      <tr>
+        <th scope="col">Property</th>
+        <th scope="col">Type</th>
+        <th scope="col">Default</th>
+        <th scope="col">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>heading</code></td>
+        <td><code>String</code></td>
+        <td><code>"Page navigation"</code></td>
+        <td>Heading text, and the accessible label when <code>hideHeading</code> is set.</td>
+      </tr>
+      <tr>
+        <td><code>headingLevel</code></td>
+        <td><code>"h1" | "h2" | "h3" | "h4" | "h5" | "h6"</code></td>
+        <td><code>"h2"</code></td>
+        <td>Heading tag used for the auto-generated heading.</td>
+      </tr>
+      <tr>
+        <td><code>hideHeading</code></td>
+        <td><code>Boolean</code></td>
+        <td><code>false</code></td>
+        <td>Hides the visible heading. <code>heading</code> is still used as the nav's accessible label.</td>
+      </tr>
+    </tbody>
   </table>
 </nys-table>
 <h3 id="nys-verticalnavgroup">nys-verticalnavgroup</h3>

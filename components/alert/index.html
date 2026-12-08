@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-08T15:07:50.219Z -->
+    <!-- Latest Build: 2026-12-08T15:21:23.121Z -->
   </head>
   
   <body class="single-page page-alert section-components">
@@ -655,7 +655,8 @@
 <section>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  " data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-alert heading="Default status" text="This is an example of an neutral base alert."> </nys-alert>
+<div class="code-preview__preview-root-inner"><nys-alert heading="Default status" text="This is an example of an neutral base alert.">
+</nys-alert>
 </div>
   </div>
   <div class="code-preview__source">
@@ -672,9 +673,9 @@
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span>
-<span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Default status<span class="token punctuation">"</span></span>
-<span class="token attr-name">text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>This is an example of an neutral base alert.<span class="token punctuation">"</span></span>&#10;
-<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span></code></pre>
+  <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Default status<span class="token punctuation">"</span></span>
+  <span class="token attr-name">text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>This is an example of an neutral base alert.<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   <div class="code-preview__code-tip">
@@ -732,22 +733,12 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
 <p>Set the <code>type</code> property to customize the alert style. Valid options are <code>base</code> (default), <code>info</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, and <code>emergency</code>.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  " data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-alert type="base" heading="Default status"> </nys-alert><br>
-> <nys-alert> type="info"
-> heading="Default status"
-> </nys-alert><br>
-> <nys-alert> type="success"
-> heading="Default status"
-> </nys-alert><br>
-> <nys-alert> type="warning"
-> heading="Default status"
-> </nys-alert><br>
-> <nys-alert> type="danger"
-> heading="Default status"
-> </nys-alert><br>
-> <nys-alert> type="emergency"
-> heading="Emergency status"
-> </nys-alert>
+<div class="code-preview__preview-root-inner"><nys-alert type="base" heading="Default status"></nys-alert><br>
+<nys-alert type="info" heading="Default status"></nys-alert><br>
+<nys-alert type="success" heading="Default status"></nys-alert><br>
+<nys-alert type="warning" heading="Default status"></nys-alert><br>
+<nys-alert type="danger" heading="Default status"></nys-alert><br>
+<nys-alert type="emergency" heading="Emergency status"></nys-alert>
 </div>
   </div>
   <div class="code-preview__source">
@@ -763,30 +754,12 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
     </div>
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
-        <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span>
-<span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>base<span class="token punctuation">"</span></span>
-<span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Default status<span class="token punctuation">"</span></span>&#10;
-<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>br</span><span class="token punctuation">></span></span>
-> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span>
-<span class="token punctuation">></span></span> type="info"
-> heading="Default status"
-> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>br</span><span class="token punctuation">></span></span>
-> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span>
-<span class="token punctuation">></span></span> type="success"
-> heading="Default status"
-> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>br</span><span class="token punctuation">></span></span>
-> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span>
-<span class="token punctuation">></span></span> type="warning"
-> heading="Default status"
-> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>br</span><span class="token punctuation">></span></span>
-> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span>
-<span class="token punctuation">></span></span> type="danger"
-> heading="Default status"
-> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>br</span><span class="token punctuation">></span></span>
-> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span>
-<span class="token punctuation">></span></span> type="emergency"
-> heading="Emergency status"
-> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span></code></pre>
+        <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>base<span class="token punctuation">"</span></span> <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Default status<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span> 
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>info<span class="token punctuation">"</span></span> <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Default status<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span> 
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>success<span class="token punctuation">"</span></span> <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Default status<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>warning<span class="token punctuation">"</span></span> <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Default status<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span> 
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>danger<span class="token punctuation">"</span></span> <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Default status<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>emergency<span class="token punctuation">"</span></span> <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Emergency status<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -796,7 +769,8 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
 <p>Use the <code>text</code> prop for simple texts, or leverage the slot by simply putting HTML elements within our component for advanced HTML customizations, such as links or styled texts.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  " data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-alert type="info" heading="Text passed in through the prop" text="Here is more information that will be very helpful for readers."> </nys-alert>
+<div class="code-preview__preview-root-inner"><nys-alert type="info" heading="Text passed in through the prop" text="Here is more information that will be very helpful for readers.">
+</nys-alert>
 </div>
   </div>
   <div class="code-preview__source">
@@ -812,11 +786,11 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
     </div>
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
-        <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span>
-<span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>info<span class="token punctuation">"</span></span>
-<span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Text passed in through the prop<span class="token punctuation">"</span></span>
-<span class="token attr-name">text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Here is more information that will be very helpful for readers.<span class="token punctuation">"</span></span>&#10;
-<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span></code></pre>
+        <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span> 
+  <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>info<span class="token punctuation">"</span></span> 
+  <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Text passed in through the prop<span class="token punctuation">"</span></span> 
+  <span class="token attr-name">text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Here is more information that will be very helpful for readers.<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -855,7 +829,8 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
 <p>The <code>nys-close</code> custom event is dispatched when the alert is dismissed. Developers can implement their own event listeners to handle custom actions, such as saving the alert's state locally. This allows for features like remembering dismissed alerts across page reloads.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  " data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-alert heading="This is a dismissible alert" dismissible=""></nys-alert></div>
+<div class="code-preview__preview-root-inner"><nys-alert heading="This is a dismissible alert" dismissible="">
+</nys-alert></div>
   </div>
   <div class="code-preview__source">
     <div class="code-preview__buttons">
@@ -870,7 +845,10 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
     </div>
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
-        <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span> <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>This is a dismissible alert<span class="token punctuation">"</span></span> <span class="token attr-name">dismissible</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span></code></pre>
+        <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span> 
+  <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>This is a dismissible alert<span class="token punctuation">"</span></span>
+  <span class="token attr-name">dismissible</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -910,7 +888,8 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
 <p>Override the default theme icon by setting the <code>icon</code> property to any name from the icon library.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  " data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-alert type="emergency" heading="Winter storm warning: Dec 10th, 2024." text="A major snowfall is expected across the state of New York for the weekend of Dec 7th. Stay home if possible and use extreme caution when driving." icon="ac_unit"> </nys-alert>
+<div class="code-preview__preview-root-inner"><nys-alert type="emergency" heading="Winter storm warning: Dec 10th, 2024." text="A major snowfall is expected across the state of New York for the weekend of Dec 7th. Stay home if possible and use extreme caution when driving." icon="ac_unit">
+</nys-alert>
 </div>
   </div>
   <div class="code-preview__source">
@@ -927,11 +906,11 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span>
-<span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>emergency<span class="token punctuation">"</span></span>
-<span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Winter storm warning: Dec 10th, 2024.<span class="token punctuation">"</span></span>
-<span class="token attr-name">text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>A major snowfall is expected across the state of New York for the weekend of Dec 7th. Stay home if possible and use extreme caution when driving.<span class="token punctuation">"</span></span>
-<span class="token attr-name">icon</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>ac_unit<span class="token punctuation">"</span></span>&#10;
-<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span></code></pre>
+  <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>emergency<span class="token punctuation">"</span></span>
+  <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Winter storm warning: Dec 10th, 2024.<span class="token punctuation">"</span></span>
+  <span class="token attr-name">text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>A major snowfall is expected across the state of New York for the weekend of Dec 7th. Stay home if possible and use extreme caution when driving.<span class="token punctuation">"</span></span>
+  <span class="token attr-name">icon</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>ac_unit<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
@@ -940,7 +919,8 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
 <p>Display <code>primaryAction</code> and <code>secondaryAction</code> as links using the <code>primaryLabel</code> and <code>secondaryLabel</code> for the link text. You must provide both an action label and a URL for each action to ensure proper functionality.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  " data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-alert type="emergency" heading="Winter storm warning: Dec 10th, 2024." text="A major snowfall is expected across the state of New York for the weekend of Dec 7th. Stay home if possible and use extreme caution when driving." primaryAction="https://www.ny.gov/" secondaryAction="https://www.ny.gov/" primaryLabel="Weather Report" secondaryLabel="Plowing Schedule"> </nys-alert>
+<div class="code-preview__preview-root-inner"><nys-alert type="emergency" heading="Winter storm warning: Dec 10th, 2024." text="A major snowfall is expected across the state of New York for the weekend of Dec 7th. Stay home if possible and use extreme caution when driving." primaryAction="https://www.ny.gov/" secondaryAction="https://www.ny.gov/" primaryLabel="Weather Report" secondaryLabel="Plowing Schedule">
+</nys-alert>
 </div>
   </div>
   <div class="code-preview__source">
@@ -957,14 +937,14 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-alert</span>
-<span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>emergency<span class="token punctuation">"</span></span>
-<span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Winter storm warning: Dec 10th, 2024.<span class="token punctuation">"</span></span>
-<span class="token attr-name">text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>A major snowfall is expected across the state of New York for the weekend of Dec 7th. Stay home if possible and use extreme caution when driving.<span class="token punctuation">"</span></span>
-<span class="token attr-name">primaryAction</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://www.ny.gov/<span class="token punctuation">"</span></span>
-<span class="token attr-name">secondaryAction</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://www.ny.gov/<span class="token punctuation">"</span></span>
-<span class="token attr-name">primaryLabel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Weather Report<span class="token punctuation">"</span></span>
-<span class="token attr-name">secondaryLabel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Plowing Schedule<span class="token punctuation">"</span></span>&#10;
-<span class="token punctuation">></span></span> <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span></code></pre>
+  <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>emergency<span class="token punctuation">"</span></span>
+  <span class="token attr-name">heading</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Winter storm warning: Dec 10th, 2024.<span class="token punctuation">"</span></span>
+  <span class="token attr-name">text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>A major snowfall is expected across the state of New York for the weekend of Dec 7th. Stay home if possible and use extreme caution when driving.<span class="token punctuation">"</span></span>
+  <span class="token attr-name">primaryAction</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://www.ny.gov/<span class="token punctuation">"</span></span>
+  <span class="token attr-name">secondaryAction</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://www.ny.gov/<span class="token punctuation">"</span></span>
+  <span class="token attr-name">primaryLabel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Weather Report<span class="token punctuation">"</span></span>
+  <span class="token attr-name">secondaryLabel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Plowing Schedule<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-alert</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>

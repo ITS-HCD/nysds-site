@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-08T15:07:50.219Z -->
+    <!-- Latest Build: 2026-12-08T15:21:23.121Z -->
   </head>
   
   <body class="single-page page-table section-components">
@@ -1446,11 +1446,11 @@ Proposal</a>.
     <div class="code-preview__code-container expanded">
       <div class="code-preview__code-block">
         <pre class="language-js"><code class="language-js"><span class="token comment">// Select the table component</span>
-<span class="token keyword">const</span> table <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">'nys-table'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> table <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">'nys-table'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>&#10;
 <span class="token comment">// Listen for the 'nys-column-sort' event</span>
 table<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'nys-column-sort'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
-<span class="token keyword">const</span> <span class="token punctuation">{</span> columnIndex<span class="token punctuation">,</span> columnLabel<span class="token punctuation">,</span> sortDirection <span class="token punctuation">}</span> <span class="token operator">=</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">;</span>
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Column </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>columnIndex<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> ("</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>columnLabel<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">") sorted: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>sortDirection<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> <span class="token punctuation">{</span> columnIndex<span class="token punctuation">,</span> columnLabel<span class="token punctuation">,</span> sortDirection <span class="token punctuation">}</span> <span class="token operator">=</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">;</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Column </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>columnIndex<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> ("</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>columnLabel<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">") sorted: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>sortDirection<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
       </div>
     </div>
