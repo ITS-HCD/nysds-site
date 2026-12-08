@@ -86,6 +86,11 @@ this year's stats."
         flex-direction: column;
       }
 
+      .nys-grid-container {
+        max-width: calc(64rem + var(--nys-gutter-xl, 4rem) * 2);
+        margin-inline: auto;
+      }
+
       /* Section show/hide */
       .quiz-slide {
         display: none;
@@ -322,11 +327,15 @@ this year's stats."
         box-shadow: var(--nys-shadow-raised);
       }
 
+      .results-heading {
+        font-family: var(--nys-font-family-sans);
+        font-size: var(--nys-font-size-h3);
+        color: var(--nys-color-theme-stronger);
+        line-height: var(--nys-font-lineheight-h3);
+      }
+
       .results-component-name {
         font-family: var(--nys-font-family-monospace);
-        font-size: var(--nys-font-size-display-sm);
-        color: var(--nys-color-theme-stronger);
-        line-height: var(--nys-font-lineheight-h2);
       }
 
       .results-stat-card {
@@ -1388,26 +1397,22 @@ this year's stats."
               <div class="results-hero-card nys-padding-500 nys-margin-b-600 nys-margin-t-200 nys-display-flex">
                 <div>test</div>
                 <div>
-                  <span
-                    class="nys-font-bold"
-                    style="
-                      color: var(--nys-color-theme);
-                      font-size: var(--nys-font-size-ui-sm);
-                    "
-                    >Your NYSDS archetype</span
-                  >
                   <h2
-                    id="resultComponent"
-                    class="results-component-name nys-font-extrabold nys-margin-y-100"
+                    class="results-heading nys-font-extrabold nys-margin-y-100"
                   >
-                    &lt;nys-component&gt;
+                    You are the
+                    <span
+                      id="resultComponent"
+                      class="results-component-name"
+                      >&lt;nys-component&gt;</span
+                    >
                   </h2>
                   <p
                     id="resultTagline"
                     class="nys-font-bold nys-margin-b-200"
                     style="
                       color: var(--nys-color-theme);
-                      font-size: var(--nys-font-size-xl);
+                      font-size: var(--nys-font-size-md);
                     "
                   >
                     [The Workhorse of New York State]
@@ -1417,8 +1422,8 @@ this year's stats."
                     class="nys-margin-b-300"
                     style="
                       color: var(--nys-color-text);
-                      font-size: var(--nys-font-size-body-lg);
-                      line-height: var(--nys-font-lineheight-body-lg);
+                      font-size: var(--nys-font-size-body-md);
+                      line-height: var(--nys-font-lineheight-body-md);
                     "
                   >
                     [Detailed archetype personality summary goes here. Explains
@@ -1426,23 +1431,6 @@ this year's stats."
                     tokens and accessibility, and your spirit role on state
                     teams.]
                   </p>
-
-                  <!-- Dynamic Component Stat Callout using existing quiz-fact component -->
-                  <aside class="quiz-fact nys-margin-b-400" role="note">
-                    <strong
-                      class="quiz-fact__label nys-display-flex nys-flex-align-center"
-                    >
-                      <nys-icon name="star" library="font-awesome"></nys-icon
-                      >2026 Highlight
-                    </strong>
-                    <p
-                      id="resultStatCallout"
-                      class="quiz-fact__text nys-font-semibold nys-margin-0"
-                    >
-                      [Component 2026 stat highlight goes here, e.g. Inserted
-                      8,000+ times across agency workspaces this year.]
-                    </p>
-                  </aside>
 
                   <!-- Action Buttons -->
                   <div class="nys-display-flex nys-flex-wrap nys-flex-gap-150">
