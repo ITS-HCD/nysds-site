@@ -242,9 +242,9 @@ this year's stats."
       /* Compact rendering on smaller screens */
       @media (max-width: 640px) {
         .quiz-nav-actions nys-button {
-          --_nys-button-padding--y: 0;
+          --_nys-button-padding--y: var(--nys-space-2px, 2px);
           --_nys-button-padding--x: var(--nys-size-100);
-          --_nys-button-height: var(--nys-size-300);
+          --_nys-button-height: var(--nys-size-400);
         }
 
         .quiz-top-nav {
@@ -307,6 +307,12 @@ this year's stats."
         --_nys-card-padding--b: var(--nys-space-100);
         --nys-card-font-size--heading: var(--nys-font-size-lg);
         --nys-card-line-height--heading: var(--nys-line-height-lg);
+      }
+
+      .quiz-testimonial-footer {
+        display: block;
+        text-align: end;
+        font-weight: var(--nys-font-weight-semibold);
       }
 
       .results-hero-card {
@@ -1287,61 +1293,73 @@ this year's stats."
                   class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
                   data-question="9"
                   data-archetype="1"
-                  heading="It's great not to have to create components like buttons from scratch and it's been very helpful for my prototyping!"
-                  headingLevel="h3"
+                  description="It's great not to have to create components like buttons from scratch and it's been very helpful for my prototyping!"
                   size="md"
                   onclick="void 0"
                 >
+                  <div slot="footer" class="quiz-testimonial-footer">
+                    — UX Designer
+                  </div>
                 </nys-card>
                 <nys-card
                   class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
                   data-question="9"
                   data-archetype="2"
-                  heading="The use of slots allows an immense amount of flexibility for developers."
-                  headingLevel="h3"
+                  description="The whole design system project has been incredible to follow from the start! The Figma files are really clean and easy to utilize, too!"
                   size="md"
                   onclick="void 0"
                 >
+                  <div slot="footer" class="quiz-testimonial-footer">
+                    — Accessibility Lead @ Commonwealth of Virginia
+                  </div>
                 </nys-card>
                 <nys-card
                   class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
                   data-question="9"
                   data-archetype="3"
-                  heading="The NYSDS components have accessibility baked in which is definitely a time saver!"
-                  headingLevel="h3"
+                  description="The NYSDS components have accessibility baked in which is definitely a time saver!"
                   size="md"
                   onclick="void 0"
                 >
+                  <div slot="footer" class="quiz-testimonial-footer">
+                    — Software Engineer
+                  </div>
                 </nys-card>
                 <nys-card
                   class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
                   data-question="9"
                   data-archetype="4"
-                  heading="The component architecture and documentation balances flexibility with consistency. The NYSDS serves as a great reference for best practices."
-                  headingLevel="h3"
+                  description="The component architecture and documentation balances flexibility with consistency. The NYSDS serves as a great reference for best practices in documentation and component organization."
                   size="md"
                   onclick="void 0"
                 >
+                  <div slot="footer" class="quiz-testimonial-footer">
+                    — Senior Product Designer in Portugal
+                  </div>
                 </nys-card>
                 <nys-card
                   class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
                   data-question="9"
                   data-archetype="5"
-                  heading="The Figma files are really clean and easy to utilize!"
-                  headingLevel="h3"
+                  description="Their design system is annoyingly good. It's very difficult to get [LLM] agents to mess it up."
                   size="md"
                   onclick="void 0"
                 >
+                  <div slot="footer" class="quiz-testimonial-footer">
+                    — Head of AI Evaluations
+                  </div>
                 </nys-card>
                 <nys-card
                   class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
                   data-question="9"
                   data-archetype="6"
-                  heading="The Office Hours help us know what's new in the latest release"
-                  headingLevel="h3"
+                  description="The use of slots is very welcome for developers. It allows us an immense amount of flexibility."
                   size="md"
                   onclick="void 0"
                 >
+                  <div slot="footer" class="quiz-testimonial-footer">
+                    — Software Engineer
+                  </div>
                 </nys-card>
               </div>
             </div>
@@ -1731,13 +1749,17 @@ this year's stats."
             .querySelectorAll(`nys-card[data-question="${qIdx}"]`)
             .forEach((c) => {
               c.classList.remove("selected");
-              const footer = c.querySelector('[slot="footer"]');
+              const footer = c.querySelector(
+                '[slot="footer"]:not(.quiz-testimonial-footer)',
+              );
               if (footer) footer.textContent = "Tap to select";
             });
 
           // Mark selected
           card.classList.add("selected");
-          const footer = card.querySelector('[slot="footer"]');
+          const footer = card.querySelector(
+            '[slot="footer"]:not(.quiz-testimonial-footer)',
+          );
           if (footer) footer.textContent = "✓ Selected";
 
           userAnswers[qIdx] = archetype;
@@ -1801,7 +1823,9 @@ this year's stats."
           }
           document.querySelectorAll("nys-card[data-question]").forEach((c) => {
             c.classList.remove("selected");
-            const footer = c.querySelector('[slot="footer"]');
+            const footer = c.querySelector(
+              '[slot="footer"]:not(.quiz-testimonial-footer)',
+            );
             if (footer) footer.textContent = "Tap to select";
           });
           showSlide(0);
