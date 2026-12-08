@@ -1169,7 +1169,8 @@ this year's stats."
                   >Fun fact
                 </h2>
                 <p class="quiz-fact__text">
-                  [Question 8 fun fact, 2026 context, or stat hook goes here]
+                  There have been over 400k downloads of the Design System from
+                  npm in the last year. More than a 600% increase from 2025!
                 </p>
               </aside>
               <h2 class="quiz-question__label">
@@ -1359,79 +1360,83 @@ this year's stats."
             <div class="nys-grid-container">
               <!-- Result Hero Card -->
               <div class="results-hero-card nys-padding-500 nys-margin-b-600">
-                <span
-                  class="nys-font-bold"
-                  style="
-                    color: var(--nys-color-theme);
-                    font-size: var(--nys-font-size-ui-sm);
-                  "
-                  >Your NYSDS archetype</span
-                >
-                <h2
-                  id="resultComponent"
-                  class="results-component-name nys-font-extrabold nys-margin-y-100"
-                >
-                  &lt;nys-component&gt;
-                </h2>
-                <p
-                  id="resultTagline"
-                  class="nys-font-bold nys-margin-b-200"
-                  style="
-                    color: var(--nys-color-theme);
-                    font-size: var(--nys-font-size-xl);
-                  "
-                >
-                  [The Workhorse of New York State]
-                </p>
-                <p
-                  id="resultDescription"
-                  class="nys-margin-b-300"
-                  style="
-                    color: var(--nys-color-text);
-                    font-size: var(--nys-font-size-body-lg);
-                    line-height: var(--nys-font-lineheight-body-lg);
-                  "
-                >
-                  [Detailed archetype personality summary goes here. Explains
-                  how you approach projects, your relationship to design tokens
-                  and accessibility, and your spirit role on state teams.]
-                </p>
-
-                <!-- Dynamic Component Stat Callout using existing quiz-fact component -->
-                <aside class="quiz-fact nys-margin-b-400" role="note">
-                  <strong
-                    class="quiz-fact__label nys-display-flex nys-flex-align-center"
+                <div>test</div>
+                <div>
+                  <span
+                    class="nys-font-bold"
+                    style="
+                      color: var(--nys-color-theme);
+                      font-size: var(--nys-font-size-ui-sm);
+                    "
+                    >Your NYSDS archetype</span
                   >
-                    <nys-icon name="star" library="font-awesome"></nys-icon>2026
-                    Highlight
-                  </strong>
+                  <h2
+                    id="resultComponent"
+                    class="results-component-name nys-font-extrabold nys-margin-y-100"
+                  >
+                    &lt;nys-component&gt;
+                  </h2>
                   <p
-                    id="resultStatCallout"
-                    class="quiz-fact__text nys-font-semibold nys-margin-0"
+                    id="resultTagline"
+                    class="nys-font-bold nys-margin-b-200"
+                    style="
+                      color: var(--nys-color-theme);
+                      font-size: var(--nys-font-size-xl);
+                    "
                   >
-                    [Component 2026 stat highlight goes here, e.g. Inserted
-                    8,000+ times across agency workspaces this year.]
+                    [The Workhorse of New York State]
                   </p>
-                </aside>
+                  <p
+                    id="resultDescription"
+                    class="nys-margin-b-300"
+                    style="
+                      color: var(--nys-color-text);
+                      font-size: var(--nys-font-size-body-lg);
+                      line-height: var(--nys-font-lineheight-body-lg);
+                    "
+                  >
+                    [Detailed archetype personality summary goes here. Explains
+                    how you approach projects, your relationship to design
+                    tokens and accessibility, and your spirit role on state
+                    teams.]
+                  </p>
 
-                <!-- Action Buttons -->
-                <div class="nys-display-flex nys-flex-wrap nys-flex-gap-150">
-                  <nys-button
-                    id="shareResultBtn"
-                    label="Share Result"
-                    variant="primary"
-                  ></nys-button>
-                  <nys-button
-                    id="restartQuizBtn"
-                    label="Retake Quiz"
-                    variant="outline"
-                  ></nys-button>
-                  <nys-button
-                    id="exploreComponentsBtn"
-                    label="Explore Components"
-                    variant="outline"
-                    href="/components/"
-                  ></nys-button>
+                  <!-- Dynamic Component Stat Callout using existing quiz-fact component -->
+                  <aside class="quiz-fact nys-margin-b-400" role="note">
+                    <strong
+                      class="quiz-fact__label nys-display-flex nys-flex-align-center"
+                    >
+                      <nys-icon name="star" library="font-awesome"></nys-icon
+                      >2026 Highlight
+                    </strong>
+                    <p
+                      id="resultStatCallout"
+                      class="quiz-fact__text nys-font-semibold nys-margin-0"
+                    >
+                      [Component 2026 stat highlight goes here, e.g. Inserted
+                      8,000+ times across agency workspaces this year.]
+                    </p>
+                  </aside>
+
+                  <!-- Action Buttons -->
+                  <div class="nys-display-flex nys-flex-wrap nys-flex-gap-150">
+                    <nys-button
+                      id="shareResultBtn"
+                      label="Share Result"
+                      variant="primary"
+                    ></nys-button>
+                    <nys-button
+                      id="restartQuizBtn"
+                      label="Retake Quiz"
+                      variant="outline"
+                    ></nys-button>
+                    <nys-button
+                      id="exploreComponentsBtn"
+                      label="Explore Components"
+                      variant="outline"
+                      href="/components/"
+                    ></nys-button>
+                  </div>
                 </div>
               </div>
 
