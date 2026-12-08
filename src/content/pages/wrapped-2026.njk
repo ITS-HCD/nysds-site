@@ -327,6 +327,32 @@ this year's stats."
         border: var(--nys-border-width-md) solid var(--nys-color-theme);
         border-radius: var(--nys-radius-lg);
         box-shadow: var(--nys-shadow-raised);
+        gap: var(--nys-space-300);
+        align-items: center;
+      }
+
+      .results-hero-image-container {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .results-hero-image {
+        width: 100%;
+        max-width: 240px;
+        height: auto;
+        display: block;
+      }
+
+      @media (max-width: 768px) {
+        .results-hero-card {
+          flex-direction: column;
+        }
+
+        .results-hero-image {
+          max-width: 180px;
+        }
       }
 
       .results-heading {
@@ -1478,7 +1504,14 @@ this year's stats."
             <div class="nys-grid-container">
               <!-- Result Hero Card -->
               <div class="results-hero-card nys-padding-500 nys-margin-b-600 nys-margin-t-200 nys-display-flex">
-                <div>test</div>
+                <div class="results-hero-image-container">
+                  <img
+                    id="resultImage"
+                    src="/assets/i/2026/wrapped/button-robot-NYSDS.svg"
+                    alt="NYSDS Archetype Illustration"
+                    class="results-hero-image"
+                  />
+                </div>
                 <div>
                   <h2
                     class="results-heading nys-font-extrabold nys-margin-y-100"
@@ -1665,6 +1698,7 @@ this year's stats."
       const ARCHETYPES = {
         1: {
           component: "<nys-button>",
+          image: "/assets/i/2026/wrapped/button-robot-NYSDS.svg",
           badge: "[Archetype 1 Badge: High Contrast • 100% Dependable]",
           tagline: "[Archetype 1 Tagline: The Workhorse of New York]",
           description:
@@ -1674,6 +1708,7 @@ this year's stats."
         },
         2: {
           component: "<nys-stepper>",
+          image: "/assets/i/2026/wrapped/stepper-robot-NYSDS.svg",
           badge: "[Archetype 2 Badge: Sequential • Patient • Milestone Master]",
           tagline: "[Archetype 2 Tagline: The Structured Visionary]",
           description:
@@ -1683,6 +1718,7 @@ this year's stats."
         },
         3: {
           component: "<nys-modal>",
+          image: "/assets/i/2026/wrapped/modal-robot-NYSDS.svg",
           badge: "[Archetype 3 Badge: Trapped Focus • Mission Critical]",
           tagline: "[Archetype 3 Tagline: The Uncompromising Closer]",
           description:
@@ -1692,6 +1728,7 @@ this year's stats."
         },
         4: {
           component: "<nys-unavheader>",
+          image: "/assets/i/2026/wrapped/uNavHeader-robot-NYSDS.svg",
           badge: "[Archetype 4 Badge: Official State Seal • Anchor of Trust]",
           tagline: "[Archetype 4 Tagline: The Sovereign Standard]",
           description:
@@ -1701,6 +1738,7 @@ this year's stats."
         },
         5: {
           component: "<nys-tooltip>",
+          image: "/assets/i/2026/wrapped/tooltip-robot-NYSDS.svg",
           badge: "[Archetype 5 Badge: Zero Bloat • Context On-Demand]",
           tagline: "[Archetype 5 Tagline: The Subtle Genius]",
           description:
@@ -1710,6 +1748,7 @@ this year's stats."
         },
         6: {
           component: "<nys-card>",
+          image: "/assets/i/2026/wrapped/card-robot-NYSDS.svg",
           badge: "[Archetype 6 Badge: Modular • Elevated • The Storyteller]",
           tagline: "[Archetype 6 Tagline: The Versatile Showcase]",
           description:
@@ -1719,6 +1758,7 @@ this year's stats."
         },
         7: {
           component: "<nys-skipnav>",
+          image: "/assets/i/2026/wrapped/skipnav-robot-NYSDS.svg",
           badge: "[Archetype 7 Badge: Fast-Track • Direct • The Shortcut Specialist]",
           tagline: "[Archetype 7 Tagline: The Direct Route]",
           description:
@@ -1746,6 +1786,7 @@ this year's stats."
         const restartQuizBtn = document.getElementById("restartQuizBtn");
         const shareResultBtn = document.getElementById("shareResultBtn");
 
+        const resultImage = document.getElementById("resultImage");
         const resultBadge = document.getElementById("resultBadge");
         const resultComponent = document.getElementById("resultComponent");
         const resultTagline = document.getElementById("resultTagline");
@@ -1903,6 +1944,10 @@ this year's stats."
           const winnerId = isSkipped ? "7" : calculateWinner();
           const profile = ARCHETYPES[winnerId] || ARCHETYPES[1];
 
+          if (resultImage && profile.image) {
+            resultImage.src = profile.image;
+            resultImage.alt = `${profile.component} archetype illustration`;
+          }
           if (resultBadge) {
             resultBadge.setAttribute("label", profile.badge);
             resultBadge.textContent = profile.badge;

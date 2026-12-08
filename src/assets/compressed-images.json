@@ -267,5 +267,12 @@
   "src/assets/img/authors/aaron-mendez.jpg": "d67d4b6d171aa771307aa5de5aa7dac38fcf6949f1f606a983f74b6f061ebc87",
   "src/assets/i/2026/mcp-article/mcp-header.png": "cc565c2759422885e2a2ac31d27a8d7c1dfed9017cf7bdc302083e4b5eed86c9",
   "src/assets/i/2026/mcp-article/mcp-thumbnail.png": "a1f411141001d3e388886f5a06c2c65a04d20457436ebd2e9dfbd5198fe0e024",
-  "src/assets/i/2026/mcp-article/mcp-inspector-poster.jpg": "579e7df00ab53c6d2e072f00913e9818a82a22037e80d9e880fd2fd62eb9e4e3"
+  "src/assets/i/2026/mcp-article/mcp-inspector-poster.jpg": "579e7df00ab53c6d2e072f00913e9818a82a22037e80d9e880fd2fd62eb9e4e3",
+  "src/assets/i/2026/wrapped/button-robot-NYSDS.svg": "dc4362a3240a24e6a5ba432feb4d6c22d84f5877551f11dacdbad3896cabeeab",
+  "src/assets/i/2026/wrapped/card-robot-NYSDS.svg": "76a599b3a71c707500b871c2f9575aa8c0a1be7b463b32c8635cc7a9e658f532",
+  "src/assets/i/2026/wrapped/modal-robot-NYSDS.svg": "141ec78a4df3bc6e173b9eb7b8ea47066778fa49ccca534612844ebfb02c96ac",
+  "src/assets/i/2026/wrapped/skipnav-robot-NYSDS.svg": "bcc6f9eae5e2a73cc3904545e286c21cb8ddf84bc9fe80a869f47347b6004469",
+  "src/assets/i/2026/wrapped/stepper-robot-NYSDS.svg": "46c2608a80f2f13eae7ceb6ce76ed228004ce7dabf3a45424f09576ba460904c",
+  "src/assets/i/2026/wrapped/tooltip-robot-NYSDS.svg": "cab95a09ccea02ee5d49480fa2112bddf95182526e932373050102baacfaff36",
+  "src/assets/i/2026/wrapped/uNavHeader-robot-NYSDS.svg": "7f89069e2e828e8b0f5ae898be711ad3b830fa167943f7b8313341969bc4ecbb"
 }
