@@ -99,9 +99,9 @@ You also can override the default list of languages offered if your translation 
 <script>
   const header = document.querySelector('#my-header');
   header.languages = [
-  { code: 'en', label: 'English' },
-  { code: 'es', label: 'Español' , url: '"https://ny.gov/?lang=es"'},
-  { code: 'fr', label: 'Français', url: '"https://ny.gov/?lang=fr"'},
+    { code: 'en', label: 'English' },
+    { code: 'es', label: 'Español' , url: '"https://ny.gov/?lang=es"'},
+    { code: 'fr', label: 'Français', url: '"https://ny.gov/?lang=fr"'},
   ];
 </script>
 
@@ -116,9 +116,9 @@ You also can override the default translate behavior to work with JavaScript rat
 
 <script>
   document.querySelector('#my-header2').addEventListener('nys-language-select', (event) => {
-  event.preventDefault();
-  const selectedLanguage = event.detail.language.label;
-  alert(`Language changed to: ${selectedLanguage}`);
+    event.preventDefault();
+    const selectedLanguage = event.detail.language.label;
+    alert(`Language changed to: ${selectedLanguage}`);
   });
 </script>
 
@@ -133,16 +133,16 @@ When New York State publishes an urgent message, such as a severe weather event 
 {% set preview = "" %}
 {% set code %}
 {
-"alert": {
-"status": "off",
-"severity": "low",
-"headline": "Winter Storm Warning",
-"description": "Areas Affected: Bronx; Kings (Brooklyn); New York (Manhattan); Northeast Suffolk; Northern Nassau; Northern Queens; Northern Westchester; Northwest Suffolk; Orange; Putnam; Richmond (Staten Is.); Rockland; Southeast Suffolk; Southern Nassau; Southern Queens; Southern Westchester; Southwest Suffolk",
-"linkAriaLabel": "Many areas are affected by the snow in the state. See more details via this link.",
-"link": "https://governor.ny.gov/",
-"linkTitle": "Learn More",
-"icon": "Snowflake"
-}
+  "alert": {
+    "status": "off",
+    "severity": "low",
+    "headline": "Winter Storm Warning",
+    "description": "Areas Affected: Bronx; Kings (Brooklyn); New York (Manhattan); Northeast Suffolk; Northern Nassau; Northern Queens; Northern Westchester; Northwest Suffolk; Orange; Putnam; Richmond (Staten Is.); Rockland; Southeast Suffolk; Southern Nassau; Southern Queens; Southern Westchester; Southwest Suffolk",
+    "linkAriaLabel": "Many areas are affected by the snow in the state. See more details via this link.",
+    "link": "https://governor.ny.gov/",
+    "linkTitle": "Learn More",
+    "icon": "Snowflake"
+  }
 }
 {% endset %}
 {% set accordionLabel = "Sample Feed" %}
@@ -232,10 +232,12 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the unavheader component
 const unavheader = document.querySelector("nys-unavheader");
+
 // Listen for the 'nys-language-select' event
 unavheader.addEventListener("nys-language-select", (event) => {
   console.log("Language selected:", event.detail.language);
 });
+
 // Listen for the 'nys-search-submit' event
 unavheader.addEventListener("nys-search-submit", (event) => {
   console.log("Search submitted:", event.detail.query);

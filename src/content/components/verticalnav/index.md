@@ -78,6 +78,7 @@ Replace the default heading with custom markup using the `header` slot.
     margin: 0;
   }
 </style>
+
 <nys-verticalnav heading="Freshwater Fishing" headingLevel="h3">
   <div slot="header">
     <h3>Freshwater Fishing</h3>
@@ -114,6 +115,7 @@ Add extra content below the links, like a divider and contact info.
     color: var(--nys-color-theme, #154973);
   }
 </style>
+
 <nys-verticalnav heading="Freshwater Fishing" headingLevel="h2">
   <ul>
     <li><a href="/">Home</a></li>
@@ -374,30 +376,34 @@ Call `open()`, `close()`, or `toggle()` on the mobile version of `nys-verticalna
 
 <nys-table striped>
   <table>
-    <tr>
-      <th>Property</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-    <tr>
-      <td><code>heading</code></td>
-      <td>String</td>
-      <td><code>"Page navigation"</code></td>
-      <td>Heading text, and the accessible label when <code>hideHeading</code> is set.</td>
-    </tr>
-    <tr>
-      <td><code>headingLevel</code></td>
-      <td><code>"h1" | "h2" | "h3" | "h4" | "h5" | "h6"</code></td>
-      <td><code>"h2"</code></td>
-      <td>Heading tag used for the auto-generated heading.</td>
-    </tr>
-    <tr>
-      <td><code>hideHeading</code></td>
-      <td>Boolean</td>
-      <td><code>false</code></td>
-      <td>Hides the visible heading. <code>heading</code> is still used as the nav's accessible label.</td>
-    </tr>
+    <thead>
+      <tr>
+        <th scope="col">Property</th>
+        <th scope="col">Type</th>
+        <th scope="col">Default</th>
+        <th scope="col">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>heading</code></td>
+        <td><code>String</code></td>
+        <td><code>"Page navigation"</code></td>
+        <td>Heading text, and the accessible label when <code>hideHeading</code> is set.</td>
+      </tr>
+      <tr>
+        <td><code>headingLevel</code></td>
+        <td><code>"h1" | "h2" | "h3" | "h4" | "h5" | "h6"</code></td>
+        <td><code>"h2"</code></td>
+        <td>Heading tag used for the auto-generated heading.</td>
+      </tr>
+      <tr>
+        <td><code>hideHeading</code></td>
+        <td><code>Boolean</code></td>
+        <td><code>false</code></td>
+        <td>Hides the visible heading. <code>heading</code> is still used as the nav's accessible label.</td>
+      </tr>
+    </tbody>
   </table>
 </nys-table>
 

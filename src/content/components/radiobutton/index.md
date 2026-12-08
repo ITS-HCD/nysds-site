@@ -22,28 +22,22 @@ The `<nys-radiobutton>` provides users with the ability to choose from a group o
 {% block example %}
 {% set preview %}
 <nys-radiogroup
-label="What is your primary work location?"
-description="This is the location you use for your in office days."
-
+  label="What is your primary work location?"
+  description="This is the location you use for your in office days."
 >
-
-<nys-radiobutton
-name="office"
-label="Albany"
-description="Upstate New York"
-value="albany"
-checked
-
-> </nys-radiobutton>
-
-<nys-radiobutton
-name="office"
-label="Manhattan"
-description="New York City"
-value="manhattan"
-
-> </nys-radiobutton>
-
+  <nys-radiobutton
+    name="office"
+    label="Albany"
+    description="Upstate New York"
+    value="albany"
+    checked
+  ></nys-radiobutton>
+  <nys-radiobutton
+    name="office"
+    label="Manhattan"
+    description="New York City"
+    value="manhattan"
+  ></nys-radiobutton>
 </nys-radiogroup>
 {% endset %}
 {% set code = preview %}
@@ -203,16 +197,14 @@ Note: The `showError` attribute is a boolean that toggles automatically based on
 
 {% set preview %}
 <nys-radiogroup
-label="What is your primary work location?"
-description="This is the location you use for your in office days."
-required
-showError
-errorMessage="You must select one of the above options to continue"
-
+  label="What is your primary work location?"
+  description="This is the location you use for your in office days."
+  required
+  showError
+  errorMessage="You must select one of the above options to continue"
 >
-
-<nys-radiobutton name="office" label="Albany" description="Upstate New York" value="albany" ></nys-radiobutton>
-<nys-radiobutton name="office" label="Manhattan" description="New York City"  value="manhattan"></nys-radiobutton>
+  <nys-radiobutton name="office" label="Albany" description="Upstate New York" value="albany" ></nys-radiobutton>
+  <nys-radiobutton name="office" label="Manhattan" description="New York City"  value="manhattan"></nys-radiobutton>
 </nys-radiogroup>
 {% endset %}
 {% set backgroundSolid = true %}
@@ -227,19 +219,24 @@ Both `<nys-radiobutton>` and `<nys-radiogroup>` support the description slot.
 
 {% set preview %}
 <nys-radiogroup label="What is your primary work location?">
-<label slot="description">This is the location you use for your <a href="https://www.ny.gov/" target="__blank">in office days.</a></label>
-<nys-radiobutton name="office" label="Albany" value="albany">
-<label slot="description">A part of <a href="https://www.ny.gov/" target="__blank">Upstate New York</a></label>  
- </nys-radiobutton>
-<nys-radiobutton name="office" label="Manhattan" value="manhattan">
-<label slot="description">A part of <a href="https://www.ny.gov/" target="__blank">New York City</a></label>  
- </nys-radiobutton>
+  <label slot="description">This is the location you use for your <a href="https://www.ny.gov/" target="__blank">in office days.</a></label>
+  <nys-radiobutton name="office" label="Albany" value="albany">
+  <label slot="description">A part of <a href="https://www.ny.gov/" target="__blank">Upstate New York</a></label>  
+  </nys-radiobutton>
+  <nys-radiobutton name="office" label="Manhattan" value="manhattan">
+  <label slot="description">A part of <a href="https://www.ny.gov/" target="__blank">New York City</a></label>  
+  </nys-radiobutton>
 </nys-radiogroup>{% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
 
 ### Inverted
+
+<nys-alert
+  type="danger"
+  heading="Work in progress"
+  text="Dark mode for `inverted` isn't working yet. Color contrast requirements aren't met, and design is still working on it. Expect mistakes until this is fixed."></nys-alert>
 
 Set the `inverted` on `<nys-radiogroup>` when the component is on a dark background.
 {% set preview %}
@@ -415,11 +412,12 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the radiogroup component
 const radiogroup = document.querySelector('nys-radiogroup');
+
 // Listen for the 'nys-change' event
 radiogroup.addEventListener('nys-change', (event) => {
-const { id, checked, name, value } = event.detail;
-console.log(`Radiobutton with id="${id}" in group "${name}" was selected. Value="${value}", checked=${checked}`);
-});
+  const { id, checked, name, value } = event.detail;
+  console.log(`Radiobutton with id="${id}" in group "${name}" was selected. Value="${value}", checked=${checked}`);
+  });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}

@@ -420,10 +420,11 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the textinput component
 const textinput = document.querySelector('nys-textinput');
+
 // Listen for the 'nys-input' event
 textinput.addEventListener('nys-input', (event) => {
-const { id, value } = event.detail;
-console.log(`Text input (${id}) changed:`, value);
+  const { id, value } = event.detail;
+  console.log(`Text input (${id}) changed:`, value);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

@@ -20,13 +20,12 @@ The `<nys-fileinput>` component is a reusable web component that allows users to
 {% block example %}
 {% set preview %}
 <nys-fileinput
-id="fileinput1"
-name="fileinput1"
-label="Upload a file"
-description="Accepted file types: .jpg, .png, .pdf"
-accept="image/png, image/jpeg, .pdf"
-
-> </nys-fileinput>
+  id="fileinput1"
+  name="fileinput1"
+  label="Upload a file"
+  description="Accepted file types: .jpg, .png, .pdf"
+  accept="image/png, image/jpeg, .pdf"
+></nys-fileinput>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -55,12 +54,11 @@ Use the `dropzone` attribute to allow users to drag and drop files instead of (o
 
 {% set preview %}
 <nys-fileinput
-label="Upload a file"
-description="Accepted file types: .jpg, .png, .pdf"
-accept="image/png, image/jpeg, .pdf"
-dropzone
-
-> </nys-fileinput>
+  label="Upload a file"
+  description="Accepted file types: .jpg, .png, .pdf"
+  accept="image/png, image/jpeg, .pdf"
+  dropzone
+></nys-fileinput>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -72,13 +70,12 @@ Available width values are: `full` (default) and `lg`
 
 {% set preview %}
 <nys-fileinput
-id="fileinput1"
-name="fileinput1"
-label="Upload a file"
-description="Accepted file types: .jpg, .png, .pdf"
-accept="image/png, image/jpeg, .pdf"
-
-> </nys-fileinput>
+  id="fileinput1"
+  name="fileinput1"
+  label="Upload a file"
+  description="Accepted file types: .jpg, .png, .pdf"
+  accept="image/png, image/jpeg, .pdf"
+></nys-fileinput>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -90,14 +87,13 @@ Set `multiple` to `true` to allow the selection of more than one file. Each sele
 
 {% set preview %}
 <nys-fileinput
-id="fileinput1"
-name="fileinput1"
-label="Upload a file"
-description="Accepted file types: .jpg, .png, .pdf"
-accept="image/png, image/jpeg, .pdf"
-multiple
-
-> </nys-fileinput>
+  id="fileinput1"
+  name="fileinput1"
+  label="Upload a file"
+  description="Accepted file types: .jpg, .png, .pdf"
+  accept="image/png, image/jpeg, .pdf"
+  multiple
+></nys-fileinput>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -109,14 +105,13 @@ Set `disabled` to prevent interaction with the file input. Useful when the input
 
 {% set preview %}
 <nys-fileinput
-id="fileinput1"
-name="fileinput1"
-label="Upload a file"
-description="Accepted file types: .jpg, .png, .pdf"
-accept="image/png, image/jpeg, .pdf"
-disabled
-
-> </nys-fileinput>
+  id="fileinput1"
+  name="fileinput1"
+  label="Upload a file"
+  description="Accepted file types: .jpg, .png, .pdf"
+  accept="image/png, image/jpeg, .pdf"
+  disabled
+></nys-fileinput>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -128,13 +123,11 @@ You can supply a description via our `description` prop for plain text or by emb
 
 {% set preview %}
 <nys-fileinput
-id="fileinput-slot"
-name="fileinput-slot"
-label="Upload a file"
-width="full"
-
+  id="fileinput-slot"
+  name="fileinput-slot"
+  label="Upload a file"
+  width="full"
 >
-
   <span slot="description">
     Learn more at
     <a href="https://www.ny.gov" target="_blank" rel="noopener">ny.gov</a>
@@ -151,14 +144,13 @@ Set the inverted when the component is on a dark background.
 
 {% set preview %}
 <nys-fileinput
-id="fileinput1"
-name="fileinput1"
-label="Upload a file"
-description="Accepted file types: .jpg, .png, .pdf"
-accept="image/png, image/jpeg, .pdf"
-inverted
-
-> </nys-fileinput>
+  id="fileinput1"
+  name="fileinput1"
+  label="Upload a file"
+  description="Accepted file types: .jpg, .png, .pdf"
+  accept="image/png, image/jpeg, .pdf"
+  inverted
+></nys-fileinput>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set inverted = true %}
@@ -267,29 +259,33 @@ The `<nys-fileinput>` component emits **one** custom event:
 
 <nys-table striped>
   <table>
-    <tr>
-      <th>Name</th>
-      <th>Description</th>
-      <th>Return details</th>
-    </tr>
-    <tr>
-      <td><code>nys-change</code></td>
-      <td>Fired when the file list is updated, either by selecting new files or removing existing ones.</td>
-      <td>
-        <ul>
-          <li><code>id</code> (string): The id of the file input.</li>
-          <li><code>files</code> (array): The full current selection.</li>
-          <li><code>changedFiles</code> (array): The entries added or removed by this action.</li>
-        </ul></br>
-        <p>Each entry (in both <code>files</code> and <code>changedFiles</code>) has:</p>
-        <ul>
-          <li><code>file</code> (File)</li>
-          <li><code>progress</code> (number, 0–100)</li>
-          <li><code>status</code> (<code>"pending"</code> | <code>"processing"</code> | <code>"done"</code> | <code>"error"</code>)</li>
-          <li><code>errorMsg</code> (string, optional)</li>
-        </ul>
-      </td>
-    </tr>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Description</th>
+        <th scope="col">Return details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>nys-change</code></td>
+        <td>Fired when the file list is updated, either by selecting new files or removing existing ones.</td>
+        <td>
+          <ul>
+            <li><code>id</code> (string): The id of the file input.</li>
+            <li><code>files</code> (array): The full current selection.</li>
+            <li><code>changedFiles</code> (array): The entries added or removed by this action.</li>
+          </ul>
+          <p>Each entry (in both <code>files</code> and <code>changedFiles</code>) has:</p>
+          <ul>
+            <li><code>file</code> (File)</li>
+            <li><code>progress</code> (number, 0–100)</li>
+            <li><code>status</code> (<code>"pending"</code> | <code>"processing"</code> | <code>"done"</code> | <code>"error"</code>)</li>
+            <li><code>errorMsg</code> (string, optional)</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
   </table>
 </nys-table>
 
@@ -298,17 +294,23 @@ The `<nys-fileinput>` component emits **one** custom event:
 You can listen to these events using JavaScript:
 
 {% set code %}
-// Select the button component
+// Select the file input component
 const fileinput = document.querySelector('nys-fileinput');
+
 // Listen for the 'nys-change' event
-fileinput.addEventListener("nys-change", () => {
-// Getting more specific details about each file(s)
-const { id, files, changedFiles } = event.detail;
-console.log(`Fileinput (${id}) changed:`);
-changedFiles.forEach(({ file, progress, status, errorMsg }) => {
-console.log(`- ${file.name} (${status}, ${progress}%)`, errorMsg || "");
-});
-console.log("Full current selection:", files);
+fileinput.addEventListener('nys-change', (event) => {
+  // id: component id
+  // files: every file currently selected
+  // changedFiles: only the files that were added or updated in this event
+  const { id, files, changedFiles } = event.detail;
+
+  console.log(`Fileinput (${id}) changed:`);
+
+  changedFiles.forEach(({ file, progress, status, errorMsg }) => {
+    console.log(`- ${file.name} (${status}, ${progress}%)`, errorMsg || '');
+  });
+
+  console.log('Full current selection:', files);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
