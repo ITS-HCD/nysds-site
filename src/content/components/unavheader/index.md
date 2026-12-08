@@ -79,6 +79,8 @@ The default search URL for the `<nys-unavheader>` is `https://search.its.ny.gov/
 
 If your site was given a personalized translate key, you can pass it to the `translateKey` property. This will allow the component to use our state-wide translation service by default. The translate key is a unique identifier that allows the translation service to recognize your site and provide the appropriate translations. If you do not have a translate key you cannot use our default translation service, and you will need to implement your own translation solution, .or contact <nys-button variant="text" href="mailto:Translation@its.ny.gov">Translation@its.ny.gov</nys-button> to get started.
 
+If you would like to customize your localize experience check out the [Localize.js API documentation](https://developers.localizejs.com/docs/frontend-api-methods)
+
 {% set preview %}
 <nys-unavheader translateKey="FEMUycIHVVN4N" hideSearch></nys-unavheader>
 {% endset %}
