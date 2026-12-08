@@ -315,6 +315,13 @@ this year's stats."
         font-weight: var(--nys-font-weight-semibold);
       }
 
+      .quiz-continue-container {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: var(--nys-space-300);
+        margin-bottom: var(--nys-space-400);
+      }
+
       .results-hero-card {
         background: var(--nys-color-surface);
         border: var(--nys-border-width-md) solid var(--nys-color-theme);
@@ -450,21 +457,6 @@ this year's stats."
             tabindex="-1"
           >
             <div class="nys-grid-container">
-              <aside class="quiz-fact" role="note">
-                <h2 class="quiz-fact__label">
-                  <nys-icon
-                    name="lightbulb"
-                    library="font-awesome"
-                    size="5xl"
-                  ></nys-icon
-                  >Fun fact
-                </h2>
-                <p class="quiz-fact__text">
-                  12 new components were added to the Design System in 2026! New
-                  components include: vertical navigation, card, datepicker, and
-                  table!
-                </p>
-              </aside>
               <h2 class="quiz-question__label">
                 You are proposing a new component to the NYSDS team, what should
                 it be?
@@ -540,6 +532,30 @@ this year's stats."
                 >
                 </nys-card>
               </div>
+              <aside class="quiz-fact nys-margin-t-300" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  12 new components were added to the Design System in 2026! New
+                  components include: vertical navigation, card, datepicker, and
+                  table!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="1"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
             </div>
           </section>
 
@@ -553,21 +569,6 @@ this year's stats."
             tabindex="-1"
           >
             <div class="nys-grid-container">
-              <aside class="quiz-fact" role="note">
-                <h2 class="quiz-fact__label">
-                  <nys-icon
-                    name="lightbulb"
-                    library="font-awesome"
-                    size="5xl"
-                  ></nys-icon
-                  >Fun fact
-                </h2>
-                <p class="quiz-fact__text">
-                  We hosted 25 office hours sessions this year and averaged over
-                  50 visitors each session! Each one paired with a new release
-                  holding bug fixes, enhancements and new features!
-                </p>
-              </aside>
               <h2 class="quiz-question__label">
                 It's your turn to host Office Hours, what's the topic?
               </h2>
@@ -642,6 +643,30 @@ this year's stats."
                 >
                 </nys-card>
               </div>
+              <aside class="quiz-fact nys-margin-t-300" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  We hosted 25 office hours sessions this year and averaged over
+                  50 visitors each session! Each one paired with a new release
+                  holding bug fixes, enhancements and new features!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="2"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
             </div>
           </section>
 
@@ -655,20 +680,6 @@ this year's stats."
             tabindex="-1"
           >
             <div class="nys-grid-container">
-              <aside class="quiz-fact" role="note">
-                <h2 class="quiz-fact__label">
-                  <nys-icon
-                    name="lightbulb"
-                    library="font-awesome"
-                    size="5xl"
-                  ></nys-icon
-                  >Fun fact
-                </h2>
-                <p class="quiz-fact__text">
-                  The NYSDS Reference Site had over 22k visitors in 2026! That's
-                  more than 60 visitors every day!
-                </p>
-              </aside>
               <h2 class="quiz-question__label">
                 What lunch is getting you through a day filled with back to back
                 meetings?
@@ -744,6 +755,29 @@ this year's stats."
                 >
                 </nys-card>
               </div>
+              <aside class="quiz-fact nys-margin-t-300" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  The NYSDS Reference Site had over 22k visitors in 2026! That's
+                  more than 60 visitors every day!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="3"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
             </div>
           </section>
 
@@ -757,31 +791,6 @@ this year's stats."
             tabindex="-1"
           >
             <div class="nys-grid-container">
-              <aside class="quiz-fact" role="note">
-                <h2 class="quiz-fact__label">
-                  <nys-icon
-                    name="lightbulb"
-                    library="font-awesome"
-                    size="5xl"
-                  ></nys-icon
-                  >Fun fact
-                </h2>
-                <p class="quiz-fact__text">
-                  The engineering team took part in 3 different hackathons which
-                  highlighted how using the NYSDS can save you hours of
-                  development work! This led to new public applications being
-                  built using the NYSDS, including
-                  <nys-button
-                    variant="text"
-                    href="https://renew.ny.gov"
-                    target="_blank"
-                    label="renew.ny.gov"
-                    suffixIcon="open_in_new"
-                    style="--_nys-button-font-size: inherit;"
-                  ></nys-button>
-                  for professional cosmetic licenses!
-                </p>
-              </aside>
               <h2 class="quiz-question__label">
                 You're designing a welcome kit for new team members. What do you
                 make sure is inside?
@@ -857,6 +866,40 @@ this year's stats."
                 >
                 </nys-card>
               </div>
+              <aside class="quiz-fact nys-margin-t-300" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  The engineering team took part in 3 different hackathons which
+                  highlighted how using the NYSDS can save you hours of
+                  development work! This led to new public applications being
+                  built using the NYSDS, including
+                  <nys-button
+                    variant="text"
+                    href="https://renew.ny.gov"
+                    target="_blank"
+                    label="renew.ny.gov"
+                    suffixIcon="open_in_new"
+                    style="--_nys-button-font-size: inherit;"
+                  ></nys-button>
+                  for professional cosmetic licenses!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="4"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
             </div>
           </section>
 
@@ -870,21 +913,6 @@ this year's stats."
             tabindex="-1"
           >
             <div class="nys-grid-container">
-              <aside class="quiz-fact" role="note">
-                <h2 class="quiz-fact__label">
-                  <nys-icon
-                    name="lightbulb"
-                    library="font-awesome"
-                    size="5xl"
-                  ></nys-icon
-                  >Fun fact
-                </h2>
-                <p class="quiz-fact__text">
-                  There have been over 750k insertions of components in Figma in
-                  2026. With the top team responsible for 54% of total
-                  insertions!
-                </p>
-              </aside>
               <h2 class="quiz-question__label">
                 The office WiFi is experiencing some difficulties. What do you
                 do?
@@ -960,6 +988,30 @@ this year's stats."
                 >
                 </nys-card>
               </div>
+              <aside class="quiz-fact nys-margin-t-300" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  There have been over 750k insertions of components in Figma in
+                  2026. With the top team responsible for 54% of total
+                  insertions!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="5"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
             </div>
           </section>
 
@@ -973,20 +1025,6 @@ this year's stats."
             tabindex="-1"
           >
             <div class="nys-grid-container">
-              <aside class="quiz-fact" role="note">
-                <h2 class="quiz-fact__label">
-                  <nys-icon
-                    name="lightbulb"
-                    library="font-awesome"
-                    size="5xl"
-                  ></nys-icon
-                  >Fun fact
-                </h2>
-                <p class="quiz-fact__text">
-                  We closed 525 issues over 448 PRs. That's more than 1 every
-                  day!
-                </p>
-              </aside>
               <h2 class="quiz-question__label">
                 You're running an accessibility audit on an agency website. What
                 is your signature superpower?
@@ -1062,6 +1100,29 @@ this year's stats."
                 >
                 </nys-card>
               </div>
+              <aside class="quiz-fact nys-margin-t-300" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  We closed 525 issues over 448 PRs. That's more than 1 every
+                  day!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="6"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
             </div>
           </section>
 
@@ -1075,20 +1136,6 @@ this year's stats."
             tabindex="-1"
           >
             <div class="nys-grid-container">
-              <aside class="quiz-fact" role="note">
-                <h2 class="quiz-fact__label">
-                  <nys-icon
-                    name="lightbulb"
-                    library="font-awesome"
-                    size="5xl"
-                  ></nys-icon
-                  >Fun fact
-                </h2>
-                <p class="quiz-fact__text">
-                  The NYSDS teams group has more than 400 members. That's almost
-                  double our 2025 numbers. Hello to all our new supporters!
-                </p>
-              </aside>
               <h2 class="quiz-question__label">
                 You're about to start the sprint planning meeting and you need a
                 pick-me-up. What are you drinking?
@@ -1164,6 +1211,29 @@ this year's stats."
                 >
                 </nys-card>
               </div>
+              <aside class="quiz-fact nys-margin-t-300" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  The NYSDS teams group has more than 400 members. That's almost
+                  double our 2025 numbers. Hello to all our new supporters!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="7"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
             </div>
           </section>
 
@@ -1177,20 +1247,6 @@ this year's stats."
             tabindex="-1"
           >
             <div class="nys-grid-container">
-              <aside class="quiz-fact" role="note">
-                <h2 class="quiz-fact__label">
-                  <nys-icon
-                    name="lightbulb"
-                    library="font-awesome"
-                    size="5xl"
-                  ></nys-icon
-                  >Fun fact
-                </h2>
-                <p class="quiz-fact__text">
-                  There have been over 400k downloads of the Design System from
-                  npm in the last year. More than a 600% increase from 2025!
-                </p>
-              </aside>
               <h2 class="quiz-question__label">
                 What office supplies do you make sure is always within reach on
                 your desk?
@@ -1266,6 +1322,29 @@ this year's stats."
                 >
                 </nys-card>
               </div>
+              <aside class="quiz-fact nys-margin-t-300" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  There have been over 400k downloads of the Design System from
+                  npm in the last year. More than a 600% increase from 2025!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="8"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
             </div>
           </section>
 
@@ -1279,20 +1358,6 @@ this year's stats."
             tabindex="-1"
           >
             <div class="nys-grid-container">
-              <aside class="quiz-fact" role="note">
-                <h2 class="quiz-fact__label">
-                  <nys-icon
-                    name="lightbulb"
-                    library="font-awesome"
-                    size="5xl"
-                  ></nys-icon
-                  >Fun fact
-                </h2>
-                <p class="quiz-fact__text">
-                  Every testimonial seen below is a real comment about the NYSDS
-                  given by a real person! (Edited for clarity)
-                </p>
-              </aside>
               <h2 class="quiz-question__label">
                 The NYSDS makes your job easier! What about it helps you the
                 most?
@@ -1373,6 +1438,29 @@ this year's stats."
                     — Software Engineer
                   </div>
                 </nys-card>
+              </div>
+              <aside class="quiz-fact nys-margin-t-300" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  Every testimonial seen below is a real comment about the NYSDS
+                  given by a real person! (Edited for clarity)
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="9"
+                  label="See Results"
+                  variant="primary"
+                  disabled
+                ></nys-button>
               </div>
             </div>
           </section>
@@ -1745,13 +1833,19 @@ this year's stats."
               nextBtn.setAttribute("label", "Next");
             }
           }
+
+          const slideBtn = document.querySelector(
+            `.quiz-slide-continue-btn[data-question="${questionIdx}"]`,
+          );
+          if (slideBtn) {
+            slideBtn.disabled = !hasAnswer;
+          }
         }
 
         function selectAnswer(card) {
           isSkipped = false;
           const qIdx = Number(card.getAttribute("data-question"));
           const archetype = card.getAttribute("data-archetype");
-          const isFirstTime = !userAnswers[qIdx];
 
           // Deselect all cards for this question
           document
@@ -1765,15 +1859,6 @@ this year's stats."
 
           userAnswers[qIdx] = archetype;
           updateNavButtons(qIdx);
-
-          // Only move to the next slide if it is the first time making a selection
-          if (isFirstTime) {
-            if (qIdx < TOTAL_QUESTIONS) {
-              showSlide(qIdx + 1);
-            } else {
-              showSlide(slides.length - 1);
-            }
-          }
         }
 
         function calculateWinner() {
@@ -1826,6 +1911,11 @@ this year's stats."
           document.querySelectorAll("nys-card[data-question]").forEach((c) => {
             c.classList.remove("selected");
           });
+          document
+            .querySelectorAll(".quiz-slide-continue-btn")
+            .forEach((btn) => {
+              btn.disabled = true;
+            });
           showSlide(0);
         }
 
@@ -1871,6 +1961,17 @@ this year's stats."
               showSlide(currentSlide + 1);
             }
           });
+
+          // In-slide continue buttons
+          document
+            .querySelectorAll(".quiz-slide-continue-btn")
+            .forEach((btn) => {
+              onNysClick(btn, () => {
+                if (currentSlide < slides.length - 1) {
+                  showSlide(currentSlide + 1);
+                }
+              });
+            });
 
           onNysClick(restartQuizBtn, restartQuiz);
 
