@@ -418,10 +418,18 @@ this year's stats."
                 ></nys-card>
               </div>
 
-              <div>
+              <div
+                class="nys-display-flex nys-flex-wrap nys-flex-gap-150"
+                style="justify-content: center"
+              >
                 <nys-button
                   id="startQuizBtn"
                   label="Start Quiz"
+                  variant="outline"
+                ></nys-button>
+                <nys-button
+                  id="skipQuizBtn"
+                  label="Skip Quiz"
                   variant="outline"
                 ></nys-button>
               </div>
@@ -1377,7 +1385,7 @@ this year's stats."
           >
             <div class="nys-grid-container">
               <!-- Result Hero Card -->
-              <div class="results-hero-card nys-padding-500 nys-margin-b-600">
+              <div class="results-hero-card nys-padding-500 nys-margin-b-600 nys-margin-t-200 nys-display-flex">
                 <div>test</div>
                 <div>
                   <span
@@ -1620,11 +1628,21 @@ this year's stats."
           statCallout:
             "[Archetype 6 Stat: Inserted 50,000+ times in Figma workspaces this year, anchoring service directories across all 50 agencies.]",
         },
+        7: {
+          component: "<nys-skipnav>",
+          badge: "[Archetype 7 Badge: Fast-Track • Direct • The Shortcut Specialist]",
+          tagline: "[Archetype 7 Tagline: The Direct Route]",
+          description:
+            "[Archetype 7 Description: Why take the long way around when you can go straight to what matters? Like <nys-skipnav>, you value speed, directness, and efficiency. You bypass repetitive filler, prioritize essential content, and jump straight to what matters most.]",
+          statCallout:
+            "[Archetype 7 Stat: Jumped directly to the results, saving 9 clicks in record time!]",
+        },
       };
 
       (function () {
         const TOTAL_QUESTIONS = 9;
         let currentSlide = 0; // 0 = Intro, 1..9 = Questions, 10 = Results
+        let isSkipped = false;
         const userAnswers = {};
 
         // DOM elements
@@ -1635,6 +1653,7 @@ this year's stats."
         const progressBar = document.getElementById("progressBar");
         const progressText = document.getElementById("progressText");
         const startQuizBtn = document.getElementById("startQuizBtn");
+        const skipQuizBtn = document.getElementById("skipQuizBtn");
         const restartQuizBtn = document.getElementById("restartQuizBtn");
         const shareResultBtn = document.getElementById("shareResultBtn");
 
@@ -1655,12 +1674,18 @@ this year's stats."
 
         function updateHash(i) {
           const url = new URL(window.location.href);
-          url.hash = "slide=" + i;
+          url.hash =
+            "slide=" +
+            i +
+            (isSkipped && i === slides.length - 1 ? "&skip=true" : "");
           history.replaceState(null, "", url.toString());
         }
 
         function readHash() {
           const hash = window.location.hash || "";
+          if (hash.includes("skip=true")) {
+            isSkipped = true;
+          }
           const match = hash.match(/slide=(\d+)/);
           if (!match) return null;
           const n = Number(match[1]);
@@ -1740,6 +1765,7 @@ this year's stats."
         }
 
         function selectAnswer(card) {
+          isSkipped = false;
           const qIdx = Number(card.getAttribute("data-question"));
           const archetype = card.getAttribute("data-archetype");
           const isFirstTime = !userAnswers[qIdx];
@@ -1788,7 +1814,7 @@ this year's stats."
         }
 
         function renderResults() {
-          const winnerId = calculateWinner();
+          const winnerId = isSkipped ? "7" : calculateWinner();
           const profile = ARCHETYPES[winnerId] || ARCHETYPES[1];
 
           if (resultBadge) {
@@ -1810,6 +1836,7 @@ this year's stats."
         }
 
         function restartQuiz() {
+          isSkipped = false;
           for (let q = 1; q <= TOTAL_QUESTIONS; q++) {
             delete userAnswers[q];
           }
@@ -1840,7 +1867,15 @@ this year's stats."
 
         // Initialize event listeners
         function init() {
-          onNysClick(startQuizBtn, () => showSlide(1));
+          onNysClick(startQuizBtn, () => {
+            isSkipped = false;
+            showSlide(1);
+          });
+
+          onNysClick(skipQuizBtn, () => {
+            isSkipped = true;
+            showSlide(slides.length - 1);
+          });
 
           onNysClick(prevBtn, () => {
             if (currentSlide > 0) {
