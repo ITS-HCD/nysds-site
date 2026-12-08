@@ -1749,18 +1749,10 @@ this year's stats."
             .querySelectorAll(`nys-card[data-question="${qIdx}"]`)
             .forEach((c) => {
               c.classList.remove("selected");
-              const footer = c.querySelector(
-                '[slot="footer"]:not(.quiz-testimonial-footer)',
-              );
-              if (footer) footer.textContent = "Tap to select";
             });
 
           // Mark selected
           card.classList.add("selected");
-          const footer = card.querySelector(
-            '[slot="footer"]:not(.quiz-testimonial-footer)',
-          );
-          if (footer) footer.textContent = "✓ Selected";
 
           userAnswers[qIdx] = archetype;
           updateNavButtons(qIdx);
@@ -1823,10 +1815,6 @@ this year's stats."
           }
           document.querySelectorAll("nys-card[data-question]").forEach((c) => {
             c.classList.remove("selected");
-            const footer = c.querySelector(
-              '[slot="footer"]:not(.quiz-testimonial-footer)',
-            );
-            if (footer) footer.textContent = "Tap to select";
           });
           showSlide(0);
         }
