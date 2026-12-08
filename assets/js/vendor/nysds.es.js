@@ -2,13 +2,13 @@ import { LitElement as B, unsafeCSS as $, html as h, nothing as X } from "lit";
 import { property as a, state as k, query as uo } from "lit/decorators.js";
 import { ifDefined as v } from "lit/directives/if-defined.js";
 /*!
-   * New York State Design System v1.24.0
+   * New York State Design System v1.24.1
    * Description: A design system for New York State's digital products.
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
  */
 /*!
-  * New York State Design System v1.24.0
+  * New York State Design System v1.24.1
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
@@ -141,13 +141,13 @@ const Qc = /* @__PURE__ */ Wl(B), Xc = (r) => {
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Icon Component v1.24.0
+   * Icon Component v1.24.1
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.0
+  * New York State Design System v1.24.1
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
@@ -172,7 +172,7 @@ const td = (r) => {
 }, nd = /* @__PURE__ */ td(B), Bi = globalThis.__nysIconRegistry ??= /* @__PURE__ */ new Map(), as = globalThis.__nysIconWatchers ??= /* @__PURE__ */ new Map();
 let za = null, Ia = null;
 async function od() {
-  return za || (Ia ??= import("./nys-icon.library-CHrtmOCL-BdLMRCBm.js").then(
+  return za || (Ia ??= import("./nys-icon.library--7ra8AfF-Bo5Pt18j.js").then(
     (r) => za = r.default
   ), Ia);
 }
@@ -2079,13 +2079,13 @@ customElements.get("nys-accordion") || customElements.define("nys-accordion", so
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Button Component v1.24.0
+   * Button Component v1.24.1
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.0
+  * New York State Design System v1.24.1
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
@@ -3685,13 +3685,13 @@ customElements.get("nys-card") || customElements.define("nys-card", xe);
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Tooltip Component v1.24.0
+   * Tooltip Component v1.24.1
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.0
+  * New York State Design System v1.24.1
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
@@ -4011,7 +4011,7 @@ customElements.get("nys-tooltip") || customElements.define("nys-tooltip", yo);
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Label Component v1.24.0
+   * Label Component v1.24.1
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
@@ -4111,7 +4111,7 @@ customElements.get("nys-label") || customElements.define("nys-label", po);
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Error message Component v1.24.0
+   * Error message Component v1.24.1
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
@@ -4503,13 +4503,13 @@ customElements.get("nys-checkboxgroup") || customElements.define("nys-checkboxgr
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Textinput Component v1.24.0
+   * Textinput Component v1.24.1
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.0
+  * New York State Design System v1.24.1
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
@@ -8771,13 +8771,13 @@ customElements.get("nys-globalheader") || customElements.define("nys-globalheade
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Divider Component v1.24.0
+   * Divider Component v1.24.1
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.0
+  * New York State Design System v1.24.1
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
@@ -9007,7 +9007,7 @@ customElements.get("nys-globalfooter") || customElements.define("nys-globalfoote
 const Or = globalThis.__nysIconRegistry ??= /* @__PURE__ */ new Map(), $o = globalThis.__nysIconWatchers ??= /* @__PURE__ */ new Map();
 let Ei = null, ml = null;
 async function Ly() {
-  return Ei || (ml ??= import("./nys-icon.library-C3fdrsXK.js").then(
+  return Ei || (ml ??= import("./nys-icon.library-w8Wpt43Y.js").then(
     (r) => Ei = r.default
   ), ml);
 }
@@ -14660,13 +14660,13 @@ customElements.get("nys-tooltip") || customElements.define("nys-tooltip", yn);
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Alert Component v1.24.0
+   * Alert Component v1.24.1
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.0
+  * New York State Design System v1.24.1
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
@@ -15163,6 +15163,7 @@ const Sf = "https://alerts-cta.static-assets.ny.gov/alerts.json", Af = "https://
     const e = () => {
       typeof window.Localize < "u" && (window.Localize.initialize({
         key: this.translateKey,
+        cdnBase: "cdn.localizeapi.com/api/lib/",
         rememberLanguage: !0,
         autoApprove: !0,
         enableLanguageDirections: !0,
@@ -15179,7 +15180,7 @@ const Sf = "https://alerts-cta.static-assets.ny.gov/alerts.json", Af = "https://
       let t = document.getElementById(
         "nys-localize-api"
       );
-      t || (t = document.createElement("script"), t.id = "nys-localize-api", t.src = "https://global.localizecdn.com/localize.js", document.head.appendChild(t)), t.addEventListener("load", e);
+      t || (t = document.createElement("script"), t.id = "nys-localize-api", t.src = "https://cdn.localizeapi.com/localize.js", document.head.appendChild(t)), t.addEventListener("load", e);
     }
   }
   _toggleSearchDropdown() {
@@ -15936,13 +15937,13 @@ customElements.get("nys-verticalnavgroup") || customElements.define("nys-vertica
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Accordion Component v1.24.0
+   * Accordion Component v1.24.1
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.0
+  * New York State Design System v1.24.1
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT

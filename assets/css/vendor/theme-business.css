@@ -3,7 +3,7 @@
  * ------------------------------------------- */
 
 :root {
-  --nys-color-theme: var(--nys-color-business-teal-700);
+  --nys-color-theme: var(--nys-color-business-teal-600);
   --nys-color-theme-faint: var(--nys-color-business-teal-10);
   --nys-color-theme-mid: var(--nys-color-business-teal-500);
   --nys-color-theme-strong: var(--nys-color-business-teal-800);
