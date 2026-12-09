@@ -388,6 +388,15 @@ this year's stats."
         --nys-card-font-size--description: var(--nys-font-size-md);
         --nys-card-line-height--description: var(--nys-font-lineheight-md);
       }
+
+      .results-stat-card[href] {
+        cursor: pointer;
+        transition: transform 0.15s ease-in-out;
+      }
+
+      .results-stat-card[href]:hover {
+        transform: translateY(-2px);
+      }
     </style>
   </head>
 
@@ -1616,55 +1625,91 @@ this year's stats."
                     heading="750k+"
                     headingLevel="h4"
                     description="Figma Component Inserts"
-                  ></nys-card>
+                    href="https://www.figma.com/community/file/1574803287825265318"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
                   <nys-card
                     class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
                     heading="400k+"
                     headingLevel="h4"
                     description="npm Downloads"
-                  ></nys-card>
+                    href="https://www.npmjs.com/org/nysds"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
                   <nys-card
                     class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
                     heading="22k+"
                     headingLevel="h4"
                     description="Reference Site Visitors"
-                  ></nys-card>
+                    href="https://designsystem.ny.gov/"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
                   <nys-card
                     class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
                     heading="448"
                     headingLevel="h4"
                     description="Pull Requests Merged"
-                  ></nys-card>
+                    href="https://github.com/ITS-HCD/nysds/pulls?q=is%3Apr+is%3Amerged"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
                   <nys-card
                     class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
                     heading="525"
                     headingLevel="h4"
                     description="Issues Closed"
-                  ></nys-card>
+                    href="https://github.com/ITS-HCD/nysds/issues?q=is%3Aissue+is%3Aclosed"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
                   <nys-card
                     class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
                     heading="400+"
                     headingLevel="h4"
                     description="Teams Community Members"
-                  ></nys-card>
+                    href="https://teams.microsoft.com/l/team/19%3Al5Zo00jgzpzTb5ACeXQQVatofIuRI-C0ThuQXbndb9U1%40thread.tacv2/conversations?groupId=40dc9e8f-13b9-4301-8cb7-db5c2b21c9fa&tenantId=f46cb8ea-7900-4d10-8ceb-80e8c1c81ee7"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
                   <nys-card
                     class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
                     heading="26"
                     headingLevel="h4"
                     description="Releases Published"
-                  ></nys-card>
+                    href="https://designsystem.ny.gov/about/updates/"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
                   <nys-card
                     class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
                     heading="25"
                     headingLevel="h4"
                     description="Office Hours Hosted"
-                  ></nys-card>
+                    href="https://designsystem.ny.gov/about/contribute/"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
                   <nys-card
                     class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
                     heading="12"
                     headingLevel="h4"
                     description="New Components Added"
-                  ></nys-card>
+                    href="https://designsystem.ny.gov/components/"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
                 </div>
               </div>
             </div>
