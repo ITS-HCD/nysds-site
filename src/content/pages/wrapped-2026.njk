@@ -415,6 +415,20 @@ this year's stats."
       .results-stat-card[href]:hover {
         transform: translateY(-2px);
       }
+
+      /* All Archetypes Gallery */
+      .archetype-gallery-card {
+        --nys-card-height: 100%;
+        --nys-card-font-family--heading: var(--nys-font-family-monospace, monospace);
+      }
+
+      .archetype-gallery-card img[slot="media"] {
+        max-width: 140px;
+        height: 140px;
+        margin: 0 auto;
+        object-fit: contain;
+        display: block;
+      }
     </style>
   </head>
 
@@ -1609,6 +1623,11 @@ this year's stats."
                       variant="outline"
                     ></nys-button>
                     <nys-button
+                      id="viewAllArchetypesBtn"
+                      label="See All Archetypes"
+                      variant="outline"
+                    ></nys-button>
+                    <nys-button
                       id="exploreComponentsBtn"
                       label="Explore Components"
                       variant="outline"
@@ -1735,6 +1754,148 @@ this year's stats."
                   >
                     <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
                   </nys-card>
+                </div>
+              </div>
+
+              <!-- All Archetypes Gallery Section -->
+              <div id="allArchetypesSection" class="nys-margin-t-600 nys-margin-b-600">
+                <div class="nys-margin-b-300">
+                  <h3
+                    class="nys-font-extrabold nys-margin-0 nys-margin-b-50"
+                    style="
+                      color: var(--nys-color-theme-stronger);
+                      font-size: var(--nys-font-size-h2);
+                      line-height: var(--nys-font-lineheight-h2);
+                    "
+                  >
+                    All 2026 Component Archetypes
+                  </h3>
+                  <p
+                    class="nys-margin-0"
+                    style="
+                      color: var(--nys-color-text-weak);
+                      font-size: var(--nys-font-size-body-lg);
+                      line-height: var(--nys-font-lineheight-body-md);
+                    "
+                  >
+                    Curious about the other personalities? Here are all 6 component archetypes from this year's quiz.
+                  </p>
+                </div>
+
+                <div class="nys-grid-row nys-grid-gap-250">
+                  <!-- Archetype 1: Button -->
+                  <div class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex">
+                    <nys-card
+                      class="archetype-gallery-card"
+                      heading="&lt;nys-button&gt;"
+                      headingLevel="h4"
+                      description="You are the reliable backbone of every state application. When citizens need clear action, they press your buttons. You don't overcomplicate things—you show up, provide crystal-clear direction, and never fail WCAG AAA contrast checks."
+                      inset
+                    >
+                      <img
+                        slot="media"
+                        src="/assets/i/2026/wrapped/button-robot-NYSDS.svg"
+                        alt="&lt;nys-button&gt; archetype illustration"
+                        role="presentation"
+                        loading="lazy"
+                      />
+                    </nys-card>
+                  </div>
+
+                  <!-- Archetype 2: Stepper -->
+                  <div class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex">
+                    <nys-card
+                      class="archetype-gallery-card"
+                      heading="&lt;nys-stepper&gt;"
+                      headingLevel="h4"
+                      description="You thrive on orderly progress. You know that major digital transformations happen one clear milestone at a time. You turn confusing 20-page forms into smooth, digestible 4-step guided journeys."
+                      inset
+                    >
+                      <img
+                        slot="media"
+                        src="/assets/i/2026/wrapped/stepper-robot-NYSDS.svg"
+                        alt="&lt;nys-stepper&gt; archetype illustration"
+                        role="presentation"
+                        loading="lazy"
+                      />
+                    </nys-card>
+                  </div>
+
+                  <!-- Archetype 3: Modal -->
+                  <div class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex">
+                    <nys-card
+                      class="archetype-gallery-card"
+                      heading="&lt;nys-modal&gt;"
+                      headingLevel="h4"
+                      description="When you speak, the background dims and the room focuses. You keep people on task, demand intentional confirmation, and guard accessibility with strict keyboard traps and escape key listeners."
+                      inset
+                    >
+                      <img
+                        slot="media"
+                        src="/assets/i/2026/wrapped/modal-robot-NYSDS.svg"
+                        alt="&lt;nys-modal&gt; archetype illustration"
+                        role="presentation"
+                        loading="lazy"
+                      />
+                    </nys-card>
+                  </div>
+
+                  <!-- Archetype 4: uNavHeader -->
+                  <div class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex">
+                    <nys-card
+                      class="archetype-gallery-card"
+                      heading="&lt;nys-unavheader&gt;"
+                      headingLevel="h4"
+                      description="You bring instant credibility to any page. Sitting prominently at the top of hundreds of state subdomains, you reassure every New Yorker that they are in safe, official hands."
+                      inset
+                    >
+                      <img
+                        slot="media"
+                        src="/assets/i/2026/wrapped/uNavHeader-robot-NYSDS.svg"
+                        alt="&lt;nys-unavheader&gt; archetype illustration"
+                        role="presentation"
+                        loading="lazy"
+                      />
+                    </nys-card>
+                  </div>
+
+                  <!-- Archetype 5: Tooltip -->
+                  <div class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex">
+                    <nys-card
+                      class="archetype-gallery-card"
+                      heading="&lt;nys-tooltip&gt;"
+                      headingLevel="h4"
+                      description="You don't need to take up all the screen real estate. You wait patiently until someone is confused, then deliver the exact piece of clarity that saves their day. Pure lightweight efficiency."
+                      inset
+                    >
+                      <img
+                        slot="media"
+                        src="/assets/i/2026/wrapped/tooltip-robot-NYSDS.svg"
+                        alt="&lt;nys-tooltip&gt; archetype illustration"
+                        role="presentation"
+                        loading="lazy"
+                      />
+                    </nys-card>
+                  </div>
+
+                  <!-- Archetype 6: Card -->
+                  <div class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex">
+                    <nys-card
+                      class="archetype-gallery-card"
+                      heading="&lt;nys-card&gt;"
+                      headingLevel="h4"
+                      description="You know how to package complex information into inviting, bite-sized previews. Whether framed with crisp borders or elevated shadows, you bring visual hierarchy and rhythm to every layout. You believe government services should feel modern, welcoming, and easy to browse."
+                      inset
+                    >
+                      <img
+                        slot="media"
+                        src="/assets/i/2026/wrapped/card-robot-NYSDS.svg"
+                        alt="&lt;nys-card&gt; archetype illustration"
+                        role="presentation"
+                        loading="lazy"
+                      />
+                    </nys-card>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2107,6 +2268,14 @@ this year's stats."
             });
 
           onNysClick(restartQuizBtn, restartQuiz);
+
+          const viewAllArchetypesBtn = document.getElementById("viewAllArchetypesBtn");
+          onNysClick(viewAllArchetypesBtn, () => {
+            const target = document.getElementById("allArchetypesSection");
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth" });
+            }
+          });
 
           // Clickable nys-cards
           document
