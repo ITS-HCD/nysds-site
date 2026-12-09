@@ -158,6 +158,24 @@ this year's stats."
         margin: 0 0 0.75rem;
       }
 
+      .intro-kicker img {
+        max-width: 100%;
+        height: auto;
+        display: inline-block;
+      }
+
+      .header-user-logo {
+        width: 200px;
+        height: 37px;
+        display: inline-block;
+      }
+
+      @media (max-width: 640px) {
+        .header-user-logo {
+          display: none;
+        }
+      }
+
       .intro-title {
         font-size: clamp(2.4rem, 6vw, 4rem);
         line-height: 1.1;
@@ -401,7 +419,14 @@ this year's stats."
   </head>
 
   <body>
-      <nys-globalheader nysLogo appName="2026 Wrapped"></nys-globalheader>
+      <nys-globalheader nysLogo appName="2026 Wrapped">
+        <img
+          slot="user-actions"
+          src="/assets/img/nysds-logo-long-white.png"
+          alt="New York State Design System"
+          class="header-user-logo"
+        />
+      </nys-globalheader>
 
       <main id="main">
         <!-- TOP NAVIGATION & PROGRESS BAR -->
@@ -450,7 +475,7 @@ this year's stats."
             tabindex="-1"
           >
             <div class="intro-container">
-              <p class="intro-kicker">NYS Design System • 2026 Wrapped</p>
+              <p class="intro-kicker"><img src="/assets/img/nysds_logo_full-white.png" alt="New York State Design System"></p>
               <h1 class="intro-title">Which NYSDS Component Are You?</h1>
               <p class="intro-subtitle">
                 Diagnose your design system personality archetype, unlock key
