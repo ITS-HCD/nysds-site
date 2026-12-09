@@ -60,8 +60,23 @@ this year's stats."
 
     <style>
       /* Baseline */
+      :root {
+        --nys-max-width--content: 1024px;
+      }
+
       html {
         font-size: 18px;
+      }
+
+      /* Match the content width/gutter of nys-unavheader and nys-globalheader.
+         .nys-grid-container isn't capped by --nys-max-width--content on its own,
+         so the heading, fun fact, and nav spanned the full viewport. */
+      .nys-grid-container {
+        box-sizing: border-box;
+        width: min(100% - 2 * var(--nys-space-200, 16px), var(--nys-max-width--content));
+        max-width: var(--nys-max-width--content);
+        margin-inline: auto;
+        padding-inline: 0;
       }
 
       body {
@@ -377,8 +392,6 @@ this year's stats."
   </head>
 
   <body>
-    <div>
-      <!-- Required site chrome -->
       <nys-globalheader nysLogo appName="2026 Wrapped"></nys-globalheader>
 
       <main id="main">
@@ -1658,7 +1671,6 @@ this year's stats."
           </section>
         </div>
       </main>
-    </div>
 
     <!-- REQUIRED: do not add/remove CSS/JS references -->
     <script src="../assets/js/vendor/nysds.js" type="module"></script>
