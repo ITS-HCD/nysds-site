@@ -1,0 +1,2343 @@
+---
+permalink: /2026-wrapped/
+title: "NYS Design System 2026 Wrapped"
+description: "Which NYS Design System component are you? Take the 2026 Wrapped quiz to reveal your archetype and explore
+this year's stats."
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NYS Design System 2026 Wrapped</title>
+
+    <meta property="og:title" content="{{ site.title }}" />
+    <meta property="og:site_name" content="{{ site.title }}" />
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    <meta property="og:description" content="{{ description }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:image"
+      content="{{ site.url }}/assets/i/2026/wrapped/NYSDS_Wrapped-2026-OG_image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:logo"
+      content="{{ site.url }}/assets/img/nysds-logo-mark.png"
+    />
+
+    <!-- REQUIRED: do not add/remove CSS/JS references -->
+    <link rel="stylesheet" href="../assets/css/vendor/nysds-full.min.css" />
+    <link rel="stylesheet" href="../assets/fonts/nysds-fonts.css" />
+
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-M4JYBJ7BZY"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-M4JYBJ7BZY");
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        NYSDS.registerIconLibrary("font-awesome", {
+          resolver: (name) =>
+            `https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/${name}.svg`,
+          mutator: (svg) => {
+            svg.setAttribute("fill", "currentColor");
+          },
+        });
+      });
+    </script>
+
+    <style>
+      /* Baseline */
+      :root {
+        --nys-max-width--content: 1024px;
+      }
+
+      html {
+        font-size: 18px;
+      }
+
+      /* Match the content width/gutter of nys-unavheader and nys-globalheader.
+         .nys-grid-container isn't capped by --nys-max-width--content on its own,
+         so the heading, fun fact, and nav spanned the full viewport. */
+      .nys-grid-container {
+        box-sizing: border-box;
+        width: min(100% - 2 * var(--nys-space-200, 16px), var(--nys-max-width--content));
+        max-width: var(--nys-max-width--content);
+        margin-inline: auto;
+        padding-inline: 0;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          "Proxima Nova",
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Section show/hide */
+      .quiz-slide {
+        display: none;
+        margin-top: 0;
+      }
+
+      .quiz-slide[data-active="true"] {
+        display: block;
+      }
+
+      /* First landing page (Slide 0) */
+      .quiz-slide[data-slide="0"] {
+        background:
+          radial-gradient(
+            1200px 600px at 20% 20%,
+            var(--nys-color-theme-mid),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 500px at 80% 30%,
+            var(--nys-color-theme),
+            transparent 55%
+          ),
+          linear-gradient(
+            135deg,
+            var(--nys-color-theme-stronger),
+            var(--nys-color-theme-strong)
+          );
+        color: var(--nys-color-text-reverse);
+        flex: 1;
+        min-height: calc(100vh - 76px);
+        box-sizing: border-box;
+        display: none;
+      }
+
+      .quiz-slide[data-slide="0"][data-active="true"] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 3rem 1.5rem;
+      }
+
+      .intro-container {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+
+      .intro-kicker {
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+        opacity: 0.9;
+        margin: 0 0 0.75rem;
+      }
+
+      .intro-kicker img {
+        max-width: 100%;
+        height: auto;
+        display: inline-block;
+      }
+
+      .header-user-logo {
+        width: 200px;
+        height: 37px;
+        display: inline-block;
+      }
+
+      @media (max-width: 640px) {
+        .header-user-logo {
+          display: none;
+        }
+      }
+
+      .intro-title {
+        font-size: clamp(2.4rem, 6vw, 4rem);
+        line-height: 1.1;
+        margin: 0 0 1.25rem;
+        font-weight: 800;
+      }
+
+      .intro-subtitle {
+        font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+        line-height: 1.45;
+        opacity: 0.95;
+        margin: 0 auto 2rem;
+        max-width: 55ch;
+      }
+
+      .intro-stats-preview {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin: 2rem auto 2.5rem;
+        max-width: 620px;
+      }
+
+      @media (max-width: 540px) {
+        .intro-stats-preview {
+          grid-template-columns: 1fr;
+          gap: 0.75rem;
+        }
+      }
+
+      /* Top Navigation & Progress Bar (directly under global header) */
+      .quiz-top-nav {
+        position: sticky;
+        top: 0;
+        background: var(--nys-color-surface, #ffffff);
+        border-bottom: var(--nys-border-width-sm, 1px) solid
+          var(--nys-color-base-weak, #d6d7d9);
+        padding: var(--nys-space-150, 12px) 0;
+        z-index: 50;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+
+      .quiz-top-nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--nys-space-200, 16px);
+      }
+
+      .quiz-nav-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--nys-space-100, 8px);
+      }
+
+      .quiz-progress-group {
+        display: flex;
+        align-items: center;
+        gap: var(--nys-space-150, 12px);
+        flex: 1;
+        max-width: 440px;
+      }
+
+      .quiz-progress-group progress {
+        width: 100%;
+        height: var(--nys-space-100, 8px);
+        appearance: none;
+        border: none;
+        border-radius: var(--nys-radius-round, 999px);
+        overflow: hidden;
+        background: var(--nys-color-base-weak, #d6d7d9);
+      }
+
+      .quiz-progress-group progress::-webkit-progress-bar {
+        background: var(--nys-color-base-weak, #d6d7d9);
+        border-radius: var(--nys-radius-round, 999px);
+      }
+
+      .quiz-progress-group progress::-webkit-progress-value {
+        background: var(--nys-color-theme, #154973);
+        border-radius: var(--nys-radius-round, 999px);
+        transition: width 240ms ease;
+      }
+
+      .quiz-progress-group progress::-moz-progress-bar {
+        background: var(--nys-color-theme, #154973);
+        border-radius: var(--nys-radius-round, 999px);
+      }
+
+      .quiz-progress-text {
+        font-size: var(--nys-font-size-ui-sm, 14px);
+        color: var(--nys-color-text, #1b1b1b);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      /* Compact rendering on smaller screens */
+      @media (max-width: 640px) {
+        .quiz-nav-actions nys-button {
+          --_nys-button-padding--y: var(--nys-space-2px, 2px);
+          --_nys-button-padding--x: var(--nys-size-100);
+          --_nys-button-height: var(--nys-size-400);
+        }
+
+        .quiz-top-nav {
+          padding: var(--nys-space-50, 4px) 0;
+        }
+
+        .quiz-top-nav-inner {
+          gap: var(--nys-space-100, 8px);
+        }
+
+        .quiz-progress-group {
+          gap: var(--nys-space-50, 4px);
+        }
+
+        .quiz-progress-text {
+          font-size: var(--nys-font-size-ui-xs, 12px);
+        }
+      }
+
+      /* Selected card theme outline */
+      nys-card.selected {
+        --_nys-card-border-color: var(--nys-color-theme);
+        --_nys-card-background-color: var(--nys-color-theme-weak);
+      }
+
+      .quiz-fact {
+        margin-top: var(--nys-space-300);
+        padding: 1rem 1.25rem;
+        background: var(--nys-color-theme-weaker);
+        border-left: 6px solid var(--nys-color-theme);
+        border-radius: var(--nys-radius-md);
+      }
+
+      .quiz-fact__label {
+        text-transform: uppercase;
+        color: var(--nys-color-theme);
+        margin-top: 0;
+        margin-bottom: var(--nys-space-100);
+        font-size: var(--nys-font-size-md);
+        gap: var(--nys-space-200);
+      }
+
+      .quiz-fact__label nys-icon {
+        margin-inline-end: var(--nys-space-100);
+      }
+
+      .quiz-fact__text {
+        font-size: var(--nys-font-size-lg);
+        line-height: var(--nys-line-height-lg);
+      }
+
+      .quiz-question__label {
+        font-size: var(--nys-font-size-4xl);
+        margin: var(--nys-space-200) 0;
+      }
+
+      .quiz-question__choice {
+        --_nys-card-padding--x: var(--nys-space-200);
+        --_nys-card-padding--t: var(--nys-space-100);
+        --_nys-card-padding--b: var(--nys-space-100);
+        --nys-card-font-size--heading: var(--nys-font-size-lg);
+        --nys-card-line-height--heading: var(--nys-line-height-lg);
+      }
+
+      .quiz-testimonial-footer {
+        display: block;
+        text-align: end;
+        font-weight: var(--nys-font-weight-semibold);
+      }
+
+      .quiz-continue-container {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: var(--nys-space-300);
+        margin-bottom: var(--nys-space-400);
+      }
+
+      .results-hero-card {
+        background: var(--nys-color-surface);
+        border: var(--nys-border-width-md) solid var(--nys-color-theme);
+        border-radius: var(--nys-radius-lg);
+        box-shadow: var(--nys-shadow-raised);
+        gap: var(--nys-space-300);
+        align-items: center;
+      }
+
+      .results-hero-image-container {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .results-hero-image {
+        width: 100%;
+        max-width: 240px;
+        height: auto;
+        display: block;
+      }
+
+      @media (max-width: 768px) {
+        .results-hero-card {
+          flex-direction: column;
+        }
+
+        .results-hero-image {
+          max-width: 180px;
+        }
+      }
+
+      .results-heading {
+        font-family: var(--nys-font-family-sans);
+        font-size: var(--nys-font-size-h3);
+        color: var(--nys-color-theme-stronger);
+        line-height: var(--nys-font-lineheight-h3);
+      }
+
+      .results-component-name {
+        font-family: var(--nys-font-family-monospace);
+      }
+
+      .results-stat-card {
+        --nys-card-height: 100%;
+        --nys-card-font-size--heading: var(--nys-font-size-display-sm);
+        --nys-card-line-height--heading: var(--nys-font-lineheight-h1);
+        --nys-card-font-size--description: var(--nys-font-size-md);
+        --nys-card-line-height--description: var(--nys-font-lineheight-md);
+      }
+
+      .results-stat-card[href] {
+        cursor: pointer;
+        transition: transform 0.15s ease-in-out;
+      }
+
+      .results-stat-card[href]:hover {
+        transform: translateY(-2px);
+      }
+
+      /* All Archetypes Gallery */
+      .archetype-gallery-card {
+        --nys-card-height: 100%;
+        --nys-card-font-family--heading: var(--nys-font-family-monospace, monospace);
+      }
+
+      .archetype-gallery-card img[slot="media"] {
+        max-width: 140px;
+        height: 140px;
+        margin: 0 auto;
+        object-fit: contain;
+        display: block;
+      }
+    </style>
+  </head>
+
+  <body>
+      <nys-globalheader nysLogo appName="2026 Wrapped">
+        <img
+          slot="user-actions"
+          src="/assets/img/nysds-logo-long-white.png"
+          alt="New York State Design System"
+          class="header-user-logo"
+        />
+      </nys-globalheader>
+
+      <main id="main">
+        <!-- TOP NAVIGATION & PROGRESS BAR -->
+        <div id="quizTopNav" class="quiz-top-nav" style="display: none">
+          <div class="nys-grid-container">
+            <div class="quiz-top-nav-inner">
+              <div class="quiz-nav-actions">
+                <nys-button
+                  id="prevBtn"
+                  label="Back"
+                  variant="outline"
+                  size="sm"
+                ></nys-button>
+                <nys-button
+                  id="nextBtn"
+                  label="Next"
+                  variant="primary"
+                  size="sm"
+                  disabled
+                ></nys-button>
+              </div>
+              <div class="quiz-progress-group">
+                <progress
+                  id="progressBar"
+                  value="1"
+                  max="9"
+                  aria-label="Quiz progress"
+                  aria-describedby="progressText"
+                ></progress>
+                <span id="progressText" class="quiz-progress-text">1 of 9</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUIZ DECK CONTAINER -->
+        <div id="quizDeck" aria-live="polite">
+          <!-- SLIDE 0: INTRO SCREEN -->
+          <section
+            class="quiz-slide"
+            data-slide="0"
+            data-active="true"
+            aria-roledescription="slide"
+            role="region"
+            aria-label="Quiz Introduction"
+            tabindex="-1"
+          >
+            <div class="intro-container">
+              <p class="intro-kicker"><img src="/assets/img/nysds_logo_full-white.png" alt="New York State Design System"></p>
+              <h1 class="intro-title">Which NYSDS Component Are You?</h1>
+              <p class="intro-subtitle">
+                Diagnose your design system personality archetype, unlock key
+                2026 milestones, and see how you match with the year's
+                achievements.
+              </p>
+
+              <!-- Optional Year-in-Review Stats Preview -->
+              <div class="intro-stats-preview" style="--nys-card-height: 100%">
+                <nys-card
+                  class="results-stat-card"
+                  heading="12"
+                  description="New Components"
+                ></nys-card>
+                <nys-card
+                  class="results-stat-card"
+                  heading="29"
+                  description="Releases"
+                ></nys-card>
+                <nys-card
+                  class="results-stat-card"
+                  heading="50+"
+                  description="Biweekly Office Hours attendees"
+                ></nys-card>
+              </div>
+
+              <div
+                class="nys-display-flex nys-flex-wrap nys-flex-gap-150"
+                style="justify-content: center"
+              >
+                <nys-button
+                  id="startQuizBtn"
+                  label="Start Quiz"
+                  variant="outline"
+                ></nys-button>
+                <nys-button
+                  id="skipQuizBtn"
+                  label="Skip Quiz"
+                  variant="outline"
+                ></nys-button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 1: THE ONE QUESTION (WITH 6 CLICKABLE NYS-CARDS) -->
+          <section
+            class="quiz-slide"
+            data-slide="1"
+            data-active="false"
+            aria-roledescription="slide"
+            role="region"
+            tabindex="-1"
+          >
+            <div class="nys-grid-container">
+              <h2 class="quiz-question__label">
+                You are proposing a new component to the NYSDS team, what should
+                it be?
+              </h2>
+              <div
+                class="nys-grid-row nys-grid-gap-200"
+                style="--nys-card-height: 100%"
+              >
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="1"
+                  data-archetype="1"
+                  heading="LATS Reminder"
+                  headingLevel="h3"
+                  description="Blocks all other computer functions until you submit your overdue timesheet."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="1"
+                  data-archetype="2"
+                  heading="Confetti Cannon"
+                  headingLevel="h3"
+                  description="A burst of confetti when NYSDS Office Hours has a new attendance record."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="1"
+                  data-archetype="3"
+                  heading="Phishing Hero"
+                  headingLevel="h3"
+                  description="A digital trophy for when you successfully identify a phishing email."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="1"
+                  data-archetype="4"
+                  heading="Water Fountain Checker"
+                  headingLevel="h3"
+                  description="Tells you if the office water fountain filter is safe to drink"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="1"
+                  data-archetype="5"
+                  heading="Bodega Cat"
+                  headingLevel="h3"
+                  description="A digital companion who purrs when your code passes WCAG standards."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="1"
+                  data-archetype="6"
+                  heading="Bagel with Lox"
+                  headingLevel="h3"
+                  description="Summons a warm toasted bagel directly to your desk when the morning meeting runs late."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+              </div>
+              <aside class="quiz-fact" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  12 new components were added to the Design System in 2026! New
+                  components include: vertical navigation, card, datepicker, and
+                  table!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="1"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 2: QUESTION 2 -->
+          <section
+            class="quiz-slide"
+            data-slide="2"
+            data-active="false"
+            aria-roledescription="slide"
+            role="region"
+            tabindex="-1"
+          >
+            <div class="nys-grid-container">
+              <h2 class="quiz-question__label">
+                It's your turn to host Office Hours, what's the topic?
+              </h2>
+              <div
+                class="nys-grid-row nys-grid-gap-200"
+                style="--nys-card-height: 100%"
+              >
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="2"
+                  data-archetype="1"
+                  heading='Stop Saying "Click Here"'
+                  headingLevel="h3"
+                  description="No more guessing about what happens next."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="2"
+                  data-archetype="2"
+                  heading="A Guide to Organization"
+                  headingLevel="h3"
+                  description="How to keep your desk free of clutter and optimized for component creation"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="2"
+                  data-archetype="3"
+                  heading="All Eyes On Me"
+                  headingLevel="h3"
+                  description="One agenda, no interruptions, and pressing Esc won't save you."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="2"
+                  data-archetype="4"
+                  heading="Stay Calm and Carry On"
+                  headingLevel="h3"
+                  description="How to look like you have it together while everything below you is on fire."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="2"
+                  data-archetype="5"
+                  heading="A Helping Hand"
+                  headingLevel="h3"
+                  description="How to spot a confused face and give them the exact clarity they need."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="2"
+                  data-archetype="6"
+                  heading="Be a Chameleon"
+                  headingLevel="h3"
+                  description="How to read any situation and adjust without breaking a sweat."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+              </div>
+              <aside class="quiz-fact" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  We hosted 25 office hours sessions this year and averaged over
+                  50 visitors each session! Each one paired with a new release
+                  holding bug fixes, enhancements and new features!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="2"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 3: QUESTION 3 -->
+          <section
+            class="quiz-slide"
+            data-slide="3"
+            data-active="false"
+            aria-roledescription="slide"
+            role="region"
+            tabindex="-1"
+          >
+            <div class="nys-grid-container">
+              <h2 class="quiz-question__label">
+                What lunch is getting you through a day filled with back to back
+                meetings?
+              </h2>
+              <div
+                class="nys-grid-row nys-grid-gap-200"
+                style="--nys-card-height: 100%"
+              >
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="3"
+                  data-archetype="1"
+                  heading="The Go-To"
+                  headingLevel="h3"
+                  description="The same build-your-own bowl order that always tastes great."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="3"
+                  data-archetype="2"
+                  heading="Planned Ahead"
+                  headingLevel="h3"
+                  description="Leftovers from last night's dinner in my trusted reusable container."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="3"
+                  data-archetype="3"
+                  heading="No Time to Chew"
+                  headingLevel="h3"
+                  description="A smoothie you can drink, keeping your hands free to type away as you take in the calories."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="3"
+                  data-archetype="4"
+                  heading="The Sub"
+                  headingLevel="h3"
+                  description="Your favorite order from the deli right across from the street."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="3"
+                  data-archetype="5"
+                  heading="Go with the Flow"
+                  headingLevel="h3"
+                  description="You'll have whatever your coworker is having."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="3"
+                  data-archetype="6"
+                  heading="Small Bites"
+                  headingLevel="h3"
+                  description="A collection of small snacks you can sneak between those back-to-back meetings."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+              </div>
+              <aside class="quiz-fact" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  The NYSDS Reference Site had over 22k visitors in 2026! That's
+                  more than 60 visitors every day!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="3"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 4: QUESTION 4 -->
+          <section
+            class="quiz-slide"
+            data-slide="4"
+            data-active="false"
+            aria-roledescription="slide"
+            role="region"
+            tabindex="-1"
+          >
+            <div class="nys-grid-container">
+              <h2 class="quiz-question__label">
+                You're designing a welcome kit for new team members. What do you
+                make sure is inside?
+              </h2>
+              <div
+                class="nys-grid-row nys-grid-gap-200"
+                style="--nys-card-height: 100%"
+              >
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="4"
+                  data-archetype="1"
+                  heading="A Desk Plant"
+                  headingLevel="h3"
+                  description="A dependable desk companion that never complains and stays green year-round."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="4"
+                  data-archetype="2"
+                  heading="A Rubber Duck"
+                  headingLevel="h3"
+                  description="To help you debug when you need it most."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="4"
+                  data-archetype="3"
+                  heading="Noise-Canceling Headphones"
+                  headingLevel="h3"
+                  description="For when it's time to lock in."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="4"
+                  data-archetype="4"
+                  heading="An Acronym Decoder"
+                  headingLevel="h3"
+                  description="Because ITS, NYSDS and WebNY are a lot on day one."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="4"
+                  data-archetype="5"
+                  heading="An NYSDS Water Bottle"
+                  headingLevel="h3"
+                  description="To keep you hydrated while you speed up."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="4"
+                  data-archetype="6"
+                  heading="NYSDS Stickers"
+                  headingLevel="h3"
+                  description="To decorate your new laptop."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+              </div>
+              <aside class="quiz-fact" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  The engineering team took part in 3 different hackathons which
+                  highlighted how using the NYSDS can save you hours of
+                  development work! This led to new public applications being
+                  built using the NYSDS, including
+                  <nys-button
+                    variant="text"
+                    href="https://renew.ny.gov"
+                    target="_blank"
+                    label="renew.ny.gov"
+                    suffixIcon="open_in_new"
+                    style="--_nys-button-font-size: inherit;"
+                  ></nys-button>
+                  for professional cosmetic licenses!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="4"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 5: QUESTION 5 -->
+          <section
+            class="quiz-slide"
+            data-slide="5"
+            data-active="false"
+            aria-roledescription="slide"
+            role="region"
+            tabindex="-1"
+          >
+            <div class="nys-grid-container">
+              <h2 class="quiz-question__label">
+                The office WiFi is experiencing some difficulties. What do you
+                do?
+              </h2>
+              <div
+                class="nys-grid-row nys-grid-gap-200"
+                style="--nys-card-height: 100%"
+              >
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="5"
+                  data-archetype="1"
+                  heading="I'll Handle It"
+                  headingLevel="h3"
+                  description="Find the router and reset it. Try turning it off and on again."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="5"
+                  data-archetype="2"
+                  heading="Is It Me?"
+                  headingLevel="h3"
+                  description="It's probably my computer. Start by resetting my device before bothering others."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="5"
+                  data-archetype="3"
+                  heading="Everyone Gather Round"
+                  headingLevel="h3"
+                  description="Pull up a chair at a coworker's desk. If you can't work, nobody can."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="5"
+                  data-archetype="4"
+                  heading="Nothing to See Here"
+                  headingLevel="h3"
+                  description="Call it manifesting and pretend it's working. Keep nodding in meetings like you can hear everything."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="5"
+                  data-archetype="5"
+                  heading="Summon the Professionals"
+                  headingLevel="h3"
+                  description="Track down the office manager or IT support. I'm sure they can help!"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="5"
+                  data-archetype="6"
+                  heading="The Existential Crisis"
+                  headingLevel="h3"
+                  description="Stare out the window and ponder life. Then scream. Did that fix it?"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+              </div>
+              <aside class="quiz-fact" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  There have been over 750k insertions of components in Figma in
+                  2026. With the top team responsible for 54% of total
+                  insertions!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="5"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 6: QUESTION 6 -->
+          <section
+            class="quiz-slide"
+            data-slide="6"
+            data-active="false"
+            aria-roledescription="slide"
+            role="region"
+            tabindex="-1"
+          >
+            <div class="nys-grid-container">
+              <h2 class="quiz-question__label">
+                You're running an accessibility audit on an agency website. What
+                is your signature superpower?
+              </h2>
+              <div
+                class="nys-grid-row nys-grid-gap-200"
+                style="--nys-card-height: 100%"
+              >
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="6"
+                  data-archetype="1"
+                  heading="Keyboard Warrior"
+                  headingLevel="h3"
+                  description="You make sure every action can be done without a mouse."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="6"
+                  data-archetype="2"
+                  heading="Checklist Champion"
+                  headingLevel="h3"
+                  description="You provide checklists of steps and instructions on how to reproduce a11y issues."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="6"
+                  data-archetype="3"
+                  heading="Focus Patrol"
+                  headingLevel="h3"
+                  description="You track where focus goes and catch it when it escapes!"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="6"
+                  data-archetype="4"
+                  heading="Audio Auditor"
+                  headingLevel="h3"
+                  description="You navigate strictly by ear, ensuring every element announces itself properly."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="6"
+                  data-archetype="5"
+                  heading="Bring the Receipts"
+                  headingLevel="h3"
+                  description="You always provide useful screenshots and suggestions to mitigate issues."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="6"
+                  data-archetype="6"
+                  heading="Pattern Police"
+                  headingLevel="h3"
+                  description="You flag pattern repetition issues and check that no one goes rogue."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+              </div>
+              <aside class="quiz-fact" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  We closed 525 issues over 448 PRs. That's more than 1 every
+                  day!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="6"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 7: QUESTION 7 -->
+          <section
+            class="quiz-slide"
+            data-slide="7"
+            data-active="false"
+            aria-roledescription="slide"
+            role="region"
+            tabindex="-1"
+          >
+            <div class="nys-grid-container">
+              <h2 class="quiz-question__label">
+                You're about to start the sprint planning meeting and you need a
+                pick-me-up. What are you drinking?
+              </h2>
+              <div
+                class="nys-grid-row nys-grid-gap-200"
+                style="--nys-card-height: 100%"
+              >
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="7"
+                  data-archetype="1"
+                  heading="Gatorade"
+                  headingLevel="h3"
+                  description="Need your electrolytes"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="7"
+                  data-archetype="2"
+                  heading="Matcha"
+                  headingLevel="h3"
+                  description="The only acceptable green juice"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="7"
+                  data-archetype="3"
+                  heading="Boba"
+                  headingLevel="h3"
+                  description="Bubbles you can drink!"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="7"
+                  data-archetype="4"
+                  heading="Black Coffee"
+                  headingLevel="h3"
+                  description="No creamer. No sugar."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="7"
+                  data-archetype="5"
+                  heading="Redbull"
+                  headingLevel="h3"
+                  description="For an extra kick, and wings of course"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="7"
+                  data-archetype="6"
+                  heading="Iced Caramel Latte"
+                  headingLevel="h3"
+                  description="With whipped cream on top!"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+              </div>
+              <aside class="quiz-fact" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  The NYSDS teams group has more than 400 members. That's almost
+                  double last year's numbers. Hello to all our new supporters!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="7"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 8: QUESTION 8 -->
+          <section
+            class="quiz-slide"
+            data-slide="8"
+            data-active="false"
+            aria-roledescription="slide"
+            role="region"
+            tabindex="-1"
+          >
+            <div class="nys-grid-container">
+              <h2 class="quiz-question__label">
+                What office supplies do you make sure is always within reach on
+                your desk?
+              </h2>
+              <div
+                class="nys-grid-row nys-grid-gap-200"
+                style="--nys-card-height: 100%"
+              >
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="8"
+                  data-archetype="1"
+                  heading="Pen and Notepad"
+                  headingLevel="h3"
+                  description="Ready to make things happen"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="8"
+                  data-archetype="2"
+                  heading="Stress Ball"
+                  headingLevel="h3"
+                  description="Cause sometimes you need to breathe through the problem to solve it"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="8"
+                  data-archetype="3"
+                  heading="Stapler"
+                  headingLevel="h3"
+                  description="You hold things together"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="8"
+                  data-archetype="4"
+                  heading="Mug"
+                  headingLevel="h3"
+                  description="Cause the day can't start until I've had my coffee"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="8"
+                  data-archetype="5"
+                  heading="Sticky Notes"
+                  headingLevel="h3"
+                  description="To add more info to existing docs and give a friendly reminder of what your password is"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="8"
+                  data-archetype="6"
+                  heading="Whiteboard"
+                  headingLevel="h3"
+                  description="Envision, untangle, full of ideas, ready to brainstorm"
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+              </div>
+              <aside class="quiz-fact" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  There have been over 400k downloads of the Design System from
+                  npm in the last year. More than a 600% increase from the previous year!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="8"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 9: QUESTION 9 -->
+          <section
+            class="quiz-slide"
+            data-slide="9"
+            data-active="false"
+            aria-roledescription="slide"
+            role="region"
+            tabindex="-1"
+          >
+            <div class="nys-grid-container">
+              <h2 class="quiz-question__label">
+                The NYSDS makes your job easier! What about it helps you the
+                most?
+              </h2>
+              <div
+                class="nys-grid-row nys-grid-gap-200"
+                style="--nys-card-height: 100%"
+              >
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="9"
+                  data-archetype="1"
+                  description="It's great not to have to create components like buttons from scratch and it's been very helpful for my prototyping!"
+                  size="md"
+                  onclick="void 0"
+                >
+                  <div slot="footer" class="quiz-testimonial-footer">
+                    — UX Designer
+                  </div>
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="9"
+                  data-archetype="2"
+                  description="The whole design system project has been incredible to follow from the start! The Figma files are really clean and easy to utilize, too!"
+                  size="md"
+                  onclick="void 0"
+                >
+                  <div slot="footer" class="quiz-testimonial-footer">
+                    — Accessibility Lead in Virginia
+                  </div>
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="9"
+                  data-archetype="3"
+                  description="The NYSDS components have accessibility baked in which is definitely a time saver!"
+                  size="md"
+                  onclick="void 0"
+                >
+                  <div slot="footer" class="quiz-testimonial-footer">
+                    — Software Engineer
+                  </div>
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="9"
+                  data-archetype="4"
+                  description="The component architecture and documentation balances flexibility with consistency, and serves as a great reference for best practices."
+                  size="md"
+                  onclick="void 0"
+                >
+                  <div slot="footer" class="quiz-testimonial-footer">
+                    — Senior Product Designer in Portugal
+                  </div>
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="9"
+                  data-archetype="5"
+                  description="Their design system is annoyingly good. It's very difficult to get [LLM] agents to mess it up."
+                  size="md"
+                  onclick="void 0"
+                >
+                  <div slot="footer" class="quiz-testimonial-footer">
+                    — Head of AI Evaluations
+                  </div>
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="9"
+                  data-archetype="6"
+                  description="The use of slots is very welcome for developers. It allows us an immense amount of flexibility."
+                  size="md"
+                  onclick="void 0"
+                >
+                  <div slot="footer" class="quiz-testimonial-footer">
+                    — Software Engineer
+                  </div>
+                </nys-card>
+              </div>
+              <aside class="quiz-fact" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  Every testimonial seen here is a real comment about the NYSDS
+                  given by a real person! (Edited for clarity)
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="9"
+                  label="See Results"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 10: RESULTS SCREEN -->
+          <section
+            class="quiz-slide"
+            data-slide="10"
+            data-active="false"
+            aria-roledescription="slide"
+            role="region"
+            aria-label="Your Quiz Result"
+            tabindex="-1"
+          >
+            <div class="nys-grid-container">
+              <!-- Result Hero Card -->
+              <div class="results-hero-card nys-padding-500 nys-margin-b-600 nys-margin-t-200 nys-display-flex">
+                <div class="results-hero-image-container">
+                  <img
+                    id="resultImage"
+                    src="/assets/i/2026/wrapped/button-robot-NYSDS.svg"
+                    alt="NYSDS Archetype Illustration"
+                    class="results-hero-image"
+                  />
+                </div>
+                <div>
+                  <h2
+                    class="results-heading nys-font-extrabold nys-margin-y-100"
+                  >
+                    You are the
+                    <span
+                      id="resultComponent"
+                      class="results-component-name"
+                      >&lt;nys-component&gt;</span
+                    >
+                  </h2>
+                  <p
+                    id="resultTagline"
+                    class="nys-font-bold nys-margin-b-200"
+                    style="
+                      color: var(--nys-color-theme);
+                      font-size: var(--nys-font-size-md);
+                    "
+                  >
+                    [The Workhorse of New York State]
+                  </p>
+                  <p
+                    id="resultDescription"
+                    class="nys-margin-b-300"
+                    style="
+                      color: var(--nys-color-text);
+                      font-size: var(--nys-font-size-body-md);
+                      line-height: var(--nys-font-lineheight-body-md);
+                    "
+                  >
+                    [Detailed archetype personality summary goes here. Explains
+                    how you approach projects, your relationship to design
+                    tokens and accessibility, and your spirit role on state
+                    teams.]
+                  </p>
+
+                  <!-- Action Buttons -->
+                  <div class="nys-display-flex nys-flex-wrap nys-flex-gap-150">
+                    <nys-button
+                      id="shareResultBtn"
+                      label="Copy result to clipboard"
+                      variant="primary"
+                      suffixIcon="content_copy"
+                    ></nys-button>
+                    <nys-button
+                      id="restartQuizBtn"
+                      label="Retake quiz"
+                      variant="outline"
+                    ></nys-button>
+                    <nys-button
+                      id="viewAllArchetypesBtn"
+                      label="See all archetypes"
+                      variant="outline"
+                    ></nys-button>
+                    <nys-button
+                      id="exploreComponentsBtn"
+                      label="Explore components"
+                      variant="outline"
+                      href="/components/"
+                    ></nys-button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2026 Wrapped Grand Totals Section -->
+              <div class="nys-margin-t-600">
+                <div class="nys-margin-b-300">
+                  <h3
+                    class="nys-font-extrabold nys-margin-0 nys-margin-b-50"
+                    style="
+                      color: var(--nys-color-theme-stronger);
+                      font-size: var(--nys-font-size-h2);
+                      line-height: var(--nys-font-lineheight-h2);
+                    "
+                  >
+                    NYS Design System • 2026 By The Numbers
+                  </h3>
+                  <p
+                    class="nys-margin-0"
+                    style="
+                      color: var(--nys-color-text-weak);
+                      font-size: var(--nys-font-size-body-lg);
+                      line-height: var(--nys-font-lineheight-body-md);
+                    "
+                  >
+                    A look at what New York State built, tested, and shipped
+                    together this year.
+                  </p>
+                </div>
+
+                <div class="nys-grid-row nys-grid-gap-250">
+                  <nys-card
+                    class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
+                    heading="750k+"
+                    headingLevel="h4"
+                    description="Figma Component Inserts"
+                    href="https://www.figma.com/community/file/1574803287825265318"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
+                  <nys-card
+                    class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
+                    heading="400k+"
+                    headingLevel="h4"
+                    description="npm Downloads"
+                    href="https://www.npmjs.com/org/nysds"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
+                  <nys-card
+                    class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
+                    heading="22k+"
+                    headingLevel="h4"
+                    description="Reference Site Visitors"
+                    href="https://designsystem.ny.gov/"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
+                  <nys-card
+                    class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
+                    heading="448"
+                    headingLevel="h4"
+                    description="Pull Requests Merged"
+                    href="https://github.com/ITS-HCD/nysds/pulls?q=is%3Apr+is%3Amerged"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
+                  <nys-card
+                    class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
+                    heading="525"
+                    headingLevel="h4"
+                    description="Issues Closed"
+                    href="https://github.com/ITS-HCD/nysds/issues?q=is%3Aissue+is%3Aclosed"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
+                  <nys-card
+                    class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
+                    heading="400+"
+                    headingLevel="h4"
+                    description="Teams Community Members"
+                    href="https://teams.microsoft.com/l/team/19%3Al5Zo00jgzpzTb5ACeXQQVatofIuRI-C0ThuQXbndb9U1%40thread.tacv2/conversations?groupId=40dc9e8f-13b9-4301-8cb7-db5c2b21c9fa&tenantId=f46cb8ea-7900-4d10-8ceb-80e8c1c81ee7"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
+                  <nys-card
+                    class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
+                    heading="29"
+                    headingLevel="h4"
+                    description="Releases Published"
+                    href="https://designsystem.ny.gov/about/updates/"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
+                  <nys-card
+                    class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
+                    heading="25"
+                    headingLevel="h4"
+                    description="Office Hours Hosted"
+                    href="https://designsystem.ny.gov/about/contribute/"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
+                  <nys-card
+                    class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex results-stat-card"
+                    heading="12"
+                    headingLevel="h4"
+                    description="New Components Added"
+                    href="https://designsystem.ny.gov/components/"
+                    target="_blank"
+                  >
+                    <nys-icon slot="footer" name="open_in_new" size="xl" style="justify-content: end;"></nys-icon>
+                  </nys-card>
+                </div>
+              </div>
+
+              <!-- All Archetypes Gallery Section -->
+              <div id="allArchetypesSection" class="nys-margin-t-600 nys-margin-b-600">
+                <div class="nys-margin-b-300">
+                  <h3
+                    class="nys-font-extrabold nys-margin-0 nys-margin-b-50"
+                    style="
+                      color: var(--nys-color-theme-stronger);
+                      font-size: var(--nys-font-size-h2);
+                      line-height: var(--nys-font-lineheight-h2);
+                    "
+                  >
+                    All 2026 Component Archetypes
+                  </h3>
+                  <p
+                    class="nys-margin-0"
+                    style="
+                      color: var(--nys-color-text-weak);
+                      font-size: var(--nys-font-size-body-lg);
+                      line-height: var(--nys-font-lineheight-body-md);
+                    "
+                  >
+                    Curious about other personalities? Here are all 6 component archetypes you could've been.
+                  </p>
+                </div>
+
+                <div class="nys-grid-row nys-grid-gap-250">
+                  <!-- Archetype 1: Button -->
+                  <div class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex">
+                    <nys-card
+                      class="archetype-gallery-card"
+                      heading="&lt;nys-button&gt;"
+                      headingLevel="h4"
+                      description="You are the reliable backbone of every state application. When citizens need clear action, they press your buttons. You don't overcomplicate things—you show up, provide crystal-clear direction, and never fail WCAG AA contrast checks."
+                      inset
+                    >
+                      <img
+                        slot="media"
+                        src="/assets/i/2026/wrapped/button-robot-NYSDS.svg"
+                        alt="&lt;nys-button&gt; archetype illustration"
+                        role="presentation"
+                        loading="lazy"
+                      />
+                    </nys-card>
+                  </div>
+
+                  <!-- Archetype 2: Stepper -->
+                  <div class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex">
+                    <nys-card
+                      class="archetype-gallery-card"
+                      heading="&lt;nys-stepper&gt;"
+                      headingLevel="h4"
+                      description="You thrive on orderly progress. You know that major digital transformations happen one clear milestone at a time. You turn confusing 20-page forms into smooth, digestible 4-step guided journeys."
+                      inset
+                    >
+                      <img
+                        slot="media"
+                        src="/assets/i/2026/wrapped/stepper-robot-NYSDS.svg"
+                        alt="&lt;nys-stepper&gt; archetype illustration"
+                        role="presentation"
+                        loading="lazy"
+                      />
+                    </nys-card>
+                  </div>
+
+                  <!-- Archetype 3: Modal -->
+                  <div class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex">
+                    <nys-card
+                      class="archetype-gallery-card"
+                      heading="&lt;nys-modal&gt;"
+                      headingLevel="h4"
+                      description="When you speak, the background dims and the room focuses. You keep people on task, demand intentional confirmation, and guard accessibility with strict keyboard traps and escape key listeners."
+                      inset
+                    >
+                      <img
+                        slot="media"
+                        src="/assets/i/2026/wrapped/modal-robot-NYSDS.svg"
+                        alt="&lt;nys-modal&gt; archetype illustration"
+                        role="presentation"
+                        loading="lazy"
+                      />
+                    </nys-card>
+                  </div>
+
+                  <!-- Archetype 4: uNavHeader -->
+                  <div class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex">
+                    <nys-card
+                      class="archetype-gallery-card"
+                      heading="&lt;nys-unavheader&gt;"
+                      headingLevel="h4"
+                      description="You bring instant credibility to any page. Sitting prominently at the top of hundreds of state subdomains, you reassure every New Yorker that they are in safe, official hands."
+                      inset
+                    >
+                      <img
+                        slot="media"
+                        src="/assets/i/2026/wrapped/uNavHeader-robot-NYSDS.svg"
+                        alt="&lt;nys-unavheader&gt; archetype illustration"
+                        role="presentation"
+                        loading="lazy"
+                      />
+                    </nys-card>
+                  </div>
+
+                  <!-- Archetype 5: Tooltip -->
+                  <div class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex">
+                    <nys-card
+                      class="archetype-gallery-card"
+                      heading="&lt;nys-tooltip&gt;"
+                      headingLevel="h4"
+                      description="You don't need to take up all the screen real estate. You wait patiently until someone is confused, then deliver the exact piece of clarity that saves their day. Pure lightweight efficiency."
+                      inset
+                    >
+                      <img
+                        slot="media"
+                        src="/assets/i/2026/wrapped/tooltip-robot-NYSDS.svg"
+                        alt="&lt;nys-tooltip&gt; archetype illustration"
+                        role="presentation"
+                        loading="lazy"
+                      />
+                    </nys-card>
+                  </div>
+
+                  <!-- Archetype 6: Card -->
+                  <div class="nys-grid-col-12 nys-tablet:nys-grid-col-6 nys-desktop:nys-grid-col-4 nys-display-flex">
+                    <nys-card
+                      class="archetype-gallery-card"
+                      heading="&lt;nys-card&gt;"
+                      headingLevel="h4"
+                      description="You know how to package complex information into inviting, bite-sized previews. Whether framed with crisp borders or elevated shadows, you bring visual hierarchy and rhythm to every layout. You believe government services should feel modern, welcoming, and easy to browse."
+                      inset
+                    >
+                      <img
+                        slot="media"
+                        src="/assets/i/2026/wrapped/card-robot-NYSDS.svg"
+                        alt="&lt;nys-card&gt; archetype illustration"
+                        role="presentation"
+                        loading="lazy"
+                      />
+                    </nys-card>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+    <!-- REQUIRED: do not add/remove CSS/JS references -->
+    <script src="../assets/js/vendor/nysds.js" type="module"></script>
+
+    <script>
+      /**
+       * ARCHETYPES CONFIGURATION
+       * Define the 6 component outcome profiles here.
+       * When answer options with data-archetype="1".."6" are selected,
+       * the quiz tallies the score and presents the winning archetype.
+       */
+      const ARCHETYPES = {
+        1: {
+          component: "<nys-button>",
+          image: "/assets/i/2026/wrapped/button-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/button-result-card.png",
+          description:
+            "You are the reliable backbone of every state application. When citizens need clear action, they press your buttons. You don't overcomplicate things—you show up, provide crystal-clear direction, and never fail WCAG AA contrast checks.",
+        },
+        2: {
+          component: "<nys-stepper>",
+          image: "/assets/i/2026/wrapped/stepper-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/stepper-result-card.png",
+          description:
+            "You thrive on orderly progress. You know that major digital transformations happen one clear milestone at a time. You turn confusing 20-page forms into smooth, digestible 4-step guided journeys.",
+        },
+        3: {
+          component: "<nys-modal>",
+          image: "/assets/i/2026/wrapped/modal-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/modal-result-card.png",
+          description:
+            "When you speak, the background dims and the room focuses. You keep people on task, demand intentional confirmation, and guard accessibility with strict keyboard traps and escape key listeners.",
+        },
+        4: {
+          component: "<nys-unavheader>",
+          image: "/assets/i/2026/wrapped/uNavHeader-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/unavheader-result-card.png",
+          description:
+            "You bring instant credibility to any page. Sitting prominently at the top of hundreds of state subdomains, you reassure every New Yorker that they are in safe, official hands.",
+        },
+        5: {
+          component: "<nys-tooltip>",
+          image: "/assets/i/2026/wrapped/tooltip-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/tooltip-result-card.png",
+          description:
+            "You don't need to take up all the screen real estate. You wait patiently until someone is confused, then deliver the exact piece of clarity that saves their day. Pure lightweight efficiency.",
+        },
+        6: {
+          component: "<nys-card>",
+          image: "/assets/i/2026/wrapped/card-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/card-result-card.png",
+          description:
+            "You know how to package complex information into inviting, bite-sized previews. Whether framed with crisp borders or elevated shadows, you bring visual hierarchy and rhythm to every layout. You believe government services should feel modern, welcoming, and easy to browse.",
+        },
+        7: {
+          component: "<nys-skipnav>",
+          image: "/assets/i/2026/wrapped/skipnav-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/skipnav-result-card.png",
+          description:
+            "Why take the long way around when you can go straight to what matters? Like <nys-skipnav>, you value speed, directness, and efficiency. You bypass repetitive filler, prioritize essential content, and jump straight to what matters most.",
+        },
+      };
+
+      (function () {
+        const TOTAL_QUESTIONS = 9;
+        let currentSlide = 0; // 0 = Intro, 1..9 = Questions, 10 = Results
+        let isSkipped = false;
+        const userAnswers = {};
+
+        // DOM elements
+        const slides = Array.from(document.querySelectorAll(".quiz-slide"));
+        const quizTopNav = document.getElementById("quizTopNav");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const progressBar = document.getElementById("progressBar");
+        const progressText = document.getElementById("progressText");
+        const startQuizBtn = document.getElementById("startQuizBtn");
+        const skipQuizBtn = document.getElementById("skipQuizBtn");
+        const restartQuizBtn = document.getElementById("restartQuizBtn");
+        const shareResultBtn = document.getElementById("shareResultBtn");
+
+        const resultImage = document.getElementById("resultImage");
+        const resultBadge = document.getElementById("resultBadge");
+        const resultComponent = document.getElementById("resultComponent");
+        const resultTagline = document.getElementById("resultTagline");
+        const resultDescription = document.getElementById("resultDescription");
+        const resultStatCallout = document.getElementById("resultStatCallout");
+
+        function clampSlide(idx) {
+          return Math.max(0, Math.min(slides.length - 1, idx));
+        }
+
+        function updateHash(i) {
+          const url = new URL(window.location.href);
+          url.hash =
+            "slide=" +
+            i +
+            (isSkipped && i === slides.length - 1 ? "&skip=true" : "");
+          history.replaceState(null, "", url.toString());
+        }
+
+        function readHash() {
+          const hash = window.location.hash || "";
+          if (hash.includes("skip=true")) {
+            isSkipped = true;
+          }
+          const match = hash.match(/slide=(\d+)/);
+          if (!match) return null;
+          const n = Number(match[1]);
+          return Number.isFinite(n) ? clampSlide(n) : null;
+        }
+
+        function showSlide(targetIdx) {
+          const idx = clampSlide(targetIdx);
+          currentSlide = idx;
+
+          slides.forEach((slide) => {
+            const slideNum = Number(slide.getAttribute("data-slide"));
+            const isActive = slideNum === idx;
+            slide.setAttribute("data-active", isActive ? "true" : "false");
+            slide.setAttribute("aria-hidden", isActive ? "false" : "true");
+          });
+
+          // Manage top navigation bar visibility
+          if (quizTopNav) {
+            if (idx >= 1 && idx <= TOTAL_QUESTIONS) {
+              quizTopNav.style.display = "block";
+              updateProgress(idx);
+              updateNavButtons(idx);
+
+              // Sync selected card state for this question
+              const currentSelected = userAnswers[idx];
+              document
+                .querySelectorAll(`nys-card[data-question="${idx}"]`)
+                .forEach((c) => {
+                  c.classList.toggle(
+                    "selected",
+                    Boolean(
+                      currentSelected &&
+                      c.getAttribute("data-archetype") === currentSelected,
+                    ),
+                  );
+                });
+            } else {
+              quizTopNav.style.display = "none";
+            }
+          }
+
+          // If on Results slide, calculate and render result
+          if (idx === slides.length - 1) {
+            renderResults();
+          }
+
+          updateHash(idx);
+
+          window.scrollTo(0, 0);
+        }
+
+        function updateProgress(questionIdx) {
+          if (progressBar) {
+            progressBar.max = TOTAL_QUESTIONS;
+            progressBar.value = questionIdx;
+          }
+          if (progressText) {
+            progressText.textContent = `${questionIdx} of ${TOTAL_QUESTIONS}`;
+          }
+        }
+
+        function updateNavButtons(questionIdx) {
+          if (prevBtn) {
+            prevBtn.disabled = questionIdx === 0;
+          }
+
+          const hasAnswer = Boolean(userAnswers[questionIdx]);
+          if (nextBtn) {
+            nextBtn.disabled = !hasAnswer;
+            if (questionIdx === TOTAL_QUESTIONS) {
+              nextBtn.setAttribute("label", "See Results");
+            } else {
+              nextBtn.setAttribute("label", "Next");
+            }
+          }
+
+          const slideBtn = document.querySelector(
+            `.quiz-slide-continue-btn[data-question="${questionIdx}"]`,
+          );
+          if (slideBtn) {
+            slideBtn.disabled = !hasAnswer;
+          }
+        }
+
+        function selectAnswer(card) {
+          isSkipped = false;
+          const qIdx = Number(card.getAttribute("data-question"));
+          const archetype = card.getAttribute("data-archetype");
+
+          // Deselect all cards for this question
+          document
+            .querySelectorAll(`nys-card[data-question="${qIdx}"]`)
+            .forEach((c) => {
+              c.classList.remove("selected");
+            });
+
+          // Mark selected
+          card.classList.add("selected");
+
+          userAnswers[qIdx] = archetype;
+          updateNavButtons(qIdx);
+        }
+
+        function calculateWinner() {
+          const tallies = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+          for (let q = 1; q <= TOTAL_QUESTIONS; q++) {
+            const arch = userAnswers[q];
+            if (arch && tallies[arch] !== undefined) {
+              tallies[arch]++;
+            }
+          }
+
+          let topArchetype = "1";
+          let maxCount = -1;
+          for (const [arch, count] of Object.entries(tallies)) {
+            if (count > maxCount) {
+              maxCount = count;
+              topArchetype = arch;
+            }
+          }
+          return topArchetype;
+        }
+
+        function renderResults() {
+          const winnerId = isSkipped ? "7" : calculateWinner();
+          const profile = ARCHETYPES[winnerId] || ARCHETYPES[1];
+
+          if (resultImage && profile.image) {
+            resultImage.src = profile.image;
+            resultImage.alt = `${profile.component} archetype illustration`;
+          }
+          if (resultBadge) {
+            resultBadge.setAttribute("label", profile.badge);
+            resultBadge.textContent = profile.badge;
+          }
+          if (resultComponent) resultComponent.textContent = profile.component;
+          if (resultTagline) resultTagline.textContent = profile.tagline;
+          if (resultDescription)
+            resultDescription.textContent = profile.description;
+          if (resultStatCallout)
+            resultStatCallout.textContent = profile.statCallout;
+        }
+
+        async function copyImageToClipboard(imageUrl) {
+          if (!navigator.clipboard || !window.ClipboardItem) {
+            throw new Error("Clipboard API not supported");
+          }
+
+          const fetchBlob = async () => {
+            const res = await fetch(imageUrl);
+            if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+            const blob = await res.blob();
+            return blob.type === "image/png"
+              ? blob
+              : new Blob([blob], { type: "image/png" });
+          };
+
+          // Try passing Promise directly to preserve transient user activation in Safari
+          try {
+            const item = new ClipboardItem({
+              "image/png": fetchBlob(),
+            });
+            await navigator.clipboard.write([item]);
+            return true;
+          } catch {
+            // Fallback for browsers requiring a pre-resolved Blob
+            const blob = await fetchBlob();
+            const item = new ClipboardItem({
+              "image/png": blob,
+            });
+            await navigator.clipboard.write([item]);
+            return true;
+          }
+        }
+
+        function downloadCardFallback(imageUrl, componentName) {
+          const sanitizedName = (componentName || "archetype").replace(
+            /[<>]/g,
+            "",
+          );
+          const link = document.createElement("a");
+          link.href = imageUrl;
+          link.download = `nysds-wrapped-2026-${sanitizedName}-card.png`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+
+        function restartQuiz() {
+          isSkipped = false;
+          for (let q = 1; q <= TOTAL_QUESTIONS; q++) {
+            delete userAnswers[q];
+          }
+          document.querySelectorAll("nys-card[data-question]").forEach((c) => {
+            c.classList.remove("selected");
+          });
+          document
+            .querySelectorAll(".quiz-slide-continue-btn")
+            .forEach((btn) => {
+              btn.disabled = true;
+            });
+          showSlide(0);
+        }
+
+        function onNysClick(el, handler) {
+          if (!el) return;
+          let debounce = false;
+          const trigger = (e) => {
+            if (debounce) return;
+            debounce = true;
+            setTimeout(() => {
+              debounce = false;
+            }, 120);
+            handler(e);
+          };
+          el.addEventListener("nys-click", trigger);
+          el.addEventListener("click", trigger);
+        }
+
+        function bindCardClick(card, handler) {
+          onNysClick(card, handler);
+        }
+
+        // Initialize event listeners
+        function init() {
+          onNysClick(startQuizBtn, () => {
+            isSkipped = false;
+            showSlide(1);
+          });
+
+          onNysClick(skipQuizBtn, () => {
+            isSkipped = true;
+            showSlide(slides.length - 1);
+          });
+
+          onNysClick(prevBtn, () => {
+            if (currentSlide > 0) {
+              showSlide(currentSlide - 1);
+            }
+          });
+
+          onNysClick(nextBtn, () => {
+            if (currentSlide < slides.length - 1) {
+              showSlide(currentSlide + 1);
+            }
+          });
+
+          // In-slide continue buttons
+          document
+            .querySelectorAll(".quiz-slide-continue-btn")
+            .forEach((btn) => {
+              onNysClick(btn, () => {
+                if (currentSlide < slides.length - 1) {
+                  showSlide(currentSlide + 1);
+                }
+              });
+            });
+
+          onNysClick(restartQuizBtn, restartQuiz);
+
+          const viewAllArchetypesBtn = document.getElementById("viewAllArchetypesBtn");
+          onNysClick(viewAllArchetypesBtn, () => {
+            const target = document.getElementById("allArchetypesSection");
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth" });
+            }
+          });
+
+          // Clickable nys-cards
+          document
+            .querySelectorAll("nys-card[data-question]")
+            .forEach((card) => {
+              bindCardClick(card, () => selectAnswer(card));
+            });
+
+          // Share Result button: copies result card PNG directly to clipboard
+          onNysClick(shareResultBtn, async () => {
+            const winnerId = isSkipped ? "7" : calculateWinner();
+            const profile = ARCHETYPES[winnerId] || ARCHETYPES[1];
+            const cardUrl =
+              profile.cardImage ||
+              "/assets/i/2026/wrapped/button-result-card.png";
+
+            try {
+              await copyImageToClipboard(cardUrl);
+              shareResultBtn.setAttribute("suffixIcon", "check");
+            } catch (err) {
+              console.warn(
+                "Clipboard copy failed, using download fallback:",
+                err,
+              );
+              try {
+                downloadCardFallback(cardUrl, profile.component);
+                shareResultBtn.setAttribute("suffixIcon", "check");
+              } catch (dlErr) {
+                console.error("Download fallback failed:", dlErr);
+              }
+            } finally {
+              setTimeout(() => {
+                shareResultBtn.setAttribute("suffixIcon", "content_copy");
+              }, 2000);
+            }
+          });
+
+          // Arrow keys to navigate slides
+          window.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft" && currentSlide > 0) {
+              showSlide(currentSlide - 1);
+            } else if (
+              e.key === "ArrowRight" &&
+              currentSlide < slides.length - 1
+            ) {
+              showSlide(currentSlide + 1);
+            }
+          });
+
+          const hashSlide = readHash();
+          showSlide(hashSlide ?? 0);
+
+          window.addEventListener("hashchange", () => {
+            const n = readHash();
+            if (n !== null && n !== currentSlide) {
+              showSlide(n);
+            }
+          });
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
