@@ -274,5 +274,12 @@
   "src/assets/i/2026/wrapped/skipnav-robot-NYSDS.svg": "bcc6f9eae5e2a73cc3904545e286c21cb8ddf84bc9fe80a869f47347b6004469",
   "src/assets/i/2026/wrapped/stepper-robot-NYSDS.svg": "46c2608a80f2f13eae7ceb6ce76ed228004ce7dabf3a45424f09576ba460904c",
   "src/assets/i/2026/wrapped/tooltip-robot-NYSDS.svg": "cab95a09ccea02ee5d49480fa2112bddf95182526e932373050102baacfaff36",
-  "src/assets/i/2026/wrapped/uNavHeader-robot-NYSDS.svg": "7f89069e2e828e8b0f5ae898be711ad3b830fa167943f7b8313341969bc4ecbb"
+  "src/assets/i/2026/wrapped/uNavHeader-robot-NYSDS.svg": "7f89069e2e828e8b0f5ae898be711ad3b830fa167943f7b8313341969bc4ecbb",
+  "src/assets/i/2026/wrapped/button-result-card.png": "ab8e84cc118cb9efb5484bb0ea19ae22f2c2d4221293065192ccdbbbdd42d83c",
+  "src/assets/i/2026/wrapped/card-result-card.png": "8df40fa70d2444c83b1eed716329c22007eef05de391309990d448ab69555857",
+  "src/assets/i/2026/wrapped/modal-result-card.png": "adb54de811c4674573e78012e146e0e7dfa898249f37f91b6e06d159f10fbd8f",
+  "src/assets/i/2026/wrapped/skipnav-result-card.png": "7a770ad17e07014dd05bc12cb93ec559a4aee5261617349b2201704be69fe54c",
+  "src/assets/i/2026/wrapped/stepper-result-card.png": "865aa4f6983ecfbe329b50a22da77c3dc7d62fd86ad5f1cd2ac7cc5be331f161",
+  "src/assets/i/2026/wrapped/tooltip-result-card.png": "447a0521a93f3bf8e676cacd1e8afd8b163f1ef994a4d7d182915a1946688156",
+  "src/assets/i/2026/wrapped/unavheader-result-card.png": "1f14eb9f22d08324f846472880e7cbf57d64ae64cd33003b1bb20140ee766a6c"
 }

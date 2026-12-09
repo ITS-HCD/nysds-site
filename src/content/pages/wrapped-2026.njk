@@ -1554,6 +1554,7 @@ this year's stats."
                       id="shareResultBtn"
                       label="Share Result"
                       variant="primary"
+                      suffixIcon="content_copy"
                     ></nys-button>
                     <nys-button
                       id="restartQuizBtn"
@@ -1656,32 +1657,6 @@ this year's stats."
             </div>
           </section>
         </div>
-
-        <!-- SHARE MODAL -->
-        <nys-modal
-          id="shareModal"
-          heading="Share Your NYSDS 2026 Archetype"
-          subheading="Copy your result to share on Teams, Slack, or social."
-        >
-          <nys-textinput
-            id="shareText"
-            label="Share Text"
-            type="text"
-            readonly
-          ></nys-textinput>
-          <div slot="actions">
-            <nys-button
-              id="copyShareBtn"
-              label="Copy Text"
-              variant="primary"
-            ></nys-button>
-            <nys-button
-              id="closeShareBtn"
-              label="Close"
-              variant="outline"
-            ></nys-button>
-          </div>
-        </nys-modal>
       </main>
     </div>
 
@@ -1699,42 +1674,49 @@ this year's stats."
         1: {
           component: "<nys-button>",
           image: "/assets/i/2026/wrapped/button-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/button-result-card.png",
           description:
             "You are the reliable backbone of every state application. When citizens need clear action, they press your buttons. You don't overcomplicate things—you show up, provide crystal-clear direction, and never fail WCAG AAA contrast checks.",
         },
         2: {
           component: "<nys-stepper>",
           image: "/assets/i/2026/wrapped/stepper-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/stepper-result-card.png",
           description:
             "You thrive on orderly progress. You know that major digital transformations happen one clear milestone at a time. You turn confusing 20-page forms into smooth, digestible 4-step guided journeys.",
         },
         3: {
           component: "<nys-modal>",
           image: "/assets/i/2026/wrapped/modal-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/modal-result-card.png",
           description:
             "When you speak, the background dims and the room focuses. You keep people on task, demand intentional confirmation, and guard accessibility with strict keyboard traps and escape key listeners.",
         },
         4: {
           component: "<nys-unavheader>",
           image: "/assets/i/2026/wrapped/uNavHeader-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/unavheader-result-card.png",
           description:
             "You bring instant credibility to any page. Sitting prominently at the top of hundreds of state subdomains, you reassure every New Yorker that they are in safe, official hands.",
         },
         5: {
           component: "<nys-tooltip>",
           image: "/assets/i/2026/wrapped/tooltip-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/tooltip-result-card.png",
           description:
             "You don't need to take up all the screen real estate. You wait patiently until someone is confused, then deliver the exact piece of clarity that saves their day. Pure lightweight efficiency.",
         },
         6: {
           component: "<nys-card>",
           image: "/assets/i/2026/wrapped/card-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/card-result-card.png",
           description:
             "You know how to package complex information into inviting, bite-sized previews. Whether framed with crisp borders or elevated shadows, you bring visual hierarchy and rhythm to every layout. You believe government services should feel modern, welcoming, and easy to browse.",
         },
         7: {
           component: "<nys-skipnav>",
           image: "/assets/i/2026/wrapped/skipnav-robot-NYSDS.svg",
+          cardImage: "/assets/i/2026/wrapped/skipnav-result-card.png",
           description:
             "Why take the long way around when you can go straight to what matters? Like <nys-skipnav>, you value speed, directness, and efficiency. You bypass repetitive filler, prioritize essential content, and jump straight to what matters most.",
         },
@@ -1764,11 +1746,6 @@ this year's stats."
         const resultTagline = document.getElementById("resultTagline");
         const resultDescription = document.getElementById("resultDescription");
         const resultStatCallout = document.getElementById("resultStatCallout");
-
-        const shareModal = document.getElementById("shareModal");
-        const shareText = document.getElementById("shareText");
-        const copyShareBtn = document.getElementById("copyShareBtn");
-        const closeShareBtn = document.getElementById("closeShareBtn");
 
         function clampSlide(idx) {
           return Math.max(0, Math.min(slides.length - 1, idx));
@@ -1930,12 +1907,51 @@ this year's stats."
             resultDescription.textContent = profile.description;
           if (resultStatCallout)
             resultStatCallout.textContent = profile.statCallout;
+        }
 
-          // Update share modal text
-          if (shareText) {
-            const shareUrl = window.location.href.split("#")[0];
-            shareText.value = `I took the NYSDS 2026 Wrapped Quiz and got ${profile.component} — "${profile.tagline}"! Discover your design system archetype and explore 2026 stats: ${shareUrl}`;
+        async function copyImageToClipboard(imageUrl) {
+          if (!navigator.clipboard || !window.ClipboardItem) {
+            throw new Error("Clipboard API not supported");
           }
+
+          const fetchBlob = async () => {
+            const res = await fetch(imageUrl);
+            if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+            const blob = await res.blob();
+            return blob.type === "image/png"
+              ? blob
+              : new Blob([blob], { type: "image/png" });
+          };
+
+          // Try passing Promise directly to preserve transient user activation in Safari
+          try {
+            const item = new ClipboardItem({
+              "image/png": fetchBlob(),
+            });
+            await navigator.clipboard.write([item]);
+            return true;
+          } catch {
+            // Fallback for browsers requiring a pre-resolved Blob
+            const blob = await fetchBlob();
+            const item = new ClipboardItem({
+              "image/png": blob,
+            });
+            await navigator.clipboard.write([item]);
+            return true;
+          }
+        }
+
+        function downloadCardFallback(imageUrl, componentName) {
+          const sanitizedName = (componentName || "archetype").replace(
+            /[<>]/g,
+            "",
+          );
+          const link = document.createElement("a");
+          link.href = imageUrl;
+          link.download = `nysds-wrapped-2026-${sanitizedName}-card.png`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
         }
 
         function restartQuiz() {
@@ -2017,32 +2033,37 @@ this year's stats."
               bindCardClick(card, () => selectAnswer(card));
             });
 
-          // Share modal handlers
-          onNysClick(shareResultBtn, () => {
-            if (shareModal) shareModal.open = true;
-          });
+          // Share Result button: copies result card PNG directly to clipboard
+          onNysClick(shareResultBtn, async () => {
+            const winnerId = isSkipped ? "7" : calculateWinner();
+            const profile = ARCHETYPES[winnerId] || ARCHETYPES[1];
+            const cardUrl =
+              profile.cardImage ||
+              "/assets/i/2026/wrapped/button-result-card.png";
 
-          onNysClick(closeShareBtn, () => {
-            if (shareModal) shareModal.open = false;
-          });
-
-          onNysClick(copyShareBtn, async () => {
-            if (!shareText) return;
             try {
-              await navigator.clipboard.writeText(shareText.value);
-              copyShareBtn.setAttribute("label", "Copied!");
+              await copyImageToClipboard(cardUrl);
+              shareResultBtn.setAttribute("suffixIcon", "check");
+            } catch (err) {
+              console.warn(
+                "Clipboard copy failed, using download fallback:",
+                err,
+              );
+              try {
+                downloadCardFallback(cardUrl, profile.component);
+                shareResultBtn.setAttribute("suffixIcon", "check");
+              } catch (dlErr) {
+                console.error("Download fallback failed:", dlErr);
+              }
+            } finally {
               setTimeout(() => {
-                copyShareBtn.setAttribute("label", "Copy Text");
+                shareResultBtn.setAttribute("suffixIcon", "content_copy");
               }, 2000);
-            } catch {
-              shareText.focus();
-              shareText.select();
             }
           });
 
           // Arrow keys to navigate slides
           window.addEventListener("keydown", (e) => {
-            if (shareModal?.open) return;
             if (e.key === "ArrowLeft" && currentSlide > 0) {
               showSlide(currentSlide - 1);
             } else if (
