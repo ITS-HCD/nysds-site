@@ -140,8 +140,7 @@ By default, `<nys-backtotop>` will be set on the bottom-right corner. If the bot
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
-
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 The `<nys-backtotop>` component emits **three** custom Javascript events:
 
@@ -179,10 +178,12 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the backtotop component
 const backtotop = document.querySelector("nys-backtotop");
+
 // Listen for the 'click' event
 backtotop.addEventListener("click", () => {
   console.log("Backtotop clicked");
 });
+
 // Listen for the 'blur' event
 backtotop.addEventListener("blur", () => {
   console.log("Backtotop lost focus");

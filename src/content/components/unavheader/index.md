@@ -79,6 +79,8 @@ The default search URL for the `<nys-unavheader>` is `https://search.its.ny.gov/
 
 If your site was given a personalized translate key, you can pass it to the `translateKey` property. This will allow the component to use our state-wide translation service by default. The translate key is a unique identifier that allows the translation service to recognize your site and provide the appropriate translations. If you do not have a translate key you cannot use our default translation service, and you will need to implement your own translation solution, .or contact <nys-button variant="text" href="mailto:Translation@its.ny.gov">Translation@its.ny.gov</nys-button> to get started.
 
+If you would like to customize your localize experience check out the [Localize.js API documentation](https://developers.localizejs.com/docs/frontend-api-methods)
+
 {% set preview %}
 <nys-unavheader translateKey="FEMUycIHVVN4N" hideSearch></nys-unavheader>
 {% endset %}
@@ -99,9 +101,9 @@ You also can override the default list of languages offered if your translation 
 <script>
   const header = document.querySelector('#my-header');
   header.languages = [
-  { code: 'en', label: 'English' },
-  { code: 'es', label: 'Español' , url: '"https://ny.gov/?lang=es"'},
-  { code: 'fr', label: 'Français', url: '"https://ny.gov/?lang=fr"'},
+    { code: 'en', label: 'English' },
+    { code: 'es', label: 'Español' , url: '"https://ny.gov/?lang=es"'},
+    { code: 'fr', label: 'Français', url: '"https://ny.gov/?lang=fr"'},
   ];
 </script>
 
@@ -116,9 +118,9 @@ You also can override the default translate behavior to work with JavaScript rat
 
 <script>
   document.querySelector('#my-header2').addEventListener('nys-language-select', (event) => {
-  event.preventDefault();
-  const selectedLanguage = event.detail.language.label;
-  alert(`Language changed to: ${selectedLanguage}`);
+    event.preventDefault();
+    const selectedLanguage = event.detail.language.label;
+    alert(`Language changed to: ${selectedLanguage}`);
   });
 </script>
 
@@ -133,16 +135,16 @@ When New York State publishes an urgent message, such as a severe weather event 
 {% set preview = "" %}
 {% set code %}
 {
-"alert": {
-"status": "off",
-"severity": "low",
-"headline": "Winter Storm Warning",
-"description": "Areas Affected: Bronx; Kings (Brooklyn); New York (Manhattan); Northeast Suffolk; Northern Nassau; Northern Queens; Northern Westchester; Northwest Suffolk; Orange; Putnam; Richmond (Staten Is.); Rockland; Southeast Suffolk; Southern Nassau; Southern Queens; Southern Westchester; Southwest Suffolk",
-"linkAriaLabel": "Many areas are affected by the snow in the state. See more details via this link.",
-"link": "https://governor.ny.gov/",
-"linkTitle": "Learn More",
-"icon": "Snowflake"
-}
+  "alert": {
+    "status": "off",
+    "severity": "low",
+    "headline": "Winter Storm Warning",
+    "description": "Areas Affected: Bronx; Kings (Brooklyn); New York (Manhattan); Northeast Suffolk; Northern Nassau; Northern Queens; Northern Westchester; Northwest Suffolk; Orange; Putnam; Richmond (Staten Is.); Rockland; Southeast Suffolk; Southern Nassau; Southern Queens; Southern Westchester; Southwest Suffolk",
+    "linkAriaLabel": "Many areas are affected by the snow in the state. See more details via this link.",
+    "link": "https://governor.ny.gov/",
+    "linkTitle": "Learn More",
+    "icon": "Snowflake"
+  }
 }
 {% endset %}
 {% set accordionLabel = "Sample Feed" %}
@@ -197,7 +199,7 @@ When New York State publishes an urgent message, such as a severe weather event 
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 This component emits **two** custom Javascript events:
 
@@ -232,10 +234,12 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the unavheader component
 const unavheader = document.querySelector("nys-unavheader");
+
 // Listen for the 'nys-language-select' event
 unavheader.addEventListener("nys-language-select", (event) => {
   console.log("Language selected:", event.detail.language);
 });
+
 // Listen for the 'nys-search-submit' event
 unavheader.addEventListener("nys-search-submit", (event) => {
   console.log("Search submitted:", event.detail.query);
@@ -246,7 +250,6 @@ unavheader.addEventListener("nys-search-submit", (event) => {
 {% set codeLanguage = "js" %}
 {% include "partials/code-preview.njk" %}
 {% endblock %}
-
 
 {% block dependencies %}
 

@@ -153,7 +153,7 @@
       "Use `nys-checkboxgroup` to group checkboxes with a shared label and description."
     ],
     "donts": [
-      "Don't use when users need to select only one option. Use a `<nys-radiobutton>` for 1–6 choices or a <nys-select> for 7 or more.",
+      "Don't use when users need to select only one option. Use a `<nys-radiobutton>` for 1–6 choices or a `<nys-select>` for 7 or more.",
       "Don't use when you have more than 10 options to choose from.",
       "Don't change the state of one checkbox based on another being clicked."
     ]
@@ -282,7 +282,7 @@
       "Pair icons with a text label—few icons are universally understood alone.",
       "Use icons consistently: same icon and label for the same meaning throughout your app.",
       "Use `ariaLabel` when the icon conveys meaning, so screen readers can announce its purpose.",
-      "Use icons from the NYS Design System library; if unavailable, use Google Material Symbols (rounded, unfilled).",
+      "Use icons from the NYS Design System library. If it doesn't have the icon you need, register another library with `registerIconLibrary()` and set `library`.",
       "Match icon size and color to the design system."
     ],
     "donts": [
@@ -331,6 +331,25 @@
       "Don't force the `mandatory` prop unnecessarily."
     ]
   },
+  "nys-onthispage": {
+    "dos": [
+      "Use as a table of contents on lengthy pages to give a structural overview and let users jump to a section.",
+      "Use on pages with at least three distinct sections, or content longer than three screen heights.",
+      "Keep the link order the same as the order of the section headings on the page.",
+      "Use \"On this page\" as the heading so the nav is clearly labeled and stands apart from other links.",
+      "Keep the link text identical to the heading it links to.",
+      "Let link text wrap to a second line instead of truncating it.",
+      "Clearly show the active link so users can track their position as they scroll or after they click a link.",
+      "On desktop, place it in the left sidebar. If vertical navigation is on the left, place it in the right sidebar.",
+      "On tablet and mobile, place it above the main content and below the page heading."
+    ],
+    "donts": [
+      "Don't use on pages with minimal content or a small number of sections, where scrolling isn't an issue.",
+      "Don't use to link to other pages. Use `<nys-verticalnav>` instead.",
+      "Don't use for heading levels lower than H3, such as H4, H5, or H6.",
+      "Don't shorten, rephrase, or summarize a heading for its link."
+    ]
+  },
   "nys-pagination": {
     "dos": [
       "Use for large result sets such as search results, data tables, or directory listings where loading everything at once would hurt performance or usability.",
@@ -370,8 +389,18 @@
     "donts": []
   },
   "nys-radiogroup": {
-    "dos": [],
-    "donts": []
+    "dos": [
+      "Use when a user needs to select only one option from a list of 7 or fewer choices.",
+      "Always wrap a group of `<nys-radiobutton>` with a `<nys-radiogroup>`.",
+      "Group radio buttons vertically for easier scanning, especially when labels are lengthy.",
+      "Set a clear default when one choice is recommended or most common. Don't leave all options unselected if a helpful default can guide users.",
+      "Use concise, descriptive labels for each option."
+    ],
+    "donts": [
+      "Don't use when users need to select multiple options. Use checkboxes instead.",
+      "Don't use when there are more than 7 options. Use a dropdown for better space utilization.",
+      "Don't use for yes/no questions. Consider `<nys-toggle>` or `<nys-checkbox>` instead."
+    ]
   },
   "nys-option": {
     "dos": [],
@@ -413,10 +442,6 @@
     ]
   },
   "nys-tab": {
-    "dos": [],
-    "donts": []
-  },
-  "nys-tabgroup": {
     "dos": [
       "Use to organize related content into distinct sections within the same context (e.g., Overview, Specs, Reviews), especially when a page would otherwise be overwhelmingly long.",
       "Keep tab labels short and clear, limited to 2–9 tabs and one row. Avoid wrapping.",
@@ -429,6 +454,10 @@
       "Don't nest tabs inside other tabs.",
       "Don't use tabs for page navigation."
     ]
+  },
+  "nys-tabgroup": {
+    "dos": [],
+    "donts": []
   },
   "nys-tabpanel": {
     "dos": [],

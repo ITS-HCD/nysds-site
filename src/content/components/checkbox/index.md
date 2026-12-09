@@ -21,8 +21,8 @@ The `<nys-checkbox>` component is a form input for users to select options (zero
 
 {% block example %}
 {% set preview %}
-<nys-checkboxgroup 
-  label="Select your favorite New York landmarks" 
+<nys-checkboxgroup
+  label="Select your favorite New York landmarks"
   description="Last year's winner is not eligible to win again."
 >
   <nys-checkbox name="landmarks" value="adirondacks" label="Adirondacks" checked></nys-checkbox>
@@ -30,11 +30,11 @@ The `<nys-checkbox>` component is a form input for users to select options (zero
   <nys-checkbox name="landmarks" value="catskills" label="Catskills"></nys-checkbox>
   <nys-checkbox name="landmarks" value="niagara-falls" label="Niagara Falls"></nys-checkbox>
   <nys-checkbox name="landmarks" value="coney-island" label="Coney Island"></nys-checkbox>
-  <nys-checkbox 
-    name="landmarks" 
-    value="statue-liberty" 
+  <nys-checkbox
+    name="landmarks"
+    value="statue-liberty"
     label="Statue of Liberty (Last Year's Winner)"
-    description="Disabled as it was the winner of the previous year." 
+    description="Disabled as it was the winner of the previous year."
     disabled
   ></nys-checkbox>
 </nys-checkboxgroup>
@@ -74,12 +74,12 @@ The `<nys-checkboxgroup>` component can be used to group multiple checkboxes, al
 ### Disabled
 
 {% set preview %}
-<nys-checkbox 
-  disabled 
-  checked 
-  label="I agree to the terms and conditions" 
-  description="This option is currently unavailable." 
-  name="earlyVoting" 
+<nys-checkbox
+  disabled
+  checked
+  label="I agree to the terms and conditions"
+  description="This option is currently unavailable."
+  name="earlyVoting"
   value="early-voting"
 ></nys-checkbox>
 {% endset %}
@@ -95,7 +95,7 @@ Set the size property of the `<nys-checkboxgroup>` to have all `<nys-checkbox>` 
 - `md` : The `default` size. Set to 32px in width and height.
 
 {% set preview %}
-<nys-checkboxgroup label="Select your favorite New York landmarks" description="Choose from the options below" size="sm">
+<nys-checkboxgroup size="sm" label="Select your favorite New York landmarks" description="Choose from the options below">
   <nys-checkbox name="landmarks" value="adirondacks" label="Adirondacks" checked></nys-checkbox>
   <nys-checkbox name="landmarks" value="finger-lakes" label="Finger Lakes" checked></nys-checkbox>
   <nys-checkbox name="landmarks" value="catskills" label="Catskills" checked></nys-checkbox>
@@ -111,7 +111,7 @@ The `tile` prop will change the styling of the checkbox to a tile. This is usefu
 - The `tile` prop can be applied to the `<nys-checkboxgroup>` or the `<nys-checkbox>` component. If applied to the `<nys-checkboxgroup>`, all checkboxes will be displayed as tiles. If applied to the `<nys-checkbox>`, only that checkbox will be displayed as a tile.
 - Do not use the `tile` prop on a checkbox if it is inside a `<nys-checkboxgroup>`. All checkboxes in a group should be the same size and style.
 {% set preview %}
-<nys-checkboxgroup label="Select your favorite New York landmarks" description="Choose from the options below" tile>
+<nys-checkboxgroup tile label="Select your favorite New York landmarks" description="Choose from the options below">
   <nys-checkbox name="landmarks" label="Adirondacks" value="adirondacks" checked></nys-checkbox>
   <nys-checkbox name="landmarks" value="finger-lakes" label="Finger Lakes" checked></nys-checkbox>
   <nys-checkbox name="landmarks" value="catskills" label="Catskills" checked></nys-checkbox>
@@ -139,9 +139,10 @@ Set `required` to make a checkbox or group of checkboxes mandatory. It can be ap
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
 
-  ### Optional
-  Adding the `optional` prop will add an optional flag to the input.
-  {% set preview %}
+### Optional
+
+Adding the `optional` prop will add an optional flag to the input.
+{% set preview %}
   <nys-checkboxgroup label="Select your favorite New York landmarks" description="Choose from the options below" optional>
     <nys-checkbox name="landmarks" value="adirondacks" label="Adirondacks"></nys-checkbox>
     <nys-checkbox name="landmarks" value="finger-lakes" label="Finger Lakes"></nys-checkbox>
@@ -185,7 +186,13 @@ Set `required` to make a checkbox or group of checkboxes mandatory. It can be ap
   {% set backgroundSolid = true %}
   {% set code = preview %}
   {% include "partials/code-preview.njk" %}
+
   ### Inverted
+  <nys-alert
+    type="danger"
+    heading="Work in progress"
+    text="Dark mode for `inverted` isn't working yet. Color contrast requirements aren't met, and design is still working on it. Expect mistakes until this is fixed."></nys-alert>
+
   Set the `inverted` when the component is on a dark background.
   You can set `inverted` on `nys-checkboxgroup` to apply it to all checkboxes, or on a single `nys-checkbox` if only one needs it.
   {% set preview %}
@@ -328,8 +335,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
-
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 The `<nys-checkbox>` component emits **three** custom Javascript events:
 
@@ -373,6 +379,7 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the checkbox component
 const checkbox = document.querySelector('nys-checkbox');
+
 // Listen for the 'nys-change' event
 checkbox.addEventListener('nys-change', (event) => {
   const { id, checked, name, value } = event.detail;

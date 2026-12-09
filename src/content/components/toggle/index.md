@@ -19,7 +19,7 @@ The `<nys-toggle>` allows users to toggle a toggle switch "on" or "off".
 
 {% block example %}
 {% set preview %}
-<nys-toggle 
+<nys-toggle
   label="Dark Mode"
   description="Enable dark mode for a more comfortable viewing experience."
   name="toggle-switch"
@@ -67,8 +67,19 @@ The `<nys-toggle`> component includes the following accessibility-focused featur
   value="access">
 </nys-toggle>
 {% endset %}
+{% set code %}
+<nys-toggle label="Toggle Switch" name="toggle-switch" value="access">
+  <p slot="description">This slot is called 'description' (<a href="https://www.ny.gov/" target="_blank">learn more</a>)</p>
+</nys-toggle>
+
+<nys-toggle
+  label="Toggle Switch"
+  description="This description was passed in as a property"
+  name="toggle-switch"
+  value="access">
+</nys-toggle>
+{% endset %}
 {% set backgroundSolid = true %}
-{% set code = preview %}
 {% include "partials/code-preview.njk" %}
 
 ### Sizes
@@ -99,7 +110,7 @@ Descriptions can be provided either through the `description` prop or via the `s
 ### Disabled Toggle
 
 {% set preview %}
-<nys-toggle label="Disabled Unchecked" name="toggle-switch" value="access" disabled></nys-toggle>
+<nys-toggle disabled label="Disabled Unchecked" name="toggle-switch" value="access"></nys-toggle>
 {% endset %}
 {% set code = preview %}
 {% set backgroundSolid = true %}
@@ -205,7 +216,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 The `<nys-toggle>` component emits **three** custom Javascript events:
 
@@ -247,6 +258,7 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the toggle component
 const toggle = document.querySelector('nys-toggle');
+
 // Listen for the 'nys-change' event
 toggle.addEventListener('nys-change', (event) => {
   const { checked } = event.detail;
