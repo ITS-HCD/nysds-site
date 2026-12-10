@@ -3,15 +3,12 @@
 
 // Collections
 const components = require("./src/_11ty/collections/components");
-const a11yTests = require("./src/_11ty/a11yTests");
+const { loadA11yTests } = require("./src/_11ty/a11yTestsSource");
 const a11yTestCounts = require("./src/_11ty/filters/a11yTestCounts");
 const sections = require("./src/_11ty/collections/sections");
 const tokens = require("./src/_11ty/collections/tokens");
 const updates = require("./src/_11ty/collections/updates");
 const videos = require("./src/_11ty/collections/videos");
-
-// Data <https://www.11ty.dev/docs/data-custom/>
-const JSON5 = require("json5");
 
 // Filters
 const authorAvatar = require("./src/_11ty/filters/authorAvatar.js");
@@ -98,9 +95,11 @@ module.exports = async function (eleventyConfig) {
   eleventyConfig.addWatchTarget("./src/css/");
 
   // Data
-  eleventyConfig.addDataExtension("json5", (contents) => JSON5.parse(contents));
-  eleventyConfig.addGlobalData("a11yCategories", a11yTests.CATEGORIES);
-  eleventyConfig.addGlobalData("a11yChecklistGroups", a11yTests.CHECKLIST_GROUPS);
+  // Accessibility tests come from @nysds/components/a11y-tests.json. See
+  // src/_11ty/a11yTestsSource.js. src/_data/a11yTests.js holds the tests.
+  const a11yTestsData = loadA11yTests();
+  eleventyConfig.addGlobalData("a11yCategories", a11yTestsData.categories);
+  eleventyConfig.addGlobalData("a11yChecklistGroups", a11yTestsData.checklistGroups);
 
   // Filters
   eleventyConfig.addFilter("a11yTestCounts", a11yTestCounts);
@@ -166,7 +165,7 @@ module.exports = async function (eleventyConfig) {
   // Image compression on watch
   // Runs before every build (including watch rebuilds)
   eleventyConfig.on("eleventy.before", async () => {
-    a11yTests.validateA11yTests();
+    warnUntestedComponents();
     await import("./scripts/compress-images.js");
   });
 
@@ -229,3 +228,21 @@ module.exports = async function (eleventyConfig) {
     markdownTemplateEngine: "njk",
   };
 };
+
+// Lists component pages that have no accessibility tests in
+// @nysds/components. Those components get no test page or status table until
+// nysds adds packages/nys-{name}/src/nys-{name}.a11y.json5.
+function warnUntestedComponents() {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const dir = path.join(__dirname, "src/content/components");
+  const { components, file } = loadA11yTests();
+  const untested = fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && fs.existsSync(path.join(dir, d.name, "index.md")))
+    .map((d) => d.name)
+    .filter((slug) => !components[slug]);
+  if (untested.length) {
+    console.warn(`[a11yTests] No accessibility tests in ${file} for: ${untested.join(", ")}`);
+  }
+}

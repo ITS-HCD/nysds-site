@@ -1,7 +1,9 @@
 ---
-# Builds /components/{name}/accessibility-tests/ for every file in
-# src/_data/a11yTests/. To add a component's tests, add its data file there;
-# don't add a page here. Format and rules: src/_data/a11yTests/README.md
+# Builds /components/{name}/accessibility-tests/ for every component in
+# @nysds/components/a11y-tests.json (src/_data/a11yTests.js). To add or change
+# a component's tests, edit packages/nys-{name}/src/nys-{name}.a11y.json5 in
+# ITS-HCD/nysds; don't add a page here. Format and rules: src/a11y/ACCESSIBILITY-TESTS.md
+# in ITS-HCD/nysds.
 pagination:
   data: a11yTests
   size: 1

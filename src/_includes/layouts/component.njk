@@ -25,13 +25,13 @@
 <section>
     <h2>Accessibility</h2>
     {%- set a11yData = a11yTests[page.fileSlug] %}
-    {% if a11yData %}
+    {%- if a11yData %}
     {%- set a11yCounts = a11yData | a11yTestCounts %}
-    <nys-table bordered>
+    {#- No blank lines in this section: pages written in Markdown extend this layout,
+        and a blank line ends the HTML block, so Markdown wraps what follows in <p>. #}
+    <nys-table bordered style="margin-bottom: 3rem;">
         <table>
-            <caption>
-                {{ title }} test status
-            </caption>
+            <caption>{{ title }} test status</caption>
             <tr>
                 <th>Total tests</th>
                 <th>Passes</th>
@@ -46,7 +46,6 @@
             </tr>
         </table>
     </nys-table>
-
     <p>
         To build and test an accessible {{ title | lower }}, use the
         <a href="./accessibility-tests/">{{ title | lower }} accessibility checklist</a>.
