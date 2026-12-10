@@ -1,15 +1,37 @@
----
-noindex: true
-permalink: /i18n/
-title: "Testing Localize"
-description: "testing"
-site_nav: false
-heading_links: false
----
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>localize demo</title>
+    <script src="/assets/js/vendor/nysds.js"></script>
+<script src="/assets/js/nysds-site.js"></script>
+  </head>
+  <body>
+  <nys-skipnav></nys-skipnav>
 
-{% extends "layouts/base.njk" %}
+  <main role="main" id="main-content" data-pagefind-body>
 
-{% block content %}
+
+{# <nys-unavheader translateKey="Qvck4zYDmtfaU" searchUrl="/search/?q="></nys-unavheader> #}
+
+<div id="nygov-universal-navigation" class="nygov-universal-container">
+  <script type="text/javascript">
+    var _NY = {
+      HOST: "static-assets.ny.gov",
+      hideSearch: true, // or false if you dont want search in unavheader
+      translateKey: "Qvck4zYDmtfaU" // Provide to load Localize translation platform
+    };
+    (function (document, bundle, head) {
+        head = document.getElementsByTagName('head')[0];
+        bundle = document.createElement('script');
+        bundle.type = 'text/javascript';
+        bundle.async = true;
+        bundle.src = "//static-assets.ny.gov/unavDS/js/unav-bundle.js";
+        head.appendChild(bundle);
+    }(document));
+  </script>
+</div>
+
+
 <div class="nys-grid-container-widescreen">
     <div class="nys-grid-row">
         <div class="nys-grid-col-12">
@@ -20,10 +42,9 @@ heading_links: false
         </div>
     </div>
     </div>
-{% endblock %}
-
-{% block styles %}
-{% endblock %}
-
-{% block scripts %}
-{% endblock %}
+  </main>
+  <nys-backtotop id="backtotop-demo"></nys-backtotop>
+  
+  {% block scripts %}{% endblock %}
+  </body>
+</html>
