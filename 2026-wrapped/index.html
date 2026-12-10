@@ -1075,9 +1075,10 @@
 
       (function () {
         const TOTAL_QUESTIONS = 10;
+        const STORAGE_KEY = "nysds_wrapped_2026_state";
         let currentSlide = 0; // 0 = Intro, 1..10 = Questions, 11 = Results
         let isSkipped = false;
-        const userAnswers = {};
+        let userAnswers = {};
 
         // DOM elements
         const slides = Array.from(document.querySelectorAll(".quiz-slide"));
@@ -1094,6 +1095,59 @@
         const resultImage = document.getElementById("resultImage");
         const resultComponent = document.getElementById("resultComponent");
         const resultDescription = document.getElementById("resultDescription");
+
+        function loadStoredState() {
+          try {
+            const raw = sessionStorage.getItem(STORAGE_KEY);
+            if (!raw) return null;
+            const data = JSON.parse(raw);
+            if (!data || typeof data !== "object") return null;
+
+            const sanitizedAnswers = {};
+            if (data.answers && typeof data.answers === "object") {
+              for (let q = 1; q <= TOTAL_QUESTIONS; q++) {
+                if (typeof data.answers[q] === "string") {
+                  sanitizedAnswers[q] = data.answers[q];
+                }
+              }
+            }
+
+            return {
+              answers: sanitizedAnswers,
+              isSkipped: Boolean(data.isSkipped),
+            };
+          } catch (e) {
+            console.warn("Unable to read sessionStorage for wrapped quiz:", e);
+            return null;
+          }
+        }
+
+        function saveStoredState() {
+          try {
+            sessionStorage.setItem(
+              STORAGE_KEY,
+              JSON.stringify({
+                answers: userAnswers,
+                isSkipped: isSkipped,
+              }),
+            );
+          } catch (e) {
+            console.warn("Unable to save sessionStorage for wrapped quiz:", e);
+          }
+        }
+
+        function clearStoredState() {
+          try {
+            sessionStorage.removeItem(STORAGE_KEY);
+          } catch (e) {
+            console.warn("Unable to clear sessionStorage for wrapped quiz:", e);
+          }
+        }
+
+        function hasQuizChoice() {
+          if (isSkipped) return true;
+          return Object.keys(userAnswers).length > 0;
+        }
 
         function clampSlide(idx) {
           return Math.max(0, Math.min(slides.length - 1, idx));
@@ -1120,7 +1174,13 @@
         }
 
         function showSlide(targetIdx) {
-          const idx = clampSlide(targetIdx);
+          let idx = clampSlide(targetIdx);
+
+          // If attempting to view Results slide without any quiz choices or skipping, reset to Slide 0
+          if (idx === slides.length - 1 && !hasQuizChoice()) {
+            idx = 0;
+          }
+
           currentSlide = idx;
 
           slides.forEach((slide) => {
@@ -1214,6 +1274,7 @@
           card.classList.add("selected");
 
           userAnswers[qIdx] = archetype;
+          saveStoredState();
           updateNavButtons(qIdx);
         }
 
@@ -1297,9 +1358,8 @@
 
         function restartQuiz() {
           isSkipped = false;
-          for (let q = 1; q <= TOTAL_QUESTIONS; q++) {
-            delete userAnswers[q];
-          }
+          userAnswers = {};
+          clearStoredState();
           document.querySelectorAll("nys-card[data-question]").forEach((c) => {
             c.classList.remove("selected");
           });
@@ -1332,13 +1392,22 @@
 
         // Initialize event listeners
         function init() {
+          // Restore cached state from sessionStorage if available
+          const savedState = loadStoredState();
+          if (savedState) {
+            userAnswers = savedState.answers;
+            isSkipped = savedState.isSkipped;
+          }
+
           onNysClick(startQuizBtn, () => {
             isSkipped = false;
+            saveStoredState();
             showSlide(1);
           });
 
           onNysClick(skipQuizBtn, () => {
             isSkipped = true;
+            saveStoredState();
             showSlide(slides.length - 1);
           });
 
