@@ -466,11 +466,11 @@ this year's stats."
                 <progress
                   id="progressBar"
                   value="1"
-                  max="9"
+                  max="10"
                   aria-label="Quiz progress"
                   aria-describedby="progressText"
                 ></progress>
-                <span id="progressText" class="quiz-progress-text">1 of 9</span>
+                <span id="progressText" class="quiz-progress-text">1 of 10</span>
               </div>
             </div>
           </div>
@@ -1544,6 +1544,116 @@ this year's stats."
                 <nys-button
                   class="quiz-slide-continue-btn"
                   data-question="9"
+                  label="Continue"
+                  variant="primary"
+                  disabled
+                ></nys-button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 10: QUESTION 10 -->
+          <section
+            class="quiz-slide"
+            data-slide="10"
+            data-active="false"
+            aria-roledescription="slide"
+            role="region"
+            tabindex="-1"
+          >
+            <div class="nys-grid-container">
+              <h2 class="quiz-question__label">
+                Your team just shipped a big release. How do you celebrate?
+              </h2>
+              <div
+                class="nys-grid-row nys-grid-gap-200"
+                style="--nys-card-height: 100%"
+              >
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="10"
+                  data-archetype="1"
+                  heading="Ship the Thank-You"
+                  headingLevel="h3"
+                  description="A quick, sincere message to everyone involved. Short, clear, done."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="10"
+                  data-archetype="2"
+                  heading="The Retro"
+                  headingLevel="h3"
+                  description="Walk through what went well, what didn't, and what's next, one agenda item at a time."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="10"
+                  data-archetype="3"
+                  heading="All Eyes on the Demo"
+                  headingLevel="h3"
+                  description="Everyone stops what they're doing for a live walkthrough. No multitasking allowed."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="10"
+                  data-archetype="4"
+                  heading="Make It Official"
+                  headingLevel="h3"
+                  description="Announce it everywhere with the proper release notes and a banner at the top of every channel."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="10"
+                  data-archetype="5"
+                  heading="Quiet Nod"
+                  headingLevel="h3"
+                  description='A small, well-timed "nice work" to the person who needs to hear it most.'
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+                <nys-card
+                  class="quiz-question__choice nys-grid-col-6 nys-tablet:nys-grid-col-4 nys-display-flex"
+                  data-question="10"
+                  data-archetype="6"
+                  heading="The Highlight Reel"
+                  headingLevel="h3"
+                  description="A tidy recap of the wins, packaged with screenshots and shared with the whole team."
+                  size="md"
+                  onclick="void 0"
+                >
+                </nys-card>
+              </div>
+              <aside class="quiz-fact" role="note">
+                <h2 class="quiz-fact__label">
+                  <nys-icon
+                    name="lightbulb"
+                    library="font-awesome"
+                    size="5xl"
+                  ></nys-icon
+                  >Fun fact
+                </h2>
+                <p class="quiz-fact__text">
+                  The NYS migrated to a new language provider this year! Across 98 sites, we've already translated 1.2
+                  billion phrases. More than 80% of the completed migrations use the design system!
+                </p>
+              </aside>
+              <div class="quiz-continue-container">
+                <nys-button
+                  class="quiz-slide-continue-btn"
+                  data-question="10"
                   label="See Results"
                   variant="primary"
                   disabled
@@ -1552,10 +1662,10 @@ this year's stats."
             </div>
           </section>
 
-          <!-- SLIDE 10: RESULTS SCREEN -->
+          <!-- SLIDE 11: RESULTS SCREEN -->
           <section
             class="quiz-slide"
-            data-slide="10"
+            data-slide="11"
             data-active="false"
             aria-roledescription="slide"
             role="region"
@@ -1584,16 +1694,6 @@ this year's stats."
                       >&lt;nys-component&gt;</span
                     >
                   </h2>
-                  <p
-                    id="resultTagline"
-                    class="nys-font-bold nys-margin-b-200"
-                    style="
-                      color: var(--nys-color-theme);
-                      font-size: var(--nys-font-size-md);
-                    "
-                  >
-                    [The Workhorse of New York State]
-                  </p>
                   <p
                     id="resultDescription"
                     class="nys-margin-b-300"
@@ -1966,8 +2066,8 @@ this year's stats."
       };
 
       (function () {
-        const TOTAL_QUESTIONS = 9;
-        let currentSlide = 0; // 0 = Intro, 1..9 = Questions, 10 = Results
+        const TOTAL_QUESTIONS = 10;
+        let currentSlide = 0; // 0 = Intro, 1..10 = Questions, 11 = Results
         let isSkipped = false;
         const userAnswers = {};
 
@@ -1984,11 +2084,8 @@ this year's stats."
         const shareResultBtn = document.getElementById("shareResultBtn");
 
         const resultImage = document.getElementById("resultImage");
-        const resultBadge = document.getElementById("resultBadge");
         const resultComponent = document.getElementById("resultComponent");
-        const resultTagline = document.getElementById("resultTagline");
         const resultDescription = document.getElementById("resultDescription");
-        const resultStatCallout = document.getElementById("resultStatCallout");
 
         function clampSlide(idx) {
           return Math.max(0, Math.min(slides.length - 1, idx));
@@ -2140,16 +2237,9 @@ this year's stats."
             resultImage.src = profile.image;
             resultImage.alt = `${profile.component} archetype illustration`;
           }
-          if (resultBadge) {
-            resultBadge.setAttribute("label", profile.badge);
-            resultBadge.textContent = profile.badge;
-          }
           if (resultComponent) resultComponent.textContent = profile.component;
-          if (resultTagline) resultTagline.textContent = profile.tagline;
           if (resultDescription)
             resultDescription.textContent = profile.description;
-          if (resultStatCallout)
-            resultStatCallout.textContent = profile.statCallout;
         }
 
         async function copyImageToClipboard(imageUrl) {
