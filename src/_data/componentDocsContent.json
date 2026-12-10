@@ -153,7 +153,7 @@
       "Use `nys-checkboxgroup` to group checkboxes with a shared label and description."
     ],
     "donts": [
-      "Don't use when users need to select only one option. Use a `<nys-radiobutton>` for 1–6 choices or a <nys-select> for 7 or more.",
+      "Don't use when users need to select only one option. Use a `<nys-radiobutton>` for 1–6 choices or a `<nys-select>` for 7 or more.",
       "Don't use when you have more than 10 options to choose from.",
       "Don't change the state of one checkbox based on another being clicked."
     ]
@@ -341,8 +341,7 @@
       "Let link text wrap to a second line instead of truncating it.",
       "Clearly show the active link so users can track their position as they scroll or after they click a link.",
       "On desktop, place it in the left sidebar. If vertical navigation is on the left, place it in the right sidebar.",
-      "On tablet and mobile, place it above the main content and below the page heading.",
-      "Place it before `<main>` in the source so reading and tab order match its position above the content on mobile and tablet."
+      "On tablet and mobile, place it above the main content and below the page heading."
     ],
     "donts": [
       "Don't use on pages with minimal content or a small number of sections, where scrolling isn't an issue.",
@@ -390,8 +389,18 @@
     "donts": []
   },
   "nys-radiogroup": {
-    "dos": [],
-    "donts": []
+    "dos": [
+      "Use when a user needs to select only one option from a list of 7 or fewer choices.",
+      "Always wrap a group of `<nys-radiobutton>` with a `<nys-radiogroup>`.",
+      "Group radio buttons vertically for easier scanning, especially when labels are lengthy.",
+      "Set a clear default when one choice is recommended or most common. Don't leave all options unselected if a helpful default can guide users.",
+      "Use concise, descriptive labels for each option."
+    ],
+    "donts": [
+      "Don't use when users need to select multiple options. Use checkboxes instead.",
+      "Don't use when there are more than 7 options. Use a dropdown for better space utilization.",
+      "Don't use for yes/no questions. Consider `<nys-toggle>` or `<nys-checkbox>` instead."
+    ]
   },
   "nys-option": {
     "dos": [],
@@ -433,10 +442,6 @@
     ]
   },
   "nys-tab": {
-    "dos": [],
-    "donts": []
-  },
-  "nys-tabgroup": {
     "dos": [
       "Use to organize related content into distinct sections within the same context (e.g., Overview, Specs, Reviews), especially when a page would otherwise be overwhelmingly long.",
       "Keep tab labels short and clear, limited to 2–9 tabs and one row. Avoid wrapping.",
@@ -449,6 +454,10 @@
       "Don't nest tabs inside other tabs.",
       "Don't use tabs for page navigation."
     ]
+  },
+  "nys-tabgroup": {
+    "dos": [],
+    "donts": []
   },
   "nys-tabpanel": {
     "dos": [],
