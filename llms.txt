@@ -87,18 +87,18 @@ Key facts:
 ## Utility classes
 
 - [Utilities](https://designsystem.ny.gov/utilities/): CSS utility classes for grid, layout, spacing, visibility, and responsive behavior in the NYS Design System.
-- [Flexbox](https://designsystem.ny.gov/utilities/flex/): Utility classes for building flexible one-dimensional layouts with alignment, wrapping, and ordering in the NYS Design System.
 - [Display](https://designsystem.ny.gov/utilities/display/): Utility classes for controlling element display behavior in the NYS Design System.
+- [Flexbox](https://designsystem.ny.gov/utilities/flex/): Utility classes for building flexible one-dimensional layouts with alignment, wrapping, and ordering in the NYS Design System.
 - [Float](https://designsystem.ny.gov/utilities/float/): Utility classes for floating elements left, right, or clearing floats in the NYS Design System.
 - [Grid](https://designsystem.ny.gov/utilities/grid/): A responsive 12-column flexbox grid system for structuring page layouts in the NYS Design System.
+- [Hiding Content](https://designsystem.ny.gov/utilities/hiding/): Not all techniques for hiding web content are created equal. The choice of which to use can have dramatic consequences for accessibility.
 - [Margin and Padding](https://designsystem.ny.gov/utilities/margin-padding/): Utility classes for adding consistent spacing inside and outside elements in the NYS Design System.
 - [Opacity](https://designsystem.ny.gov/utilities/opacity/): Utility classes for controlling element transparency in the NYS Design System.
 - [Overflow](https://designsystem.ny.gov/utilities/overflow/): Utility classes for managing content overflow and scrolling behavior in the NYS Design System.
-- [Hiding Content](https://designsystem.ny.gov/utilities/hiding/): Not all techniques for hiding web content are created equal. The choice of which to use can have dramatic consequences for accessibility.
 - [Position](https://designsystem.ny.gov/utilities/position/): Utility classes for controlling element positioning in the NYS Design System.
 - [Responsive Utilities](https://designsystem.ny.gov/utilities/responsive/): Responsive utilities for adjusting applied styles based on screen width.
-- [Z-Index](https://designsystem.ny.gov/utilities/zindex/): Utility classes for controlling the stacking order of overlapping elements in the NYS Design System.
 - [Typography](https://designsystem.ny.gov/utilities/typography/): The New York State Design System makes it easier to build usable, accessible, mobile-friendly websites for New York State residents.
+- [Z-Index](https://designsystem.ny.gov/utilities/zindex/): Utility classes for controlling the stacking order of overlapping elements in the NYS Design System.
 
 ## About
 
