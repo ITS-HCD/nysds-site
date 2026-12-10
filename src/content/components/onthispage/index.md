@@ -223,7 +223,7 @@ Add `data-nys-onthispage-ignore` to a heading, <!-- or to a parent or grandparen
 
 <br/>
 
-On mobile and tablet, the navigation stacks above the content. On desktop, it moves to a side column. Use the `order` utility classes to set its visual position.
+On mobile and tablet, the navigation stacks above the content. On desktop, it moves to a side column. Use the [`nys-order-*` utility classes](/utilities/grid/#order) to set its visual position.
 
 {% set preview = "" %}
 {% set code %}
