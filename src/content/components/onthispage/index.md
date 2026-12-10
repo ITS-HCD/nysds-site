@@ -227,11 +227,10 @@ On mobile and tablet, the navigation stacks above the content. On desktop, it mo
 
 {% set preview = "" %}
 {% set code %}
-<h1>Welcome to the Empire State of Mind</h1>
-
 <div class="nys-grid-container">
+  <h1 class="nys-grid-row">Welcome to the Empire State of Mind</h1>
   <div class="nys-grid-row nys-grid-gap">
-    <aside class="nys-desktop:nys-grid-col-2 nys-order-first">
+    <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
       <nys-verticalnav heading="NYS Info" headingLevel="h2" >
         <ul>
           <li><a href="/">Home</a></li>
@@ -249,19 +248,18 @@ On mobile and tablet, the navigation stacks above the content. On desktop, it mo
       </nys-verticalnav>
     </aside>
 
-    <aside class="nys-desktop:nys-grid-col-2 nys-order-first nys-desktop:nys-order-last">
+    <aside class="nys-desktop:nys-grid-col-auto nys-order-first nys-desktop:nys-order-last">
       <nys-onthispage offset="24" scope="#onthispage-layout"></nys-onthispage>
     </aside>
 
     <main id="onthispage-layout" class="nys-desktop:nys-grid-col-fill">
-      <h4>Apple picking season</h4>
+      <h2>Apple picking season</h2>
       <p>Orchards from the Hudson Valley to the Finger Lakes are open.</p>
-      <h4>Pizza by the slice</h4>
+      <h2>Pizza by the slice</h2>
       <p>Fold it. Do not eat it with a fork!</p>
-      <h4>Road trip to Niagara Falls</h4>
+      <h2>Road trip to Niagara Falls</h2>
       <p>Pack snacks and enjoy one of the most beautiful natural wonders in the world.</p>
     </main>
-
   </div>
 </div>
 {% endset %}
