@@ -79,7 +79,29 @@
             {% endif %}
           {% endfor %}
 
-        {% if page.children | length > 0 %}
+        {% if page.children | length > 0 and section == "Components" %}
+          {# Each component's only child is its accessibility checklist. The
+             component name links straight to its page, and the checklist
+             appears beneath it only while you're on one of the two. #}
+          <li>
+            <a href="{{ page.url }}"
+              {% if page.url == currentPageUrl %}aria-current="page"{% endif %}>
+              {{ page.data.navTitle or page.data.title }}
+            </a>
+            {% if isActive %}
+              <ul>
+                {% for child in page.children %}
+                  <li>
+                    <a href="{{ child.url }}"
+                      {% if child.url == currentPageUrl %}aria-current="page"{% endif %}>
+                      {{ child.data.navTitle or child.data.title }}
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% elif page.children | length > 0 %}
           <li>
             <nys-verticalnavgroup
               label="{{ page.data.navTitle or page.data.title }}"

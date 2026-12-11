@@ -1,27 +1,66 @@
+---
+layout: layouts/3-col.njk
+---
 {#
-    Visibility of most blocks in this template is determined by presence of
-    the corresponding JSON member in each component's a11y-test JSON5 file.
-    For example, if the `tests` JSON member is commented-out,
-    the TestStatus block below will not render. <https://json5.org/>
+    Accessibility tests page for one component. Rendered once per component
+    in @nysds/components/a11y-tests.json by src/content/components/a11y-tests.njk.
+    Data format and rules: src/a11y/ACCESSIBILITY-TESTS.md in ITS-HCD/nysds
+
+    `t` is the component's test data. A category with no tests doesn't render.
+    Every test renders an unchecked checkbox on purpose: it tells teams the
+    check is required, and lets a tester track their own run.
 #}
-<article data-template="a11yTests" data-pattern="{{ pattern | lower }}">
-    {%- block Introduction  %}
+{%- set t = a11yTests[slug] -%}
+{%- set counts = t | a11yTestCounts -%}
+{%- set name = componentMeta[slug].title -%}
+{%- set badges = {
+    pass: { label: "passes", intent: "success" },
+    fail: { label: "fails", intent: "error" },
+    todo: { label: "to do", intent: "warning" }
+} -%}
+
+{%- macro testList(key, label, tests) %}
+    {% for test in tests %}
+    {%- set testId = slug ~ "-" ~ test.id %}
+    <label id="{{ testId }}">
+        <input  type="checkbox"
+                class="nysa11y checkbox"
+                data-component="checkbox"
+                data-html="native"
+                aria-label="Mark when {{ label }} test {{ loop.index }} passes"
+                aria-describedby="{{ testId }}-desc">
+        <span id="{{ testId }}-desc"
+              class="nysa11y checkbox__label checkbox__title">{{ test.scenario | safe }}</span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                {% for requirement in test.requirements %}
+                <li>{{ requirement | safe }}</li>
+                {% endfor %}
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">{{ label }} test {{ loop.index }}</span>
+                <nys-badge  label="{{ badges[test.status].label }}"
+                            intent="{{ badges[test.status].intent }}"
+                            prefixIcon>
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    {% endfor %}
+{%- endmacro %}
+
+<article data-template="a11yTests" data-pattern="{{ slug }}">
     <section id="overview">
         <h1>{{ title }}</h1>
-        Any {{ pattern }} used in a New York State website should pass these tests and checklists.
-        Also follow this acceptance criteria when building and testing a
-        <a href="../accessibility-build/">custom {{ pattern }}</a>
-        and when evaluating third-party open source or licensed component libraries.
+        Any {{ name | lower }} used in a New York State website should pass these tests and checklists.
+        Also use these acceptance criteria when you evaluate third-party open source or licensed component libraries.
     </section>
-    {% endblock -%}{# Introduction #}
 
-    {%- block TestStatus %}
-    {% if tests %}
     <section class="test-status">
         <nys-table bordered>
             <table>
                 <caption>
-                    NYSDS {{ pattern | capitalize }} accessibility status
+                    NYSDS {{ name }} accessibility status
                 </caption>
                 <tr>
                     <th>Total tests</th>
@@ -30,18 +69,20 @@
                     <th>To do</th>
                 </tr>
                 <tr>
-                    <td>{{ tests.total }}</td>
-                    <td>{{ tests.pass }}</td>
-                    <td>{{ tests.fail }}</td>
-                    <td>{{ tests.toDo }}</td>
+                    <td>{{ counts.total }}</td>
+                    <td>{{ counts.pass }}</td>
+                    <td>{{ counts.fail }}</td>
+                    <td>{{ counts.todo }}</td>
                 </tr>
             </table>
         </nys-table>
+        {% if t.lastTested %}
+        <p class="nys-margin-t-200">Last tested in version {{ t.lastTested.version }} on {{ t.lastTested.date }}.</p>
+        {% elif counts.todo == counts.total %}
+        <p class="nys-margin-t-200">The NYSDS team hasn't run these tests on this component yet.</p>
+        {% endif %}
     </section>
-    {% endif %}{# Introduction #}
-    {% endblock -%}{# TestStatus #}
 
-    {%- block AnyoneCanDoIt %}
     <section class="anyone-can-do-it">
         <h2>Accessibility tests</h2>
         <div class="card--bisect">
@@ -84,91 +125,23 @@
             </div>
         </div>
     </section>
-    {% endblock -%}{# AnyoneCanDoIt #}
 
-    {%- block Keyboard %}
-    {% if keyboard %}
-    <section class="test-keyboard checkbox__tile">
-        <h3>Keyboard navigation</h3>
+    {% for key, heading in a11yCategories %}
+    {% if t[key] and t[key].length %}
+    <section class="test-{{ key | lower }} checkbox__tile">
+        <h3>{{ heading }}</h3>
+        {% if key == "keyboard" %}
         <p>
             Limit interaction with the component to only the <kbd>Tab</kbd>, <kbd>Enter</kbd>, and <kbd>Spacebar</kbd> keys.
             While testing keyboard navigation do not use a mouse whatsoever.
         </p>
-
-        {% for interaction in keyboard.interactions %}
-        <label>
-            <input  type="checkbox"
-                    class="nysa11y checkbox"
-                    data-component="checkbox"
-                    data-html="native"
-                    aria-label="Mark when keyboard test {{ loop.index }} passes"
-                    aria-describedby="keyboard-desc-{{ loop.index }}">
-            <span id="keyboard-desc-{{ loop.index }}"
-                  class="nysa11y checkbox__label"
-                  aria-level="4">{{ interaction.scenario | safe }}</span>
-            <div class="nysa11y checkbox__more">
-                <ul>
-                    {% for requirement in interaction.requirements %}
-                    <li>{{ requirement | safe }}</li>
-                    {% endfor %}
-                </ul>
-                <mark class="subhead">
-                    <span class="sr-only">keyboard test {{loop.index}}</span>
-                    <nys-badge  label="{{ interaction.status[0] }}"
-                                intent="{{ interaction.status[1] }}"
-                                prefixIcon>
-                    </nys-badge>
-                </mark>
-            </div>
-        </label>
-        {% endfor %}
-    </section>
-    {% endif -%}
-    {% endblock -%}{# Keyboard #}
-
-    {%- block Mouse %}
-    {% if mouse %}
-    <section class="test-mouse checkbox__tile">
-        <h3>Mouse</h3>
+        {{ testList(key, "keyboard", t[key]) }}
+        {% elif key == "mouse" %}
         <p>
             A two-button mouse with scroll wheel is assumed.
         </p>
-
-        {% for interaction in mouse.interactions %}
-        <label>
-            <input  type="checkbox"
-                    class="nysa11y checkbox"
-                    data-component="checkbox"
-                    data-html="native"
-                    aria-label="Mark when mouse test {{ loop.index }} passes"
-                    aria-describedby="mouse-desc-{{ loop.index }}">
-            <span id="mouse-desc-{{ loop.index }}"
-                  class="nysa11y checkbox__label"
-                  aria-level="4">{{ interaction.scenario | safe }}</span>
-            <div class="nysa11y checkbox__more">
-                <ul>
-                    {% for requirement in interaction.requirements %}
-                    <li>{{ requirement | safe }}</li>
-                    {% endfor %}
-                </ul>
-                <mark class="subhead">
-                    <span class="sr-only">mouse test {{loop.index}}</span>
-                    <nys-badge  label="{{ interaction.status[0] }}"
-                                intent="{{ interaction.status[1] }}"
-                                prefixIcon>
-                    </nys-badge>
-                </mark>
-            </div>
-        </label>
-        {% endfor %}
-    </section>
-    {% endif %}
-    {% endblock -%}{# Mouse #}
-
-    {%- block ScreenReader %}
-    {% if screenReader %}
-    <section class="test-screenreader checkbox__tile">
-        <h3>Desktop screen reader</h3>
+        {{ testList(key, "mouse", t[key]) }}
+        {% elif key == "screenReader" %}
         <p>
             Test with at least two out of the three most common screen readers.
             <a href="https://www.nvaccess.org/download/" target="_blank">NVDA</a>
@@ -179,42 +152,8 @@
             is built into macOS.
             While using a screen reader do not use a mouse whatsoever.
         </p>
-
-        {% for interaction in screenReader.interactions %}
-        <label>
-            <input  type="checkbox"
-                    class="nysa11y checkbox"
-                    data-component="checkbox"
-                    data-html="native"
-                    aria-label="Mark when screen reader test {{ loop.index }} passes"
-                    aria-describedby="screenreader-desc-{{ loop.index }}">
-            <span id="screenreader-desc-{{ loop.index }}"
-                  class="nysa11y checkbox__label"
-                  aria-level="4">{{ interaction.scenario | safe }}</span>
-            <div class="nysa11y checkbox__more">
-                <ul>
-                    {% for requirement in interaction.requirements %}
-                    <li>{{ requirement | safe }}</li>
-                    {% endfor %}
-                </ul>
-                <mark class="subhead">
-                    <span class="sr-only">screen reader test {{loop.index}}</span>
-                    <nys-badge  label="{{ interaction.status[0] }}"
-                                intent="{{ interaction.status[1] }}"
-                                prefixIcon>
-                    </nys-badge>
-                </mark>
-            </div>
-        </label>
-        {% endfor %}
-    </section>
-    {% endif -%}
-    {% endblock -%}{# ScreenReader #}
-
-    {%- block MobileScreenReader %}
-    {% if screenReaderMobile %}
-    <section class="test-screenreader-mobile checkbox__tile">
-        <h3>Mobile screen reader</h3>
+        {{ testList(key, "screen reader", t[key]) }}
+        {% elif key == "screenReaderMobile" %}
         <p>
             Test with at least one, ideally both, of the primary mobile screen readers.
             <a href="https://support.apple.com/guide/iphone/turn-on-and-practice-voiceover-iph3e2e415f/ios" target="_blank">VoiceOver</a>
@@ -222,84 +161,16 @@
             <a href="https://support.google.com/accessibility/android/answer/6283677?hl=en" target="_blank">TalkBack</a>
             is included with most Android devices.
         </p>
-
-        {% for interaction in screenReaderMobile.interactions %}
-        <label>
-            <input  type="checkbox"
-                    class="nysa11y checkbox"
-                    data-component="checkbox"
-                    data-html="native"
-                    aria-label="Mark when mobile screen reader test {{ loop.index }} passes"
-                    aria-describedby="screenreader-mobile-desc-{{ loop.index }}">
-            <span id="screenreader-mobile-desc-{{ loop.index }}"
-                  class="nysa11y checkbox__label"
-                  aria-level="4">{{ interaction.scenario | safe }}</span>
-            <div class="nysa11y checkbox__more">
-                <ul>
-                    {% for requirement in interaction.requirements %}
-                    <li>{{ requirement | safe }}</li>
-                    {% endfor %}
-                </ul>
-                <mark class="subhead">
-                    <span class="sr-only">mobile screen reader test {{loop.index}}</span>
-                    <nys-badge  label="{{ interaction.status[0] }}"
-                                intent="{{ interaction.status[1] }}"
-                                prefixIcon>
-                    </nys-badge>
-                </mark>
-            </div>
-        </label>
-        {% endfor %}
-    </section>
-    {% endif -%}
-    {% endblock -%}{# MobileScreenReader #}
-
-    {%- block Voice %}
-    {% if voice %}
-    <section class="test-voice checkbox__tile">
-        <h3>Voice</h3>
+        {{ testList(key, "mobile screen reader", t[key]) }}
+        {% elif key == "voice" %}
         <p>
             <a href="https://support.microsoft.com/en-us/topic/get-started-with-voice-access-bd2aa2dc-46c2-486c-93ae-3d75f7d053a4" target="_blank">Voice Access</a>
             is part of the Windows OS, and
             <a href="https://support.apple.com/guide/mac-help/get-started-with-voice-control-mchl1a04f324/mac" target="_blank">Voice Control</a>
             is part of macOS.
         </p>
-
-        {% for interaction in voice.interactions %}
-        <label>
-            <input  type="checkbox"
-                    class="nysa11y checkbox"
-                    data-component="checkbox"
-                    data-html="native"
-                    aria-label="Mark when voice test {{ loop.index }} passes"
-                    aria-describedby="voice-desc-{{ loop.index }}">
-            <span id="voice-desc-{{ loop.index }}"
-                  class="nysa11y checkbox__label"
-                  aria-level="4">{{ interaction.scenario | safe }}</span>
-            <div class="nysa11y checkbox__more">
-                <ul>
-                    {% for requirement in interaction.requirements %}
-                    <li>{{ requirement | safe }}</li>
-                    {% endfor %}
-                </ul>
-                <mark class="subhead">
-                    <span class="sr-only">voice test {{loop.index}}</span>
-                    <nys-badge  label="{{ interaction.status[0] }}"
-                                intent="{{ interaction.status[1] }}"
-                                prefixIcon>
-                    </nys-badge>
-                </mark>
-            </div>
-        </label>
-        {% endfor %}
-    </section>
-    {% endif -%}
-    {% endblock -%}{# Voice #}
-
-    {%- block Zoom %}
-    {% if zoom %}
-    <section class="test-zoom checkbox__tile">
-        <h3>Zoom</h3>
+        {{ testList(key, "voice", t[key]) }}
+        {% elif key == "zoom" %}
         <h4 class="nys-font-h6">
             Test <a target="_blank" href="https://www.w3.org/WAI/WCAG22/quickref/#resize-text">Text Resize</a>
             by modifying browser settings.
@@ -327,40 +198,14 @@
                 Finally, set dimensions to "responsive," "320 width by 256 height," and "landscape" orientation.
             </li>
         </ul>
-        {% for interaction in zoom.interactions %}
-        <label>
-            <input  type="checkbox"
-                    class="nysa11y checkbox"
-                    data-component="checkbox"
-                    data-html="native"
-                    aria-label="Mark when zoom test {{ loop.index }} passes"
-                    aria-describedby="zoom-desc-{{ loop.index }}">
-            <span id="zoom-desc-{{ loop.index }}"
-                  class="nysa11y checkbox__label"
-                  aria-level="4">{{ interaction.scenario | safe }}</span>
-            <div class="nysa11y checkbox__more">
-                <ul>
-                    {% for requirement in interaction.requirements %}
-                    <li>{{ requirement | safe }}</li>
-                    {% endfor %}
-                </ul>
-                <mark class="subhead">
-                    <span class="sr-only">zoom test {{loop.index}}</span>
-                    <nys-badge  label="{{ interaction.status[0] }}"
-                                intent="{{ interaction.status[1] }}"
-                                prefixIcon>
-                    </nys-badge>
-                </mark>
-            </div>
-        </label>
-        {% endfor %}
+        {{ testList(key, "zoom", t[key]) }}
+        {% endif %}
     </section>
-    {% endif -%}
-    {% endblock -%}{# Zoom #}
+    {% endif %}
+    {% endfor %}
 
-    {%- block wcag %}
-    {% if disabilities %}
-    <section class="wcag checkbox__tile">
+    {% if t.checklist %}
+    <section id="design-checklist" class="wcag checkbox__tile">
         <h2>Use this checklist at the design stage</h2>
         <p>
             This checklist breaks down the specific design and interaction requirements behind the tests above,
@@ -368,30 +213,33 @@
             Each item links to the related
             <a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank">WCAG 2.2 resources</a>.
         </p>
-        {% for wcag in disabilities %}
-        <h3>{{ wcag.type }}</h3>
-        {% for criterion in wcag.criteria %}
+        {% for group in a11yChecklistGroups %}
+        {% if t.checklist[group] %}
+        <h3>{{ group }}</h3>
+        {% for item in t.checklist[group] %}
+        {%- set itemId = slug ~ "-" ~ (group | slugify) ~ "-" ~ loop.index %}
         <label>
-                <input  type="checkbox"
-                        class="nysa11y checkbox"
-                        data-component="checkbox"
-                        data-html="native"
-                        aria-label="Mark when {{ wcag.type }} requirement {{ loop.index }} is ensured"
-                        aria-describedby="{{ wcag.type }}-desc-{{ loop.index }}">
-            <span aria-level="4"
-                  class="nysa11y checkbox__label"
-                  id="{{ wcag.type }}-desc-{{ loop.index }}">{{ criterion.description }}</span>
+            <input  type="checkbox"
+                    class="nysa11y checkbox"
+                    data-component="checkbox"
+                    data-html="native"
+                    aria-label="Mark when {{ group }} requirement {{ loop.index }} is ensured"
+                    aria-describedby="{{ itemId }}-desc">
+            <span id="{{ itemId }}-desc"
+                  class="nysa11y checkbox__label checkbox__title">{{ item.text }}</span>
+            {% if item.sc %}
             <div class="nysa11y checkbox__more">
-                <a href="{{ criterion.uri }}" target="_blank">
-                    {{ criterion.sc }}
+                <a href="{{ wcag[item.sc].url }}" target="_blank">
+                    {{ item.sc }} {{ wcag[item.sc].title }} ({{ wcag[item.sc].level }})
                 </a>
             </div>
+            {% endif %}
         </label>
         {% endfor %}
+        {% endif %}
         {% endfor %}
     </section>
-    {% endif -%}
-    {% endblock -%}{# wcag #}
+    {% endif %}
 
     {% include "partials/a11y-contact-points.njk" %}
 </article>
