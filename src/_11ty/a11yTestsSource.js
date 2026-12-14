@@ -1,7 +1,7 @@
 // Loads the component accessibility tests from @nysds/components.
 //
 // The tests live with each component in ITS-HCD/nysds
-// (packages/nys-{name}/src/nys-{name}.a11y.json5). The nysds build combines
+// (packages/nys-{name}/src/nys-{name}.a11y.json). The nysds build combines
 // them into dist/a11y-tests.json, published as
 // "@nysds/components/a11y-tests.json", the same way gen:docs reads
 // "@nysds/components/custom-elements.json". Edit tests in nysds, not here.

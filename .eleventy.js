@@ -231,7 +231,7 @@ module.exports = async function (eleventyConfig) {
 
 // Lists component pages that have no accessibility tests in
 // @nysds/components. Those components get no test page or status table until
-// nysds adds packages/nys-{name}/src/nys-{name}.a11y.json5.
+// nysds adds packages/nys-{name}/src/nys-{name}.a11y.json.
 function warnUntestedComponents() {
   const fs = require("node:fs");
   const path = require("node:path");
