@@ -19,8 +19,9 @@ The `<nys-globalfooter>` component renders an agency-branded footer section that
 
 {% block example %}
 {% set preview %}
-<nys-globalfooter agencyName="Office of Information Technology Services">
-</nys-globalfooter>
+<nys-globalfooter
+  agencyName="Office of Information Technology Services"
+></nys-globalfooter>
 {% endset %}  
 {% set code = preview %}
 {% set showTip = true %}
@@ -47,8 +48,7 @@ Use `agencySubheading` to display a short description beneath the agency name.
 <nys-globalfooter
   agencyName="Office of Information Technology Services"
   agencySubheading="Innovating Technology for a Better New York"
->
-</nys-globalfooter>{% endset %}
+></nys-globalfooter>{% endset %}
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
 
@@ -57,7 +57,10 @@ Use `agencySubheading` to display a short description beneath the agency name.
 Use the prop `homepageLink` to link your `agencyName` to your homepage.
 
 {% set preview %}
-<nys-globalfooter agencyName="Office of Information Technology Services" homepageLink="https://its.ny.gov"></nys-globalfooter>
+<nys-globalfooter 
+  agencyName="Office of Information Technology Services" 
+  homepageLink="https://its.ny.gov"
+></nys-globalfooter>
 {% endset %}
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}

@@ -2,16 +2,14 @@
 permalink: /utilities/
 redirect_from: /foundations/utilities/
 title: "Utilities"
-description: "CSS utility classes for layout, spacing, visibility, and responsive behavior in the NYS Design System."
+description: "CSS utility classes for grid, layout, spacing, visibility, and responsive behavior in the NYS Design System."
 section: Utilities
 layout: layouts/3-col.njk
 navOrder: 1
 ---
 
 {% block content %}
-<style>
-#onpage-nav {display: none;}
-</style>
+
 <section id="overview">
 
 # Utilities
@@ -24,17 +22,87 @@ All utility classes use the `nys-` prefix. Most support [responsive variants](/u
 
 <section id="utility-categories">
 
-- **[Display](/utilities/display/)** — Control element visibility and display behavior
-- **[Flexbox](/utilities/flex/)** — Build flexible one-dimensional layouts with alignment and ordering
-- **[Float](/utilities/float/)** — Float elements left or right within a container
-- **[Grid](/utilities/grid/)** — Structure content with a responsive 12-column flexbox grid
-- **[Margin & Padding](/utilities/margin-padding/)** — Add consistent spacing inside and outside elements
-- **[Opacity](/utilities/opacity/)** — Control element transparency
-- **[Overflow](/utilities/overflow/)** — Manage content overflow and scrolling behavior
-- **[Position](/utilities/position/)** — Control element positioning (static, relative, absolute, fixed, sticky)
-- **[Responsive](/utilities/responsive/)** — Apply utility classes at specific screen-width breakpoints
-- **[Typography](/utilities/typography/)** — Apply font size, weight, and style presets
-- **[Z-index](/utilities/zindex/)** — Control stacking order of overlapping elements
+<a class="card card--horizontal" href="/utilities/grid">
+    <div class="card__inner">
+    <div class="card__media">
+        <img src="/assets/img/components/grid.svg" alt="">
+    </div>
+    <div class="card__content">
+        <div class="card__eyebrow">
+            Utilities
+        </div>
+        <div class="card__title">
+            Layout Grid
+        </div>
+        <div class="card__desc">
+        Use our flexible grid system to structure website content. The grid is mobile-first, powered by flexbox, and based on a 12-column system.<br>
+        <nys-icon name="arrow_forward" size="5xl"></nys-icon>
+        </div>
+    </div>
+    </div>
+</a>
+
+<div class="nys-grid-row nys-grid-gap" style="--nys-card-height: 100%">
+<nys-card
+    class="nys-grid-col-12 nys-tablet:nys-grid-col-4"
+    heading="Display"
+    description="Control element visibility and display behavior"
+    href="/utilities/display/"
+></nys-card>
+<nys-card
+  class="nys-grid-col-12 nys-tablet:nys-grid-col-4"
+  heading="Flexbox"
+  description="Build flexible one-dimensional layouts with alignment and ordering"
+  href="/utilities/flex/"
+></nys-card>
+<nys-card
+  class="nys-grid-col-12 nys-tablet:nys-grid-col-4"
+  heading="Float"
+  description="Float elements left or right within a container"
+  href="/utilities/float/"
+></nys-card>
+<nys-card
+  class="nys-grid-col-12 nys-tablet:nys-grid-col-4"
+  heading="Margin &amp; Padding"
+  description="Add consistent spacing inside and outside elements"
+  href="/utilities/margin-padding/"
+></nys-card>
+<nys-card
+  class="nys-grid-col-12 nys-tablet:nys-grid-col-4"
+  heading="Opacity"
+  description="Control element transparency"
+  href="/utilities/opacity/"
+></nys-card>
+<nys-card
+  class="nys-grid-col-12 nys-tablet:nys-grid-col-4"
+  heading="Overflow"
+  description="Manage content overflow and scrolling behavior"
+  href="/utilities/overflow/"
+></nys-card>
+<nys-card
+  class="nys-grid-col-12 nys-tablet:nys-grid-col-4"
+  heading="Position"
+  description="Control element positioning (static, relative, absolute, fixed, sticky)"
+  href="/utilities/position/"
+></nys-card>
+<nys-card
+  class="nys-grid-col-12 nys-tablet:nys-grid-col-4"
+  heading="Responsive"
+  description="Apply utility classes at specific screen-width breakpoints"
+  href="/utilities/responsive/"
+></nys-card>
+<nys-card
+  class="nys-grid-col-12 nys-tablet:nys-grid-col-4"
+  heading="Typography"
+  description="Apply font size, weight, and style presets"
+  href="/utilities/typography/"
+></nys-card>
+<nys-card
+  class="nys-grid-col-12 nys-tablet:nys-grid-col-4"
+  heading="Z-index"
+  description="Control stacking order of overlapping elements"
+  href="/utilities/zindex/"
+></nys-card>
 
 </section>
 

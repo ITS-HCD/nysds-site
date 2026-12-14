@@ -70,7 +70,6 @@ When only one `<li>` is provided, the component renders it as a back-to-parent l
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
 
-
 ### Collapsed
 
 Add the `collapsed` prop to render the breadcrumb trail in its collapsed state. Users can expand the full trail by selecting the ellipsis.
@@ -97,7 +96,6 @@ Breadcrumbs automatically collapse when the trail exceeds 5 items on desktop or 
 ### Back to Parent (Mobile Only)
 
 Add the `backToParent` prop to collapse the full breadcrumb trail into a single "back to parent" button on screens narrower than 767px. The component automatically determines which crumb represents the parent of the current page. Resize your browser to a small width to see it in action.
-
 
 {% set preview %}
 <nys-breadcrumbs backToParent>
@@ -222,7 +220,7 @@ Add the `disabled` prop to disable all links in the breadcrumbs.
 {% endblock %}
 
 {% block cssvariables %}
-  {%
+{%
     set variables = [
       { name: "--nys-max-width--content", description: "Overrides the max width of the inner content area on .nys-grid-container and all header/footer/breadcrumb components at once. Set this at a higher level (e.g. `:root`) so it cascades down to every instance — setting it directly on one component only affects that instance. Takes priority over the size-specific variable below." }
     ]
@@ -233,9 +231,9 @@ Add the `disabled` prop to disable all links in the breadcrumbs.
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-breadcrumbs>` component emits **one** custom Javascript event:
+The `<nys-breadcrumbs>` component emits **one** custom event:
 
 ### Event details
 
@@ -260,6 +258,7 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the breadcrumbs component
 const breadcrumbs = document.querySelector('nys-breadcrumbs');
+
 // Listen for the 'nys-expand' event
 breadcrumbs.addEventListener("nys-expand", () => {
   console.log("Breadcrumbs expanded");
@@ -270,7 +269,6 @@ breadcrumbs.addEventListener("nys-expand", () => {
 {% set codeLanguage = "js" %}
 {% include "partials/code-preview.njk" %}
 {% endblock %}
-
 
 {% block dependencies %}
 

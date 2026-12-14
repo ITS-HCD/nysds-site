@@ -36,6 +36,7 @@ The `<nys-fileinput>` component is a reusable web component that allows users to
 {% block accessibility %}
 
 The `<nys-fileinput>` component includes the following accessibility-focused features:
+
 - Uses `ElementInternals` for form association and validation.
 - Keyboard navigable with `Tab` key
 - Implements ARIA attributes for required and invalid states.
@@ -46,7 +47,9 @@ The `<nys-fileinput>` component includes the following accessibility-focused fea
 
 The `accept` attribute sets the allowed file types using MIME types or file extensions (i.e. image/png, .pdf).
 **IMPORTANT:** This component relies on the file extension or MIME type provided by the browser to determine if a file is acceptable. If a file does not match the allowed types, it will still appear in the list with an error message for the user, but it will be excluded from form submission.
+
 ### Dropzone
+
 Use the `dropzone` attribute to allow users to drag and drop files instead of (or in addition to) clicking the "Choose file" button.
 
 {% set preview %}
@@ -62,6 +65,7 @@ Use the `dropzone` attribute to allow users to drag and drop files instead of (o
 {% include "partials/code-preview.njk" %}
 
 ### Width
+
 Available width values are: `full` (default) and `lg`
 
 {% set preview %}
@@ -78,6 +82,7 @@ Available width values are: `full` (default) and `lg`
 {% include "partials/code-preview.njk" %}
 
 ### Multiple files
+
 Set `multiple` to `true` to allow the selection of more than one file. Each selected file will display its own item in the list with progress and validation feedback.
 
 {% set preview %}
@@ -95,6 +100,7 @@ Set `multiple` to `true` to allow the selection of more than one file. Each sele
 {% include "partials/code-preview.njk" %}
 
 ### Disabled
+
 Set `disabled` to prevent interaction with the file input. Useful when the input should not be used under certain form conditions.
 
 {% set preview %}
@@ -112,13 +118,14 @@ Set `disabled` to prevent interaction with the file input. Useful when the input
 {% include "partials/code-preview.njk" %}
 
 ### Description Slot
+
 You can supply a description via our `description` prop for plain text or by embedding HTML within our component via our slot for higher customization.
 
 {% set preview %}
-<nys-fileinput 
-  id="fileinput-slot" 
-  name="fileinput-slot" 
-  label="Upload a file" 
+<nys-fileinput
+  id="fileinput-slot"
+  name="fileinput-slot"
+  label="Upload a file"
   width="full"
 >
   <span slot="description">
@@ -244,37 +251,41 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-fileinput>` component emits **one** custom Javascript event:
+The `<nys-fileinput>` component emits **one** custom event:
 
 ### Event details
 
 <nys-table striped>
   <table>
-    <tr>
-      <th>Name</th>
-      <th>Description</th>
-      <th>Return details</th>
-    </tr>
-    <tr>
-      <td><code>nys-change</code></td>
-      <td>Fired when the file list is updated, either by selecting new files or removing existing ones.</td>
-      <td>
-        <ul>
-          <li><code>id</code> (string): The id of the file input.</li>
-          <li><code>files</code> (array): The full current selection.</li>
-          <li><code>changedFiles</code> (array): The entries added or removed by this action.</li>
-        </ul></br>
-        <p>Each entry (in both <code>files</code> and <code>changedFiles</code>) has:</p>
-        <ul>
-          <li><code>file</code> (File)</li>
-          <li><code>progress</code> (number, 0–100)</li>
-          <li><code>status</code> (<code>"pending"</code> | <code>"processing"</code> | <code>"done"</code> | <code>"error"</code>)</li>
-          <li><code>errorMsg</code> (string, optional)</li>
-        </ul>
-      </td>
-    </tr>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Description</th>
+        <th scope="col">Return details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>nys-change</code></td>
+        <td>Fired when the file list is updated, either by selecting new files or removing existing ones.</td>
+        <td>
+          <ul>
+            <li><code>id</code> (string): The id of the file input.</li>
+            <li><code>files</code> (array): The full current selection.</li>
+            <li><code>changedFiles</code> (array): The entries added or removed by this action.</li>
+          </ul>
+          <p>Each entry (in both <code>files</code> and <code>changedFiles</code>) has:</p>
+          <ul>
+            <li><code>file</code> (File)</li>
+            <li><code>progress</code> (number, 0–100)</li>
+            <li><code>status</code> (<code>"pending"</code> | <code>"processing"</code> | <code>"done"</code> | <code>"error"</code>)</li>
+            <li><code>errorMsg</code> (string, optional)</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
   </table>
 </nys-table>
 
@@ -283,17 +294,23 @@ The `<nys-fileinput>` component emits **one** custom Javascript event:
 You can listen to these events using JavaScript:
 
 {% set code %}
-// Select the button component
+// Select the file input component
 const fileinput = document.querySelector('nys-fileinput');
+
 // Listen for the 'nys-change' event
-fileinput.addEventListener("nys-change", () => {
-  // Getting more specific details about each file(s)
+fileinput.addEventListener('nys-change', (event) => {
+  // id: component id
+  // files: every file currently selected
+  // changedFiles: only the files that were added or updated in this event
   const { id, files, changedFiles } = event.detail;
+
   console.log(`Fileinput (${id}) changed:`);
+
   changedFiles.forEach(({ file, progress, status, errorMsg }) => {
-    console.log(`- ${file.name} (${status}, ${progress}%)`, errorMsg || "");
+    console.log(`- ${file.name} (${status}, ${progress}%)`, errorMsg || '');
   });
-  console.log("Full current selection:", files);
+
+  console.log('Full current selection:', files);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

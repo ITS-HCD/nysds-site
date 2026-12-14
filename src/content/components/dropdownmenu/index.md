@@ -20,6 +20,7 @@ The `<nys-dropdownmenu>` and `<nys-dropdownmenuitem>` components are a list of a
 {% block example %}
 {% set preview %}
 <nys-button id="my-trigger-id" label="Dropdown Trigger"></nys-button>
+
 <nys-dropdownmenu id="my-dropdownmenu" for="my-trigger-id">
   <nys-dropdownmenuitem label="Profile" href="/profile"></nys-dropdownmenuitem>
   <nys-dropdownmenuitem label="Repositories & Github Pages" href="/repos"></nys-dropdownmenuitem>
@@ -80,6 +81,7 @@ Supported positions are:
     <nys-dropdownmenuitem label="Settings" href="/settings"></nys-dropdownmenuitem>
     <nys-dropdownmenuitem label="Sign out" href="/logout"></nys-dropdownmenuitem>
   </nys-dropdownmenu>
+
   <nys-button id="trigger-bottom-end" label='"top-end"'></nys-button>
   <nys-dropdownmenu for="trigger-bottom-end" position="top-end">
     <nys-dropdownmenuitem label="Profile" href="/profile"></nys-dropdownmenuitem>
@@ -98,6 +100,8 @@ Supported positions are:
   <nys-dropdownmenuitem label="Settings" href="/settings"></nys-dropdownmenuitem>
   <nys-dropdownmenuitem label="Sign out" href="/logout"></nys-dropdownmenuitem>
 </nys-dropdownmenu>
+
+<nys-button id="trigger-bottom-end" label='"top-end"'></nys-button>
 <nys-dropdownmenu for="trigger-bottom-end" position="top-end">
   <nys-dropdownmenuitem label="Profile" href="/profile"></nys-dropdownmenuitem>
   <nys-dropdownmenuitem label="Settings" href="/settings"></nys-dropdownmenuitem>
@@ -116,6 +120,7 @@ A common use case is pairing `<nys-dropdownmenu>` with `<nys-globalheader>` for 
     <nys-avatar slot="prefix-icon" ariaLabel="User avatar" initials="JS"></nys-avatar>
   </nys-button>
 </nys-globalheader>
+
 <nys-dropdownmenu id="dropdownmenu1" for="my-user-actions" position="bottom-end">
   <nys-dropdownmenuitem label="Profile" href="/profile"></nys-dropdownmenuitem>
   <nys-dropdownmenuitem label="Repositories & Github Pages" href="/repos"></nys-dropdownmenuitem>
@@ -130,7 +135,7 @@ A common use case is pairing `<nys-dropdownmenu>` with `<nys-globalheader>` for 
 #### With Icons
 
 Use the `prefixIcon` property on `<nys-dropdownmenuitem>` to add an icon before the label. </br>
-Use the `suffixIcon` to add one after it. 
+Use the `suffixIcon` to add one after it.
 
 {% set preview %}
 <div style="display: flex; justify-content: center; margin: 80px;">
@@ -147,10 +152,10 @@ Use the `suffixIcon` to add one after it.
 {% set code %}
 <nys-button id="trigger-icons" label="Open Menu"></nys-button>
 <nys-dropdownmenu for="trigger-icons">
-    <nys-dropdownmenuitem label="Action 1" prefixIcon="lock_filled"></nys-dropdownmenuitem>
-    <nys-dropdownmenuitem label="Action 2" prefixIcon="social_youtube" suffixIcon="open_in_new"></nys-dropdownmenuitem>
-    <nys-dropdownmenuitem label="Action 3" prefixIcon="visibility" disabled></nys-dropdownmenuitem>
-    <nys-dropdownmenuitem label="Action 4" suffixIcon="chevron_right"></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Action 1" prefixIcon="lock_filled"></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Action 2" prefixIcon="social_youtube" suffixIcon="open_in_new"></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Action 3" prefixIcon="visibility" disabled></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Action 4" suffixIcon="chevron_right"></nys-dropdownmenuitem>
 </nys-dropdownmenu>
 {% endset%}
 {% include "partials/code-preview.njk" %}
@@ -290,9 +295,9 @@ Use the `nys-click` dispatch event to call for specific functions to execute act
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-dropdownmenuitem>` component emits **one** custom Javascript event:
+The `<nys-dropdownmenuitem>` component emits **one** custom event:
 
 ### Event details
 
@@ -323,6 +328,7 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the dropdownmenu component
 const dropdownmenu = document.querySelector("nys-dropdownmenu");
+
 // Listen for the 'nys-click' event
 dropdownmenu.addEventListener('nys-click', (event) => {
   const { id, label, href } = event.detail;

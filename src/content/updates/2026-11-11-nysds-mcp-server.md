@@ -35,7 +35,7 @@ Most assistants take the same configuration block:
   "mcpServers": {
     "nysds": {
       "command": "npx",
-      "args": ["-y", "@nysds/mcp-server"]
+      "args": ["-y", "@nysds/mcp-server@latest"]
     }
   }
 }
@@ -46,6 +46,8 @@ Most assistants take the same configuration block:
 {% include "partials/code-preview.njk" %}
 
 {% set code = "" %}{% set accordionLabel = "" %}{% set codeExpanded = false %}{% set codeLanguage = "" %}
+
+The `@latest` tag makes `npx` check for a new release each time your assistant starts the server. Without it, `npx` can quietly keep running an older copy. If your project pins an older version of `@nysds/components`, pin the server to the same version (for example, `@nysds/mcp-server@1.24.0`), so its answers match the components you use.
 
 Where that block lives depends on your tool:
 
@@ -71,7 +73,15 @@ After the server is connected, give one of these prompts a try:
 {% set code %}Review this page and replace any hand-built form controls with NYSDS components.{% endset %}
 {% include "partials/code-preview.njk" %}
 
+For a full build, start from our recommended prompt. In short, it says: use NYSDS when you can, and when you can't, follow these steps. Paste it at the start of a session, or add it to your project's instructions file (like `AGENTS.md`, `CLAUDE.md`, or `.github/copilot-instructions.md`) so every session gets it.
+
+{% set code %}{% include "partials/ai-recommended-prompt.njk" %}{% endset %}
+{% set accordionLabel = "Recommended prompt" %}
+{% include "partials/code-preview.njk" %}
+
 {% set code = "" %}{% set accordionLabel = "" %}{% set codeExpanded = false %}{% set codeLanguage = "" %}
+
+Anything NYSDS doesn't cover ends up in `NYSDS-GAPS.md`. Bonus points if you send that file to [designsystem@its.ny.gov](mailto:designsystem@its.ny.gov), because it shows us what to build next.
 
 Before you connect an AI tool to agency work, check with your supervisor and read your agency's policy on approved AI tools.
 

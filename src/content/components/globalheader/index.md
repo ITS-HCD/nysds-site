@@ -76,8 +76,9 @@ The component automatically highlights the active link based on the current URL 
 Use the prop `homepageLink` to link your `agencyName` to your homepage.
 
 {% set preview %}
-<nys-globalheader agencyName="Office of Information Technology Services">
-</nys-globalheader>
+<nys-globalheader 
+  agencyName="Office of Information Technology Services"
+></nys-globalheader>
 {% endset %}
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
