@@ -36,6 +36,7 @@ The `<nys-textinput>` component includes the following accessibility-focused fea
 - Visual focus indicators to help users navigate the component.
 - Include a label property to provide accessible text for screen readers.
   {% endblock %}
+- Supports `autocomplete` so browsers and assistive technology can identify the purpose of fields that collect user information.
 
 {% block options %}
 
@@ -86,6 +87,19 @@ If a visible `label` (or `description`) is provided, it takes precedence and `ar
 
 {% set preview %}
 <nys-textinput ariaLabel="Other reason" placeholder="Other reason"></nys-textinput>
+{% endset %}
+{% set code = preview %}
+{% set backgroundSolid = true %}
+{% include "partials/code-preview.njk" %}
+
+### Autocomplete
+
+Use `autocomplete` on fields that collect information about the user, like name, email, and phone. It tells the browser what the field expects so it can autofill it, and it helps users who rely on assistive technology.
+
+Set it to a valid [autocomplete token](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete), such as `name`, `email`, or `tel`.
+
+{% set preview %}
+<nys-textinput label="Full Name" name="name" autocomplete="name"></nys-textinput>
 {% endset %}
 {% set code = preview %}
 {% set backgroundSolid = true %}
@@ -276,6 +290,11 @@ Note: The `showError` attribute is a boolean that toggles automatically based on
         <td><code>""</code></td>
     </tr>
     <tr>
+      <td><code>autocomplete</code></td>
+      <td>String</td>
+      <td><code>""</code></td>
+    </tr>
+    <tr>
         <td><code>tooltip</code></td>
         <td>String</td>
         <td><code>""</code></td>
@@ -420,10 +439,11 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the textinput component
 const textinput = document.querySelector('nys-textinput');
+
 // Listen for the 'nys-input' event
 textinput.addEventListener('nys-input', (event) => {
-const { id, value } = event.detail;
-console.log(`Text input (${id}) changed:`, value);
+  const { id, value } = event.detail;
+  console.log(`Text input (${id}) changed:`, value);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

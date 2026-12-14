@@ -884,15 +884,17 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the combobox component
 const combobox = document.querySelector('nys-combobox');
+
 // Listen for the 'nys-change' event
 combobox.addEventListener('nys-change', (event) => {
-const { id, value } = event.detail;
-console.log(`Combobox ${id} changed: value=${value}`);
+  const { id, value } = event.detail;
+  console.log(`Combobox ${id} changed: value=${value}`);
 });
+
 // Listen for the 'nys-input' event
 combobox.addEventListener('nys-input', (event) => {
-const { id, value } = event.detail;
-console.log(`Combobox ${id} input: value=${value}`);
+  const { id, value } = event.detail;
+  console.log(`Combobox ${id} input: value=${value}`);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

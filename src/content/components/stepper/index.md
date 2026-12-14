@@ -166,17 +166,20 @@ The `nys-stepper` can be used in both multi-page and single-page applications.
     Loading...
   </div>
 </div>
+
 <style>
   #nys-stepper-content-dynamic {
     background-color: #fff;
   }
 </style>
+
 <script>
   document.addEventListener("DOMContentLoaded", async () => {
     const stepper = document.getElementById("nys-stepper-dynamic");
     if (stepper?.updateComplete) {
       await stepper.updateComplete;
     }
+    
     const selectedStep = stepper.querySelector("nys-step[selected]");
     if (selectedStep) {
       const href = selectedStep.getAttribute("href");
@@ -193,10 +196,12 @@ The `nys-stepper` can be used in both multi-page and single-page applications.
       }
     }
   });
+
   document.addEventListener("nys-step-click", async (e) => {
     const href = e.detail?.href;
     if (!href) return;
     e.preventDefault();
+
     try {
       const res = await fetch(href);
       if (!res.ok) throw new Error("Failed to fetch ", href);
@@ -247,10 +252,9 @@ Add a `href` if the content of the step is plain html:
 
 {% set code %}
 <nys-step
-label="Personal Details"
-href="/nys-stepper/personal.html"
-
-> </nys-step>
+  label="Personal Details"
+  href="/nys-stepper/personal.html"
+></nys-step>
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}
@@ -261,10 +265,9 @@ Add an `onClick` if the content of the step is retrieved from an API or a functi
 
 {% set code %}
 <nys-step
-label="Personal Details"
-onClick="yourFunction()"
-
-> </nys-step>
+  label="Personal Details"
+  onClick="yourFunction()"
+></nys-step>
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}
@@ -385,9 +388,10 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the stepper component
 const stepper = document.querySelector("nys-stepper");
+
 // Listen for the 'nys-step-click' event
 stepper.addEventListener("nys-step-click", () => {
-console.log("nys-step clicked");
+  console.log("nys-step clicked");
 });{% endset %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}

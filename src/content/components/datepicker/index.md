@@ -20,13 +20,12 @@ The `<nys-datepicker>` component lets users select a single date by typing into 
 {% block example %}
 {% set preview %}
 <nys-datepicker
-id="appointment-date"
-name="appointment-date"
-label="Schedule your DMV appointment"
-description="Enter in MM/DD/YYYY format"
-required
-
-> </nys-datepicker>
+  id="appointment-date"
+  name="appointment-date"
+  label="Schedule your DMV appointment"
+  description="Enter in MM/DD/YYYY format"
+  required
+></nys-datepicker>
 {% endset %}
 {% set showTip = true %}
 {% set backgroundSolid = true %}
@@ -73,6 +72,7 @@ The `value` prop accepts a `Date` object or an ISO date string (`YYYY-MM-DD`). T
 {% set code %}
 // Using a Date object (month is 0-indexed)
 datepicker.value = new Date(2025, 5, 1); // June 1, 2025
+
 // Using an ISO string (recommended)
 datepicker.value = "2025-06-01";
 {% endset %}
@@ -82,10 +82,9 @@ datepicker.value = "2025-06-01";
 {% include "partials/code-preview.njk" %}
 {% set code %}
 <nys-datepicker
-label="Benefits enrollment deadline"
-value="2025-06-01"
-
-> </nys-datepicker>
+  label="Benefits enrollment deadline"
+  value="2025-06-01"
+></nys-datepicker>
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}
@@ -131,11 +130,10 @@ Set the `width` prop to adjust the width of the input field. Supported values:
 Set `startDate` to open the calendar to a specific month. This is helpful when the expected date is far from today, such as a fiscal year start or a future project deadline. The value must be in `YYYY-MM-DD` format.
 {% set preview %}
 <nys-datepicker
-label="Fiscal year start date"
-description="Select the first day of the fiscal year"
-startDate="2026-04-01"
-
-> </nys-datepicker>
+  label="Fiscal year start date"
+  description="Select the first day of the fiscal year"
+  startDate="2026-04-01"
+></nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -164,11 +162,10 @@ The input doesn't show the range on its own, so state it in `description`.
 The calendar popup includes "Today" and "Clear" buttons by default. Hide them with `hideTodayButton` and `hideClearButton` when you need users to intentionally select a specific date.
 {% set preview %}
 <nys-datepicker
-label="Court appearance date"
-hideTodayButton
-hideClearButton
-
-> </nys-datepicker>
+  label="Court appearance date"
+  hideTodayButton
+  hideClearButton
+></nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -179,12 +176,11 @@ hideClearButton
 Set `required` to make the date field mandatory. The component displays a "Required" flag next to the label and validates on blur.
 {% set preview %}
 <nys-datepicker
-label="Application submission date"
-description="Only dates within April 4/5/2026 - 4/15/2026 are selectable"
-minDate="2026-04-05"
-maxDate="2026-04-15"
-
-> </nys-datepicker>
+  label="Application submission date"
+  description="Only dates within April 4/5/2026 - 4/15/2026 are selectable"
+  minDate="2026-04-05"
+  maxDate="2026-04-15"
+></nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -195,10 +191,9 @@ maxDate="2026-04-15"
 Set `optional` to display an "Optional" flag. Use this when most fields in the form are required and you need to call out the few that are not.
 {% set preview %}
 <nys-datepicker
-label="Preferred callback date"
-optional
-
-> </nys-datepicker>
+  label="Preferred callback date"
+  optional
+></nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -209,10 +204,9 @@ optional
 Set `tooltip` to display an info icon with hover text that provides additional context about the field.
 {% set preview %}
 <nys-datepicker
-label="Inspection date"
-tooltip="The date your vehicle was last inspected by an authorized station"
-
-> </nys-datepicker>
+  label="Inspection date"
+  tooltip="The date your vehicle was last inspected by an authorized station"
+></nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -223,11 +217,10 @@ tooltip="The date your vehicle was last inspected by an authorized station"
 Set `errorMessage` to define custom error text. The message only appears when `showError` is also set. When used with `required`, the component automatically validates on blur and shows errors after the first interaction.
 {% set preview %}
 <nys-datepicker
-label="Permit expiration date"
-showError
-errorMessage="A valid expiration date is required to continue"
-
-> </nys-datepicker>
+  label="Permit expiration date"
+  showError
+  errorMessage="A valid expiration date is required to continue"
+></nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -238,11 +231,10 @@ errorMessage="A valid expiration date is required to continue"
 Set `disabled` to prevent interaction. The calendar button and input are both disabled, and the field is excluded from form submission.
 {% set preview %}
 <nys-datepicker
-label="Registration date"
-disabled
-value="2025-01-15"
-
-> </nys-datepicker>
+  label="Registration date"
+  disabled
+  value="2025-01-15"
+></nys-datepicker>
 {% endset %}
 {% set backgroundSolid = true %}
 {% set code = preview %}
@@ -404,14 +396,16 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the datepicker component
 const datepicker = document.querySelector("nys-datepicker");
+
 // Listen for date selection
 datepicker.addEventListener("nys-input", (event) => {
-const { id, value } = event.detail;
-console.log(`Datepicker (${id}) date selected:`, value);
+  const { id, value } = event.detail;
+  console.log(`Datepicker (${id}) date selected:`, value);
 });
+
 // Listen for blur (triggers validation)
 datepicker.addEventListener("nys-blur", () => {
-console.log("Datepicker lost focus");
+  console.log("Datepicker lost focus");
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

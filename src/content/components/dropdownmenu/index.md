@@ -20,11 +20,12 @@ The `<nys-dropdownmenu>` and `<nys-dropdownmenuitem>` components are a list of a
 {% block example %}
 {% set preview %}
 <nys-button id="my-trigger-id" label="Dropdown Trigger"></nys-button>
+
 <nys-dropdownmenu id="my-dropdownmenu" for="my-trigger-id">
-<nys-dropdownmenuitem label="Profile" href="/profile"></nys-dropdownmenuitem>
-<nys-dropdownmenuitem label="Repositories & Github Pages" href="/repos"></nys-dropdownmenuitem>
-<nys-dropdownmenuitem label="Organizations" href="/organizations"></nys-dropdownmenuitem>
-<nys-dropdownmenuitem label="Sign out" href="/logout"></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Profile" href="/profile"></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Repositories & Github Pages" href="/repos"></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Organizations" href="/organizations"></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Sign out" href="/logout"></nys-dropdownmenuitem>
 </nys-dropdownmenu>
 {% endset %}
 {% set backgroundSolid = true %}
@@ -52,8 +53,8 @@ The `<nys-dropdownmenu>` anchors itself to a trigger element provided by the use
 {% set code %}
 <nys-button id="my-trigger-id" label="Open Menu"></nys-button>
 <nys-dropdownmenu for="my-trigger-id">
-<nys-dropdownmenuitem label="Profile" href="/profile"></nys-dropdownmenuitem>
-<nys-dropdownmenuitem label="Sign out" href="/logout"></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Profile" href="/profile"></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Sign out" href="/logout"></nys-dropdownmenuitem>
 </nys-dropdownmenu>
 {% endset %}
 {% set codeExpanded = true %}
@@ -80,6 +81,7 @@ Supported positions are:
     <nys-dropdownmenuitem label="Settings" href="/settings"></nys-dropdownmenuitem>
     <nys-dropdownmenuitem label="Sign out" href="/logout"></nys-dropdownmenuitem>
   </nys-dropdownmenu>
+
   <nys-button id="trigger-bottom-end" label='"top-end"'></nys-button>
   <nys-dropdownmenu for="trigger-bottom-end" position="top-end">
     <nys-dropdownmenuitem label="Profile" href="/profile"></nys-dropdownmenuitem>
@@ -98,6 +100,8 @@ Supported positions are:
   <nys-dropdownmenuitem label="Settings" href="/settings"></nys-dropdownmenuitem>
   <nys-dropdownmenuitem label="Sign out" href="/logout"></nys-dropdownmenuitem>
 </nys-dropdownmenu>
+
+<nys-button id="trigger-bottom-end" label='"top-end"'></nys-button>
 <nys-dropdownmenu for="trigger-bottom-end" position="top-end">
   <nys-dropdownmenuitem label="Profile" href="/profile"></nys-dropdownmenuitem>
   <nys-dropdownmenuitem label="Settings" href="/settings"></nys-dropdownmenuitem>
@@ -116,6 +120,7 @@ A common use case is pairing `<nys-dropdownmenu>` with `<nys-globalheader>` for 
     <nys-avatar slot="prefix-icon" ariaLabel="User avatar" initials="JS"></nys-avatar>
   </nys-button>
 </nys-globalheader>
+
 <nys-dropdownmenu id="dropdownmenu1" for="my-user-actions" position="bottom-end">
   <nys-dropdownmenuitem label="Profile" href="/profile"></nys-dropdownmenuitem>
   <nys-dropdownmenuitem label="Repositories & Github Pages" href="/repos"></nys-dropdownmenuitem>
@@ -147,10 +152,10 @@ Use the `suffixIcon` to add one after it.
 {% set code %}
 <nys-button id="trigger-icons" label="Open Menu"></nys-button>
 <nys-dropdownmenu for="trigger-icons">
-    <nys-dropdownmenuitem label="Action 1" prefixIcon="lock_filled"></nys-dropdownmenuitem>
-    <nys-dropdownmenuitem label="Action 2" prefixIcon="social_youtube" suffixIcon="open_in_new"></nys-dropdownmenuitem>
-    <nys-dropdownmenuitem label="Action 3" prefixIcon="visibility" disabled></nys-dropdownmenuitem>
-    <nys-dropdownmenuitem label="Action 4" suffixIcon="chevron_right"></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Action 1" prefixIcon="lock_filled"></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Action 2" prefixIcon="social_youtube" suffixIcon="open_in_new"></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Action 3" prefixIcon="visibility" disabled></nys-dropdownmenuitem>
+  <nys-dropdownmenuitem label="Action 4" suffixIcon="chevron_right"></nys-dropdownmenuitem>
 </nys-dropdownmenu>
 {% endset%}
 {% include "partials/code-preview.njk" %}
@@ -323,14 +328,15 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the dropdownmenu component
 const dropdownmenu = document.querySelector("nys-dropdownmenu");
+
 // Listen for the 'nys-click' event
 dropdownmenu.addEventListener('nys-click', (event) => {
-const { id, label, href } = event.detail;
-if (href) {
-console.log(`Link item clicked (${id}): ${label} with href = ${href}`);
-} else {
-console.log(`Action item clicked (${id}): ${label}`);
-}
+  const { id, label, href } = event.detail;
+  if (href) {
+    console.log(`Link item clicked (${id}): ${label} with href = ${href}`);
+  } else {
+    console.log(`Action item clicked (${id}): ${label}`);
+  }
 });
 {% endset %}
 {% set preview ="" %}

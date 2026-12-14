@@ -87,7 +87,7 @@ When `totalPages` is `1`, the component renders nothing. Pagination is unnecessa
 <nys-pagination currentPage="1" totalPages="1"></nys-pagination>
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
-{% set codeExpanded = true %}
+{% set codeExpanded = false %}
 {% set codeLanguage = "html" %}
 {% include "partials/code-preview.njk" %}
 
@@ -167,9 +167,10 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the pagination component
 const pagination = document.querySelector("nys-pagination");
+
 // Listen for the 'nys-change' event
 pagination.addEventListener("nys-change", (event) => {
-console.log("Pagination is changed to page ${event.detail.page}");
+  console.log("Pagination is changed to page ${event.detail.page}");
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
