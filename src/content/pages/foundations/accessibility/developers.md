@@ -93,6 +93,16 @@ When content changes without a full page reload:
 - Manage focus intentionally. When a modal opens, move focus into it. When it closes, return focus to the element that triggered it. NYSDS components like [`nys-modal`](/components/modal/) handle this automatically.
 - Avoid moving focus unexpectedly. If a user action triggers a content change, let the user initiate the next navigation step.
 
+#### When an action removes the focused row
+
+If changing a status makes a row disappear from a filtered table, focus can fall back to the document. Test the whole interaction with the keyboard:
+
+1. Turn on a filter, tab to a row's status control, and choose a status that takes the row out of the results.
+2. Check that focus stays visible on a control that lets the user continue, such as the next row's action or the filter. Press **Tab** to check that navigation continues in a logical order.
+3. Repeat with the only visible row. Check that focus moves to a control the user can still use, such as the filter or a button to clear it.
+
+In this [keyboard test with sample service requests](https://spreadsheettoapp.ai/compare/service-request-app-demos#keyboard-focus), resolving the last urgent request returns focus to the filter. Pressing **Tab** then reaches **Reset**.
+
 ### Images and Media
 
 - Informational images: `<img src="chart.png" alt="Bar chart showing 2024 application processing times by county">`
