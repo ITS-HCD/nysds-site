@@ -226,7 +226,7 @@ A `heading` is required for the vertical navigation. If a visible heading is not
 ### Page layout
 
 <nys-alert heading="Placement on desktop" type="info">
-  <p>On desktop, place the component in a left side column (for left-to-right languages). If the page also uses <code>&lt;nys-onthispage&gt;</code>, that goes in the right column. See its <a href="/components/onthispage/#page-layout">page layout</a>.</p>
+  <p>On desktop, place the component in a left side column (for left-to-right languages). If the page also uses <code>&lt;nys-onthispage&gt;</code>, that component goes in the right column. Read more about setting that up <a href="/components/onthispage/#page-layout">here</a>.</p>
 </nys-alert>
 <br/>
 <nys-alert heading="Always show this component on mobile and tablet" type="warning">
@@ -239,7 +239,7 @@ Use `<nys-verticalnav>` alongside a global header and footer to build a full pag
 
 This example uses the [NYSDS grid](/utilities/grid/) to lay out the nav and main content side by side, switching to a stacked layout at the `nys-desktop` breakpoint (1024px). This matches the width at which `<nys-verticalnav>` itself collapses into an accordion.
 
-**Note:** The example below is for guidance only. Adjust the styles to fit your application's layout needs. `<nys-verticalnav>` doesn't add its own outer spacing, so wrap it (like `.page-layout__nav` below) and add padding yourself to match your site's layout.
+**Note:** The example below is for guidance only. Adjust the styles to fit your application's layout needs. `<nys-verticalnav>` doesn't add its own outer spacing, so wrap it (like `.page-layout__nav` below) and add padding yourself to match your site's layout. Use `nys-desktop:nys-grid-col-auto` on the nav column. A fixed width like `col-2` is too narrow, so the nav overflows.
 
 {% set preview %}
 <style>
@@ -263,9 +263,9 @@ This example uses the [NYSDS grid](/utilities/grid/) to lay out the nav and main
   </nys-globalheader>
 
   <div class="page-layout__body">
-    <div class="nys-grid-container nys-grid-gap-400">
-      <div class="nys-grid-row">
-        <aside class="nys-desktop:nys-grid-col page-layout__nav">
+    <div class="nys-grid-container">
+      <div class="nys-grid-row nys-grid-gap-400">
+        <aside class="nys-desktop:nys-grid-col-auto page-layout__nav">
           <nys-verticalnav heading="NYS Design System" headingLevel="h2">
             <ul>
               <li><a href="/">Foundations</a></li>

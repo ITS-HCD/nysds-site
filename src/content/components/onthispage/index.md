@@ -173,7 +173,7 @@ Add `data-nys-onthispage-ignore` to a heading, <!-- or to a parent or grandparen
     <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
       <nys-onthispage scope="#onthispage-ignore" headingTracker="h4"></nys-onthispage>
     </aside>
-    <section id="onthispage-ignore">
+    <section nys-desktop:nys-grid-col-fill id="onthispage-ignore">
       <h3>Eligibility</h3>
       <div>
         <h4 data-nys-onthispage-ignore>Related links</h4>
@@ -223,7 +223,7 @@ Add `data-nys-onthispage-ignore` to a heading, <!-- or to a parent or grandparen
 
 <br/>
 
-On mobile and tablet, the navigation stacks above the content. On desktop, it moves to a side column. Use the [`nys-order-*` utility classes](/utilities/grid/#order) to set its visual position.
+On mobile and tablet, the navigation stacks above the content. On desktop, it moves to a side column. Use the [`nys-order-*` utility classes](/utilities/grid/#order) to set its visual position. Use `nys-desktop:nys-grid-col-auto` on the side columns. A fixed width like `col-2` is too narrow, so the nav overflows.
 
 {% set preview = "" %}
 {% set code %}
