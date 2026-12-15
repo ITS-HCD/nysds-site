@@ -122,7 +122,9 @@ Use `initialstep` to set the number given to the first step. Subsequent steps co
   <nys-processlistitem label="Complete the application"></nys-processlistitem>
   <nys-processlistitem label="Submit and await review"></nys-processlistitem>
 </nys-processlist>
+
 <p>Take a break here. The remaining steps happen after your application is reviewed.</p>
+
 <nys-processlist id="application-steps-part2" initialstep="4" aria-label="Application steps, part 2">
   <nys-processlistitem label="Respond to any requests for information"></nys-processlistitem>
   <nys-processlistitem label="Receive your determination letter"></nys-processlistitem>
@@ -140,6 +142,7 @@ Use `aria-labelledby` when a visible heading already names the list, so the acce
 {% set preview %}
 <h3 id="process-heading">How to apply</h3>
 <p id="process-intro">You will need your most recent pay stubs and a current property tax bill.</p>
+
 <nys-processlist
   id="application-steps-described"
   aria-labelledby="process-heading"

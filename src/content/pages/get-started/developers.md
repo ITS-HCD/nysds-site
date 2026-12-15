@@ -1,5 +1,7 @@
 ---
 permalink: /get-started/developers/
+# Old URL from early 2025. It still shows up in search results.
+redirect_from: /getting-started/developers/
 title: "Developers"
 description: "Install the New York State Design System. Use web components and CSS variables in your project. Integrate with React, Angular, Vue, or .NET."
 section: Get Started
@@ -80,6 +82,26 @@ Copy `.vscode/` from `node_modules/@nysds/components/dist/.vscode/` to your proj
 "html.customData": [".vscode/vscode.html-custom-data.json"],
 "css.customData": [".vscode/vscode.css-custom-data.json"]
 ```
+
+## AI-Assisted Coding
+
+If you use an AI coding assistant, connect it to the NYSDS MCP server. The server gives your assistant our components, design tokens, and usage guidance, so it builds with `nys-*` components instead of guessing at markup. It works with Claude Code, GitHub Copilot, Cursor, Gemini CLI, and most other tools that support MCP.
+
+After you connect the server, give your assistant the recommended prompt. It tells the assistant to use NYSDS components wherever they fit. When nothing fits, the assistant builds with NYSDS tokens and logs what was missing. Add the prompt to your project's instructions file (like `AGENTS.md`, `CLAUDE.md`, or `.github/copilot-instructions.md`) so it applies to every session.
+
+{% set code %}{% include "partials/ai-recommended-prompt.njk" %}{% endset %}
+{% set accordionLabel = "Recommended prompt" %}
+{% set codeExpanded = true %}
+{% set codeLanguage = "text" %}
+{% include "partials/code-preview.njk" %}
+
+{% set code = "" %}{% set accordionLabel = "" %}{% set codeExpanded = false %}{% set codeLanguage = "" %}
+
+Send your `NYSDS-GAPS.md` file to [designsystem@its.ny.gov](mailto:designsystem@its.ny.gov). It tells us which components and patterns to build next.
+
+Before you use AI tools for agency work, check with your supervisor about your agency's AI policy.
+
+For setup steps and the tools the server provides, read [Assembling, Not Guessing: The NYS Design System MCP Server](/about/updates/nysds-mcp-server/).
 
 ## Essential Links
 
