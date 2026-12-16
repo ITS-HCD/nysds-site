@@ -13,10 +13,6 @@
       "Don't use an accordion when users need to compare details from multiple sections at once. Consider a table or side-by-side layout instead."
     ]
   },
-  "nys-accordionitem": {
-    "dos": [],
-    "donts": []
-  },
   "nys-alert": {
     "dos": [
       "Communicate important, time-sensitive information to users in a visually prominent way.",
@@ -158,10 +154,6 @@
       "Don't change the state of one checkbox based on another being clicked."
     ]
   },
-  "nys-checkboxgroup": {
-    "dos": [],
-    "donts": []
-  },
   "nys-combobox": {
     "dos": [
       "Use when there are more than 15 options to choose from.",
@@ -216,10 +208,6 @@
       "Don't use vague labels like \"Manage\" or \"Options\"."
     ]
   },
-  "nys-dropdownmenuitem": {
-    "dos": [],
-    "donts": []
-  },
   "nys-errormessage": {
     "dos": [],
     "donts": []
@@ -235,10 +223,6 @@
       "Don't use when file preview of uploaded content is needed.",
       "Don't use when file upload is not necessary for the task."
     ]
-  },
-  "nys-fileitem": {
-    "dos": [],
-    "donts": []
   },
   "nys-globalfooter": {
     "dos": [
@@ -309,10 +293,6 @@
       "Don't place interactive controls such as buttons inside list items."
     ]
   },
-  "nys-iconlistitem": {
-    "dos": [],
-    "donts": []
-  },
   "nys-label": {
     "dos": [],
     "donts": []
@@ -381,15 +361,7 @@
       "Don't place interactive controls such as buttons inside a step."
     ]
   },
-  "nys-processlistitem": {
-    "dos": [],
-    "donts": []
-  },
   "nys-radiobutton": {
-    "dos": [],
-    "donts": []
-  },
-  "nys-radiogroup": {
     "dos": [
       "Use when a user needs to select only one option from a list of 7 or fewer choices.",
       "Always wrap a group of `<nys-radiobutton>` with a `<nys-radiogroup>`.",
@@ -402,10 +374,6 @@
       "Don't use when there are more than 7 options. Use a dropdown for better space utilization.",
       "Don't use for yes/no questions. Consider `<nys-toggle>` or `<nys-checkbox>` instead."
     ]
-  },
-  "nys-option": {
-    "dos": [],
-    "donts": []
   },
   "nys-select": {
     "dos": [
@@ -427,10 +395,6 @@
       "Don't use if your layout already starts with the main content and there is nothing to skip over.",
       "Don't mismatch the `href` and target `id`."
     ]
-  },
-  "nys-step": {
-    "dos": [],
-    "donts": []
   },
   "nys-stepper": {
     "dos": [
@@ -455,14 +419,6 @@
       "Don't nest tabs inside other tabs.",
       "Don't use tabs for page navigation."
     ]
-  },
-  "nys-tabgroup": {
-    "dos": [],
-    "donts": []
-  },
-  "nys-tabpanel": {
-    "dos": [],
-    "donts": []
   },
   "nys-table": {
     "dos": [
@@ -568,10 +524,6 @@
       "Don't nest more than one level of sub-items.",
       "Don't overload with excessive use of icons, colors, or badges in navigation items."
     ]
-  },
-  "nys-verticalnavgroup": {
-    "dos": [],
-    "donts": []
   },
   "nys-video": {
     "dos": [
