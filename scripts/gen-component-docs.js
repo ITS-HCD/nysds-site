@@ -58,9 +58,8 @@ function buildUsage(manifest) {
     if (!items.length) {
       missing.push(pkg);
     }
-    const merged = subs.filter((m) => m.items.length).map((m) => m.tagName);
-    if (merged.length) {
-      borrowed.push([pkg, merged.join(", ")]);
+    for (const sub of subs) {
+      borrowed.push([sub.tagName, pkg, sub.items.length > 0]);
     }
 
     usage[pkg] = {
@@ -71,9 +70,11 @@ function buildUsage(manifest) {
 
   if (borrowed.length) {
     const width = Math.max(...borrowed.map(([tag]) => tag.length));
-    console.log("[componentDocsContent] Merged sub-component usage into package entries:");
-    for (const [tag, sources] of borrowed) {
-      console.log(`  ${tag.padEnd(width)}  ←  ${sources}`);
+    const pkgWidth = Math.max(...borrowed.map(([, pkg]) => pkg.length));
+    console.log("[componentDocsContent] Merged sub-components into package entries:");
+    for (const [tag, pkg, hasUsage] of borrowed) {
+      const note = hasUsage ? "" : "  (no usage of its own)";
+      console.log(`  ${tag.padEnd(width)}  →  ${pkg.padEnd(pkgWidth)}${note}`.trimEnd());
     }
   }
   if (missing.length) {
