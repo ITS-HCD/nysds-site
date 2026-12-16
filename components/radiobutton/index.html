@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-16T13:48:12.213Z -->
+    <!-- Latest Build: 2026-12-16T15:01:42.837Z -->
   </head>
   
   <body class="single-page page-radiobutton section-components">
@@ -1113,13 +1113,39 @@ Note: The <code>showError</code> attribute is a boolean that toggles automatical
     <div class="nys-tablet:nys-grid-col-6 nys-display-flex">
         <div class="card card--do nys-flex-fill">
             <h3 class="card__title" id="do"><nys-icon name="check_circle" size="lg"></nys-icon> Do</h3>
-<p></p></div>
-</div>
-<div class="nys-tablet:nys-grid-col-6 nys-display-flex">
-<div class="card card--dont nys-flex-fill">
-<h3 class="card__title" id="dont"><nys-icon name="warning" size="lg"></nys-icon> Don't</h3><p></p>
-<p></p></div>
-</div><p></p>
+<ul>
+<li>
+<p>Use when a user needs to select only one option from a list of 7 or fewer choices.</p>
+</li>
+<li>
+<p>Always wrap a group of <code>&lt;nys-radiobutton&gt;</code> with a <code>&lt;nys-radiogroup&gt;</code>.</p>
+</li>
+<li>
+<p>Group radio buttons vertically for easier scanning, especially when labels are lengthy.</p>
+</li>
+<li>
+<p>Set a clear default when one choice is recommended or most common. Don't leave all options unselected if a helpful default can guide users.</p>
+</li>
+<li>
+<p>Use concise, descriptive labels for each option.</p>
+<p></p></li></ul></div><p></p>
+  </div>
+  <div class="nys-tablet:nys-grid-col-6 nys-display-flex">
+      <div class="card card--dont nys-flex-fill">
+          <h3 class="card__title" id="dont"><nys-icon name="warning" size="lg"></nys-icon> Don't</h3>
+
+<li>
+<p>Don't use when users need to select multiple options. Use checkboxes instead.</p>
+</li>
+<li>
+<p>Don't use when there are more than 7 options. Use a dropdown for better space utilization.</p>
+</li>
+<li>
+<p>Don't use for yes/no questions. Consider <code>&lt;nys-toggle&gt;</code> or <code>&lt;nys-checkbox&gt;</code> instead.</p>
+<p></p></li></div><p></p>
+  </div>
+
+
 </div>
 </section>
 <section>
