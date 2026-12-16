@@ -650,6 +650,12 @@
             <priority>0.5</priority>
         </url>
         <url>
+            <loc>https://designsystem.ny.gov/about/updates/1.24.2-release/</loc>
+            <lastmod>2026-12-09T00:00:00.000Z</lastmod>
+            <changefreq>weekly</changefreq>
+            <priority>0.8</priority>
+        </url>
+        <url>
             <loc>https://designsystem.ny.gov/about/updates/1.24.0-release/</loc>
             <lastmod>2026-11-27T00:00:00.000Z</lastmod>
             <changefreq>weekly</changefreq>

@@ -7,6 +7,111 @@
     <description>Guidelines, components, and tools for building digital services in New York State.</description>
     <language>en</language>
     <item>
+      <title>NYS Design System Release 1.24.2 “Cliff”</title>
+      <link>https://designsystem.ny.gov/about/updates/1.24.2-release/</link>
+      <description><![CDATA[<nys-alert heading="BREAKING CHANGES coming in 1.25.0" type="danger">
+  <p><strong>On Dec 31, 2026, ITS will no longer provide access to Smartling™ translation services.</strong> We have moved to a new translation provider, which <a href="https://designsystem.ny.gov/components/unavheader/#translate-key">we support in the `nys-unavheader`</a>. Migration instructions for the translation provider can be found on the <a href="https://github.com/ITS-HCD/unav-next/blob/main/README.md">unav-next repo</a>. You can <a href="https://designsystem.ny.gov/about/contribute/">contact us with any questions you may have.</a></p>
+</nys-alert>
+<h2><code>&lt;nys-onthispage&gt;</code> improvements</h2>
+<p>We've added a &quot;container level&quot; ignore rule to ignore any headings inside a container that features <code>data-nys-onthispage-ignore</code>.</p>
+<p><a href="https://designsystem.ny.gov/components/onthispage/#excluding-a-heading">Read the &lt;nys-onthispage&gt; data-nys-onthispage-ignore documentation</a></p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/robert-chen.jpg"></nys-avatar>
+    <a href="https://github.com/novacat35">Robert Chen</a> excluded many headings developing this.
+  </div>
+</div>
+<h2><code>&lt;nys-textinput&gt;</code> now supports autocomplete</h2>
+<p>A request came from @noneck to add support for autocomplete. We have added that to the <code>&lt;nys-textinput&gt;</code> in this release.</p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/robert-chen.jpg"></nys-avatar>
+    <a href="https://github.com/novacat35">Robert Chen</a> autocompleted this!
+  </div>
+</div>
+<h2>Welcome to our first-ever outside contributer</h2>
+<p>Thanks to @prashant-pratap-singh for their updates to our MCP server documentation.</p>
+<h2>Official “Cliff” release song</h2>
+<p><nys-video videourl="https://www.youtube.com/watch?v=5dPwBWvmcbQ" size="sm" titleText="Justice - Flower In A Hurricane"></nys-video></p>
+<h2>Bug fixes</h2>
+<ul>
+<li>NYSDS – MCP Server: Run the latest release in setup instructions by @plasticmind in #2108</li>
+<li>business teal shoudl be 600, not 700 by @esteinborn in #2106</li>
+<li>Fix: JSDoc dos and donts placement by @NovaCat35 in #2125</li>
+<li>fix: correct MCP form validation guide by @prashant-pratap-singh in #2120</li>
+<li>Fix: nys-accordion a11y issues by @NovaCat35 in #2087</li>
+<li>Fix: alignment issues in rtl by @emilygorelik in #2115</li>
+<li>Enhancement: Update page-structure.md by @NovaCat35 in #2116</li>
+<li>Fix: nys-onthispage doc revision by @NovaCat35 in #2129</li>
+<li>Fix: prevent tab order from exiting nys-modal focus trap by @NovaCat35 in #2100</li>
+<li>Fix/smartling unav fallback by @esteinborn in #2139</li>
+<li>FIX: unav lang alert gutter by @emilygorelik in #2140</li>
+</ul>
+<h2>Breaking changes</h2>
+<ul>
+<li>BREAKING CHANGES coming in 1.25.0 - <strong>On Dec 31, 2026, ITS will no longer provide access to Smartling™ translation services.</strong> We have moved to a new translation provider, which <a href="https://designsystem.ny.gov/components/unavheader/#translate-key">we support in the <code>&lt;nys-unavheader&gt;</code></a>. Migration instructions for the translation provider can be found on the <a href="https://github.com/ITS-HCD/unav-next/blob/main/README.md">unav-next repo</a>. You can <a href="https://designsystem.ny.gov/about/contribute/">contact us with any questions you may have.</a></li>
+</ul>
+<h2>Known issues</h2>
+<ul>
+<li>If you notice any issues, please add them to <a href="https://github.com/ITS-HCD/nysds/issues">our GitHub Issue Tracker</a></li>
+</ul>
+<h4>For full component updates, bug fixes, and the detailed changelog:</h4>
+<p><a href="https://github.com/ITS-HCD/nysds/releases/tag/v1.24.2">See the full developer release notes for v.1.24.2 →</a></p>
+]]></description>
+      <content><![CDATA[<nys-alert heading="BREAKING CHANGES coming in 1.25.0" type="danger">
+  <p><strong>On Dec 31, 2026, ITS will no longer provide access to Smartling™ translation services.</strong> We have moved to a new translation provider, which <a href="https://designsystem.ny.gov/components/unavheader/#translate-key">we support in the `nys-unavheader`</a>. Migration instructions for the translation provider can be found on the <a href="https://github.com/ITS-HCD/unav-next/blob/main/README.md">unav-next repo</a>. You can <a href="https://designsystem.ny.gov/about/contribute/">contact us with any questions you may have.</a></p>
+</nys-alert>
+<h2><code>&lt;nys-onthispage&gt;</code> improvements</h2>
+<p>We've added a &quot;container level&quot; ignore rule to ignore any headings inside a container that features <code>data-nys-onthispage-ignore</code>.</p>
+<p><a href="https://designsystem.ny.gov/components/onthispage/#excluding-a-heading">Read the &lt;nys-onthispage&gt; data-nys-onthispage-ignore documentation</a></p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/robert-chen.jpg"></nys-avatar>
+    <a href="https://github.com/novacat35">Robert Chen</a> excluded many headings developing this.
+  </div>
+</div>
+<h2><code>&lt;nys-textinput&gt;</code> now supports autocomplete</h2>
+<p>A request came from @noneck to add support for autocomplete. We have added that to the <code>&lt;nys-textinput&gt;</code> in this release.</p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/robert-chen.jpg"></nys-avatar>
+    <a href="https://github.com/novacat35">Robert Chen</a> autocompleted this!
+  </div>
+</div>
+<h2>Welcome to our first-ever outside contributer</h2>
+<p>Thanks to @prashant-pratap-singh for their updates to our MCP server documentation.</p>
+<h2>Official “Cliff” release song</h2>
+<p><nys-video videourl="https://www.youtube.com/watch?v=5dPwBWvmcbQ" size="sm" titleText="Justice - Flower In A Hurricane"></nys-video></p>
+<h2>Bug fixes</h2>
+<ul>
+<li>NYSDS – MCP Server: Run the latest release in setup instructions by @plasticmind in #2108</li>
+<li>business teal shoudl be 600, not 700 by @esteinborn in #2106</li>
+<li>Fix: JSDoc dos and donts placement by @NovaCat35 in #2125</li>
+<li>fix: correct MCP form validation guide by @prashant-pratap-singh in #2120</li>
+<li>Fix: nys-accordion a11y issues by @NovaCat35 in #2087</li>
+<li>Fix: alignment issues in rtl by @emilygorelik in #2115</li>
+<li>Enhancement: Update page-structure.md by @NovaCat35 in #2116</li>
+<li>Fix: nys-onthispage doc revision by @NovaCat35 in #2129</li>
+<li>Fix: prevent tab order from exiting nys-modal focus trap by @NovaCat35 in #2100</li>
+<li>Fix/smartling unav fallback by @esteinborn in #2139</li>
+<li>FIX: unav lang alert gutter by @emilygorelik in #2140</li>
+</ul>
+<h2>Breaking changes</h2>
+<ul>
+<li>BREAKING CHANGES coming in 1.25.0 - <strong>On Dec 31, 2026, ITS will no longer provide access to Smartling™ translation services.</strong> We have moved to a new translation provider, which <a href="https://designsystem.ny.gov/components/unavheader/#translate-key">we support in the <code>&lt;nys-unavheader&gt;</code></a>. Migration instructions for the translation provider can be found on the <a href="https://github.com/ITS-HCD/unav-next/blob/main/README.md">unav-next repo</a>. You can <a href="https://designsystem.ny.gov/about/contribute/">contact us with any questions you may have.</a></li>
+</ul>
+<h2>Known issues</h2>
+<ul>
+<li>If you notice any issues, please add them to <a href="https://github.com/ITS-HCD/nysds/issues">our GitHub Issue Tracker</a></li>
+</ul>
+<h4>For full component updates, bug fixes, and the detailed changelog:</h4>
+<p><a href="https://github.com/ITS-HCD/nysds/releases/tag/v1.24.2">See the full developer release notes for v.1.24.2 →</a></p>
+]]></content>
+      <pubDate>Wed, 09 Dec 2026 24:00:00 GMT</pubDate>
+      <dc:creator>NYS ITS Design System Team</dc:creator>
+      <guid>https://designsystem.ny.gov/about/updates/1.24.2-release/</guid>
+    </item>
+    <item>
       <title>NYS Design System Release 1.24.0 “Cliff”</title>
       <link>https://designsystem.ny.gov/about/updates/1.24.0-release/</link>
       <description><![CDATA[<h2>“Cliff”</h2>

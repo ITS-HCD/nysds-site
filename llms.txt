@@ -109,6 +109,7 @@ Key facts:
 
 ## Optional
 
+- [NYS Design System Release 1.24.2 “Cliff”](https://designsystem.ny.gov/about/updates/1.24.2-release/): We enhanced the <nys-onthispage> to block container-level headings. <nys-textinput> now supports autocomplete, and we have a first-time contributer!
 - [NYS Design System Release 1.24.0 “Cliff”](https://designsystem.ny.gov/about/updates/1.24.0-release/): <nys-onthispage> is in the house! A new page-level navigation block that reads headings and creates your navigation dynamically.
 - [Assembling, Not Guessing: The NYS Design System MCP Server](https://designsystem.ny.gov/about/updates/nysds-mcp-server/): The NYSDS MCP server connects AI coding assistants to our components, design tokens, and usage guidance, so they assemble from tested parts instead of guessing.
 - [NYS Design System Release 1.23.0 “Big Slide”](https://designsystem.ny.gov/about/updates/1.23.0-release/): We're migrating to a new translation platform, so we made some updates to <nys-unavheader> to accomodate that transition. We also shipped a new bundle component @nysds/nys-unavbundle. We spent quite a bit of time on accessible and assistive tech access to the Design System this release. We also updated all vulnerable Node.js modules due to the CVE that came out last week.
@@ -118,7 +119,6 @@ Key facts:
 - [NYS Design System Release 1.20.0 “Giant”](https://designsystem.ny.gov/about/updates/1.20.0-release/): This release is GIANT! Say hello to the latest members of the NYS Design System family: <nys-card>, <nys-iconlist>, <nys-processlist>, and <nys-verticalnav>! While we could have stopped there, we didnt. We shipped a new accessibility layer to our web components while fixed many bugs and accessibility violations.
 - [Our 2026 Global Accessibility Awareness Day (GAAD) Campaign](https://designsystem.ny.gov/about/updates/a11y/): A collaboration between the NYS Digital Accessibility and NYS Design System Teams
 - [NYS Design System Release 1.19.3](https://designsystem.ny.gov/about/updates/1.19.3-release/): Responsive margin and padding, <nys-accordionitem> style overrides, MCP server updates, added more native functionality to <nys-button> and <nys-icon>, fixes to <nys-fileinput>, and continuing our automation journey!
-- [NYS Design System Release 1.19.2](https://designsystem.ny.gov/about/updates/1.19.2-release/): BREAKING CHANGES! We added a subheading to nys-globalfooter, added two new icons, and performed our quarterly audit.
 
 - [Accordion Accessibility Checklist](https://designsystem.ny.gov/components/accordion/accessibility-tests/): How to test the accessibility of an accordion.
 - [Breadcrumb Accessibility Checklist](https://designsystem.ny.gov/components/breadcrumbs/accessibility-tests/): How to test the accessibility of a breadcrumbs.

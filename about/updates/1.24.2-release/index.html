@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NYS Design System Release 1.24.2 “Cliff” - New York State Design System</title>
+
+<meta name="description" content="We enhanced the &lt;nys-onthispage&gt; to block container-level headings. &lt;nys-textinput&gt; now supports autocomplete, and we have a first-time contributer!
+">
+<link rel="canonical" href="https://designsystem.ny.gov/about/updates/1.24.2-release/">
+<link rel="icon" type="image/svg+xml" href="https://designsystem.ny.gov/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="https://designsystem.ny.gov/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="NYSDS">
+
+<meta property="og:title" content="NYS Design System Release 1.24.2 “Cliff”">
+<meta property="og:site_name" content="New York State Design System">
+<meta property="og:url" content="https://designsystem.ny.gov/about/updates/1.24.2-release/">
+<meta property="og:description" content="We enhanced the &lt;nys-onthispage&gt; to block container-level headings. &lt;nys-textinput&gt; now supports autocomplete, and we have a first-time contributer!
+">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+
+<meta property="og:image" content="https://designsystem.ny.gov/assets/i/2026/release-1.24.0.png">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:logo" content="https://designsystem.ny.gov/assets/img/nysds-logo-mark.png">
+<meta name="google-site-verification" content="3HnIZEb3eGAR0wp23L9DnHO-pVHPXkewO5BuVaXlrSk">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://designsystem.ny.gov/"},{"@type":"ListItem","position":2,"name":"About the NYSDS","item":"https://designsystem.ny.gov/about/"},{"@type":"ListItem","position":3,"name":"Updates","item":"https://designsystem.ny.gov/about/updates/"},{"@type":"ListItem","position":4,"name":"NYS Design System Release 1.24.2 “Cliff”","item":"https://designsystem.ny.gov/about/updates/1.24.2-release/"}]},{"@type":"BlogPosting","headline":"NYS Design System Release 1.24.2 “Cliff”","description":"We enhanced the \u003cnys-onthispage> to block container-level headings. \u003cnys-textinput> now supports autocomplete, and we have a first-time contributer!\n","datePublished":"2026-12-09T00:00:00.000Z","dateModified":"2026-12-15T16:14:04-05:00","author":{"@type":"Person","name":"Eric Steinborn"},"image":"https://designsystem.ny.gov/assets/i/2026/release-1.24.0.png","mainEntityOfPage":"https://designsystem.ny.gov/about/updates/1.24.2-release/","isPartOf":{"@id":"https://designsystem.ny.gov/#website"},"publisher":{"@type":"GovernmentOrganization","@id":"https://its.ny.gov/#organization","name":"New York State Office of Information Technology Services","alternateName":"NYS ITS","url":"https://its.ny.gov/","parentOrganization":{"@type":"GovernmentOrganization","name":"State of New York","url":"https://www.ny.gov/"}}}]}</script>
+
+
+<link href="https://designsystem.ny.gov/assets/css/vendor/nysds-full.min.css" rel="stylesheet"><link rel="preload" href="https://designsystem.ny.gov/assets/fonts/proximanova-regular.woff2" as="font" type="font/woff2" crossorigin="">
+<link href="https://designsystem.ny.gov/assets/fonts/nysds-fonts.css" rel="stylesheet">
+<link href="https://designsystem.ny.gov/pagefind/pagefind-ui.css" rel="stylesheet">
+<link href="https://designsystem.ny.gov/assets/css/prism-theme.css" rel="stylesheet">
+<link href="https://designsystem.ny.gov/assets/css/nysds-site.css" rel="stylesheet">
+
+
+
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-M4JYBJ7BZY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+
+  gtag('config', 'G-M4JYBJ7BZY');
+</script>
+
+    
+    <!-- Latest Build: 2026-12-16T13:48:12.213Z -->
+  </head>
+  
+  <body class="single-page page-release-1.24.2 section-updates">
+  <nys-skipnav></nys-skipnav>
+  <nys-unavheader translateKey="FEMUycIHVVN4N" searchUrl="/search/?q="></nys-unavheader>
+
+
+  <nys-globalheader appName="NYS Design System" homepageLink="/">
+  <ul data-pagefind-ignore="all">
+    <li class=""><a href="/get-started" title="Get Started">Get Started</a></li>
+    <li class=""><a href="/foundations" title="Foundations">Foundations</a></li>
+    <li class=""><a href="/tokens" title="Token Reference">Tokens</a></li>
+    <li class=""><a href="/utilities" title="Utilities">Utilities</a></li>
+    <li class=""><a href="/components" title="Components">Components</a></li>
+    <li class=""><a href="/learn" title="NYS Design System Video Series">Learn</a></li>
+    <li class=""><a href="/about" title="About the NYS Design System">About</a></li>
+    <li class=" site-header__item--active"><a href="/about/updates" title="Whatʼs New">Whatʼs New</a></li>
+  </ul>
+</nys-globalheader>
+
+
+<div class="section-header" data-pagefind-ignore="all">
+    <div class="section-header__inner nys-grid-container-widescreen">
+        <div class="nys-grid-row">
+            <div class="section-header__title">
+                Updates
+            </div>
+            <div class="section-header__media">
+                    <img src="https://designsystem.ny.gov/assets/img/sections/section-updates.svg" alt="Updates section header" width="578" height="145">
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+  <main role="main" id="main-content" data-pagefind-body="">
+  
+      
+
+
+
+
+<div class="nys-grid-container-widescreen">
+  <div class="nys-grid-row nys-grid-gap">
+    <div class="nys-desktop:nys-grid-col-10 nys-order-1 nys-desktop:nys-order-0">  
+    
+      <section class="page-content">
+
+        <header class="page-header"><h1 class="page-title" id="nys-design-system-release-1-24-2-cliff">
+            <span class="release-mark" aria-hidden="true"></span>NYS Design System Release 1.24.2 “Cliff”
+          </h1><p class="page-subtitle">We enhanced the &lt;nys-onthispage&gt; to block container-level headings. &lt;nys-textinput&gt; now supports autocomplete, and we have a first-time contributer!
+</p><div class="page-meta">
+            
+            <div class="page-author">
+              <nys-avatar image="/assets/img/authors/eric-steinborn.jpg"></nys-avatar>
+              <span class="page-author__name">Eric Steinborn</span>
+            </div>
+            <time class="page-meta__date" datetime="2026-12-09T00:00:00.000Z">December 9, 2026</time>
+            <div class="page-meta__readtime">2 min read time</div>
+            
+          </div>
+          <div class="nys-grid-col">        
+        <ul class="nys-margin-t-200 taglist" data-pagefind-ignore="all">
+          
+            
+              <li><nys-badge label="release"></nys-badge></li>
+            
+          
+            
+              <li><nys-badge label="BREAKING CHANGES" intent="error" prefixIcon=""></nys-badge></li>
+            
+          
+            
+              <li><nys-badge label="Cliff"></nys-badge></li>
+            
+          
+            
+              <li><nys-badge label="onthispage"></nys-badge></li>
+            
+          
+            
+              <li><nys-badge label="bug fixes"></nys-badge></li>
+            
+          
+            
+              <li><nys-badge label="MCP server"></nys-badge></li>
+            
+          
+        </ul>
+        </div>
+        </header>
+
+        <nys-alert heading="BREAKING CHANGES coming in 1.25.0" type="danger">
+  <p><strong>On Dec 31, 2026, ITS will no longer provide access to Smartling™ translation services.</strong> We have moved to a new translation provider, which <a href="/components/unavheader/#translate-key">we support in the `nys-unavheader`</a>. Migration instructions for the translation provider can be found on the <a href="https://github.com/ITS-HCD/unav-next/blob/main/README.md">unav-next repo</a>. You can <a href="/about/contribute/">contact us with any questions you may have.</a></p>
+</nys-alert>
+<h2 id="nys-onthispage-improvements"><code>&lt;nys-onthispage&gt;</code> improvements</h2>
+<p>We've added a &quot;container level&quot; ignore rule to ignore any headings inside a container that features <code>data-nys-onthispage-ignore</code>.</p>
+<p><a href="/components/onthispage/#excluding-a-heading">Read the &lt;nys-onthispage&gt; data-nys-onthispage-ignore documentation</a></p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/robert-chen.jpg"></nys-avatar>
+    <a href="https://github.com/novacat35">Robert Chen</a> excluded many headings developing this.
+  </div>
+</div>
+<h2 id="nys-textinput-now-supports-autocomplete"><code>&lt;nys-textinput&gt;</code> now supports autocomplete</h2>
+<p>A request came from @noneck to add support for autocomplete. We have added that to the <code>&lt;nys-textinput&gt;</code> in this release.</p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/robert-chen.jpg"></nys-avatar>
+    <a href="https://github.com/novacat35">Robert Chen</a> autocompleted this!
+  </div>
+</div>
+<h2 id="welcome-to-our-first-ever-outside-contributer">Welcome to our first-ever outside contributer</h2>
+<p>Thanks to @prashant-pratap-singh for their updates to our MCP server documentation.</p>
+<h2 id="official-cliff-release-song">Official “Cliff” release song</h2>
+<p><nys-video videourl="https://www.youtube.com/watch?v=5dPwBWvmcbQ" size="sm" titleText="Justice - Flower In A Hurricane"></nys-video></p>
+<h2 id="bug-fixes">Bug fixes</h2>
+<ul>
+<li>NYSDS – MCP Server: Run the latest release in setup instructions by @plasticmind in #2108</li>
+<li>business teal shoudl be 600, not 700 by @esteinborn in #2106</li>
+<li>Fix: JSDoc dos and donts placement by @NovaCat35 in #2125</li>
+<li>fix: correct MCP form validation guide by @prashant-pratap-singh in #2120</li>
+<li>Fix: nys-accordion a11y issues by @NovaCat35 in #2087</li>
+<li>Fix: alignment issues in rtl by @emilygorelik in #2115</li>
+<li>Enhancement: Update page-structure.md by @NovaCat35 in #2116</li>
+<li>Fix: nys-onthispage doc revision by @NovaCat35 in #2129</li>
+<li>Fix: prevent tab order from exiting nys-modal focus trap by @NovaCat35 in #2100</li>
+<li>Fix/smartling unav fallback by @esteinborn in #2139</li>
+<li>FIX: unav lang alert gutter by @emilygorelik in #2140</li>
+</ul>
+<h2 id="breaking-changes">Breaking changes</h2>
+<ul>
+<li>BREAKING CHANGES coming in 1.25.0 - <strong>On Dec 31, 2026, ITS will no longer provide access to Smartling™ translation services.</strong> We have moved to a new translation provider, which <a href="/components/unavheader/#translate-key">we support in the <code>&lt;nys-unavheader&gt;</code></a>. Migration instructions for the translation provider can be found on the <a href="https://github.com/ITS-HCD/unav-next/blob/main/README.md">unav-next repo</a>. You can <a href="/about/contribute/">contact us with any questions you may have.</a></li>
+</ul>
+<h2 id="known-issues">Known issues</h2>
+<ul>
+<li>If you notice any issues, please add them to <a href="https://github.com/ITS-HCD/nysds/issues">our GitHub Issue Tracker</a></li>
+</ul>
+<h4 id="for-full-component-updates-bug-fixes-and-the-detailed-changelog">For full component updates, bug fixes, and the detailed changelog:</h4>
+<p><a href="https://github.com/ITS-HCD/nysds/releases/tag/v1.24.2">See the full developer release notes for v.1.24.2 →</a></p>
+
+
+    
+        <div class="nys-grid-row nys-margin-t-400">
+          <div class="nys-grid-col">
+            <div></div>
+            <div>Previous : <a href="/about/updates/1.24.0-release/" title="Read: NYS Design System Release 1.24.0 “Cliff”"><b>NYS Design System Release 1.24.0 “Cliff”</b></a></div>
+          </div>
+        </div>
+
+        
+  <div class="edit-page-link" data-pagefind-ignore="all">
+    <p><a href="https://github.com/its-hcd/nysds-site/edit/main/src/content/updates/2026-11-27-release-1.24.2.md">Edit this page on GitHub</a> (Permissions required)</p>
+    <p>Last updated: December 9, 2026</p>
+  </div>
+
+
+      </section>
+    </div>
+    <aside class="nys-desktop:nys-grid-col-2 nys-order-0 nys-desktop:nys-order-1">
+      <div class="onpage-nav" data-pagefind-ignore="all">
+  <nys-onthispage></nys-onthispage>
+</div>
+
+    </aside>
+  </div>
+</div>
+
+  </main>
+  <nys-backtotop id="backtotop-demo"></nys-backtotop>
+  
+  <nys-globalfooter agencyName="NYS Design System" agencySubheading="NYS Office of Information Technology Services">
+  <ul data-pagefind-ignore="all">
+    <li><span>Learn More</span>
+      <ul>
+        <li><a href="/get-started/" title="Get started using the NYS Design System.">Get Started</a></li>
+        <li><a href="/foundations/" title="Learn about the foundations of the design system.">Foundations</a></li>
+        <li><a href="/components/" title="Explore the web components.">Components</a></li>
+        <li><a href="/foundations/accessibility/" title="Learn about accessibility on this site.">Accessibility</a></li>
+      </ul>
+    </li>
+    <li><span>Resources</span>
+      <ul>
+        <li><a href="https://github.com/ITS-HCD/nysds" title="Visit the NYS Design System GitHub repository.">GitHub <nys-icon name="open_in_new" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+        <li><a href="https://www.npmjs.com/org/nysds" title="Explore NYS Design System NPM packages.">NPM Packages <nys-icon name="open_in_new" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+        <li><a href="https://www.figma.com/community/file/1574803287825265318/new-york-state-design-system" title="Access the NYS Design System Figma library.">Community Figma <nys-icon name="language" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+        <li><a href="https://github.com/ITS-HCD/nysds-fonts" title="Visit the NYS Design System Fonts GitHub repository.">Fonts GitHub <nys-icon name="lock_filled" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+        <li><a href="https://www.figma.com/design/U2QpuSUXRTxbgG64Fzi9bu/%F0%9F%92%A0-NYS-Design-System" title="Access the NYS Design System Figma library.">ITS Figma <nys-icon name="lock_filled" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+      </ul>
+    </li>
+  </ul>
+</nys-globalfooter>
+
+  <nys-unavfooter></nys-unavfooter>
+
+  <script src="https://designsystem.ny.gov/assets/js/vendor/nysds.js"></script>
+<script src="https://designsystem.ny.gov/assets/js/nysds-site.js"></script>
+
+
+
+  
+  </body>
+</html>
