@@ -166,12 +166,12 @@ Once you've registered one or more additional libraries, use the `library` prop 
 {% set preview = "" %}
 {% set code %}
 /** Font-awesome **/
-<NysIcon name="house" library="font-awesome"></NysIcon>
+<nys-icon name="house" library="font-awesome"></nys-icon>
 /** Material **/
-<NysIcon name="home" library="material"></NysIcon>
+<nys-icon name="home" library="material"></nys-icon>
 /** Default (no "library" prop needed) **/
-<NysIcon name="upload_file"></NysIcon>
-<NysIcon name="schedule"></NysIcon>
+<nys-icon name="upload_file"></nys-icon>
+<nys-icon name="schedule"></nys-icon>
 {% endset %}
 {% set language = "javascript" %}
 {% set showTip = false %}
@@ -208,9 +208,9 @@ Use the `library` prop to connect
 {% set preview = "" %}
 {% set code %}
 /** Font-awesome **/
-<NysIcon name="house" library="font-awesome"></NysIcon>
+<nys-icon name="house" library="font-awesome"></nys-icon>
 /** Default (no "library" prop needed) **/
-<NysIcon name="upload_file"></NysIcon>
+<nys-icon name="upload_file"></nys-icon>
 {% endset %}
 {% set language = "javascript" %}
 {% set showTip = false %}
@@ -259,9 +259,9 @@ Use the `library` prop to connect
 {% set preview = "" %}
 {% set code %}
 /** Material **/
-<NysIcon name="home" library="material"></NysIcon>
+<nys-icon name="home" library="material"></nys-icon>
 /** Default (no "library" prop needed) **/
-<NysIcon name="upload_file"></NysIcon>
+<nys-icon name="upload_file"></nys-icon>
 {% endset %}
 {% set language = "javascript" %}
 {% set showTip = false %}
