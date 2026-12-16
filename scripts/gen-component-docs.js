@@ -16,8 +16,8 @@ function packageOf(modulePath = "") {
 }
 
 function buildUsage(manifest) {
-  // Collect each tag's own usage, grouped by package so related components
-  // (e.g. nys-radiobutton / nys-radiogroup) can share dos & don'ts.
+  // Collect each tag's own usage, grouped by package so sub-components
+  // (e.g. nys-radiogroup) merge into their package's doc entry.
   const packages = new Map(); // pkg -> [{ tagName, items }]
 
   for (const mod of manifest.modules ?? []) {
@@ -47,31 +47,31 @@ function buildUsage(manifest) {
   const missing = [];
   const borrowed = [];
 
-  for (const members of packages.values()) {
-    for (const member of members) {
-      // Own usage first, then every sibling's, de-duplicated.
-      const ordered = [member, ...members.filter((m) => m !== member)];
-      const items = [...new Set(ordered.flatMap((m) => m.items))];
+  // One entry per package, keyed by the package name (which matches the
+  // component doc page, e.g. nys-accordion). The package's own tag comes
+  // first, then its sub-components (e.g. nys-accordionitem), de-duplicated.
+  for (const [pkg, members] of packages) {
+    const primary = members.filter((m) => m.tagName === pkg);
+    const subs = members.filter((m) => m.tagName !== pkg);
+    const items = [...new Set([...primary, ...subs].flatMap((m) => m.items))];
 
-      if (!items.length) {
-        missing.push(member.tagName);
-      } else if (items.length > member.items.length) {
-        const sources = members
-          .filter((m) => m !== member && m.items.length)
-          .map((m) => m.tagName);
-        borrowed.push([member.tagName, sources.join(", ")]);
-      }
-
-      usage[member.tagName] = {
-        dos: items.filter((s) => !DONT_RE.test(s.trim())),
-        donts: items.filter((s) => DONT_RE.test(s.trim())),
-      };
+    if (!items.length) {
+      missing.push(pkg);
     }
+    const merged = subs.filter((m) => m.items.length).map((m) => m.tagName);
+    if (merged.length) {
+      borrowed.push([pkg, merged.join(", ")]);
+    }
+
+    usage[pkg] = {
+      dos: items.filter((s) => !DONT_RE.test(s.trim())),
+      donts: items.filter((s) => DONT_RE.test(s.trim())),
+    };
   }
 
   if (borrowed.length) {
     const width = Math.max(...borrowed.map(([tag]) => tag.length));
-    console.log("[componentDocsContent] Merged usage from package siblings:");
+    console.log("[componentDocsContent] Merged sub-component usage into package entries:");
     for (const [tag, sources] of borrowed) {
       console.log(`  ${tag.padEnd(width)}  ←  ${sources}`);
     }

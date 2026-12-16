@@ -13,20 +13,6 @@
       "Don't use an accordion when users need to compare details from multiple sections at once. Consider a table or side-by-side layout instead."
     ]
   },
-  "nys-accordionitem": {
-    "dos": [
-      "Use accordions for FAQs on state services like DMV procedures or benefits information.",
-      "Break up long program descriptions or supplemental details (such as optional steps, extra instructions, or secondary eligibility notes) into manageable sections without overwhelming the reader.",
-      "Label headings clearly so users understand the content before expanding.",
-      "Consider accordions in mobile layouts to keep pages compact while still allowing access to full details."
-    ],
-    "donts": [
-      "Don't hide time-sensitive deadlines, required steps, or critical eligibility criteria in a collapsed section. Keep essential information visible by default.",
-      "Don't use vague or unclear headings that make it hard to know what is inside.",
-      "Don't overuse accordions for content that is short enough to display fully on the page.",
-      "Don't use an accordion when users need to compare details from multiple sections at once. Consider a table or side-by-side layout instead."
-    ]
-  },
   "nys-alert": {
     "dos": [
       "Communicate important, time-sensitive information to users in a visually prominent way.",
@@ -168,18 +154,6 @@
       "Don't change the state of one checkbox based on another being clicked."
     ]
   },
-  "nys-checkboxgroup": {
-    "dos": [
-      "Use for binary decisions (agree/disagree), confirmation, or multi-select lists.",
-      "Use for selecting multiple options from a list of up to 10 choices.",
-      "Use `nys-checkboxgroup` to group checkboxes with a shared label and description."
-    ],
-    "donts": [
-      "Don't use when users need to select only one option. Use a `<nys-radiobutton>` for 1–6 choices or a `<nys-select>` for 7 or more.",
-      "Don't use when you have more than 10 options to choose from.",
-      "Don't change the state of one checkbox based on another being clicked."
-    ]
-  },
   "nys-combobox": {
     "dos": [
       "Use when there are more than 15 options to choose from.",
@@ -234,39 +208,11 @@
       "Don't use vague labels like \"Manage\" or \"Options\"."
     ]
   },
-  "nys-dropdownmenuitem": {
-    "dos": [
-      "Use to display a list of 5–15 actions or links under a single trigger, such as navigation, commands, or user profile access.",
-      "Keep to 3–7 actions when possible.",
-      "Order actions by frequency or importance.",
-      "Separate destructive actions with a divider.",
-      "Use clear, specific labels (e.g., \"Profile\", \"Account Settings\", \"Sign out\")."
-    ],
-    "donts": [
-      "Don't use for form inputs or selectable values. Use `<nys-select>` for standard selection or `<nys-combobox>` when users need to filter or search through many options.",
-      "Don't use when the action is always visible and frequently used. Use `<nys-button>` instead.",
-      "Don't use without a label or accessible description on the trigger.",
-      "Don't nest dropdown menus inside other dropdown menus.",
-      "Don't use vague labels like \"Manage\" or \"Options\"."
-    ]
-  },
   "nys-errormessage": {
     "dos": [],
     "donts": []
   },
   "nys-fileinput": {
-    "dos": [
-      "Use when a form requires file upload, including when multiple file selection or drag-and-drop is needed."
-    ],
-    "donts": [
-      "Don't use when uploading large files that require resumable upload logic.",
-      "Don't use when selecting only from camera input or other device-native features.",
-      "Don't use when uploading sensitive data without encryption.",
-      "Don't use when file preview of uploaded content is needed.",
-      "Don't use when file upload is not necessary for the task."
-    ]
-  },
-  "nys-fileitem": {
     "dos": [
       "Use when a form requires file upload, including when multiple file selection or drag-and-drop is needed."
     ],
@@ -333,21 +279,6 @@
     ]
   },
   "nys-iconlist": {
-    "dos": [
-      "Use an icon list to highlight key attributes, features, requirements, or metadata that help users quickly scan content.",
-      "Keep list items short and concise—ideally a single line of text or a brief phrase.",
-      "Limit the number of items shown (typically 3–5) to maintain scannability and keep the list from becoming overly dense.",
-      "Order items by importance, placing the most relevant information first.",
-      "Make sure icons add meaning and are not purely decorative. If all items use the same icon, consider whether a standard list would communicate the content just as effectively."
-    ],
-    "donts": [
-      "Don't use an icon list when the items represent steps in a process. Use the `<nys-stepper>` instead.",
-      "Don't use an icon list for long descriptions, complex instructions, or content that requires hierarchy. Use standard lists or body text instead.",
-      "Don't mix icon styles within a single list, which makes the list harder to scan.",
-      "Don't place interactive controls such as buttons inside list items."
-    ]
-  },
-  "nys-iconlistitem": {
     "dos": [
       "Use an icon list to highlight key attributes, features, requirements, or metadata that help users quickly scan content.",
       "Keep list items short and concise—ideally a single line of text or a brief phrase.",
@@ -430,21 +361,6 @@
       "Don't place interactive controls such as buttons inside a step."
     ]
   },
-  "nys-processlistitem": {
-    "dos": [
-      "Use a process list to explain a sequence of steps a user will take, such as how to apply for a benefit or renew a license.",
-      "Keep step labels short and action-oriented, and put supporting detail in the `description`.",
-      "Give the list an accessible name with `aria-labelledby` or `aria-label` so its purpose is clear.",
-      "Use `initialstep` to continue the numbering when one process is split across multiple lists.",
-      "Keep styling consistent across all process lists on the same page."
-    ],
-    "donts": [
-      "Don't use a process list to show a user's progress through a multi-step form. Use the [Stepper](/components/stepper/) instead.",
-      "Don't use a process list for items with no inherent order. Use the [Icon List](/components/iconlist/) or a standard list instead.",
-      "Don't number the steps yourself in the `label`. The list owns the numbering.",
-      "Don't place interactive controls such as buttons inside a step."
-    ]
-  },
   "nys-radiobutton": {
     "dos": [
       "Use when a user needs to select only one option from a list of 7 or fewer choices.",
@@ -457,31 +373,6 @@
       "Don't use when users need to select multiple options. Use checkboxes instead.",
       "Don't use when there are more than 7 options. Use a dropdown for better space utilization.",
       "Don't use for yes/no questions. Consider `<nys-toggle>` or `<nys-checkbox>` instead."
-    ]
-  },
-  "nys-radiogroup": {
-    "dos": [
-      "Use when a user needs to select only one option from a list of 7 or fewer choices.",
-      "Always wrap a group of `<nys-radiobutton>` with a `<nys-radiogroup>`.",
-      "Group radio buttons vertically for easier scanning, especially when labels are lengthy.",
-      "Set a clear default when one choice is recommended or most common. Don't leave all options unselected if a helpful default can guide users.",
-      "Use concise, descriptive labels for each option."
-    ],
-    "donts": [
-      "Don't use when users need to select multiple options. Use checkboxes instead.",
-      "Don't use when there are more than 7 options. Use a dropdown for better space utilization.",
-      "Don't use for yes/no questions. Consider `<nys-toggle>` or `<nys-checkbox>` instead."
-    ]
-  },
-  "nys-option": {
-    "dos": [
-      "Use when a user needs to select a single item from a dropdown list.",
-      "Use the `<option>` element to define options and the native `<optgroup>` to group them."
-    ],
-    "donts": [
-      "Don't use when users need to select multiple items. Use a checkbox group instead.",
-      "Don't use the custom `<nys-option>` element. It will be deprecated in the 2.0 release.",
-      "Don't use `<nys-select multiple>`. Use a checkbox group instead."
     ]
   },
   "nys-select": {
@@ -505,16 +396,6 @@
       "Don't mismatch the `href` and target `id`."
     ]
   },
-  "nys-step": {
-    "dos": [
-      "Use for linear, ordered forms with more than 2 sections to show progress through a multi-step process.",
-      "Ensure users can navigate back to previous steps to review or change information."
-    ],
-    "donts": [
-      "Don't use when a form has only 1 or 2 sections.",
-      "Don't use for forms that are nonlinear and can be completed in any order."
-    ]
-  },
   "nys-stepper": {
     "dos": [
       "Use for linear, ordered forms with more than 2 sections to show progress through a multi-step process.",
@@ -526,34 +407,6 @@
     ]
   },
   "nys-tab": {
-    "dos": [
-      "Use to organize related content into distinct sections within the same context (e.g., Overview, Specs, Reviews), especially when a page would otherwise be overwhelmingly long.",
-      "Keep tab labels short and clear, limited to 2–9 tabs and one row. Avoid wrapping.",
-      "Only one tab should ever be in the active state."
-    ],
-    "donts": [
-      "Don't use when users need to compare information across sections simultaneously. Tabs require clicking back and forth.",
-      "Don't use for linear, step-by-step processes. Use a stepper instead.",
-      "Don't use when you only have two small pieces of content. Display them consecutively instead.",
-      "Don't nest tabs inside other tabs.",
-      "Don't use tabs for page navigation."
-    ]
-  },
-  "nys-tabgroup": {
-    "dos": [
-      "Use to organize related content into distinct sections within the same context (e.g., Overview, Specs, Reviews), especially when a page would otherwise be overwhelmingly long.",
-      "Keep tab labels short and clear, limited to 2–9 tabs and one row. Avoid wrapping.",
-      "Only one tab should ever be in the active state."
-    ],
-    "donts": [
-      "Don't use when users need to compare information across sections simultaneously. Tabs require clicking back and forth.",
-      "Don't use for linear, step-by-step processes. Use a stepper instead.",
-      "Don't use when you only have two small pieces of content. Display them consecutively instead.",
-      "Don't nest tabs inside other tabs.",
-      "Don't use tabs for page navigation."
-    ]
-  },
-  "nys-tabpanel": {
     "dos": [
       "Use to organize related content into distinct sections within the same context (e.g., Overview, Specs, Reviews), especially when a page would otherwise be overwhelmingly long.",
       "Keep tab labels short and clear, limited to 2–9 tabs and one row. Avoid wrapping.",
@@ -657,22 +510,6 @@
     ]
   },
   "nys-verticalnav": {
-    "dos": [
-      "Use for navigation where every item links to a different page.",
-      "Use for section-level navigation within a site.",
-      "Support up to two levels of navigation: top-level links and one level of nested links.",
-      "Set `aria-current=\"page\"` on the active link so the component can apply active styles and expand the current group.",
-      "Avoid excessive use of icons, colors, or badges in navigation items."
-    ],
-    "donts": [
-      "Don't use for in-page navigation, such as scrolling to sections on the same page.",
-      "Don't use for linear task flows, such as multi-step forms or wizards.",
-      "Don't use for filtering, tab switching, or other in-page interactions.",
-      "Don't nest more than one level of sub-items.",
-      "Don't overload with excessive use of icons, colors, or badges in navigation items."
-    ]
-  },
-  "nys-verticalnavgroup": {
     "dos": [
       "Use for navigation where every item links to a different page.",
       "Use for section-level navigation within a site.",
