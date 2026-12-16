@@ -210,11 +210,11 @@ const accordion = document.querySelector("nys-accordionitem");
 
 // Listen for the 'nys-accordionitem-toggle' event
 accordion.addEventListener("nys-accordionitem-toggle", (event) => {
-console.log("Accordion toggled:", {
-id: event.detail.id,
-heading: event.detail.heading,
-expanded: event.detail.expanded
-});
+  console.log("Accordion toggled:", {
+    id: event.detail.id,
+    heading: event.detail.heading,
+    expanded: event.detail.expanded
+  });
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
