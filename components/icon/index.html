@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-16T15:01:42.837Z -->
+    <!-- Latest Build: 2026-12-17T20:43:50.491Z -->
   </head>
   
   <body class="single-page page-icon section-components">
@@ -643,7 +643,8 @@
   <div class="nys-desktop:nys-grid-col-fill nys-order-1 nys-desktop:nys-order-0">  
     <section id="overview">
     <h1 id="icon">Icon</h1>
-<p>The <code>&lt;nys-icon&gt;</code> is a visual symbol used to concisely convey meaning, action, status, or feedback and can add to visual appearance. Icons are meant to enhance, not replace, textual information. NYS Design System includes a curated subset of the Google Material Symbols rounded icon set.</p>
+<p>The <code>&lt;nys-icon&gt;</code> is a visual symbol used to concisely convey meaning, action, status, or feedback and can add to visual appearance. Icons are meant to enhance, not replace, textual information.</p>
+<p>Out of the box, <code>&lt;nys-icon&gt;</code> uses the NYSDS icon set, which ships with <code>@nysds/components</code> and needs no setup. Pick a name from the <a href="#default-icons">default icons</a> list. Names that aren't in the list won't render. If you need other icons, you can <a href="#managing-your-icon-library">add another library</a>.</p>
 <div class="nys-grid-row nys-grid-gap-100 nys-flex-align-center">
         <nys-badge label="Stable" prefixIcon="code"></nys-badge>
         <nys-badge prefixIcon="" prefixLabel="WCAG 2.2" label="AA" intent="success">
@@ -848,18 +849,52 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
   </div>
 </div>
 <h2 id="managing-your-icon-library">Managing your icon <code>library</code></h2>
-<nys-alert heading="Note for React and Angular" type="warning">
- <p>Note: Version <code>1.19.3</code> fixes a number of <code><nys-icon></nys-icon></code> issues introduced in <code>1.19.0</code>. If you registered an override for the <code>"default"</code> library as a workaround when upgrading to 1.19.x, you can safely remove that override after upgrading to <code>1.19.3</code>.</p>
+<nys-alert heading="Upgrading from 1.19.0 – 1.19.2" type="warning">
+  <p>Version <code>1.19.3</code> fixes several <code>&lt;nys-icon&gt;</code> bugs from <code>1.19.0</code>. If you overrode the <code>"default"</code> library to work around them, you can remove that override.</p>
 </nys-alert>
 <br>
-<p>When using the <code>&lt;nys-icon&gt;</code>, you can choose to load in icons from any <code>library</code>. By default, <code>&lt;nys-icon&gt;</code> can load icons from any registered library, served locally or via a CDN. Below are three examples: pointing the default library to a different local location, adding a Font Awesome library and Material Icon library, and using the <code>library</code> property.</p>
-<h4 id="override-the-default-library">Override the <code>&quot;default&quot;</code> library</h4>
+<p>You can use icons from other libraries, hosted locally or on a CDN. Register each library once when your app starts with <code>registerIconLibrary(name, { resolver, mutator })</code>.</p>
+<ul>
+<li><code>resolver(name)</code> returns the SVG's URL, or <code>{ type: &quot;svg&quot;, content }</code> for inline SVG. Return <code>undefined</code> if the icon doesn't exist.</li>
+<li><code>mutator(svg)</code> is optional. Use it to change the SVG before it renders, such as setting <code>fill=&quot;currentColor&quot;</code> so <code>color</code> works.</li>
+</ul>
+<h3 id="register-a-library">Register a library</h3>
+<h4 id="in-a-js-framework-react-angular-vue-or-any-es-module-build">In a JS framework (React, Angular, Vue, or any ES module build)</h4>
+<p>Import <code>registerIconLibrary</code> and call it in your app's entry file, like <code>main.ts</code> or <code>index.jsx</code>. You don't need <code>DOMContentLoaded</code>.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__source">
     <div class="code-preview__buttons">
       <button class="code-preview__dropdown" onClick="showSourceCode(this)">
         <nys-icon class="code-preview__dropdown-icon" name="chevron_right" size="xl"></nys-icon>
-        <p>Override default library in plain JS</p>
+        <p>Register a library in a JS framework</p>
+      </button>
+      <div class="copy-button-wrapper" data-pagefind-ignore="all">
+        <nys-button class="copy-btn" prefixIcon="content_copy" label="Copy" variant="ghost" size="xl" onClick="copyCode(this)"></nys-button>
+        <div class="copy-tooltip">Copy Code</div>
+      </div>
+    </div>
+    <div class="code-preview__code-container ">
+      <div class="code-preview__code-block">
+        <pre class="language-html"><code class="language-html">import { registerIconLibrary } from "@nysds/components";&#10;
+registerIconLibrary("font-awesome", {
+  resolver: (name) =>
+    `https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/${name}.svg`,
+  mutator: (svg) => {
+    svg.setAttribute("fill", "currentColor");
+  },
+});</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+<h4 id="with-the-script-tag-nysds-js">With the script tag (<code>nysds.js</code>)</h4>
+<p>Use <code>NYSDS.registerIconLibrary</code>. Wrap it in <code>DOMContentLoaded</code> so it still works if <code>nysds.js</code> loads with <code>defer</code> or as a module.</p>
+<div class="code-preview-container" data-pagefind-ignore="all">
+  <div class="code-preview__source">
+    <div class="code-preview__buttons">
+      <button class="code-preview__dropdown" onClick="showSourceCode(this)">
+        <nys-icon class="code-preview__dropdown-icon" name="chevron_right" size="xl"></nys-icon>
+        <p>Register a library with nysds.js</p>
       </button>
       <div class="copy-button-wrapper" data-pagefind-ignore="all">
         <nys-button class="copy-btn" prefixIcon="content_copy" label="Copy" variant="ghost" size="xl" onClick="copyCode(this)"></nys-button>
@@ -870,55 +905,20 @@ in a <a href="/components/accordion/accessibility-tests/">new format</a>.
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>nysds.js<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span><span class="token punctuation">></span></span><span class="token script"><span class="token language-javascript">
-document<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"DOMContentLoaded"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>&#10;
-  <span class="token constant">NYSDS</span><span class="token punctuation">.</span><span class="token function">registerIconLibrary</span><span class="token punctuation">(</span><span class="token string">"default"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
-    <span class="token function-variable function">resolver</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">name</span><span class="token punctuation">)</span> <span class="token operator">=></span>
-      <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">/assets/icons/</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>name<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">.svg</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+  document<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"DOMContentLoaded"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+    <span class="token constant">NYSDS</span><span class="token punctuation">.</span><span class="token function">registerIconLibrary</span><span class="token punctuation">(</span><span class="token string">"font-awesome"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+      <span class="token function-variable function">resolver</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">name</span><span class="token punctuation">)</span> <span class="token operator">=></span>
+        <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>name<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">.svg</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+      <span class="token function-variable function">mutator</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">svg</span><span class="token punctuation">)</span> <span class="token operator">=></span> svg<span class="token punctuation">.</span><span class="token function">setAttribute</span><span class="token punctuation">(</span><span class="token string">"fill"</span><span class="token punctuation">,</span> <span class="token string">"currentColor"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
 </div>
-<h4 id="overriding-the-default-library-in-js-frameworks-react-angular-etc">Overriding the <code>&quot;default&quot;</code> library in JS Frameworks (React, Angular, etc.)</h4>
-<div class="code-preview-container" data-pagefind-ignore="all">
-  <div class="code-preview__source">
-    <div class="code-preview__buttons">
-      <button class="code-preview__dropdown" onClick="showSourceCode(this)">
-        <nys-icon class="code-preview__dropdown-icon" name="chevron_right" size="xl"></nys-icon>
-        <p>Register additional libraries in JS frameworks</p>
-      </button>
-      <div class="copy-button-wrapper" data-pagefind-ignore="all">
-        <nys-button class="copy-btn" prefixIcon="content_copy" label="Copy" variant="ghost" size="xl" onClick="copyCode(this)"></nys-button>
-        <div class="copy-tooltip">Copy Code</div>
-      </div>
-    </div>
-    <div class="code-preview__code-container ">
-      <div class="code-preview__code-block">
-        <pre class="language-html"><code class="language-html">import { registerIconLibrary } from '@nysds/components';
-// Font Awesome Library
-registerIconLibrary('font-awesome', {
-  resolver: name =>
-    `https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/${name}.svg`,
-  mutator: (svg) => {
-    svg.setAttribute("fill", "currentColor");
-  },
-});
-// Material Library
-registerIconLibrary('material', {
-  resolver: name =>
-    `https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/${name}/default/24px.svg`,
-  mutator: (svg) => {
-    svg.setAttribute("fill", "currentColor");
-  },
-});</code></pre>
-      </div>
-    </div>
-  </div>
-</div>
-<h4 id="using-the-library-prop">Using the <code>library</code> prop</h4>
-<p>Once you've registered one or more additional libraries, use the <code>library</code> prop on <code>&lt;nys-icon&gt;</code> to tell the component which library to pull a given icon from. Icons with no <code>library</code> prop set will continue to use the <code>&quot;default&quot;</code> library.</p>
+<h3 id="use-the-library-prop">Use the <code>library</code> prop</h3>
+<p>Set <code>library</code> to the name you registered. Leave it off to use the NYSDS set.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__source">
     <div class="code-preview__buttons">
@@ -933,74 +933,16 @@ registerIconLibrary('material', {
     </div>
     <div class="code-preview__code-container ">
       <div class="code-preview__code-block">
-        <pre class="language-html"><code class="language-html">/** Font-awesome **/
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>NysIcon</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>house<span class="token punctuation">"</span></span> <span class="token attr-name">library</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>font-awesome<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>NysIcon</span><span class="token punctuation">></span></span>
-/** Material **/
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>NysIcon</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>home<span class="token punctuation">"</span></span> <span class="token attr-name">library</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>material<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>NysIcon</span><span class="token punctuation">></span></span>
-/** Default (no "library" prop needed) **/
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>NysIcon</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>upload_file<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>NysIcon</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>NysIcon</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>schedule<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>NysIcon</span><span class="token punctuation">></span></span></code></pre>
+        <pre class="language-html"><code class="language-html"><span class="token comment">&lt;!-- From the registered Font Awesome library --></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-icon</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>house<span class="token punctuation">"</span></span> <span class="token attr-name">library</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>font-awesome<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-icon</span><span class="token punctuation">></span></span>&#10;
+<span class="token comment">&lt;!-- From the NYSDS default set (no library prop needed) --></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-icon</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>upload_file<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-icon</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
 </div>
-<h3 id="load-the-font-awesome-library">Load the Font Awesome library</h3>
-<p>You can load the Font Awesome library locally or by using their Content Delivery Network (CDN).</p>
-<div class="code-preview-container" data-pagefind-ignore="all">
-  <div class="code-preview__source">
-    <div class="code-preview__buttons">
-      <button class="code-preview__dropdown" onClick="showSourceCode(this)">
-        <nys-icon class="code-preview__dropdown-icon" name="chevron_right" size="xl"></nys-icon>
-        <p>Load Font Awesome library</p>
-      </button>
-      <div class="copy-button-wrapper" data-pagefind-ignore="all">
-        <nys-button class="copy-btn" prefixIcon="content_copy" label="Copy" variant="ghost" size="xl" onClick="copyCode(this)"></nys-button>
-        <div class="copy-tooltip">Copy Code</div>
-      </div>
-    </div>
-    <div class="code-preview__code-container ">
-      <div class="code-preview__code-block">
-        <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>nysds.js<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>&#10;
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span><span class="token punctuation">></span></span><span class="token script"><span class="token language-javascript">
-document<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"DOMContentLoaded"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
-  <span class="token comment">// ── Font Awesome (loaded from CDN) ────────</span>
-  <span class="token constant">NYSDS</span><span class="token punctuation">.</span><span class="token function">registerIconLibrary</span><span class="token punctuation">(</span><span class="token string">"font-awesome"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
-    <span class="token function-variable function">resolver</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">name</span><span class="token punctuation">)</span> <span class="token operator">=></span>
-      <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>name<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">.svg</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
-    <span class="token function-variable function">mutator</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">svg</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
-      svg<span class="token punctuation">.</span><span class="token function">setAttribute</span><span class="token punctuation">(</span><span class="token string">"fill"</span><span class="token punctuation">,</span> <span class="token string">"currentColor"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span><span class="token punctuation">,</span>
-  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
-      </div>
-    </div>
-  </div>
-</div>
-<p>Use the <code>library</code> prop to connect</p>
-<div class="code-preview-container" data-pagefind-ignore="all">
-  <div class="code-preview__source">
-    <div class="code-preview__buttons">
-      <button class="code-preview__dropdown" onClick="showSourceCode(this)">
-        <nys-icon class="code-preview__dropdown-icon" name="chevron_right" size="xl"></nys-icon>
-        <p>Using the &quot;library&quot; prop</p>
-      </button>
-      <div class="copy-button-wrapper" data-pagefind-ignore="all">
-        <nys-button class="copy-btn" prefixIcon="content_copy" label="Copy" variant="ghost" size="xl" onClick="copyCode(this)"></nys-button>
-        <div class="copy-tooltip">Copy Code</div>
-      </div>
-    </div>
-    <div class="code-preview__code-container ">
-      <div class="code-preview__code-block">
-        <pre class="language-html"><code class="language-html">/** Font-awesome **/
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>NysIcon</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>house<span class="token punctuation">"</span></span> <span class="token attr-name">library</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>font-awesome<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>NysIcon</span><span class="token punctuation">></span></span>
-/** Default (no "library" prop needed) **/
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>NysIcon</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>upload_file<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>NysIcon</span><span class="token punctuation">></span></span></code></pre>
-      </div>
-    </div>
-  </div>
-</div>
-<h4 id="font-awesome-example-loaded-via-cdn">Font Awesome example (loaded via CDN)</h4>
+<h3 id="example-font-awesome-cdn">Example: Font Awesome (CDN)</h3>
+<p>Registered with the code above.</p>
 <div class="icon-examples">
 <div class="nys-grid-row nys-grid-gap-200">
     <div class="nys-grid-col-6 nys-tablet:nys-grid-col-3">
@@ -1069,14 +1011,14 @@ document<span class="token punctuation">.</span><span class="token function">add
 </div>
 </div>
 </div>
-<h3 id="load-the-material-library">Load the Material library</h3>
-<p>This demo assumes you have installed the material icon NPM package and want to reference it locally, rather than via CDN.</p>
+<h3 id="example-material-symbols-cdn">Example: Material Symbols (CDN)</h3>
+<p>Loads Material Symbols from Google's CDN. To host them yourself, point the resolver at your own SVG path.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__source">
     <div class="code-preview__buttons">
       <button class="code-preview__dropdown" onClick="showSourceCode(this)">
         <nys-icon class="code-preview__dropdown-icon" name="chevron_right" size="xl"></nys-icon>
-        <p>Load local Material icons</p>
+        <p>Register Material Symbols (CDN)</p>
       </button>
       <div class="copy-button-wrapper" data-pagefind-ignore="all">
         <nys-button class="copy-btn" prefixIcon="content_copy" label="Copy" variant="ghost" size="xl" onClick="copyCode(this)"></nys-button>
@@ -1087,43 +1029,18 @@ document<span class="token punctuation">.</span><span class="token function">add
       <div class="code-preview__code-block">
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>nysds.js<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span><span class="token punctuation">></span></span><span class="token script"><span class="token language-javascript">
-  <span class="token comment">// ── Material (loaded from local file system) ────────</span>
-  <span class="token constant">NYSDS</span><span class="token punctuation">.</span><span class="token function">registerIconLibrary</span><span class="token punctuation">(</span><span class="token string">"material"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
-    <span class="token function-variable function">resolver</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">name</span><span class="token punctuation">)</span> <span class="token operator">=></span>
-      <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>name<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">/default/24px.svg</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
-    <span class="token function-variable function">mutator</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">svg</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
-      svg<span class="token punctuation">.</span><span class="token function">setAttribute</span><span class="token punctuation">(</span><span class="token string">"fill"</span><span class="token punctuation">,</span> <span class="token string">"currentColor"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  document<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"DOMContentLoaded"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+    <span class="token constant">NYSDS</span><span class="token punctuation">.</span><span class="token function">registerIconLibrary</span><span class="token punctuation">(</span><span class="token string">"material"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+      <span class="token function-variable function">resolver</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">name</span><span class="token punctuation">)</span> <span class="token operator">=></span>
+        <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>name<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">/default/24px.svg</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+      <span class="token function-variable function">mutator</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">svg</span><span class="token punctuation">)</span> <span class="token operator">=></span> svg<span class="token punctuation">.</span><span class="token function">setAttribute</span><span class="token punctuation">(</span><span class="token string">"fill"</span><span class="token punctuation">,</span> <span class="token string">"currentColor"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
   </div>
 </div>
-<p>Use the <code>library</code> prop to connect</p>
-<div class="code-preview-container" data-pagefind-ignore="all">
-  <div class="code-preview__source">
-    <div class="code-preview__buttons">
-      <button class="code-preview__dropdown" onClick="showSourceCode(this)">
-        <nys-icon class="code-preview__dropdown-icon" name="chevron_right" size="xl"></nys-icon>
-        <p>Using the &quot;library&quot; prop</p>
-      </button>
-      <div class="copy-button-wrapper" data-pagefind-ignore="all">
-        <nys-button class="copy-btn" prefixIcon="content_copy" label="Copy" variant="ghost" size="xl" onClick="copyCode(this)"></nys-button>
-        <div class="copy-tooltip">Copy Code</div>
-      </div>
-    </div>
-    <div class="code-preview__code-container ">
-      <div class="code-preview__code-block">
-        <pre class="language-html"><code class="language-html">/** Material **/
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>NysIcon</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>home<span class="token punctuation">"</span></span> <span class="token attr-name">library</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>material<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>NysIcon</span><span class="token punctuation">></span></span>
-/** Default (no "library" prop needed) **/
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>NysIcon</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>upload_file<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>NysIcon</span><span class="token punctuation">></span></span></code></pre>
-      </div>
-    </div>
-  </div>
-</div>
-<h4 id="material-icon-example-loaded-locally">Material icon example (loaded locally)</h4>
 <div class="icon-examples">
 <div class="nys-grid-row nys-grid-gap-200">
      <div class="nys-grid-col-6 nys-tablet:nys-grid-col-3">
@@ -1192,6 +1109,68 @@ document<span class="token punctuation">.</span><span class="token function">add
 </div>
 </div>
 </div>
+<h3 id="icons-inside-other-components">Icons inside other components</h3>
+<p>Icon props like <code>prefixIcon</code>, <code>suffixIcon</code> and <code>icon</code> (on <code>nys-button</code>, <code>nys-alert</code>, <code>nys-badge</code>, <code>nys-dropdownmenuitem</code>, <code>nys-iconlistitem</code> and <code>nys-avatar</code>) only use the default set.</p>
+<p>For an icon from another library, put a <code>&lt;nys-icon&gt;</code> in the component's icon slot instead. <code>nys-button</code> has <code>prefix-icon</code>, <code>suffix-icon</code> and <code>circle-icon</code> slots.</p>
+<div class="code-preview-container" data-pagefind-ignore="all">
+  <div class="code-preview__preview  " data-pagefind-ignore="all">
+<div class="code-preview__preview-root-inner"><nys-button label="Home">
+  <nys-icon slot="prefix-icon" name="house" library="font-awesome"></nys-icon>
+</nys-button></div>
+  </div>
+  <div class="code-preview__source">
+    <div class="code-preview__buttons">
+      <button class="code-preview__dropdown" onClick="showSourceCode(this)">
+        <nys-icon class="code-preview__dropdown-icon" name="chevron_right" size="xl"></nys-icon>
+        <p>Register Material Symbols (CDN)</p>
+      </button>
+      <div class="copy-button-wrapper" data-pagefind-ignore="all">
+        <nys-button class="copy-btn" prefixIcon="content_copy" label="Copy" variant="ghost" size="xl" onClick="copyCode(this)"></nys-button>
+        <div class="copy-tooltip">Copy Code</div>
+      </div>
+    </div>
+    <div class="code-preview__code-container ">
+      <div class="code-preview__code-block">
+        <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-button</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Home<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-icon</span> <span class="token attr-name">slot</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>prefix-icon<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>house<span class="token punctuation">"</span></span> <span class="token attr-name">library</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>font-awesome<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-icon</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-button</span><span class="token punctuation">></span></span></code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+<p>Components without an icon slot can only use the default set.</p>
+<h3 id="replace-the-default-library">Replace the <code>&quot;default&quot;</code> library</h3>
+<p>To use your own icons as the default, register a library named <code>&quot;default&quot;</code>. Every icon without a <code>library</code>, including icons inside components, will load from it.</p>
+<div class="code-preview-container" data-pagefind-ignore="all">
+  <div class="code-preview__source">
+    <div class="code-preview__buttons">
+      <button class="code-preview__dropdown" onClick="showSourceCode(this)">
+        <nys-icon class="code-preview__dropdown-icon" name="chevron_right" size="xl"></nys-icon>
+        <p>Replace the default library</p>
+      </button>
+      <div class="copy-button-wrapper" data-pagefind-ignore="all">
+        <nys-button class="copy-btn" prefixIcon="content_copy" label="Copy" variant="ghost" size="xl" onClick="copyCode(this)"></nys-button>
+        <div class="copy-tooltip">Copy Code</div>
+      </div>
+    </div>
+    <div class="code-preview__code-container ">
+      <div class="code-preview__code-block">
+        <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>nysds.js<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span><span class="token punctuation">></span></span><span class="token script"><span class="token language-javascript">
+  document<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"DOMContentLoaded"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+    <span class="token constant">NYSDS</span><span class="token punctuation">.</span><span class="token function">registerIconLibrary</span><span class="token punctuation">(</span><span class="token string">"default"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+      <span class="token function-variable function">resolver</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">name</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">/assets/icons/</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>name<span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">.svg</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">,</span>
+      <span class="token function-variable function">mutator</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">svg</span><span class="token punctuation">)</span> <span class="token operator">=></span> svg<span class="token punctuation">.</span><span class="token function">setAttribute</span><span class="token punctuation">(</span><span class="token string">"fill"</span><span class="token punctuation">,</span> <span class="token string">"currentColor"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+<nys-alert heading="This replaces the NYSDS icons on the whole page" type="warning">
+  <p>Your library needs every icon the page uses, including the ones built into components like <code>nys-button</code> and <code>nys-alert</code>. If you only need a few extra icons, register a separate library instead.</p>
+</nys-alert>
 <h2 id="default-icons">Default icons</h2>
 <p>Here are the icons available in the &quot;default&quot; icon set.</p>
 <h3 id="core">Core</h3>
@@ -2044,7 +2023,7 @@ Proposal</a>.
     
   <div class="edit-page-link" data-pagefind-ignore="all">
     <p><a href="https://github.com/its-hcd/nysds-site/edit/main/src/content/components/icon/index.md">Edit this page on GitHub</a> (Permissions required)</p>
-    <p>Last updated: December 16, 2026</p>
+    <p>Last updated: December 17, 2026</p>
   </div>
 
   </div>
