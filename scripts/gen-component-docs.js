@@ -15,6 +15,47 @@ function packageOf(modulePath = "") {
   return match ? match[1] : modulePath;
 }
 
+// Collapse multi-line union types ("| \"a\"\n    | \"b\"") into `"a" | "b"`.
+function normalizeType(text = "") {
+  return text.replace(/\s+/g, " ").replace(/^\s*\|\s*/, "").trim();
+}
+
+function toProperty(src) {
+  const prop = {
+    name: src.name,
+    type: normalizeType(src.type?.text),
+    default: src.default ?? null,
+    description: src.description ?? "",
+  };
+  if (src.deprecated) prop.deprecated = src.deprecated === true ? true : src.deprecated;
+  return prop;
+}
+
+// Public API from the CEM: every attribute, plus public, writable,
+// non-static fields that have no attribute (e.g. onClick, files, value).
+function propertiesOf(decl) {
+  const props = (decl.attributes ?? []).map((attr) => {
+    // Attributes don't carry `deprecated`; pick it up from the matching field.
+    const field = (decl.members ?? []).find(
+      (m) => m.kind === "field" && m.name === (attr.fieldName ?? attr.name),
+    );
+    return toProperty({ ...attr, deprecated: attr.deprecated ?? field?.deprecated });
+  });
+
+  const fieldOnly = (decl.members ?? []).filter(
+    (m) =>
+      m.kind === "field" &&
+      !m.attribute &&
+      !m.static &&
+      !m.readonly &&
+      m.privacy !== "private" &&
+      m.privacy !== "protected" &&
+      !props.some((p) => p.name === m.name),
+  );
+
+  return [...props, ...fieldOnly.map(toProperty)];
+}
+
 function buildUsage(manifest) {
   // Collect each tag's own usage, grouped by package so sub-components
   // (e.g. nys-radiogroup) merge into their package's doc entry.
@@ -39,6 +80,7 @@ function buildUsage(manifest) {
       packages.get(pkg).push({
         tagName: decl.tagName,
         items: componentUsage ?? [],
+        properties: propertiesOf(decl),
       });
     }
   }
@@ -46,6 +88,7 @@ function buildUsage(manifest) {
   const usage = {};
   const missing = [];
   const borrowed = [];
+  const undocumented = [];
 
   // One entry per package, keyed by the package name (which matches the
   // component doc page, e.g. nys-accordion). The package's own tag comes
@@ -65,7 +108,19 @@ function buildUsage(manifest) {
     usage[pkg] = {
       dos: items.filter((s) => !DONT_RE.test(s.trim())),
       donts: items.filter((s) => DONT_RE.test(s.trim())),
+      // One group per tag, package's own tag first, so sub-components
+      // (e.g. nys-accordionitem) can render as their own table.
+      properties: [...primary, ...subs].map((m) => ({
+        tagName: m.tagName,
+        items: m.properties,
+      })),
     };
+
+    for (const m of members) {
+      for (const p of m.properties) {
+        if (!p.description) undocumented.push(`${m.tagName}.${p.name}`);
+      }
+    }
   }
 
   if (borrowed.length) {
@@ -80,6 +135,10 @@ function buildUsage(manifest) {
   if (missing.length) {
     console.warn("[componentDocsContent] No usage content found for:");
     for (const tag of missing) console.warn(`  ${tag}`);
+  }
+  if (undocumented.length) {
+    console.warn("[componentDocsContent] Properties with no description:");
+    for (const prop of undocumented) console.warn(`  ${prop}`);
   }
   return usage;
 }

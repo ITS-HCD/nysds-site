@@ -11,6 +11,72 @@
       "Don't use vague or unclear headings that make it hard to know what is inside.",
       "Don't overuse accordions for content that is short enough to display fully on the page.",
       "Don't use an accordion when users need to compare details from multiple sections at once. Consider a table or side-by-side layout instead."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-accordion",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "singleSelect",
+            "type": "boolean",
+            "default": "false",
+            "description": "Only one item can be expanded at a time. Expanding one collapses others."
+          },
+          {
+            "name": "bordered",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adds borders around each accordion item. Propagates to all children."
+          },
+          {
+            "name": "headingLevel",
+            "type": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+            "default": "\"h3\"",
+            "description": "Heading element wrapping every item's toggle button (`h2` through `h6`).\n\nEach item's trigger is a real heading, so this is what places the accordion\nin the page outline: choose one level below the heading that introduces the\naccordion (an accordion under an `h2` section heading uses the `h3`\ndefault). An individual `nys-accordionitem` can override it with its own\n`headingLevel`. `h1` is not offered because an accordion trigger is never\nthe page title."
+          }
+        ]
+      },
+      {
+        "tagName": "nys-accordionitem",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "heading",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Heading text displayed in the clickable toggle button."
+          },
+          {
+            "name": "headingLevel",
+            "type": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | undefined",
+            "default": "undefined",
+            "description": "Heading element that wraps the toggle button (`h2` through `h6`).\n\nUse one level below the heading that introduces the accordion. If unset,\nthe item follows the parent `nys-accordion`, then falls back to `h3`."
+          },
+          {
+            "name": "expanded",
+            "type": "boolean",
+            "default": "false",
+            "description": "Whether the content panel is visible. Toggle via click or keyboard."
+          },
+          {
+            "name": "bordered",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adds border styling. Set by parent `nys-accordion`, not directly."
+          }
+        ]
+      }
     ]
   },
   "nys-alert": {
@@ -36,6 +102,79 @@
       "Don't overuse alerts for low-priority info. This can desensitize users.",
       "Don't use alerts as toasts. Place them at the top of the page content.",
       "Don't add any shadows to alerts."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-alert",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "heading",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Bold heading text displayed at the top of the alert."
+          },
+          {
+            "name": "icon",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Custom icon name. Defaults to type-appropriate icon if not set."
+          },
+          {
+            "name": "dismissible",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows close button allowing users to dismiss the alert."
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "default": "0",
+            "description": "Auto-dismiss after specified milliseconds. Set to 0 to disable."
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Body text content. Ignored if slot content is provided."
+          },
+          {
+            "name": "primaryAction",
+            "type": "string",
+            "default": "\"\"",
+            "description": "URL for the primary action link."
+          },
+          {
+            "name": "secondaryAction",
+            "type": "string",
+            "default": "\"\"",
+            "description": "URL for the secondary action link."
+          },
+          {
+            "name": "primaryLabel",
+            "type": "string",
+            "default": "\"Learn more\"",
+            "description": "Label text for primary action link."
+          },
+          {
+            "name": "secondaryLabel",
+            "type": "string",
+            "default": "\"Dismiss\"",
+            "description": "Label text for secondary action link."
+          },
+          {
+            "name": "type",
+            "type": "\"base\" | \"info\" | \"success\" | \"warning\" | \"danger\" | \"emergency\"",
+            "default": "\"base\"",
+            "description": "Semantic alert type affecting color and ARIA role. `warning`/`danger`/`emergency` use\n`role=\"alert\"` (assertive live region); `base`/`info`/`success` use `role=\"status\"` (polite)."
+          }
+        ]
+      }
     ]
   },
   "nys-avatar": {
@@ -52,6 +191,67 @@
       "Don't overload the avatar with unnecessary customizations or override default avatar icons unless additional context is essential. Doing so creates inconsistency across NYS interfaces.",
       "Don't use an avatar when a large visual representation is needed; use a photo instead.",
       "Don't replace an avatar with a simple label or text when that would communicate the information more clearly."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-avatar",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "ariaLabel",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Accessible name for the avatar — who or what it represents (\"Jane Smith\"),\nnot what it is (\"avatar\").\n\nLeave it unset for a decorative avatar and the whole thing is hidden from\nassistive tech, which is the right outcome next to a visible name. Set it\nwhenever the avatar is the only thing identifying the person, and always when\n`interactive` is set: that renders a `<button>`, and a nameless button cannot\nbe operated by screen reader or voice-control users (WCAG 4.1.2). An\ninteractive avatar without a name logs a console warning.\n\nWhitespace-only values — including a non-breaking space — count as no name."
+          },
+          {
+            "name": "image",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Image URL. Takes priority over initials and icon."
+          },
+          {
+            "name": "initials",
+            "type": "string",
+            "default": "\"\"",
+            "description": "1-2 character initials. Used when no image is provided."
+          },
+          {
+            "name": "icon",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Custom icon name. Falls back to `account_circle` if not set."
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Background color. Foreground auto-adjusts for contrast. Accepts CSS values or variables."
+          },
+          {
+            "name": "interactive",
+            "type": "boolean",
+            "default": "false",
+            "description": "Makes avatar clickable with button role and focus ring."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents interaction when `interactive` is true."
+          },
+          {
+            "name": "lazy",
+            "type": "boolean",
+            "default": "false",
+            "description": "Enables lazy loading for the image."
+          }
+        ]
+      }
     ]
   },
   "nys-backtotop": {
@@ -66,6 +266,31 @@
       "Don't use on pages where content fits within a single viewport without scrolling.",
       "Don't use if your page already has anchor-based in-page navigation such as a table of contents. A back-to-top button is likely redundant.",
       "Don't set `visible` in production unless you have a specific reason to override the auto-show behavior. Forcing visibility on short pages creates unnecessary clutter."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-backtotop",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "position",
+            "type": "string",
+            "default": "\"right\"",
+            "description": "Horizontal position: `left` or `right`."
+          },
+          {
+            "name": "visible",
+            "type": "boolean",
+            "default": "false",
+            "description": "Force button visibility. Overrides auto-show scroll behavior."
+          }
+        ]
+      }
     ]
   },
   "nys-badge": {
@@ -86,6 +311,73 @@
       "Don't mix badge sizes within the same group; pick either `md` or `sm` and stay consistent.",
       "Don't rely on color alone to convey meaning; always include a text label.",
       "Don't stack multiple badges on a single element unless each communicates a distinct, necessary status."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-badge",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name attribute for form association."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\"",
+            "default": "\"md\"",
+            "description": "Badge size: `sm` (smaller text) or `md` (default)."
+          },
+          {
+            "name": "intent",
+            "type": "\"base\" | \"info\" | \"success\" | \"warning\" | \"danger\" | \"error\" | \"emergency\"",
+            "default": "\"base\"",
+            "description": "Semantic intent affecting color: `base`, `info`, `success`, `warning` `danger`, `emergency`. `error` has been deprecated and support will be removed in a future release. Use `danger` instead"
+          },
+          {
+            "name": "prefixLabel",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Secondary label displayed before the main label."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Primary label text displayed in the badge."
+          },
+          {
+            "name": "srText",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Screen reader text appended after the label for additional context."
+          },
+          {
+            "name": "strong",
+            "type": "boolean",
+            "default": "false",
+            "description": "Strong visual intent with bolder text and background."
+          },
+          {
+            "name": "prefixIcon",
+            "type": "string | boolean | null",
+            "default": "null",
+            "description": "Icon shown before the label."
+          },
+          {
+            "name": "suffixIcon",
+            "type": "string | boolean | null",
+            "default": "null",
+            "description": "Icon shown after the label."
+          }
+        ]
+      }
     ]
   },
   "nys-breadcrumbs": {
@@ -101,6 +393,55 @@
       "Don't use breadcrumbs as the only navigation method.",
       "Don't use breadcrumbs for sequential processes like multi-step forms or wizards. Use a stepper instead.",
       "Don't add breadcrumbs when they don't provide meaningful context or navigation value."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-breadcrumbs",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "ariaLabel",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Accessible label for the `<nav>` landmark. Defaults to \"Breadcrumb\" if not set.\nOverride when multiple crumbs exist on the same page."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\"",
+            "default": "\"md\"",
+            "description": "Controls the visual size of the breadcrumb text and spacing: `sm` for dense layouts, `md` (default) for standard use."
+          },
+          {
+            "name": "backToParent",
+            "type": "boolean",
+            "default": "false",
+            "description": "On mobile, renders the trail as a single back-to-parent link pointing to the item before the current page.\nHas no effect on desktop or when only one item is present (which always renders as a back link)."
+          },
+          {
+            "name": "collapsed",
+            "type": "boolean",
+            "default": "false",
+            "description": "Forces the trail into its collapsed state.\nIt shows only the first item, an ellipsis, and the last two items.\nThe user can still expand the trail by clicking the ellipsis."
+          },
+          {
+            "name": "backgroundBar",
+            "type": "boolean",
+            "default": "false",
+            "description": "Renders a filled light theme background bar behind the breadcrumb trail."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents interaction."
+          }
+        ]
+      }
     ]
   },
   "nys-button": {
@@ -118,6 +459,146 @@
       "Don't use buttons for navigation. Use an `<a>` element or Text button for links that take users somewhere else.",
       "Don't use icons in buttons without a text label. Very few icons are universally understood.",
       "Don't create custom button styles (color, shape, size). Consistency helps users recognize buttons and predict behavior."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-button",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name for form submission."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "default": "\"md\"",
+            "description": "Button height: `sm` (40px) for dense UIs, `md` (48px, default) for standard use, `lg` (56px) for prominent CTAs."
+          },
+          {
+            "name": "fullWidth",
+            "type": "boolean",
+            "default": "false",
+            "description": "Expands button to fill container width. Use for mobile layouts or stacked button groups."
+          },
+          {
+            "name": "variant",
+            "type": "\"filled\" | \"outline\" | \"ghost\" | \"text\"",
+            "default": "\"filled\"",
+            "description": "Visual style: `filled` for primary (one per section), `outline` for secondary, `ghost` for tertiary, `text` for inline actions. Avoid `text` for navigation."
+          },
+          {
+            "name": "inverted",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adjusts colors for dark backgrounds."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Visible button text. Use sentence case, action-oriented text (e.g., \"Save Draft\"). In `circle` mode it is visually hidden but still exposed to assistive tech as the accessible name."
+          },
+          {
+            "name": "ariaControls",
+            "type": "string",
+            "default": "\"\"",
+            "description": "ID of controlled element (e.g., dropdown or modal). Sets `aria-controls`.\n\nSet this on `<nys-button>` rather than putting `aria-controls` on the host:\nthe host has no role, so ARIA placed there is not mapped into the\naccessibility tree and never reaches the internal `<button>`."
+          },
+          {
+            "name": "ariaExpanded",
+            "type": "\"true\" | \"false\" | \"\"",
+            "default": "\"\"",
+            "description": "Disclosure state for buttons that show/hide content. Sets `aria-expanded`\non the internal `<button>`/`<a>`.\n\nUse `\"false\"` when the controlled content is collapsed and `\"true\"` when it\nis expanded, updating it every time the content toggles. Leave unset for\nbuttons that are not disclosure triggers — an `aria-expanded` that never\nchanges is worse than none. Pair with `ariaControls` pointing at the\nelement being shown or hidden.\n\nSetting `aria-expanded` directly on the `<nys-button>` host does nothing:\na custom element with no role does not map its ARIA attributes into the\naccessibility tree, and host ARIA does not cross into the shadow root."
+          },
+          {
+            "name": "ariaCurrent",
+            "type": "\"page\" | \"step\" | \"location\" | \"date\" | \"time\" | \"true\" | \"false\" | \"\"",
+            "default": "\"\"",
+            "description": "Marks this button as the current item within a set of related controls — the current\npage of a pagination control, the current step of a wizard. Sets `aria-current` on the\ninternal `<button>`/`<a>`.\n\nUse `\"page\"` inside a pagination landmark, `\"step\"` inside a step indicator, and\n`\"true\"` when no more specific token fits. Only one control in a set is ever current:\nleave the property unset on all the others rather than setting `\"false\"`, which the\nspec reads as \"explicitly not current\" and adds nothing.\n\nSetting `aria-current` directly on the `<nys-button>` host does nothing: a custom\nelement with no role does not map its ARIA attributes into the accessibility tree,\nand host ARIA does not cross into the shadow root."
+          },
+          {
+            "name": "prefixIcon",
+            "type": "string",
+            "default": "\"\"",
+            "description": "NYSDS icon name (see `nys-icon`) shown before the label. Not shown for `circle` mode."
+          },
+          {
+            "name": "suffixIcon",
+            "type": "string",
+            "default": "\"\"",
+            "description": "NYSDS icon name (see `nys-icon`) shown after the label. Use `chevron_down` for dropdowns, `open_in_new` for external links. Not shown for `circle` mode."
+          },
+          {
+            "name": "circle",
+            "type": "boolean",
+            "default": "false",
+            "description": "Renders circular icon-only button. Requires `icon` prop. `label` is rendered as visually-hidden text for the accessible name."
+          },
+          {
+            "name": "icon",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Icon for circle mode. Required when `circle` is true. Scales with size (sm=24px, md=32px, lg=40px)."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents interaction. Avoid disabling without explanation—show validation errors instead."
+          },
+          {
+            "name": "form",
+            "type": "string | null",
+            "default": "null",
+            "description": "Form `id` to associate with. Use when button is outside the form element."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Value submitted with the form data, mirroring a native submit button.\n\nWhen `type=\"submit\"` and both `name` and `value` are set, the entry\n`name=value` is included in the form's data only for submissions this\nbutton triggers. It is not included when the form is submitted another\nway (Enter in a text field, another button, `form.requestSubmit()`),\nand it is not readable from `new FormData(form)` outside a submission,\nmatching native submitter semantics.\n\nA form-associated custom element cannot act as a native submitter, so\nthe value is staged through `ElementInternals.setFormValue()` for the\nduration of the submission and cleared afterward."
+          },
+          {
+            "name": "ariaDescription",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Aria description for the button's name. Useful for adding additional SR context\nsuch as hint texts from the nys-tooltip (since that cannot be resolved by `ariaDescribedBy`)."
+          },
+          {
+            "name": "type",
+            "type": "\"submit\" | \"reset\" | \"button\"",
+            "default": "\"button\"",
+            "description": "Form behavior: `button` (default, no form action), `submit` (submits form), `reset` (resets form). Always set explicitly to avoid unintended submissions."
+          },
+          {
+            "name": "href",
+            "type": "string",
+            "default": "\"\"",
+            "description": "URL to navigate to. Renders as `<a>` tag. Omit for action buttons."
+          },
+          {
+            "name": "target",
+            "type": "\"_self\" | \"_blank\" | \"_parent\" | \"_top\" | string",
+            "default": "\"_self\"",
+            "description": "Link target: `_self` (same tab), `_blank` (new tab—add `suffixIcon=\"open_in_new\"`), `_parent`, `_top`, or frame name."
+          },
+          {
+            "name": "onClick",
+            "type": "((event: Event) => void) | null",
+            "default": "null",
+            "description": "Click handler. Use instead of `@click` to ensure keyboard accessibility.",
+            "deprecated": "Listen for the `nys-click` event instead. `nys-click`\nbubbles, is composed, and fires for both mouse and keyboard activation\nbut never while disabled. This property still works but is excluded\nfrom generated framework wrappers and goes away in 2.0."
+          }
+        ]
+      }
     ]
   },
   "nys-card": {
@@ -140,6 +621,85 @@
       "Don't mix `elevated` and non-elevated cards within the same group.",
       "Don't skip heading levels to get a particular text size. Use `headingLevel` for structure, not for styling.",
       "Don't use cards for long-form content that a user needs to read in order."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-card",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "default": "\"md\"",
+            "description": "The size of the text content within a card (preheading, heading, subheading, and description)."
+          },
+          {
+            "name": "preheading",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Appears above the heading text."
+          },
+          {
+            "name": "heading",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Heading text in the card."
+          },
+          {
+            "name": "headingLevel",
+            "type": "HeadingLevel",
+            "default": "\"h2\"",
+            "description": "Heading level used for the card heading (`h1` through `h6`)."
+          },
+          {
+            "name": "subheading",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Appears below the heading text."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Appears below the subheading text. Takes in plain text. Use the main slot if the description requires rich text or more content."
+          },
+          {
+            "name": "inset",
+            "type": "boolean",
+            "default": "false",
+            "description": "When true, adds padding around the media to visually contain it."
+          },
+          {
+            "name": "elevated",
+            "type": "boolean",
+            "default": "false",
+            "description": "When true, adds a drop shadow to the card, giving it a raised appearance."
+          },
+          {
+            "name": "href",
+            "type": "string",
+            "default": "\"\"",
+            "description": "URL to navigate to. Makes the whole card a single `<a>`. Keep the card's slots\nfree of other interactive elements when using this — nesting them inside the\ncard control is invalid HTML and unreachable for keyboard and screen reader users."
+          },
+          {
+            "name": "target",
+            "type": "\"_self\" | \"_blank\" | \"_parent\" | \"_top\" | string",
+            "default": "\"_self\"",
+            "description": "Link target: `_self` (same tab), `_blank` (new tab), `_parent`, `_top`, or frame name. Only used with `href`."
+          },
+          {
+            "name": "onClick",
+            "type": "((event: Event) => void) | null",
+            "default": "null",
+            "description": "Click handler. Makes the whole card a single `<button>`. Use instead of\n`@click` to ensure keyboard accessibility. Keep the card's slots free of\nother interactive elements when using this — nesting them inside the card\ncontrol is invalid HTML and unreachable for keyboard and screen reader users."
+          }
+        ]
+      }
     ]
   },
   "nys-checkbox": {
@@ -152,6 +712,198 @@
       "Don't use when users need to select only one option. Use a `<nys-radiobutton>` for 1–6 choices or a `<nys-select>` for 7 or more.",
       "Don't use when you have more than 10 options to choose from.",
       "Don't change the state of one checkbox based on another being clicked."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-checkbox",
+        "items": [
+          {
+            "name": "checked",
+            "type": "boolean",
+            "default": "false",
+            "description": "Whether checkbox is checked."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents interaction."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "default": "false",
+            "description": "Marks as required. Validates that checkbox is checked."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Visible label text. Required for accessibility."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Helper text below label. Use slot for custom HTML."
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name for form submission. Use same name for grouped checkboxes."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Value submitted when checked."
+          },
+          {
+            "name": "form",
+            "type": "string | null",
+            "default": "null",
+            "description": "Form `id` to associate with when checkbox is outside form element."
+          },
+          {
+            "name": "showError",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows error message when true."
+          },
+          {
+            "name": "errorMessage",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Error message text. Shown only when `showError` is true."
+          },
+          {
+            "name": "tile",
+            "type": "boolean",
+            "default": "false",
+            "description": "Renders as tile with larger clickable area. Apply to group for consistency."
+          },
+          {
+            "name": "tooltip",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Tooltip text shown on hover/focus of info icon."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\"",
+            "default": "\"md\"",
+            "description": "Checkbox size: `sm` (24px) or `md` (32px, default)."
+          },
+          {
+            "name": "other",
+            "type": "boolean",
+            "default": "false",
+            "description": "Renders an additional free-text input when checked (\"Other\" option)."
+          },
+          {
+            "name": "labelledby",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Id of an element in the host's light-DOM tree to borrow the accessible name\nfrom (e.g. a table column `<th>`). Enables labelling a checkbox that has no\nvisible label of its own."
+          },
+          {
+            "name": "hideLabel",
+            "type": "boolean",
+            "default": "false",
+            "description": "Suppress the internal visible `<nys-label>` (use with `labelledby` for\ntable cells)."
+          }
+        ]
+      },
+      {
+        "tagName": "nys-checkboxgroup",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name for form submission. Set on group, not individual checkboxes."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "default": "false",
+            "description": "Requires at least one checkbox to be checked."
+          },
+          {
+            "name": "optional",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows \"Optional\" flag."
+          },
+          {
+            "name": "showError",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows error message when true."
+          },
+          {
+            "name": "errorMessage",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Error message text. Shown only when `showError` is true."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Visible label text for the group."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Helper text below label. Use slot for custom HTML."
+          },
+          {
+            "name": "tile",
+            "type": "boolean",
+            "default": "false",
+            "description": "Renders all checkboxes as tiles with larger clickable area."
+          },
+          {
+            "name": "tooltip",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Tooltip text shown on hover/focus of info icon."
+          },
+          {
+            "name": "form",
+            "type": "string | null",
+            "default": "null",
+            "description": "Form `id` to associate with. Applied to all children."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\"",
+            "default": "\"md\"",
+            "description": "Checkbox size for all children: `sm` (24px) or `md` (32px, default)."
+          },
+          {
+            "name": "value",
+            "type": "string[]",
+            "default": null,
+            "description": "Values of the checked child checkboxes, in DOM order. Setting it\nprogrammatically checks the matching children and updates the form value\nwithout firing `nys-change`."
+          }
+        ]
+      }
     ]
   },
   "nys-combobox": {
@@ -163,6 +915,97 @@
     "donts": [
       "Don't use when the number of options is small. Use `<nys-select>` or `<nys-radiobutton>` instead.",
       "Don't use when options are unfamiliar to users and browsing the full list is necessary."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-combobox",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name for form submission."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Visible label text. Required for accessibility."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Helper text below label. Use slot for custom HTML."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Current committed value: the selected option's value, not the typed filter text."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents interaction."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "default": "false",
+            "description": "Marks as required. Shows \"Required\" flag and validates on blur."
+          },
+          {
+            "name": "optional",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows \"Optional\" flag. Use when most fields are required."
+          },
+          {
+            "name": "tooltip",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Tooltip text shown on hover/focus of info icon."
+          },
+          {
+            "name": "form",
+            "type": "string | null",
+            "default": "null",
+            "description": "Form `id` to associate with when the combobox is outside the form element."
+          },
+          {
+            "name": "width",
+            "type": "\"md\" | \"lg\" | \"full\"",
+            "default": "\"full\"",
+            "description": "Input width: `md` (200px), `lg` (384px), `full` (100%, default)."
+          },
+          {
+            "name": "inverted",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adjusts colors for dark backgrounds."
+          },
+          {
+            "name": "showError",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows error message when true. Set by validation or manually."
+          },
+          {
+            "name": "errorMessage",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Error message text. Shown only when `showError` is true. Never overwritten by internal validation."
+          }
+        ]
+      }
     ]
   },
   "nys-datepicker": {
@@ -179,6 +1022,133 @@
       "Don't use when users need to select multiple dates or a date range, or when time selection is required alongside the date.",
       "Don't rely on the calendar popup alone. Safari and mobile browsers use the native date picker instead.",
       "Don't use `hideTodayButton` and `hideClearButton` together unless users must select a specific date and cannot be allowed to clear it."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-datepicker",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name for form submission."
+          },
+          {
+            "name": "width",
+            "type": "\"md\" | \"lg\" | \"full\"",
+            "default": "\"full\"",
+            "description": "Input width: `md` (200px), `lg` (384px), `full` (100%)."
+          },
+          {
+            "name": "hideTodayButton",
+            "type": "boolean",
+            "default": "false",
+            "description": "Hide the \"Today\" button in calendar popup."
+          },
+          {
+            "name": "hideClearButton",
+            "type": "boolean",
+            "default": "false",
+            "description": "Hide the \"Clear\" button in calendar popup."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Disable interaction."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "default": "false",
+            "description": "Mark as required. Shows \"Required\" flag and validates on blur."
+          },
+          {
+            "name": "optional",
+            "type": "boolean",
+            "default": "false",
+            "description": "Show \"Optional\" flag. Use when most fields are required."
+          },
+          {
+            "name": "showError",
+            "type": "boolean",
+            "default": "false",
+            "description": "Show error state."
+          },
+          {
+            "name": "errorMessage",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Error message text."
+          },
+          {
+            "name": "form",
+            "type": "string | null",
+            "default": "null",
+            "description": "Form `id` to associate with when input is outside form."
+          },
+          {
+            "name": "tooltip",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Tooltip text on info icon hover."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "default": "\"date\"",
+            "description": "Input type. Currently only supports `date`."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Label text. Required for accessibility."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Helper text below label."
+          },
+          {
+            "name": "startDate",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Initial date when calendar opens (YYYY-MM-DD)."
+          },
+          {
+            "name": "minDate",
+            "type": "string",
+            "default": "\"\"",
+            "description": "The earliest selectable date (YYYY-MM-DD)."
+          },
+          {
+            "name": "maxDate",
+            "type": "string",
+            "default": "\"\"",
+            "description": "The latest selectable date (YYYY-MM-DD)."
+          },
+          {
+            "name": "inverted",
+            "type": "boolean",
+            "default": "false",
+            "description": "Dark background mode."
+          },
+          {
+            "name": "value",
+            "type": "string | Date | undefined",
+            "default": "undefined",
+            "description": "Selected date. Accepts Date object or ISO string (YYYY-MM-DD)."
+          }
+        ]
+      }
     ]
   },
   "nys-divider": {
@@ -190,6 +1160,25 @@
       "Don't overuse dividers and clutter the interface, reducing scannability.",
       "Don't use the divider to separate content appearing side by side.",
       "Don't use the `inverted` option on light backgrounds."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-divider",
+        "items": [
+          {
+            "name": "inverted",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adjusts colors for dark backgrounds."
+          },
+          {
+            "name": "subtle",
+            "type": "boolean",
+            "default": "false",
+            "description": "If true, the divider will use a lighter color."
+          }
+        ]
+      }
     ]
   },
   "nys-dropdownmenu": {
@@ -206,11 +1195,114 @@
       "Don't use without a label or accessible description on the trigger.",
       "Don't nest dropdown menus inside other dropdown menus.",
       "Don't use vague labels like \"Manage\" or \"Options\"."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-dropdownmenu",
+        "items": [
+          {
+            "name": "for",
+            "type": "string",
+            "default": "\"\"",
+            "description": ""
+          },
+          {
+            "name": "showDropdown",
+            "type": "boolean",
+            "default": "false",
+            "description": ""
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Accessible label for the menu (`role=\"menu\"`) container. Used as `aria-label`\non the `<ul role=\"menu\">` element. When empty, falls back to \"Menu\" so the\nmenu always has an accessible name for screen readers."
+          },
+          {
+            "name": "position",
+            "type": "Position | null",
+            "default": "null",
+            "description": "Preferred position relative to trigger."
+          }
+        ]
+      },
+      {
+        "tagName": "nys-dropdownmenuitem",
+        "items": [
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Text shown in the item. Also the accessible name and the `nys-click` detail label."
+          },
+          {
+            "name": "href",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Link URL. Renders a link when set, a button when empty."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Disables the item. No `nys-click` event and no link navigation."
+          },
+          {
+            "name": "target",
+            "type": "string",
+            "default": "\"_self\"",
+            "description": "Where the link opens (e.g. `_self`, `_blank`). Only used with `href`."
+          },
+          {
+            "name": "prefixIcon",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Icon name shown before the label."
+          },
+          {
+            "name": "suffixIcon",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Icon name shown after the label."
+          }
+        ]
+      }
     ]
   },
   "nys-errormessage": {
     "dos": [],
-    "donts": []
+    "donts": [],
+    "properties": [
+      {
+        "tagName": "nys-errormessage",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "The \"id\" of the error message."
+          },
+          {
+            "name": "showError",
+            "type": "boolean",
+            "default": "false",
+            "description": "Whether to display the error message."
+          },
+          {
+            "name": "errorMessage",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Error text to display. Falls back to native validation message if available."
+          },
+          {
+            "name": "showDivider",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows a divider line above the error message."
+          }
+        ]
+      }
+    ]
   },
   "nys-fileinput": {
     "dos": [
@@ -222,6 +1314,150 @@
       "Don't use when uploading sensitive data without encryption.",
       "Don't use when file preview of uploaded content is needed.",
       "Don't use when file upload is not necessary for the task."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-fileinput",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name for form submission."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Visible label text."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Helper text below label. Use slot for custom HTML."
+          },
+          {
+            "name": "multiple",
+            "type": "boolean",
+            "default": "false",
+            "description": "Allows selecting multiple files."
+          },
+          {
+            "name": "form",
+            "type": "string | null",
+            "default": "null",
+            "description": "Form `id` to associate with."
+          },
+          {
+            "name": "tooltip",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Tooltip text shown on hover/focus of info icon."
+          },
+          {
+            "name": "accept",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Accepted file types. Use MIME types (`image/*`) or extensions (`.pdf`). Validated via magic bytes."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents interaction."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "default": "false",
+            "description": "Requires at least one file to be uploaded."
+          },
+          {
+            "name": "optional",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows \"Optional\" flag."
+          },
+          {
+            "name": "showError",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows error message when true."
+          },
+          {
+            "name": "errorMessage",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Error message text. Shown only when `showError` is true."
+          },
+          {
+            "name": "dropzone",
+            "type": "boolean",
+            "default": "false",
+            "description": "Enables drag-and-drop zone UI."
+          },
+          {
+            "name": "width",
+            "type": "\"lg\" | \"full\"",
+            "default": "\"full\"",
+            "description": "Component width: `lg` (384px) or `full` (100%, default)."
+          },
+          {
+            "name": "inverted",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adjusts colors for dark backgrounds."
+          },
+          {
+            "name": "files",
+            "type": "File[]",
+            "default": null,
+            "description": "The currently selected files. Read to get the current selection; set to\nreplace it (e.g. rehydrating state after navigation, or binding from a\nframework form model). Property-only — a `File[]` cannot round-trip through\nan HTML attribute. Setting this is silent (does not emit `nys-change`),\nmatching native input behavior and avoiding feedback loops in two-way bindings."
+          },
+          {
+            "name": "value",
+            "type": "File | null",
+            "default": null,
+            "description": "Single-file convenience accessor (parity with `nys-textinput`'s `value`).\nReads the first selected file (or `null`); setting replaces the selection."
+          }
+        ]
+      },
+      {
+        "tagName": "nys-fileitem",
+        "items": [
+          {
+            "name": "filename",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name of the file being displayed."
+          },
+          {
+            "name": "status",
+            "type": "\"pending\" | \"processing\" | \"done\" | \"error\"",
+            "default": "\"pending\"",
+            "description": "Upload status: `pending` (queued), `processing` (uploading), `done` (complete), `error` (failed)."
+          },
+          {
+            "name": "progress",
+            "type": "number",
+            "default": "0",
+            "description": "Upload progress percentage (0-100). Only shown when status is `processing`."
+          },
+          {
+            "name": "errorMessage",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Error message displayed when status is `error`."
+          }
+        ]
+      }
     ]
   },
   "nys-globalfooter": {
@@ -239,6 +1475,43 @@
       "Don't include page-specific content or calls to action. Footer content should be relevant site-wide.",
       "Don't use for statewide universal links (Agencies, Services, Counties). Those belong in `<nys-unavfooter>`, which renders below this component.",
       "Don't embed `<script>`, `<iframe>`, `<object>`, or `<img>` elements in slotted content. These are sanitized and removed by the component for security."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-globalfooter",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "agencyName",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Agency name displayed as the footer heading."
+          },
+          {
+            "name": "agencySubheading",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Optional subheading displayed below the agency name."
+          },
+          {
+            "name": "homepageLink",
+            "type": "string",
+            "default": "\"\"",
+            "description": "URL for the agency name link. If empty, name is not clickable."
+          },
+          {
+            "name": "landmarkLabel",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Accessible name for the `contentinfo` landmark this footer renders.\n\nLeave it unset and the landmark is named after the visible `agencyName`\nheading, which cannot drift out of sync and is translated with the rest of\nthe page. Falls back to `\"Site\"` when there is no agency name to reference.\n\nSet this only when the agency name is not right for your audience. A page\npairing this with `nys-unavfooter` carries two `contentinfo` landmarks, so\nthe name must stay distinct from that footer's (`\"New York State\"` by\ndefault) or landmark navigation stops distinguishing them.\n\nAn explicit name replaces the reference to the visible heading."
+          }
+        ]
+      }
     ]
   },
   "nys-globalheader": {
@@ -258,6 +1531,60 @@
       "Don't add navigation links to application headers where users should remain focused on a task (e.g., a multi-step form).",
       "Don't place secondary or utility navigation in the Global Header. Use `<nys-globalfooter>` for secondary links.",
       "Don't use the `nysLogo` property on public-facing sites, instead use the `<nys-unavheader>` for statewide branding."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-globalheader",
+        "items": [
+          {
+            "name": "appName",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Application name displayed prominently."
+          },
+          {
+            "name": "agencyName",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Agency name displayed below app name (or as main title if no appName)."
+          },
+          {
+            "name": "homepageLink",
+            "type": "string",
+            "default": "\"\"",
+            "description": "URL for the header title link. If empty, title is not clickable."
+          },
+          {
+            "name": "nysLogo",
+            "type": "boolean",
+            "default": "false",
+            "description": "Displays the NYS brand mark in the header. Off by default.\n\nEnable only for internal, state-employee (back-office) applications that omit\n`nys-unavheader`. Any resident-facing app — even one requiring login — should\nkeep `nys-unavheader` for trust and leave this off."
+          },
+          {
+            "name": "landmarkLabel",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Accessible name for the `banner` landmark this header renders.\n\nLeave it unset and the banner is named after the visible `appName` or\n`agencyName`, which cannot drift out of sync and is translated with the rest\nof the page. Falls back to `\"Site\"` when there is no title to reference.\n\nSet this only when neither is right for your audience. A page pairing this\nwith `nys-unavheader` carries two `banner` landmarks, so the name must stay\ndistinct from that header's (`\"New York State\"` by default) or landmark\nnavigation stops distinguishing them.\n\nAn explicit name replaces the reference to the visible title."
+          }
+        ]
+      }
+    ]
+  },
+  "nys-hero": {
+    "dos": [],
+    "donts": [],
+    "properties": [
+      {
+        "tagName": "nys-hero",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated by the shared base if not provided."
+          }
+        ]
+      }
     ]
   },
   "nys-icon": {
@@ -276,6 +1603,55 @@
       "Don't replace meaningful text with icons unless the icon is universally recognized or paired with a label.",
       "Don't overuse icons—too many create visual noise and reduce focus.",
       "Don't use excessive icon customization that breaks design consistency."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-icon",
+        "items": [
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Icon name to resolve from the selected library. Required."
+          },
+          {
+            "name": "library",
+            "type": "string",
+            "default": "\"default\"",
+            "description": "Which registered icon library to use. Defaults to the built-in NYSDS library."
+          },
+          {
+            "name": "ariaLabel",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Accessible label. When set, removes `aria-hidden` and adds `aria-label` to the SVG."
+          },
+          {
+            "name": "rotate",
+            "type": "string",
+            "default": "\"0\"",
+            "description": "Rotation in degrees. Applied via CSS `rotate`."
+          },
+          {
+            "name": "flip",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Flip direction: `horizontal`, `vertical`, or empty for none."
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Icon color. Accepts any CSS color value. Defaults to `currentcolor`."
+          },
+          {
+            "name": "size",
+            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"12\" | \"14\" | \"16\" | \"18\" | \"20\" | \"24\" | \"32\" | \"40\" | \"50\"",
+            "default": "\"md\"",
+            "description": "Icon size. Semantic sizes: `xs`-`5xl`. Pixel sizes: `12`-`50`."
+          }
+        ]
+      }
     ]
   },
   "nys-iconlist": {
@@ -291,11 +1667,102 @@
       "Don't use an icon list for long descriptions, complex instructions, or content that requires hierarchy. Use standard lists or body text instead.",
       "Don't mix icon styles within a single list, which makes the list harder to scan.",
       "Don't place interactive controls such as buttons inside list items."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-iconlist",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "divider",
+            "type": "boolean",
+            "default": "false",
+            "description": "Draws a divider between items. No divider is drawn after the last item."
+          },
+          {
+            "name": "inverted",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adjusts colors for dark backgrounds."
+          }
+        ]
+      },
+      {
+        "tagName": "nys-iconlistitem",
+        "items": [
+          {
+            "name": "icon",
+            "type": "string",
+            "default": "\"\"",
+            "description": "NYSDS icon name passed to `<nys-icon>`."
+          },
+          {
+            "name": "divider",
+            "type": "boolean",
+            "default": "false",
+            "description": "Draws a rule below the item. Set by the parent `<nys-iconlist divider>`; not intended to be\nset directly."
+          },
+          {
+            "name": "inverted",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adjusts colors for dark backgrounds. Set by the parent `<nys-iconlist inverted>`; not intended to be\nset directly."
+          }
+        ]
+      }
     ]
   },
   "nys-label": {
     "dos": [],
-    "donts": []
+    "donts": [],
+    "properties": [
+      {
+        "tagName": "nys-label",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "The ID of the label."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Label text displayed above the form field."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Helper text displayed below the label."
+          },
+          {
+            "name": "flag",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Flag type: `required` shows asterisk, `optional` shows \"(Optional)\"."
+          },
+          {
+            "name": "inverted",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adjusts colors for dark backgrounds."
+          },
+          {
+            "name": "tooltip",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Tooltip text shown on hover/focus of info icon next to label."
+          }
+        ]
+      }
+    ]
   },
   "nys-modal": {
     "dos": [
@@ -309,6 +1776,49 @@
       "Don't use for trivial information or inline status messages. Use `<nys-alert>` instead.",
       "Don't use for quick hints on form fields. Use `<nys-tooltip>` instead.",
       "Don't force the `mandatory` prop unnecessarily."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-modal",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "heading",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Modal heading text. Required for accessibility — it becomes the dialog's\naccessible name via `aria-labelledby`."
+          },
+          {
+            "name": "ariaLabel",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Accessible name for the dialog, used only when no `heading` is set.\nPrefer a visible `heading`: a visible label satisfies WCAG 2.5.3 (Label in\nName) and gives sighted users the same information. Use `ariaLabel` for the\nrare headless dialog so it still exposes a name (WCAG 4.1.2)."
+          },
+          {
+            "name": "subheading",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Secondary heading below the main heading."
+          },
+          {
+            "name": "open",
+            "type": "boolean",
+            "default": "false",
+            "description": "Controls modal visibility. Set to `true` to show."
+          },
+          {
+            "name": "mandatory",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents dismissal via close button or Escape key. User must take an action."
+          }
+        ]
+      }
     ]
   },
   "nys-onthispage": {
@@ -329,6 +1839,61 @@
       "Don't use to link to other pages. Use `<nys-verticalnav>` instead.",
       "Don't use for heading levels lower than H3, such as H4, H5, or H6.",
       "Don't shorten, rephrase, or summarize a heading for its link."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-onthispage",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated by the shared base if not provided."
+          },
+          {
+            "name": "headingTracker",
+            "type": "HeadingTag",
+            "default": "\"h2\"",
+            "description": "Heading level to track and link. `h1` is excluded."
+          },
+          {
+            "name": "heading",
+            "type": "string",
+            "default": "\"On this page\"",
+            "description": "Nav heading text."
+          },
+          {
+            "name": "scope",
+            "type": "string",
+            "default": "\"main\"",
+            "description": "CSS selector for the container whose headings are tracked."
+          },
+          {
+            "name": "disableSticky",
+            "type": "boolean",
+            "default": "false",
+            "description": "Turns off the sticky behavior, so the nav scrolls with the page.\nSticky only applies on viewports 480px wide or larger."
+          },
+          {
+            "name": "offset",
+            "type": "number",
+            "default": "80",
+            "description": "Distance (px) from the viewport top to the trigger line. Also sets\n`scroll-margin-top` on tracked headings and the sticky `top` value."
+          },
+          {
+            "name": "disableSmoothScroll",
+            "type": "boolean",
+            "default": "false",
+            "description": "Turns off smooth scrolling. Already off for visitors with `prefers-reduced-motion`."
+          },
+          {
+            "name": "hashBehavior",
+            "type": "HashBehavior",
+            "default": "\"none\"",
+            "description": "`hash` pushes history, `replace` updates the URL silently, `none` leaves it alone."
+          }
+        ]
+      }
     ]
   },
   "nys-pagination": {
@@ -344,6 +1909,37 @@
       "Don't use when content fits on a single page (fewer than 3–4 screen heights). Show all items instead.",
       "Don't use for step-based workflows where users complete tasks in order. Use `<nys-stepper>` instead.",
       "Don't use for infinite-scroll patterns such as a news feed."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-pagination",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name attribute for form association."
+          },
+          {
+            "name": "currentPage",
+            "type": "number",
+            "default": "1",
+            "description": "Currently active page (1-indexed). Clamped to valid range."
+          },
+          {
+            "name": "totalPages",
+            "type": "number",
+            "default": "1",
+            "description": "Total number of pages. Must be at least 1."
+          }
+        ]
+      }
     ]
   },
   "nys-processlist": {
@@ -359,6 +1955,60 @@
       "Don't use a process list for items with no inherent order. Use the [Icon List](/components/iconlist/) or a standard list instead.",
       "Don't number the steps yourself in the `label`. The list owns the numbering.",
       "Don't place interactive controls such as buttons inside a step."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-processlist",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "strong",
+            "type": "boolean",
+            "default": "false",
+            "description": "Renders each step number in a bolder, higher-emphasis color."
+          },
+          {
+            "name": "neutral",
+            "type": "boolean",
+            "default": "false",
+            "description": "Renders each step number using neutral (grayscale) coloring instead of the theme color."
+          },
+          {
+            "name": "size",
+            "type": "\"md\" | \"sm\"",
+            "default": "\"md\"",
+            "description": "Step marker size: `sm` (smaller) or `md` (default)."
+          },
+          {
+            "name": "initialStep",
+            "type": "number",
+            "default": "1",
+            "description": "Number given to the first step. Subsequent steps count up from it. Use this when one\nprocess is split across several lists so the later lists continue the count instead of\nrestarting at 1."
+          }
+        ]
+      },
+      {
+        "tagName": "nys-processlistitem",
+        "items": [
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Step heading text."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Supporting information displayed below the label. Use the `description` slot for rich text."
+          }
+        ]
+      }
     ]
   },
   "nys-radiobutton": {
@@ -373,6 +2023,186 @@
       "Don't use when users need to select multiple options. Use checkboxes instead.",
       "Don't use when there are more than 7 options. Use a dropdown for better space utilization.",
       "Don't use for yes/no questions. Consider `<nys-toggle>` or `<nys-checkbox>` instead."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-radiobutton",
+        "items": [
+          {
+            "name": "checked",
+            "type": "boolean",
+            "default": "false",
+            "description": "Whether this radio is selected. Only one per group can be checked."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents interaction."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "default": "false",
+            "description": "Marks group as required. Set on radiogroup, not individual radios."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Visible label text. Required for accessibility."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Helper text below label. Use slot for custom HTML."
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Group name. Radios with same name are mutually exclusive."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Value submitted when this radio is selected."
+          },
+          {
+            "name": "form",
+            "type": "string | null",
+            "default": "null",
+            "description": "Form `id` to associate with."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\"",
+            "default": "\"md\"",
+            "description": "Radio size: `sm` (24px) or `md` (32px, default)."
+          },
+          {
+            "name": "tile",
+            "type": "boolean",
+            "default": "false",
+            "description": "Renders as tile with larger clickable area."
+          },
+          {
+            "name": "other",
+            "type": "boolean",
+            "default": "false",
+            "description": ""
+          },
+          {
+            "name": "showOtherError",
+            "type": "boolean",
+            "default": "false",
+            "description": ""
+          },
+          {
+            "name": "labelledby",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Id of an element in the host's light-DOM tree to borrow the accessible name\nfrom (e.g. a table row `<th>`). Enables labelling a radio button that has no\nvisible label of its own.\n\nStandalone radios only: inside a `nys-radiogroup` the group renders the\nnative inputs and names them from the group's own labels."
+          },
+          {
+            "name": "hideLabel",
+            "type": "boolean",
+            "default": "false",
+            "description": "Suppress the internal visible `<nys-label>` (use with `labelledby` for\ntable cells). Without `labelledby` there is no visible element left to name\nthe radio from, so the accessible name falls back to the `label` string —\npair `hideLabel` with `labelledby` wherever a visible element exists."
+          }
+        ]
+      },
+      {
+        "tagName": "nys-radiogroup",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name for form submission. Auto-populated from child radiobuttons."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "default": "false",
+            "description": "Requires a selection before form submission."
+          },
+          {
+            "name": "optional",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows \"Optional\" flag."
+          },
+          {
+            "name": "showError",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows error message when true."
+          },
+          {
+            "name": "errorMessage",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Error message text. Shown only when `showError` is true."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Visible label text for the group."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Helper text below label. Use slot for custom HTML."
+          },
+          {
+            "name": "tile",
+            "type": "boolean",
+            "default": "false",
+            "description": "Renders all radiobuttons as tiles with larger clickable area."
+          },
+          {
+            "name": "tooltip",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Tooltip text shown on hover/focus of info icon."
+          },
+          {
+            "name": "form",
+            "type": "string | null",
+            "default": "null",
+            "description": "Form `id` to associate with. Applied to all children."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\"",
+            "default": "\"md\"",
+            "description": "Radio size for all children: `sm` (24px) or `md` (32px, default)."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "default": null,
+            "description": "Value of the selected child radiobutton, or `\"\"` when none is selected.\nSetting it programmatically checks the matching child and updates the\nform value without firing `nys-change`. Setting `\"\"` clears the selection."
+          }
+        ]
+      }
     ]
   },
   "nys-select": {
@@ -384,6 +2214,138 @@
       "Don't use when users need to select multiple items. Use a checkbox group instead.",
       "Don't use the custom `<nys-option>` element. It will be deprecated in the 2.0 release.",
       "Don't use `<nys-select multiple>`. Use a checkbox group instead."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-select",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name for form submission."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Visible label text. Required for accessibility."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Helper text below label. Use slot for custom HTML."
+          },
+          {
+            "name": "ariaLabel",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Accessible label. Used as a fallback when `label` is not provided."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Currently selected option value."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents interaction."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "default": "false",
+            "description": "Marks as required. Shows \"Required\" flag and validates on blur."
+          },
+          {
+            "name": "optional",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows \"Optional\" flag. Use when most fields are required."
+          },
+          {
+            "name": "tooltip",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Tooltip text shown on hover/focus of info icon."
+          },
+          {
+            "name": "form",
+            "type": "string | null",
+            "default": "null",
+            "description": "Form `id` to associate with when select is outside form element."
+          },
+          {
+            "name": "inverted",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adjusts colors for dark backgrounds."
+          },
+          {
+            "name": "showError",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows error message when true. Set by validation or manually."
+          },
+          {
+            "name": "errorMessage",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Error message text. Shown only when `showError` is true."
+          },
+          {
+            "name": "width",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"full\"",
+            "default": "\"full\"",
+            "description": "Select width: `sm` (88px), `md` (200px), `lg` (384px), `full` (100%, default)."
+          }
+        ]
+      },
+      {
+        "tagName": "nys-option",
+        "items": [
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents selection of this option."
+          },
+          {
+            "name": "selected",
+            "type": "boolean",
+            "default": "false",
+            "description": "Pre-selects this option."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Value submitted when this option is selected."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Display text for the option. Auto-populated from slot content if not set."
+          },
+          {
+            "name": "hidden",
+            "type": "boolean",
+            "default": "false",
+            "description": "Hides the option from the dropdown list."
+          }
+        ]
+      }
     ]
   },
   "nys-skipnav": {
@@ -394,6 +2356,25 @@
     "donts": [
       "Don't use if your layout already starts with the main content and there is nothing to skip over.",
       "Don't mismatch the `href` and target `id`."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-skipnav",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "href",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Target element ID (with `#`). Defaults to `#main-content`."
+          }
+        ]
+      }
     ]
   },
   "nys-stepper": {
@@ -404,6 +2385,72 @@
     "donts": [
       "Don't use when a form has only 1 or 2 sections.",
       "Don't use for forms that are nonlinear and can be completed in any order."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-stepper",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated as `nys-stepper-{timestamp}-{n}` if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name attribute for form association."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Title displayed above the step list and compact counter."
+          },
+          {
+            "name": "isCompactExpanded",
+            "type": "boolean",
+            "default": "false",
+            "description": "Whether compact mobile view is expanded to show all steps. Toggled by clicking the counter."
+          }
+        ]
+      },
+      {
+        "tagName": "nys-step",
+        "items": [
+          {
+            "name": "selected",
+            "type": "boolean",
+            "default": "false",
+            "description": "Which step is currently being displayed. If not set, defaults to the `current` step.\nSetting this on a step after `current` is silently corrected to match `current`.\nWhen controlling state from a framework, always set this explicitly."
+          },
+          {
+            "name": "current",
+            "type": "boolean",
+            "default": "false",
+            "description": "The furthest step the user has reached (progress boundary). Steps before this are navigable."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Step label text displayed alongside the step number."
+          },
+          {
+            "name": "href",
+            "type": "string",
+            "default": "\"\"",
+            "description": "URL navigated to when the step is activated, via `window.location.href`.\nNavigation is suppressed if the `nys-step-click` listener calls `e.preventDefault()`.\nOmit for SPA/framework routing and handle navigation in the event listener instead."
+          },
+          {
+            "name": "onClick",
+            "type": "(e: Event) => void | undefined",
+            "default": null,
+            "description": "Optional function called before `nys-step-click` is dispatched. Use for pre-navigation logic."
+          }
+        ]
+      }
     ]
   },
   "nys-tab": {
@@ -418,6 +2465,65 @@
       "Don't use when you only have two small pieces of content. Display them consecutively instead.",
       "Don't nest tabs inside other tabs.",
       "Don't use tabs for page navigation."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-tab",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier for the tab element.\nReflected to the DOM attribute so `aria-controls` references resolve."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Visible text label rendered inside the inner `<span>`."
+          },
+          {
+            "name": "selected",
+            "type": "boolean",
+            "default": "false",
+            "description": "Whether this tab is the currently active tab.\nManaged by `<nys-tabgroup>`; reflected for CSS attribute selectors."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Whether this tab is disabled.\nReflected to the DOM attribute for CSS styling."
+          }
+        ]
+      },
+      {
+        "tagName": "nys-tabgroup",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier for the tabgroup element.\nIf not provided, one is auto-generated in `connectedCallback`.\nReflected to the DOM attribute."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "The name of the tab group.\nUsed for form submission and accessibility purposes."
+          }
+        ]
+      },
+      {
+        "tagName": "nys-tabpanel",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier for the panel element.\nIf not provided, one is auto-generated in `connectedCallback`.\nReflected to the DOM attribute so `aria-controls` references on sibling\n`<nys-tab>` elements resolve correctly."
+          }
+        ]
+      }
     ]
   },
   "nys-table": {
@@ -429,6 +2535,49 @@
       "Don't use for non-tabular content. Consider definition lists or hierarchical lists instead.",
       "Don't use when cell content is long-form; table cells should be brief and scannable. If you need multiple bullet points or paragraphs in a cell, consider page headers or an accordion instead.",
       "Don't add `rowspan` or `colspan` with the `sortable` property."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-table",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": ""
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": ""
+          },
+          {
+            "name": "striped",
+            "type": "boolean",
+            "default": "false",
+            "description": ""
+          },
+          {
+            "name": "sortable",
+            "type": "boolean",
+            "default": "false",
+            "description": ""
+          },
+          {
+            "name": "bordered",
+            "type": "boolean",
+            "default": "false",
+            "description": ""
+          },
+          {
+            "name": "download",
+            "type": "string",
+            "default": "\"\"",
+            "description": ""
+          }
+        ]
+      }
     ]
   },
   "nys-textarea": {
@@ -438,6 +2587,133 @@
     "donts": [
       "Don't use for short or single-line input. Use `<nys-textinput>` instead.",
       "Don't use when input should be selected from predefined options. Use `<nys-select>`, `<nys-radiobutton>`, or `<nys-checkbox>` instead."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-textarea",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name for form submission."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Visible label text. Required for accessibility."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Helper text below label. Use slot for custom HTML."
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Placeholder text. Don't use as label replacement."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Current textarea value."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents interaction."
+          },
+          {
+            "name": "readonly",
+            "type": "boolean",
+            "default": "false",
+            "description": "Makes textarea readonly but focusable."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "default": "false",
+            "description": "Marks as required. Shows \"Required\" flag and validates on blur."
+          },
+          {
+            "name": "optional",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows \"Optional\" flag. Use when most fields are required."
+          },
+          {
+            "name": "tooltip",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Tooltip text shown on hover/focus of info icon."
+          },
+          {
+            "name": "inverted",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adjusts colors for dark backgrounds."
+          },
+          {
+            "name": "form",
+            "type": "string | null",
+            "default": "null",
+            "description": "Form `id` to associate with when textarea is outside form element."
+          },
+          {
+            "name": "maxlength",
+            "type": "number | null",
+            "default": "null",
+            "description": "Maximum character length."
+          },
+          {
+            "name": "width",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"full\"",
+            "default": "\"full\"",
+            "description": "Textarea width: `sm` (88px), `md` (200px), `lg` (384px), `full` (100%, default)."
+          },
+          {
+            "name": "rows",
+            "type": "number",
+            "default": "4",
+            "description": "Visible height in lines."
+          },
+          {
+            "name": "resize",
+            "type": "\"vertical\" | \"none\"",
+            "default": "\"vertical\"",
+            "description": "Resize behavior: `vertical` (default, user can resize height), `none` (fixed size)."
+          },
+          {
+            "name": "showError",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows error message when true. Set by validation or manually."
+          },
+          {
+            "name": "errorMessage",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Error message text. Shown only when `showError` is true."
+          },
+          {
+            "name": "ariaLabel",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Accessible label used only when no visible `label` is provided."
+          }
+        ]
+      }
     ]
   },
   "nys-textinput": {
@@ -453,6 +2729,157 @@
       "Don't use when input can be chosen from predefined options. Use `<nys-select>`, `<nys-radiobutton>`, or `<nys-checkbox>` instead.",
       "Don't overwhelm users with too many fields. Group related inputs.",
       "Don't use placeholders as labels."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-textinput",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name for form submission."
+          },
+          {
+            "name": "type",
+            "type": "\"email\" | \"number\" | \"password\" | \"search\" | \"tel\" | \"text\" | \"url\"",
+            "default": "\"text\"",
+            "description": "Input type: `text` (default), `email`, `number`, `password`, `search`, `tel` (auto-masked), `url`."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Visible label text. Required for accessibility."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Helper text below label. Use slot for custom HTML."
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Placeholder text. Don't use as label replacement."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Current input value."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents interaction."
+          },
+          {
+            "name": "readonly",
+            "type": "boolean",
+            "default": "false",
+            "description": "Makes input read-only but focusable."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "default": "false",
+            "description": "Marks as required. Shows \"Required\" flag and validates on blur."
+          },
+          {
+            "name": "optional",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows \"Optional\" flag. Use when most fields are required."
+          },
+          {
+            "name": "tooltip",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Tooltip text shown on hover/focus of info icon."
+          },
+          {
+            "name": "form",
+            "type": "string | null",
+            "default": "null",
+            "description": "Form `id` to associate with when input is outside form element."
+          },
+          {
+            "name": "pattern",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Regex pattern for validation. Shows error on mismatch."
+          },
+          {
+            "name": "maxlength",
+            "type": "number | null",
+            "default": "null",
+            "description": "Maximum character length."
+          },
+          {
+            "name": "ariaLabel",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Accessible label. When set, assuming \"label\" isn't provided for private special cases (i.e., <checkbox other>)."
+          },
+          {
+            "name": "width",
+            "type": "\"sm\" | \"md\" | \"lg\" | \"full\"",
+            "default": "\"full\"",
+            "description": "Input width: `sm` (88px), `md` (200px), `lg` (384px), `full` (100%, default)."
+          },
+          {
+            "name": "step",
+            "type": "number | null",
+            "default": "null",
+            "description": "Step increment for `type=\"number\"`."
+          },
+          {
+            "name": "min",
+            "type": "number | null",
+            "default": "null",
+            "description": "Minimum value for `type=\"number\"`."
+          },
+          {
+            "name": "max",
+            "type": "number | null",
+            "default": "null",
+            "description": "Maximum value for `type=\"number\"`."
+          },
+          {
+            "name": "inverted",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adjusts colors for dark backgrounds."
+          },
+          {
+            "name": "autocomplete",
+            "type": "AutoFill",
+            "default": "\"\"",
+            "description": "Hint for browser autofill, passed to the native input. Use a WCAG 1.3.5\ntoken such as `name`, `email`, `tel`, `street-address`, `current-password`."
+          },
+          {
+            "name": "showError",
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows error message when true. Set by validation or manually."
+          },
+          {
+            "name": "errorMessage",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Error message text. Shown only when `showError` is true."
+          }
+        ]
+      }
     ]
   },
   "nys-toggle": {
@@ -467,6 +2894,79 @@
       "Don't use for complex or multi-state choices.",
       "Don't overuse for minor settings that don't affect the user experience.",
       "Don't hide labels unless an accessible alternative is in place."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-toggle",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Name for form submission."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Value submitted when toggle is on."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Visible label text."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Helper text below label. Use slot for custom HTML."
+          },
+          {
+            "name": "form",
+            "type": "string | null",
+            "default": "null",
+            "description": "Form `id` to associate with."
+          },
+          {
+            "name": "checked",
+            "type": "boolean",
+            "default": "false",
+            "description": "Whether toggle is on."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents interaction."
+          },
+          {
+            "name": "noIcon",
+            "type": "boolean",
+            "default": "false",
+            "description": "Hides check/close icon inside toggle knob."
+          },
+          {
+            "name": "inverted",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adjusts colors for dark backgrounds."
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\"",
+            "default": "\"md\"",
+            "description": "Toggle size: `sm` or `md` (default)."
+          }
+        ]
+      }
     ]
   },
   "nys-tooltip": {
@@ -482,6 +2982,43 @@
       "Don't use interactive elements such as links or buttons inside a tooltip.",
       "Don't rely on tooltips when you have room to provide inline explanation.",
       "Don't use when mobile users are a primary audience. Tooltips rely on hover, which is unavailable on touch devices."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-tooltip",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Unique identifier. Auto-generated if not provided."
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Tooltip content text. Required."
+          },
+          {
+            "name": "inverted",
+            "type": "boolean",
+            "default": "false",
+            "description": "Adjusts colors for dark backgrounds."
+          },
+          {
+            "name": "for",
+            "type": "string",
+            "default": "\"\"",
+            "description": "ID of the trigger element to attach this tooltip to. Required."
+          },
+          {
+            "name": "position",
+            "type": "",
+            "default": "null (auto-positioned based on available space)",
+            "description": "Preferred position relative to trigger. Auto-adjusts if space is insufficient."
+          }
+        ]
+      }
     ]
   },
   "nys-unavfooter": {
@@ -495,6 +3032,19 @@
       "Don't use on back office applications or internal sites that are not public-facing.",
       "Don't place anywhere other than the absolute bottom of the page.",
       "Don't customize, restyle, or override the component's content or appearance. Consistency across all state sites is the purpose of this component."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-unavfooter",
+        "items": [
+          {
+            "name": "landmarkLabel",
+            "type": "",
+            "default": "DEFAULT_LANDMARK_LABEL",
+            "description": "Accessible name for the `contentinfo` landmark this footer renders.\nDefaults to `\"New York State\"`.\n\nA page pairing this footer with `nys-globalfooter` carries two `contentinfo`\nlandmarks; distinct names are what keep landmark navigation useful instead of\nannouncing \"content information\" twice. Override only when your wording is\nclearer for your audience — and keep it distinct from the agency footer's\nname, which comes from that footer's visible heading.\n\nA blank value falls back to the default rather than leaving the landmark\nunnamed."
+          }
+        ]
+      }
     ]
   },
   "nys-unavheader": {
@@ -507,6 +3057,49 @@
       "Don't use on back office applications or internal sites that are not public-facing, instead use the `<nys-globalheader>` with the `nysLogo` property applied.",
       "Don't place anywhere other than the top of the page.",
       "Don't modify the universal header."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-unavheader",
+        "items": [
+          {
+            "name": "hideTranslate",
+            "type": "boolean",
+            "default": "false",
+            "description": "Hides the translation dropdown."
+          },
+          {
+            "name": "hideSearch",
+            "type": "boolean",
+            "default": "false",
+            "description": "Hides the search functionality."
+          },
+          {
+            "name": "searchUrl",
+            "type": "string",
+            "default": "\"\"",
+            "description": "The URL endpoint of the search, make sure to include the query param."
+          },
+          {
+            "name": "translateKey",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Localize project key. If provided, the component will load and initialize LocalizeJS automatically."
+          },
+          {
+            "name": "landmarkLabel",
+            "type": "",
+            "default": "DEFAULT_LANDMARK_LABEL",
+            "description": "Accessible name for the `banner` landmark this header renders.\nDefaults to `\"New York State\"`.\n\nA page pairing this header with `nys-globalheader` carries two `banner`\nlandmarks; distinct names are what keep landmark navigation useful instead of\nannouncing \"banner, banner\". Override only when your wording is clearer for\nyour audience — and keep it distinct from the agency header's name, which\ncomes from that header's visible title.\n\nA blank value falls back to the default rather than leaving the landmark\nunnamed."
+          },
+          {
+            "name": "languages",
+            "type": "Language[]",
+            "default": "[ { code: \"en\", label: \"English\", nativeText: \"English\" }, { code: \"es\", label: \"Español\", nativeText: \"Spanish\", disclaimer: `Las traducciones automáticas no son perfectas y no pretenden reemplazar a los traductores humanos. Es posible que algunas páginas o parte del contenido no estén traducidos de forma precisa debido a las limitaciones del software de traducción. <a href=\"https://ny.gov/web-translation-services\">Lea la exención de responsabilidad completa</a>`, }, { code: \"zh-cn\", label: \"中文\", nativeText: \"Chinese\", disclaimer: `自動翻譯並不完美、也不是為了取代人工翻譯。由於翻譯軟體限制、某些頁面或內容可能無法準確翻譯。<a href=\"https://ny.gov/web-translation-services\">閱讀完整的免責聲明</a>`, }, { code: \"zh-hk\", label: \"繁體中文\", nativeText: \"Traditional Chinese\", disclaimer: `自動翻譯並不完美、也不是為了取代人工翻譯。由於翻譯軟體限制、某些頁面或內容可能無法準確翻譯。<a href=\"https://ny.gov/web-translation-services\">閱讀完整的免責聲明</a>`, }, { code: \"yi\", label: \"יידיש\", nativeText: \"Yiddish\", disclaimer: `קיין איין אויטאמאטישע איבערזעצונג איז נישט אינגאנצן פארלעסליך, און עס איז נישט געמאכט צו ערזעצן א מענטשליכע איבערזעצער. טייל בלעטער אדער אינהאלט זענען מעגליך נישט פונקטליך איבערגעזעצט צוליב די באגרעניצטע מעגליכקייטן פון די איבערזעצונג טעכנאלאגיע. <a href=\"https://ny.gov/web-translation-services\">לייענט די פולע אויסקלארונג</a>`, }, { code: \"ru\", label: \"Русский\", nativeText: \"Russian\", disclaimer: `Автоматический перевод не является безупречным и не может заменить переводчика-человека. Некоторые страницы или их содержимое могут быть переведены неточно из-за ограничений программного обеспечения для перевода. <a href=\"https://ny.gov/web-translation-services\">Ознакомьтесь с полным текстом отказа от ответственности</a>`, }, { code: \"bn\", label: \"বাংলা\", nativeText: \"Bengali\", disclaimer: `কোন স্বয়ংক্রিয় অনুবাদ নিখুঁत নয়, না এর উদ্দেশ্য মানুষ অনুবাদকদের প্রতিস্থাপন করা। অনুবাদ সফ্টওয়্যারের সীমাবদ্ধতার কারণে কিছু পৃষ্ঠা বা বিষয়বস্তু সঠিকভাবে অনুবাদ নাও করা হতে পারে। <a href=\"https://ny.gov/web-translation-services\">اসম্পূর্ণ দায়-পরিত্যাগকারী বিজ্ঞপ্তিটি পড়ুন</a>`, }, { code: \"ko\", label: \"한국어\", nativeText: \"Korean\", disclaimer: `자동 번역은 완벽하지 않으며, 번역가를 대체하기 위해 의도된 것도 아닙니다. 번역 소프트웨어의 한계로 인해 일부 페이지 또는 내용이 정확하게 번역되지 않을 수 있습니다 <a href=\"https://ny.gov/web-translation-services\">면책 조항 전문 읽기</a>`, }, { code: \"ht\", label: \"Kreyòl Ayisyen\", nativeText: \"Haitian Creole\", disclaimer: `Okenn tradiksyon otomatik pa pafè, ni pa gen entansyon pou ranplase tradiktè imen. Gen kèk paj oswa kontni ki ka pa tradui avèk presizyon akòz limit nan lojisyèl tradiksyon an. <a href=\"https://ny.gov/web-translation-services\">Li Tout Avi sou Dechaj Responsabilite a</a>`, }, { code: \"it\", label: \"Italiano\", nativeText: \"Italian\", disclaimer: `Nessuna traduzione automatica è perfetta, né è destinata a sostituire i traduttori umani. Alcune pagine o contenuti potrebbero non essere tradotti accuratamente a causa delle limitazioni del software di traduzione. <a href=\"https://ny.gov/web-translation-services\">Leggere l’intera liberatoria</a>`, }, { code: \"ar\", label: \"العربية\", nativeText: \"Arabic\", disclaimer: `الترجمة الآلية لا تكون مثالية بأي حال من الأحوال، ولا يقصد بها أن تحل محل المترجمين من بني البشر. قد تكون ترجمة بعض المحتويات أو الصفحات غير دقيقة بسبب محددات برمجية الترجمة. <a href=\"https://ny.gov/web-translation-services\">اقرأ بيان إخلاء المسؤولية بالكامل</a>`, }, { code: \"pl\", label: \"Polski\", nativeText: \"Polish\", disclaimer: `Żadne tłumaczenie automatyczne nie jest doskonałe, ani też nie ma na celu zastąpienia tłumaczeń wykonywanych przez ludzi. Niektóre strony lub treści mogą być niedokładnie przetłumaczone z powodu ograniczeń oprogramowania do wykonywania tłumaczeń <a href=\"https://ny.gov/web-translation-services\">Przeczytaj pełną klauzulę wyłączenia odpowiedzialności</a>`, }, { code: \"fr\", label: \"Français\", nativeText: \"French\", disclaimer: `Aucune traduction automatique n'est parfaite, ni n'est destinée à remplacer les traducteurs humains. Certaines pages ou du contenu peuvent ne pas être traduits exactement en raison des limitations du logiciel de traduction. <a href=\"https://ny.gov/web-translation-services\">Lire entièrement la clause de non-responsabilité</a>`, }, { code: \"ur\", label: \"اردو\", nativeText: \"Urdu\", disclaimer: `کوئی بھی خود کار ترجمہ بالکل درست نہیں ہوتا ہے، نہ ہی اس کا مقصد انسانی ترجمہ نگاروں کی جگہ لینا ہوتا ہے۔ ممکن ہے کہ ترجمہ سافٹ ویئر کی محدود صلاحیتوں کی وجہ سے کچھ صفحات یا مواد کا ترجمہ بالکل درست نہ ہو پائے۔ <a href=\"https://ny.gov/web-translation-services\">مکمل براءت نامہ پڑھیں</a>`, }, ]",
+            "description": "The list of languages this site can be translated to, default to use Localize"
+          }
+        ]
+      }
     ]
   },
   "nys-verticalnav": {
@@ -523,6 +3116,78 @@
       "Don't use for filtering, tab switching, or other in-page interactions.",
       "Don't nest more than one level of sub-items.",
       "Don't overload with excessive use of icons, colors, or badges in navigation items."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-verticalnav",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "ID for the navigation. Generated automatically if not provided."
+          },
+          {
+            "name": "heading",
+            "type": "string",
+            "default": "\"Page navigation\"",
+            "description": "Heading text displayed at the top of the navigation. Defaults to \"Page navigation\"."
+          },
+          {
+            "name": "hideHeading",
+            "type": "boolean",
+            "default": "false",
+            "description": "Hides the visible heading while keeping an accessible label for the navigation."
+          },
+          {
+            "name": "headingLevel",
+            "type": "HeadingLevel",
+            "default": "\"h2\"",
+            "description": "Heading level used for the navigation heading (`h1` through `h6`)."
+          },
+          {
+            "name": "expanded",
+            "type": "boolean",
+            "default": "false",
+            "description": "Expands or collapses the navigation on mobile."
+          }
+        ]
+      },
+      {
+        "tagName": "nys-verticalnavgroup",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": ""
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "default": "\"\"",
+            "description": ""
+          },
+          {
+            "name": "expanded",
+            "type": "boolean",
+            "default": "false",
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": ""
+          },
+          {
+            "name": "active",
+            "type": "boolean",
+            "default": "false",
+            "description": ""
+          }
+        ]
+      }
     ]
   },
   "nys-video": {
@@ -538,6 +3203,67 @@
       "Don't use video if the same message can be delivered clearly with text or a static image.",
       "Don't rely on video alone to convey critical information. Always provide a text alternative.",
       "Don't set `autoplay` without understanding that the video will be muted. `nys-video` enforces this automatically to protect users from unexpected noise."
+    ],
+    "properties": [
+      {
+        "tagName": "nys-video",
+        "items": [
+          {
+            "name": "id",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Full YouTube URL — required. Component will not render if invalid."
+          },
+          {
+            "name": "titleText",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Title text for the thumbnail of the video"
+          },
+          {
+            "name": "videourl",
+            "type": "string",
+            "default": "\"\"",
+            "description": "Full YouTube URL — required. Component will not render if invalid."
+          },
+          {
+            "name": "size",
+            "type": "\"full\" | \"md\" | \"sm\" | \"\"",
+            "default": "\"\"",
+            "description": "Largest size for the video player.\nIf not set, size is determined automatically by viewport width."
+          },
+          {
+            "name": "loading",
+            "type": "\"lazy\" | \"eager\"",
+            "default": "\"lazy\"",
+            "description": ""
+          },
+          {
+            "name": "starttime",
+            "type": "number",
+            "default": "0",
+            "description": "Time in seconds where playback begins. *"
+          },
+          {
+            "name": "thumbnail",
+            "type": "string | null",
+            "default": "null",
+            "description": "Custom thumbnail image path.\nFalls back to YouTube's auto-generated thumbnail if not provided."
+          },
+          {
+            "name": "autoplay",
+            "type": "boolean",
+            "default": "false",
+            "description": "Triggers autoplay when the iframe loads"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "Prevents the video from being played"
+          }
+        ]
+      }
     ]
   }
 }
