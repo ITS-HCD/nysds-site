@@ -354,6 +354,14 @@ main[role="main"] {
   block-size: auto;
 }
 
+/* Long code tokens in a properties description (e.g.
+   `ElementInternals.setFormValue()`) have no spaces to wrap at. Let only the
+   description column break them, as a last resort, so the table fits its
+   column. Property, type and default cells keep their names whole. */
+.properties-table__description code {
+  overflow-wrap: break-word;
+}
+
 /* Long code names in tables can carry <wbr> break points so the table fits
    a phone. On wider screens, remove the break points to keep each name on
    one line. (Chrome still breaks at <wbr> under white-space: nowrap.) */

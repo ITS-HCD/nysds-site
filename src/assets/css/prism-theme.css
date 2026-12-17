@@ -47,6 +47,13 @@ code {
   hyphens: none;
 }
 
+/* Inline code wraps at spaces like the text around it. Only code blocks keep
+   `white-space: pre`; on inline code it made long values unbreakable and
+   pushed tables past their column. */
+:not(pre) > code {
+  white-space: normal;
+}
+
 pre[class*="language-"]::selection,
 code[class*="language-"]::selection,
 pre[class*="language-"]::mozselection,

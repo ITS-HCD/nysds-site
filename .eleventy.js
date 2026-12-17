@@ -15,7 +15,7 @@ const JSON5 = require("json5");
 const authorAvatar = require("./src/_11ty/filters/authorAvatar.js");
 const breadcrumbList = require("./src/_11ty/filters/breadcrumbList.js");
 const byCategory = require("./src/_11ty/filters/byCategory.js");
-const { cemMarkdown, typeUnion } = require("./src/_11ty/filters/cemProperties.js");
+const { cemMarkdown, typeUnion, isLiteralDefault } = require("./src/_11ty/filters/cemProperties.js");
 const dateFeed = require("./src/_11ty/filters/date.js").dateFeed;
 const dateFull = require("./src/_11ty/filters/date.js").dateFull;
 const dateFullWeekday = require("./src/_11ty/filters/date.js").dateFullWeekday;
@@ -104,6 +104,7 @@ module.exports = async function (eleventyConfig) {
   eleventyConfig.addFilter("breadcrumbList", breadcrumbList);
   eleventyConfig.addFilter("byCategory", byCategory);
   eleventyConfig.addFilter("cemMarkdown", cemMarkdown);
+  eleventyConfig.addFilter("isLiteralDefault", isLiteralDefault);
   eleventyConfig.addFilter("dateFeed", dateFeed);
   eleventyConfig.addFilter("dateFull", dateFull);
   eleventyConfig.addFilter("dateFullWeekday", dateFullWeekday);

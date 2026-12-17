@@ -34,4 +34,14 @@ function typeUnion(type) {
   return parts.filter(Boolean);
 }
 
-module.exports = { cemMarkdown, typeUnion };
+// True when a CEM default is a code value ("md", 0, false, null, [], {}).
+// Anything else is a human-readable summary from a JSDoc @default
+// (e.g. "English, Spanish, ...") and should render as wrapping plain text.
+const LITERAL_RE =
+  /^(?:"[\s\S]*"|'[\s\S]*'|`[\s\S]*`|-?\d[\d_.e]*|true|false|null|undefined|\[[\s\S]*\]|\{[\s\S]*\})$/;
+
+function isLiteralDefault(value) {
+  return LITERAL_RE.test(String(value ?? "").trim());
+}
+
+module.exports = { cemMarkdown, typeUnion, isLiteralDefault };

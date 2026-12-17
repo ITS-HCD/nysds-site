@@ -30,9 +30,11 @@
         {%- for part in prop.type | typeUnion %}<code>{{ part | escape }}</code>{% if not loop.last %} | {% endif %}{% endfor -%}
       </td>
       <td>
-        {%- if prop.default !== null %}<code>{{ prop.default | escape }}</code>{% else %}&mdash;{% endif -%}
+        {%- if prop.default === null %}&mdash;
+        {%- elif prop.default | isLiteralDefault %}<code>{{ prop.default | escape }}</code>
+        {%- else %}{{ prop.default | escape }}{% endif -%}
       </td>
-      <td>
+      <td class="properties-table__description">
         {{ prop.description | cemMarkdown | safe }}
         {%- if prop.deprecated and prop.deprecated !== true %}
         <p><strong>Deprecated:</strong></p>
