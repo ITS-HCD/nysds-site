@@ -149,7 +149,7 @@
       "Use `nys-checkboxgroup` to group checkboxes with a shared label and description."
     ],
     "donts": [
-      "Don't use when users need to select only one option. Use a `<nys-radiobutton>` for 1–6 choices or a <nys-select> for 7 or more.",
+      "Don't use when users need to select only one option. Use a `<nys-radiobutton>` for 1–6 choices or a `<nys-select>` for 7 or more.",
       "Don't use when you have more than 10 options to choose from.",
       "Don't change the state of one checkbox based on another being clicked."
     ]
@@ -362,8 +362,18 @@
     ]
   },
   "nys-radiobutton": {
-    "dos": [],
-    "donts": []
+    "dos": [
+      "Use when a user needs to select only one option from a list of 7 or fewer choices.",
+      "Always wrap a group of `<nys-radiobutton>` with a `<nys-radiogroup>`.",
+      "Group radio buttons vertically for easier scanning, especially when labels are lengthy.",
+      "Set a clear default when one choice is recommended or most common. Don't leave all options unselected if a helpful default can guide users.",
+      "Use concise, descriptive labels for each option."
+    ],
+    "donts": [
+      "Don't use when users need to select multiple options. Use checkboxes instead.",
+      "Don't use when there are more than 7 options. Use a dropdown for better space utilization.",
+      "Don't use for yes/no questions. Consider `<nys-toggle>` or `<nys-checkbox>` instead."
+    ]
   },
   "nys-select": {
     "dos": [
@@ -435,7 +445,8 @@
       "Use to collect short, single-line, open-ended text input (e.g., names, email addresses, or short descriptions).",
       "Use clear, concise labels that describe the expected input.",
       "Add helper text with the `description` property for context.",
-      "Validate input live to catch errors early (e.g., invalid email formats)."
+      "Validate input live to catch errors early (e.g., invalid email formats).",
+      "Set `autocomplete` on fields that collect information about the user (name, email, phone)."
     ],
     "donts": [
       "Don't use for long or multi-line responses. Use `<nys-textarea>` instead.",
