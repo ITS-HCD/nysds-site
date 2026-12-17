@@ -68,12 +68,6 @@
             "type": "boolean",
             "default": "false",
             "description": "Whether the content panel is visible. Toggle via click or keyboard."
-          },
-          {
-            "name": "bordered",
-            "type": "boolean",
-            "default": "false",
-            "description": "Adds border styling. Set by parent `nys-accordion`, not directly."
           }
         ]
       }
@@ -1683,18 +1677,6 @@
             "type": "string",
             "default": "\"\"",
             "description": "NYSDS icon name passed to `<nys-icon>`."
-          },
-          {
-            "name": "divider",
-            "type": "boolean",
-            "default": "false",
-            "description": "Draws a rule below the item. Set by the parent `<nys-iconlist divider>`; not intended to be\nset directly."
-          },
-          {
-            "name": "inverted",
-            "type": "boolean",
-            "default": "false",
-            "description": "Adjusts colors for dark backgrounds. Set by the parent `<nys-iconlist inverted>`; not intended to be\nset directly."
           }
         ]
       }
@@ -3162,12 +3144,6 @@
             "type": "boolean",
             "default": "false",
             "description": "Prevents the group from being toggled."
-          },
-          {
-            "name": "active",
-            "type": "boolean",
-            "default": "false",
-            "description": "Set automatically when the group contains the active link. Not meant to be set manually."
           }
         ]
       }
