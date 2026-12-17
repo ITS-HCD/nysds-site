@@ -13,9 +13,7 @@ figma_link: https://www.figma.com/design/U2QpuSUXRTxbgG64Fzi9bu/%F0%9F%92%A0-NYS
 
 {% block longdescription %}
 
-The `<nys-icon>` is a visual symbol used to concisely convey meaning, action, status, or feedback and can add to visual appearance. Icons are meant to enhance, not replace, textual information.
-
-Out of the box, `<nys-icon>` uses the NYSDS icon set, which ships with `@nysds/components` and needs no setup. Pick a name from the [default icons](#default-icons) list. Names that aren't in the list won't render. If you need other icons, you can [add another library](#managing-your-icon-library).
+The `<nys-icon>` is a visual symbol used to concisely convey meaning, action, status, or feedback and can add to visual appearance. Icons are meant to enhance, not replace, textual information. NYS Design System includes a curated subset of the Google Material Symbols rounded icon set.
 
 {% endblock %}
 
@@ -108,29 +106,50 @@ Set an icon to flip horizontally, vertically, or in both directions by using the
 
 ## Managing your icon `library`
 
-<nys-alert heading="Upgrading from 1.19.0 – 1.19.2" type="warning">
-  <p>Version <code>1.19.3</code> fixes several <code>&lt;nys-icon&gt;</code> bugs from <code>1.19.0</code>. If you overrode the <code>"default"</code> library to work around them, you can remove that override.</p>
+<nys-alert heading="Note for React and Angular" type="warning">
+ <p>Note: Version <code>1.19.3</code> fixes a number of <code><nys-icon></code> issues introduced in <code>1.19.0</code>. If you registered an override for the <code>"default"</code> library as a workaround when upgrading to 1.19.x, you can safely remove that override after upgrading to <code>1.19.3</code>.</p>
 </nys-alert>
 </br>
 
-You can use icons from other libraries, hosted locally or on a CDN. Register each library once when your app starts with `registerIconLibrary(name, { resolver, mutator })`.
+When using the `<nys-icon>`, you can choose to load in icons from any `library`. By default, `<nys-icon>` can load icons from any registered library, served locally or via a CDN. Below are three examples: pointing the default library to a different local location, adding a Font Awesome library and Material Icon library, and using the `library` property.
 
-- `resolver(name)` returns the SVG's URL, or `{ type: "svg", content }` for inline SVG. Return `undefined` if the icon doesn't exist.
-- `mutator(svg)` is optional. Use it to change the SVG before it renders, such as setting `fill="currentColor"` so `color` works.
 
-### Register a library
-
-#### In a JS framework (React, Angular, Vue, or any ES module build)
-
-Import `registerIconLibrary` and call it in your app's entry file, like `main.ts` or `index.jsx`. You don't need `DOMContentLoaded`.
+#### Override the `"default"` library
 
 {% set preview = "" %}
 {% set code %}
-import { registerIconLibrary } from "@nysds/components";
- 
-registerIconLibrary("font-awesome", {
-  resolver: (name) =>
+<script src="nysds.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  NYSDS.registerIconLibrary("default", {
+    resolver: (name) =>
+      `/assets/icons/${name}.svg`,
+  });
+});
+</script>
+{% endset %}
+{% set language = "javascript" %}
+{% set showTip = false %}
+{% set accordionLabel = "Override default library in plain JS" %}
+{% include "partials/code-preview.njk" %}
+
+#### Overriding the `"default"` library in JS Frameworks (React, Angular, etc.)
+{% set preview = "" %}
+{% set code %}
+import { registerIconLibrary } from '@nysds/components';
+// Font Awesome Library
+registerIconLibrary('font-awesome', {
+  resolver: name =>
     `https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/${name}.svg`,
+  mutator: (svg) => {
+    svg.setAttribute("fill", "currentColor");
+  },
+});
+// Material Library
+registerIconLibrary('material', {
+  resolver: name =>
+    `https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/${name}/default/24px.svg`,
   mutator: (svg) => {
     svg.setAttribute("fill", "currentColor");
   },
@@ -138,52 +157,68 @@ registerIconLibrary("font-awesome", {
 {% endset %}
 {% set language = "javascript" %}
 {% set showTip = false %}
-{% set accordionLabel = "Register a library in a JS framework" %}
+{% set accordionLabel = "Register additional libraries in JS frameworks" %}
 {% include "partials/code-preview.njk" %}
 
-#### With the script tag (`nysds.js`)
-
-Use `NYSDS.registerIconLibrary`. Wrap it in `DOMContentLoaded` so it still works if `nysds.js` loads with `defer` or as a module.
+#### Using the `library` prop
+Once you've registered one or more additional libraries, use the `library` prop on `<nys-icon>` to tell the component which library to pull a given icon from. Icons with no `library` prop set will continue to use the `"default"` library.
 
 {% set preview = "" %}
 {% set code %}
-<script src="nysds.js"></script>
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    NYSDS.registerIconLibrary("font-awesome", {
-      resolver: (name) =>
-        `https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/${name}.svg`,
-      mutator: (svg) => svg.setAttribute("fill", "currentColor"),
-    });
-  });
-</script>
+/** Font-awesome **/
+<NysIcon name="house" library="font-awesome"></NysIcon>
+/** Material **/
+<NysIcon name="home" library="material"></NysIcon>
+/** Default (no "library" prop needed) **/
+<NysIcon name="upload_file"></NysIcon>
+<NysIcon name="schedule"></NysIcon>
 {% endset %}
-{% set language = "html" %}
-{% set showTip = false %}
-{% set accordionLabel = "Register a library with nysds.js" %}
-{% include "partials/code-preview.njk" %}
-
-### Use the `library` prop
- 
-Set `library` to the name you registered. Leave it off to use the NYSDS set.
- 
-{% set preview = "" %}
-{% set code %}
-<!-- From the registered Font Awesome library -->
-<nys-icon name="house" library="font-awesome"></nys-icon>
- 
-<!-- From the NYSDS default set (no library prop needed) -->
-<nys-icon name="upload_file"></nys-icon>
-{% endset %}
-{% set language = "html" %}
+{% set language = "javascript" %}
 {% set showTip = false %}
 {% set accordionLabel = 'Using the "library" prop' %}
 {% include "partials/code-preview.njk" %}
 
-### Example: Font Awesome (CDN)
- 
-Registered with the code above.
- 
+### Load the Font Awesome library
+
+You can load the Font Awesome library locally or by using their Content Delivery Network (CDN).
+
+{% set preview = "" %}
+{% set code %}
+<script src="nysds.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // ── Font Awesome (loaded from CDN) ────────
+  NYSDS.registerIconLibrary("font-awesome", {
+    resolver: (name) =>
+      `https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/${name}.svg`,
+    mutator: (svg) => {
+      svg.setAttribute("fill", "currentColor");
+    },
+  });
+});
+</script>
+{% endset %}
+{% set language = "javascript" %}
+{% set showTip = false %}
+{% set accordionLabel = "Load Font Awesome library" %}
+{% include "partials/code-preview.njk" %}
+
+Use the `library` prop to connect
+{% set preview = "" %}
+{% set code %}
+/** Font-awesome **/
+<NysIcon name="house" library="font-awesome"></NysIcon>
+/** Default (no "library" prop needed) **/
+<NysIcon name="upload_file"></NysIcon>
+{% endset %}
+{% set language = "javascript" %}
+{% set showTip = false %}
+{% set accordionLabel = 'Using the "library" prop' %}
+{% include "partials/code-preview.njk" %}
+
+#### Font Awesome example (loaded via CDN)
+
 <div class="icon-examples">
 {% set library="font-awesome" %}
 <div class="nys-grid-row nys-grid-gap-200">
@@ -198,28 +233,43 @@ Registered with the code above.
 </div>
 </div>
 
-### Example: Material Symbols (CDN)
- 
-Loads Material Symbols from Google's CDN. To host them yourself, point the resolver at your own SVG path.
- 
-{% set preview = "" %}
+
+### Load the Material library
+
+This demo assumes you have installed the material icon NPM package and want to reference it locally, rather than via CDN.
+
 {% set code %}
 <script src="nysds.js"></script>
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    NYSDS.registerIconLibrary("material", {
-      resolver: (name) =>
-        `https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/${name}/default/24px.svg`,
-      mutator: (svg) => svg.setAttribute("fill", "currentColor"),
-    });
+  // ── Material (loaded from local file system) ────────
+  NYSDS.registerIconLibrary("material", {
+    resolver: (name) =>
+      `https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/${name}/default/24px.svg`,
+    mutator: (svg) => {
+      svg.setAttribute("fill", "currentColor");
+    },
   });
 </script>
 {% endset %}
-{% set language = "html" %}
 {% set showTip = false %}
-{% set accordionLabel = "Register Material Symbols (CDN)" %}
+{% set accordionLabel = "Load local Material icons" %}
 {% include "partials/code-preview.njk" %}
- 
+
+Use the `library` prop to connect
+{% set preview = "" %}
+{% set code %}
+/** Material **/
+<NysIcon name="home" library="material"></NysIcon>
+/** Default (no "library" prop needed) **/
+<NysIcon name="upload_file"></NysIcon>
+{% endset %}
+{% set language = "javascript" %}
+{% set showTip = false %}
+{% set accordionLabel = 'Using the "library" prop' %}
+{% include "partials/code-preview.njk" %}
+
+#### Material icon example (loaded locally)
+
 <div class="icon-examples">
 {% set library="material" %}
 <div class="nys-grid-row nys-grid-gap-200">
@@ -234,45 +284,6 @@ Loads Material Symbols from Google's CDN. To host them yourself, point the resol
 </div>
 </div>
 
-### Icons inside other components
- 
-Icon props like `prefixIcon`, `suffixIcon` and `icon` (on `nys-button`, `nys-alert`, `nys-badge`, `nys-dropdownmenuitem`, `nys-iconlistitem` and `nys-avatar`) only use the default set.
- 
-For an icon from another library, put a `<nys-icon>` in the component's icon slot instead. `nys-button` has `prefix-icon`, `suffix-icon` and `circle-icon` slots.
- 
-{% set preview %}<nys-button label="Home">
-  <nys-icon slot="prefix-icon" name="house" library="font-awesome"></nys-icon>
-</nys-button>{% endset %}
-{% set code = preview %}
-{% set showTip = false %}
-{% include "partials/code-preview.njk" %}
- 
-Components without an icon slot can only use the default set.
- 
-### Replace the `"default"` library
- 
-To use your own icons as the default, register a library named `"default"`. Every icon without a `library`, including icons inside components, will load from it.
- 
-{% set preview = "" %}
-{% set code %}
-<script src="nysds.js"></script>
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    NYSDS.registerIconLibrary("default", {
-      resolver: (name) => `/assets/icons/${name}.svg`,
-      mutator: (svg) => svg.setAttribute("fill", "currentColor"),
-    });
-  });
-</script>
-{% endset %}
-{% set language = "html" %}
-{% set showTip = false %}
-{% set accordionLabel = "Replace the default library" %}
-{% include "partials/code-preview.njk" %}
- 
-<nys-alert heading="This replaces the NYSDS icons on the whole page" type="warning">
-  <p>Your library needs every icon the page uses, including the ones built into components like <code>nys-button</code> and <code>nys-alert</code>. If you only need a few extra icons, register a separate library instead.</p>
-</nys-alert>
 
 ## Default icons
 
