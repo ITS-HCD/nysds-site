@@ -119,46 +119,7 @@ The `bordered` prop is available on `nys-accordion`. When set, all `nys-accordio
 {% endblock %}
 
 {% block properties %}
-<nys-table striped>
-<table>
-<tr>
-<th>Property</th>
-<th>Type</th>
-<th>Default</th>
-<th>Component</th>
-</tr>
-<tr>
-<td><code>id</code></td>
-<td>String</td>
-<td><code>""</code></td>
-<td>both</td>
-</tr>
-<tr>
-<td><code>heading</code></td>
-<td>String</td>
-<td><code>""</code></td>
-<td><code>nys-accordionitem</code></td>
-</tr>
-<tr>
-<td><code>expanded</code></td>
-<td>boolean</td>
-<td><code>false</code></td>
-<td><code>nys-accordionitem</code></td>
-</tr>
-<tr>
-<td><code>bordered</code></td>
-<td>boolean</td>
-<td><code>false</code></td>
-<td><code>nys-accordion</code></td>
-</tr>
-<tr>
-<td><code>singleSelect</code></td>
-<td>boolean</td>
-<td><code>false</code></td>
-<td><code>nys-accordion</code></td>
-</tr>
-</table>
-</nys-table>
+{% include "partials/component-page-sections/properties.njk" %}
 {% endblock %}
 
 {% block cssvariables %}

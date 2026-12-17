@@ -96,27 +96,7 @@ The `<nys-skipnav>` component adds a hidden "Skip to main content" link that app
 {% endblock %}
 
 {% block properties %}
-
-<nys-table striped>
-  <table>
-    <tr>
-      <th>Property</th>
-      <th>Type</th>
-      <th>Default</th>
-    </tr>
-    <tr>
-      <td><code>href</code></td>
-      <td>String (URL)</td>
-      <td><code>"#main-content"</code></td>
-    </tr>
-    <tr>
-      <td><code>id</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-    </tr>
-  </table>
-</nys-table>
-
+{% include "partials/component-page-sections/properties.njk" %}
 {% endblock %}
 
 {% block cssvariables %}{% include "partials/css-vars.njk" %}{% endblock %}

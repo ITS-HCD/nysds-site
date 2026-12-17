@@ -171,52 +171,7 @@ Add the `disabled` prop to disable all links in the breadcrumbs.
 {% endblock %}
 
 {% block properties %}
-
-<nys-table striped>
-  <table>
-      <tr>
-          <th>Property</th>
-          <th>Type</th>
-          <th>Default</th>
-      </tr>
-      <tr>
-          <td><code>id</code></td>
-          <td>String</td>
-          <td>Auto-generated</td>
-      </tr>
-      <tr>
-          <td><code>size</code></td>
-          <td><code>"sm"</code>, <code>"md"</code></td>
-          <td><code>"md"</code></td>
-      </tr>
-      <tr>
-          <td><code>ariaLabel</code></td>
-          <td>String</td>
-          <td><code>"Breadcrumbs"</code></td>
-      </tr>
-      <tr>
-          <td><code>collapsed</code></td>
-          <td>Boolean</td>
-          <td><code>false</code></td>
-      </tr>
-      <tr>
-          <td><code>backToParent</code></td>
-          <td>Boolean</td>
-          <td><code>false</code></td>
-      </tr>
-      <tr>
-          <td><code>backgroundBar</code></td>
-          <td>Boolean</td>
-          <td><code>false</code></td>
-      </tr>
-      <tr>
-          <td><code>disabled</code></td>
-          <td>Boolean</td>
-          <td><code>false</code></td>
-      </tr>
-  </table>
-</nys-table>
-
+{% include "partials/component-page-sections/properties.njk" %}
 {% endblock %}
 
 {% block cssvariables %}

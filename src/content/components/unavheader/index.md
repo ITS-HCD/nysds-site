@@ -155,37 +155,7 @@ When New York State publishes an urgent message, such as a severe weather event 
 {% endblock %}
 
 {% block properties %}
-
-<nys-table striped>
-  <table>
-    <tr>
-      <th>Property</th>
-      <th>Type</th>
-      <th>Default</th>
-    </tr>
-    <tr>
-      <td><code>searchUrl</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-    </tr>
-    <tr>
-      <td><code>hideSearch</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-    </tr>
-    <tr>
-      <td><code>hideTranslate</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-    </tr>
-    <tr>
-      <td><code>translateKey</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-    </tr>
-  </table>
-</nys-table>
-
+{% include "partials/component-page-sections/properties.njk" %}
 {% endblock %}
 
 {% block cssvariables %}

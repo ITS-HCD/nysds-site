@@ -216,47 +216,7 @@ A forced action modal requires users to make a choice before continuing. Set the
 {% endblock %}
 
 {% block properties %}
-
-<nys-table striped>
-  <table>
-    <tr>
-      <th>Property</th>
-      <th>Type</th>
-      <th>Default</th>
-    </tr>
-    <tr>
-      <td><code>id</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-    </tr>
-    <tr>
-      <td><code>heading</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-    </tr>
-    <tr>
-      <td><code>subheading</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-    </tr>
-    <tr>
-      <td><code>open</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-    </tr>
-    <tr>
-      <td><code>mandatory</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-    </tr>
-    <tr>
-      <td><code>width</code></td>
-      <td><code>"sm"</code> , <code>"md"</code> , <code>"lg"</code></td>
-      <td><code>"md"</code></td>
-    </tr>
-  </table>
-</nys-table>
-
+{% include "partials/component-page-sections/properties.njk" %}
 {% endblock %}
 
 {% block cssvariables %}{% include "partials/css-vars.njk" %}{% endblock %}

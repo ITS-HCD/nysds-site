@@ -169,80 +169,9 @@ The `<nys-processlist>` component includes the following accessibility-focused f
 {% endblock %}
 
 {% block properties %}
-
-<nys-table striped>
-  <table>
-    <tr>
-      <th>Property</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Component</th>
-    </tr>
-    <tr>
-      <td><code>id</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-      <td><code>&lt;nys-processlist&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code>size</code></td>
-      <td><code>"sm"</code>, <code>"md"</code></td>
-      <td><code>"md"</code></td>
-      <td><code>&lt;nys-processlist&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code>strong</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-      <td><code>&lt;nys-processlist&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code>neutral</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-      <td><code>&lt;nys-processlist&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code>initialStep</code></td>
-      <td>number</td>
-      <td><code>1</code></td>
-      <td><code>&lt;nys-processlist&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code>ariaLabel</code></td>
-      <td>String, <code>null</code></td>
-      <td><code>null</code></td>
-      <td><code>&lt;nys-processlist&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code>ariaLabelledBy</code></td>
-      <td>String, <code>null</code></td>
-      <td><code>null</code></td>
-      <td><code>&lt;nys-processlist&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code>ariaDescribedBy</code></td>
-      <td>String, <code>null</code></td>
-      <td><code>null</code></td>
-      <td><code>&lt;nys-processlist&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code>label</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-      <td><code>&lt;nys-processlistitem&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code>description</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-      <td><code>&lt;nys-processlistitem&gt;</code></td>
-    </tr>
-  </table>
-</nys-table>
+{% include "partials/component-page-sections/properties.njk" %}
 
 **Slots:** use the `description` slot on `<nys-processlistitem>` for rich text below the label. It overrides the `description` property.
-
 {% endblock %}
 
 {% block cssvariables %}{% include "partials/css-vars.njk" %}{% endblock %}

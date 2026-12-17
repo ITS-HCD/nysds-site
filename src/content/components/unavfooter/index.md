@@ -43,9 +43,7 @@ There are no configurable options for this component. It is intended to be used 
 {% endblock %}
 
 {% block properties %}
-
-There are no properties for this component.
-
+{% include "partials/component-page-sections/properties.njk" %}
 {% endblock %}
 
 {% block cssvariables %}

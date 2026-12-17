@@ -15,6 +15,7 @@ const JSON5 = require("json5");
 const authorAvatar = require("./src/_11ty/filters/authorAvatar.js");
 const breadcrumbList = require("./src/_11ty/filters/breadcrumbList.js");
 const byCategory = require("./src/_11ty/filters/byCategory.js");
+const { cemMarkdown, typeUnion } = require("./src/_11ty/filters/cemProperties.js");
 const dateFeed = require("./src/_11ty/filters/date.js").dateFeed;
 const dateFull = require("./src/_11ty/filters/date.js").dateFull;
 const dateFullWeekday = require("./src/_11ty/filters/date.js").dateFullWeekday;
@@ -102,6 +103,7 @@ module.exports = async function (eleventyConfig) {
   eleventyConfig.addFilter("authorAvatar", authorAvatar);
   eleventyConfig.addFilter("breadcrumbList", breadcrumbList);
   eleventyConfig.addFilter("byCategory", byCategory);
+  eleventyConfig.addFilter("cemMarkdown", cemMarkdown);
   eleventyConfig.addFilter("dateFeed", dateFeed);
   eleventyConfig.addFilter("dateFull", dateFull);
   eleventyConfig.addFilter("dateFullWeekday", dateFullWeekday);
@@ -123,6 +125,7 @@ module.exports = async function (eleventyConfig) {
   eleventyConfig.addFilter("onlySeries", onlySeries);
   eleventyConfig.addFilter("shuffle", shuffle);
   eleventyConfig.addFilter("sortBySeriesOrder", sortBySeriesOrder);
+  eleventyConfig.addFilter("typeUnion", typeUnion);
   // Trims leading/trailing blank lines and removes common indentation,
   // while preserving interior blank lines and relative indentation.
   eleventyConfig.addFilter("trimCode", (str) => {

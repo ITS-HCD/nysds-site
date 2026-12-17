@@ -754,76 +754,11 @@ Use the `inverted` prop when placing the combobox on a dark background.
 {% endblock %}
 
 {% block properties %}
-
-<nys-table striped>
-  <table>
-    <tr>
-        <th>Property</th>
-        <th>Type</th>
-    </tr>
-    <tr>
-        <td><code>id</code></td>
-        <td>String</td>
-    </tr>
-    <tr>
-        <td><code>name</code></td>
-        <td>String</td>
-    </tr>
-    <tr>
-        <td><code>label</code></td>
-        <td>String</td>
-    </tr>
-    <tr>
-        <td><code>description</code></td>
-        <td>String</td>
-    </tr>
-    <tr>
-        <td><code>value</code></td>
-        <td>String</td>
-    </tr>
-    <tr>
-        <td><code>disabled</code></td>
-        <td>boolean</td>
-    </tr>
-    <tr>
-        <td><code>required</code></td>
-        <td>boolean</td>
-    </tr>
-    <tr>
-        <td><code>optional</code></td>
-        <td>boolean</td>
-    </tr>
-    <tr>
-        <td><code>tooltip</code></td>
-        <td>String</td>
-    </tr>
-    <tr>
-        <td><code>form</code></td>
-        <td>String , <code>null</code></td>
-    </tr>
-    <tr>
-        <td><code>width</code></td>
-        <td><code>"md"</code> , <code>"lg"</code> , <code>"full"</code></td>
-    </tr>
-    <tr>
-        <td><code>inverted</code></td>
-        <td>boolean</td>
-    </tr>
-    <tr>
-        <td><code>showError</code></td>
-        <td>boolean</td>
-    </tr>
-    <tr>
-        <td><code>errorMessage</code></td>
-        <td>String</td>
-    </tr>
-  </table>
-</nys-table>
+{% include "partials/component-page-sections/properties.njk" %}
 
 ### Form Prop
 
 The form attribute associates the `nys-combobox` component with a specific `<form>` element, regardless of its location on the page. This ensures that the combobox's state is included in the form submission, whether it is inside the `<form>` element or outside it.
-
 {% endblock %}
 
 {% block cssvariables %}{% include "partials/css-vars.njk" %}

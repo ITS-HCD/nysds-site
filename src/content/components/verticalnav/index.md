@@ -371,78 +371,7 @@ Call `open()`, `close()`, or `toggle()` on the mobile version of `nys-verticalna
 {% endblock %}
 
 {% block properties %}
-
-### nys-verticalnav
-
-<nys-table striped>
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Property</th>
-        <th scope="col">Type</th>
-        <th scope="col">Default</th>
-        <th scope="col">Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>heading</code></td>
-        <td><code>String</code></td>
-        <td><code>"Page navigation"</code></td>
-        <td>Heading text, and the accessible label when <code>hideHeading</code> is set.</td>
-      </tr>
-      <tr>
-        <td><code>headingLevel</code></td>
-        <td><code>"h1" | "h2" | "h3" | "h4" | "h5" | "h6"</code></td>
-        <td><code>"h2"</code></td>
-        <td>Heading tag used for the auto-generated heading.</td>
-      </tr>
-      <tr>
-        <td><code>hideHeading</code></td>
-        <td><code>Boolean</code></td>
-        <td><code>false</code></td>
-        <td>Hides the visible heading. <code>heading</code> is still used as the nav's accessible label.</td>
-      </tr>
-    </tbody>
-  </table>
-</nys-table>
-
-### nys-verticalnavgroup
-
-<nys-table striped>
-  <table>
-    <tr>
-      <th>Property</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-    <tr>
-      <td><code>label</code></td>
-      <td>String</td>
-      <td>—</td>
-      <td>Text shown on the toggle button.</td>
-    </tr>
-    <tr>
-      <td><code>expanded</code></td>
-      <td>Boolean</td>
-      <td><code>false</code></td>
-      <td>Opens the group by default.</td>
-    </tr>
-    <tr>
-      <td><code>disabled</code></td>
-      <td>Boolean</td>
-      <td><code>false</code></td>
-      <td>Prevents the group from being toggled.</td>
-    </tr>
-    <tr>
-      <td><code>active</code></td>
-      <td>Boolean</td>
-      <td><code>false</code></td>
-      <td>Set automatically when the group contains the active link. Not meant to be set manually.</td>
-    </tr>
-  </table>
-</nys-table>
+{% include "partials/component-page-sections/properties.njk" %}
 {% endblock %}
 
 {% block cssvariables %}{% include "partials/css-vars.njk" %}{% endblock %}

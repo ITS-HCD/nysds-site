@@ -410,89 +410,7 @@ Keep the following in mind when using card media:
 {% endblock %}
 
 {% block properties %}
-
-<nys-table striped>
-  <table>
-    <tr>
-      <th>Property</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-    <tr>
-      <td><code>id</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-      <td>Unique identifier. Auto-generated if not provided.</td>
-    </tr>
-    <tr>
-      <td><code>preheading</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-      <td>Appears above the heading text.</td>
-    </tr>
-    <tr>
-      <td><code>heading</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-      <td>Heading text in the card.</td>
-    </tr>
-    <tr>
-      <td><code>headingLevel</code></td>
-      <td><code>"h1"</code>–<code>"h6"</code></td>
-      <td><code>"h2"</code></td>
-      <td>Heading level used for the card heading.</td>
-    </tr>
-    <tr>
-      <td><code>subheading</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-      <td>Appears below the heading text.</td>
-    </tr>
-    <tr>
-      <td><code>description</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-      <td>Appears below the subheading. Plain text only. Use the default slot for rich content.</td>
-    </tr>
-    <tr>
-      <td><code>size</code></td>
-      <td><code>"sm"</code>, <code>"md"</code>, or <code>"lg"</code></td>
-      <td><code>"md"</code></td>
-      <td>Controls the size of the card's text and spacing.</td>
-    </tr>
-    <tr>
-      <td><code>inset</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-      <td>Adds padding around the media to visually contain it.</td>
-    </tr>
-    <tr>
-      <td><code>elevated</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-      <td>Adds a drop shadow, giving the card a raised appearance.</td>
-    </tr>
-    <tr>
-      <td><code>href</code></td>
-      <td>String</td>
-      <td><code>""</code></td>
-      <td>URL to navigate to. Makes the whole card a single <code>&lt;a&gt;</code>. Keep the card's slots free of other interactive elements when using this.</td>
-    </tr>
-    <tr>
-      <td><code>target</code></td>
-      <td><code>"_self"</code>, <code>"_blank"</code>, <code>"_parent"</code>, <code>"_top"</code>, or a frame name</td>
-      <td><code>"_self"</code></td>
-      <td>Where the link opens. Only used with <code>href</code>.</td>
-    </tr>
-    <tr>
-      <td><code>onClick</code></td>
-      <td>Function</td>
-      <td><code>null</code></td>
-      <td>Click handler. Makes the whole card a single <code>&lt;button&gt;</code>. Use instead of <code>@click</code> to ensure keyboard accessibility.</td>
-    </tr>
-  </table>
-</nys-table>
+{% include "partials/component-page-sections/properties.njk" %}
 
 **Slots:**
 
@@ -524,7 +442,6 @@ Keep the following in mind when using card media:
     </tr>
   </table>
 </nys-table>
-
 {% endblock %}
 
 {% block cssvariables %}

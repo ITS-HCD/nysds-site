@@ -108,32 +108,7 @@ By default, `<nys-backtotop>` will be set on the bottom-right corner. If the bot
 {% endblock %}
 
 {% block properties %}
-
-<nys-table striped>
-  <table>
-    <tr>
-        <th>Property</th>
-        <th>Type</th>
-        <th>Default</th>
-    </tr>
-    <tr>
-        <td><code>id</code></td>
-        <td>String</td>
-        <td><code>""</code></td>
-    </tr>
-    <tr>
-        <td><code>position</code></td>
-        <td><code>"left"</code> , <code>"right"</code></td>
-        <td><code>"right"</code></td>
-    </tr>
-    <tr>
-        <td><code>visible</code></td>
-        <td>boolean</td>
-        <td><code>false</code></td>
-    </tr>
-  </table>
-</nys-table>
-
+{% include "partials/component-page-sections/properties.njk" %}
 {% endblock %}
 
 {% block cssvariables %}{% include "partials/css-vars.njk" %}{% endblock %}

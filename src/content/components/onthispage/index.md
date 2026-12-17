@@ -377,56 +377,7 @@ Links scroll smoothly by default. Set `disableSmoothScroll` to jump straight to 
 {% endblock %}
 
 {% block properties %}
-
-<nys-table striped>
-  <table>
-    <tr>
-      <th>Property</th>
-      <th>Type</th>
-      <th>Default</th>
-    </tr>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td><code>""</code> (auto-generated)</td>
-    </tr>
-    <tr>
-      <td><code>headingTracker</code></td>
-      <td><code>"h2"</code> | <code>"h3"</code> | <code>"h4"</code> | <code>"h5"</code> | <code>"h6"</code></td>
-      <td><code>"h2"</code></td>
-    </tr>
-    <tr>
-      <td><code>heading</code></td>
-      <td>string</td>
-      <td><code>"On this page"</code></td>
-    </tr>
-    <tr>
-      <td><code>scope</code></td>
-      <td>string (CSS selector)</td>
-      <td><code>"main"</code></td>
-    </tr>
-    <tr>
-      <td><code>disableSticky</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-    </tr>
-    <tr>
-      <td><code>offset</code></td>
-      <td>number (px)</td>
-      <td><code>80</code></td>
-    </tr>
-    <tr>
-      <td><code>disableSmoothScroll</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-    </tr>
-    <tr>
-      <td><code>hashBehavior</code></td>
-      <td><code>"none"</code> | <code>"hash"</code> | <code>"replace"</code></td>
-      <td><code>"none"</code></td>
-    </tr>
-  </table>
-</nys-table>
+{% include "partials/component-page-sections/properties.njk" %}
 
 <nys-table striped>
   <table>
@@ -442,7 +393,6 @@ Links scroll smoothly by default. Set `disableSmoothScroll` to jump straight to 
     </tr>
   </table>
 </nys-table>
-
 {% endblock %}
 
 {% block cssvariables %}{% include "partials/css-vars.njk" %}{% endblock %}

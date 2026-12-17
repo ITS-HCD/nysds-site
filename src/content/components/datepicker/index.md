@@ -243,116 +243,11 @@ Set `disabled` to prevent interaction. The calendar button and input are both di
 {% endblock %}
 
 {% block properties %}
-
-<nys-table striped>
-  <table>
-    <tr>
-      <th>Property</th>
-      <th>Type</th>
-      <th>Default</th>
-    </tr>
-    <tr>
-      <td><code>id</code></td>
-      <td>string</td>
-      <td><code>""</code> (auto-generated)</td>
-    </tr>
-    <tr>
-      <td><code>name</code></td>
-      <td>string</td>
-      <td><code>""</code></td>
-    </tr>
-    <tr>
-      <td><code>label</code></td>
-      <td>string</td>
-      <td><code>""</code></td>
-    </tr>
-    <tr>
-      <td><code>description</code></td>
-      <td>string</td>
-      <td><code>""</code></td>
-    </tr>
-    <tr>
-      <td><code>value</code></td>
-      <td>string | Date | undefined</td>
-      <td><code>undefined</code></td>
-    </tr>
-    <tr>
-      <td><code>width</code></td>
-      <td><code>"md"</code> | <code>"lg"</code> | <code>"full"</code></td>
-      <td><code>"md"</code></td>
-    </tr>
-    <tr>
-      <td><code>startDate</code></td>
-      <td>string (format <code>YYYY-MM-DD</code>)</td>
-      <td><code>""</code></td>
-    </tr>
-    <tr>
-      <td><code>minDate</code></td>
-      <td>string (format <code>YYYY-MM-DD</code>)</td>
-      <td><code>""</code></td>
-    </tr>
-    <tr>
-      <td><code>maxDate</code></td>
-      <td>string (format <code>YYYY-MM-DD</code>)</td>
-      <td><code>""</code></td>
-    </tr>
-    <tr>
-      <td><code>required</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-    </tr>
-    <tr>
-      <td><code>optional</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-    </tr>
-    <tr>
-      <td><code>disabled</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-    </tr>
-    <tr>
-      <td><code>showError</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-    </tr>
-    <tr>
-      <td><code>errorMessage</code></td>
-      <td>string</td>
-      <td><code>""</code></td>
-    </tr>
-    <tr>
-      <td><code>tooltip</code></td>
-      <td>string</td>
-      <td><code>""</code></td>
-    </tr>
-    <tr>
-      <td><code>inverted</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-    </tr>
-    <tr>
-      <td><code>hideTodayButton</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-    </tr>
-    <tr>
-      <td><code>hideClearButton</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-    </tr>
-    <tr>
-      <td><code>form</code></td>
-      <td>string | <code>null</code></td>
-      <td><code>null</code></td>
-    </tr>
-  </table>
-</nys-table>
+{% include "partials/component-page-sections/properties.njk" %}
 
 ### Form Prop
 
 The `form` property associates this component with a `<form>` element by ID, even if the component is not a descendant of that form. See [Form Patterns](/foundations/forms/) for details on form association and ElementInternals.
-
 {% endblock %}
 
 {% block cssvariables %}{% include "partials/css-vars.njk" %}{% endblock %}

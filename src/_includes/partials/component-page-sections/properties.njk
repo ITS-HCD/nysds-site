@@ -1,0 +1,48 @@
+{#- Properties tables generated from custom-elements.json.
+    Expects `docs` (componentDocsContent[componentKey]) from layouts/component.njk.
+    docs.properties: [{ tagName, items: [{ name, type, default, description, deprecated? }] }]
+    One table per tag; a heading per tag only when the package has sub-components.
+    Captured and passed through stripBlankLines: this renders inside a markdown page,
+    where a blank line would end the HTML block and break the table. -#}
+{%- set propertiesHtml %}
+{%- set showHeadings = docs.properties.length > 1 %}
+{%- for group in docs.properties %}{% if group.items.length %}
+{%- if showHeadings %}
+<h3><code>{{ group.tagName }}</code></h3>
+{%- endif %}
+<nys-table striped>
+  <table>
+    <tr>
+      <th>Property</th>
+      <th>Type</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+    {%- for prop in group.items %}
+    <tr>
+      <td>
+        <code>{{ prop.name }}</code>
+        {%- if prop.deprecated %}
+        <nys-badge label="Deprecated" intent="warning"></nys-badge>
+        {%- endif %}
+      </td>
+      <td>
+        {%- for part in prop.type | typeUnion %}<code>{{ part | escape }}</code>{% if not loop.last %} | {% endif %}{% endfor -%}
+      </td>
+      <td>
+        {%- if prop.default !== null %}<code>{{ prop.default | escape }}</code>{% else %}&mdash;{% endif -%}
+      </td>
+      <td>
+        {{ prop.description | cemMarkdown | safe }}
+        {%- if prop.deprecated and prop.deprecated !== true %}
+        <p><strong>Deprecated:</strong></p>
+        {{ prop.deprecated | cemMarkdown | safe }}
+        {%- endif %}
+      </td>
+    </tr>
+    {%- endfor %}
+  </table>
+</nys-table>
+{%- endif %}{% endfor %}
+{%- endset %}
+{{- propertiesHtml | stripBlankLines | safe }}

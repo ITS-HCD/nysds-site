@@ -245,101 +245,11 @@ Set the `inverted` when the button is on a dark background.
 {% endblock %}
 
 {% block properties %}
-
-<nys-table striped>
-  <table>
-      <tr>
-          <th>Property</th>
-          <th>Type</th>
-          <th>Default</th>
-      </tr>
-      <tr>
-          <td><code>id</code></td>
-          <td>String</td>
-          <td><code>""</code></td>
-      </tr>
-      <tr>
-          <td><code>name</code></td>
-          <td>String</td>
-          <td><code>""</code></td>
-      </tr>
-      <tr>
-          <td><code>label</code></td>
-          <td>String</td>
-          <td><code>""</code></td>
-      </tr>
-      <tr>
-          <td><code>type</code></td>
-          <td><code>"submit"</code> , <code>"reset"</code> , <code>"button"</code></td>
-          <td><code>"button"</code></td>
-      </tr>
-      <tr>
-          <td><code>value</code></td>
-          <td>String</td>
-          <td><code>""</code></td>
-      </tr>
-      <tr>
-          <td><code>disabled</code></td>
-          <td>boolean</td>
-          <td><code>false</code></td>
-      </tr>
-      <tr>
-          <td><code>fullWidth</code></td>
-          <td>boolean</td>
-          <td><code>false</code></td>
-      </tr>
-      <tr>
-          <td><code>href</code></td>
-          <td>String (URL)</td>
-          <td><code>""</code></td>
-      </tr>
-      <tr>
-          <td><code>inverted</code></td>
-          <td>boolean</td>
-          <td><code>false</code></td>
-      </tr>
-      <tr>
-          <td><code>onClick</code></td>
-          <td>JS function</td>
-          <td><code>null</code></td>
-      </tr>
-      <tr>
-          <td><code>prefixIcon</code></td>
-          <td>String (<code>&lt;nys-icon name&gt;</code>)</td>
-          <td><code>""</code></td>
-      </tr>
-      <tr>
-          <td><code>size</code></td>
-          <td><code>"sm"</code> , <code>"md"</code> , <code>"lg"</code></td>
-          <td><code>"md"</code></td>
-      </tr>
-      <tr>
-          <td><code>suffixIcon</code></td>
-          <td>String (<code>&lt;nys-icon name&gt;</code>)</td>
-          <td><code>""</code></td>
-      </tr>
-      <tr>
-          <td><code>target</code></td>
-          <td><code>"_self"</code> , <code>"_blank"</code> , <code>"_parent"</code> , <code>"_top"</code> , <code>"framename"</code></td>
-          <td><code>"_self"</code></td>
-      </tr>
-      <tr>
-          <td><code>variant</code></td>
-          <td><code>"filled"</code> , <code>"outline"</code> , <code>"ghost"</code> , <code>"text"</code></td>
-          <td><code>"filled"</code></td>
-      </tr>
-      <tr>
-          <td><code>form</code></td>
-          <td>String , <code>null</code></td>
-          <td><code>null</code></td>
-      </tr>
-  </table>
-</nys-table>
+{% include "partials/component-page-sections/properties.njk" %}
 
 ### Form Prop
 
 The `form` property associates this component with a `<form>` element by ID, even if the component is not a descendant of that form. See [Form Patterns](/foundations/forms/) for details on form association and ElementInternals.
-
 {% endblock %}
 
 {% block cssvariables %}

@@ -151,41 +151,7 @@ The `nys-tab` component includes the following accessibility-focused features:
 {% endblock %}
 
 {% block properties %}
-<nys-table striped>
-
-  <table>
-    <tr>
-      <th>Property</th>
-      <th>Type</th>
-      <th>Component</th>
-    </tr>
-    <tr>
-      <td><code>id</code></td>
-      <td>String</td>
-      <td><code>&lt;nys-tabgroup&gt;</code>, <code>&lt;nys-tab&gt;</code>, <code>&lt;nys-tabpanel&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code>name</code></td>
-      <td>String</td>
-      <td><code>&lt;nys-tabgroup&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code>label</code></td>
-      <td>String</td>
-      <td><code>&lt;nys-tab&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code>selected</code></td>
-      <td>Boolean</td>
-      <td><code>&lt;nys-tab&gt;</code></td>
-    </tr>
-    <tr>
-      <td><code>disabled</code></td>
-      <td>Boolean</td>
-      <td><code>&lt;nys-tab&gt;</code></td>
-    </tr>
-  </table>
-</nys-table>
+{% include "partials/component-page-sections/properties.njk" %}
 {% endblock %}
 
 {% block events %}
