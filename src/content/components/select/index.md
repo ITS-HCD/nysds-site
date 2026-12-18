@@ -328,12 +328,6 @@ Set the `inverted` when the component is on a dark background.
       <td><code>""</code></td>
       <td><code>&lt;nys-select&gt;</code></td>
     </tr>
-    <tr>
-      <td><code>inverted</code></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-      <td><code>&lt;nys-select&gt;</code></td>
-    </tr>
   </table>
 </nys-table>
 
