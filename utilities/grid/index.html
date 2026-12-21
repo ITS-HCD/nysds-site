@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-21T19:44:38.508Z -->
+    <!-- Latest Build: 2026-12-21T20:24:29.047Z -->
   </head>
   
   <body class="single-page page-grid section-utilities">
@@ -319,7 +319,7 @@
 <ul>
 <li><strong>Equal-width columns:</strong> With flexbox, grid columns without a specified width will display as equal-width columns. For example, four instances of <code>nys-grid-col</code> will display as one-quarter-width columns across all sizes. Refer to the <a href="#auto-layout-columns">auto-layout columns</a> section for more examples.</li>
 <li><strong>Gutters:</strong> Rows and columns don’t have any gutters by default, but gutters can be added by including <code>nys-grid-gap-2px</code>, <code>nys-grid-gap</code>, or <code>nys-grid-gap-300</code> at the row level. Refer to <a href="#gutters">gutters</a> for more info.</li>
-<li><strong>Media queries:</strong> Grid breakpoints are based on minimum-width media queries, meaning they apply to that specific width and all greater widths (e.g., <code>nys-tablet:col-4</code> applies to tablet, desktop, and widescreen devices but not at <code>nys-mobile-lg</code> or any width below the tablet breakpoint). Refer to <a href="#responsive-classes">responsive classes</a> for a full list.</li>
+<li><strong>Media queries:</strong> Grid breakpoints are based on minimum-width media queries, meaning they apply to that specific width and all greater widths (e.g., <code>nys-tablet:nys-grid-col-4</code> applies to tablet, desktop, and widescreen devices but not at <code>nys-mobile-lg</code> or any width below the tablet breakpoint). Refer to <a href="#responsive-classes">responsive classes</a> for a full list.</li>
 </ul>
 </section>
 <section id="auto-layout-columns">
@@ -592,7 +592,7 @@ Columns are always 50% wide, on mobile and desktop
 </section>
 <section id="offsetting-columns">
 <h2 id="offsetting-columns">Offsetting columns</h2>
-<p><code>.nys-grid-offset-[1-12]</code> offsets an item by the specified number of grid columns as shown in the following example.</p>
+<p><code>.nys-grid-offset-[1-12]</code> offsets an item by the specified number of grid columns as shown in the following example. Additionally, if you don't wish to offset an item you can use <code>.nys-grid-offset-none</code></p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  " data-pagefind-ignore="all">
 <div class="code-preview__preview-root-inner"><div class="nys-grid-row border-left bg-white">
@@ -900,7 +900,7 @@ Columns are always 50% wide, on mobile and desktop
 <section id="gutters">
 <h2 id="gutters">Gutters</h2>
 <h3 id="default-gutter">Default gutter</h3>
-<p>Add <code>nys-grid-gap</code> to a grid row to add a gap (or gutter) between each column in the row. The default gap width is 2 units and 4 units at <code>desktop</code> and higher.</p>
+<p>Add <code>nys-grid-gap</code> to a grid row to add a gap (or gutter) between each column in the row. The default gap width sets a column gap of 0.5rem and a row gap of 1rem, then 1rem and 2rem at 64em (<code>desktop</code> and higher).</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview  " data-pagefind-ignore="all">
 <div class="code-preview__preview-root-inner"><div class="nys-grid-row border-left bg-white">
@@ -984,9 +984,13 @@ Columns are always 50% wide, on mobile and desktop
   </div>
 </div>
 <h3 id="gutter-sizing">Gutter sizing</h3>
+<p>The default directional gaps are:</p>
+<ul>
+<li><code>nys-grid-gap-x</code></li>
+<li><code>nys-grid-gap-y</code></li>
+</ul>
 <p><code>nys-grid-gap-*</code> classes allow you to customize the gutter width. The following options are available:</p>
 <ul>
-<li><code>nys-grid-gap-0</code> — No gap</li>
 <li><code>nys-grid-gap-1px</code> — 1px gap</li>
 <li><code>nys-grid-gap-2px</code> — 2px gap</li>
 <li><code>nys-grid-gap-50</code> — 4px gap (0.25rem)</li>
@@ -1090,7 +1094,7 @@ Columns are always 50% wide, on mobile and desktop
 </section>
 <link rel="stylesheet" href="https://designsystem.ny.gov/assets/css/utilities.css">
 <h2 id="style-override">Style Override</h2>
-<p>Style overrides are CSS custom properties exposed for customizing a component's appearance beyond the defaults. Set them on the component selector or the <code>:root</code> (recommened for grid system) to override the default styles.</p>
+<p>Style overrides are CSS custom properties exposed for customizing a component's appearance beyond the defaults. Set them on the component selector or the <code>:root</code> (recommended for grid system) to override the default styles.</p>
 <p><code>--nys-max-width--content</code> sets the max width of the inner content within <code>.nys-grid-container</code> (or <code>.nys-grid-container-[suffix]</code>) <code>&gt; .nys-grid-row</code> and every header, footer, and breadcrumb component at once. Set it on <code>:root</code> so it cascades everywhere. Setting it on a single component only affects that instance.</p>
 <nys-table striped="">
   <table id="grid-style-overrides" name="grid-style-overrides">
