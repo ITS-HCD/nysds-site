@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-21T19:09:19.422Z -->
+    <!-- Latest Build: 2026-12-21T19:44:38.508Z -->
   </head>
   
   <body class="single-page page-textinput section-components">
@@ -1370,7 +1370,7 @@ Proposal</a>.
 <section>
     <h2 id="events">Events</h2>
 <p><nys-alert type="info"><span>Some components emit <code>nys-</code> events with a <code>detail</code> object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and <code>nys-</code> listeners for the same thing.</span></nys-alert></p>
-<p>The <code>&lt;nys-textinput&gt;</code> component emits <strong>three</strong> custom Javascript events:</p>
+<p>The <code>&lt;nys-textinput&gt;</code> component emits <strong>four</strong> custom Javascript events:</p>
 <h3 id="event-details">Event details</h3>
 <nys-table striped="">
   <table>
@@ -1398,6 +1398,17 @@ Proposal</a>.
       <td><code>nys-blur</code></td>
       <td>Fired when the textinput loses focus.</td>
       <td>—</td>
+    </tr>
+    <tr>
+      <td><code>nys-change</code></td>
+      <td>Fired when the value is committed, on blur or Enter.</td>
+      <td>
+        <ul>
+          <li><code>id</code> (string): The id of the textinput.</li>
+          <li><code>name</code> (string): The name of the textinput.</li>
+          <li><code>value</code> (string): The current value of the textinput.</li>
+        </ul>
+      </td>
     </tr>
   </table>
 </nys-table>

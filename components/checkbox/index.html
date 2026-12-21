@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-21T19:09:19.422Z -->
+    <!-- Latest Build: 2026-12-21T19:44:38.508Z -->
   </head>
   
   <body class="single-page page-checkbox section-components">
@@ -1045,7 +1045,7 @@ Errors can be assigned to both <code>&lt;nys-checkboxgroup&gt;</code> and indivi
 You can set <code>inverted</code> on <code>nys-checkboxgroup</code> to apply it to all checkboxes, or on a single <code>nys-checkbox</code> if only one needs it.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__preview inverted solid" data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner">  <nys-checkboxgroup label="Select your favorite New York landmarks" description="Choose from the options below" inverted="">
+<div class="code-preview__preview-root-inner">  <nys-checkboxgroup label="Select your favorite New York landmarks" description="Choose from the options below">
     <nys-checkbox label="Adirondacks" name="landmarks" value="adirondacks" errorMessage="You must select this box to continue" checked=""></nys-checkbox>
       <nys-checkbox name="landmarks" value="finger-lakes" label="Finger Lakes" checked=""></nys-checkbox>
       <nys-checkbox name="landmarks" value="catskills" label="Catskills" checked=""></nys-checkbox>
@@ -1071,7 +1071,6 @@ You can set <code>inverted</code> on <code>nys-checkboxgroup</code> to apply it 
         <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-checkboxgroup</span>
   <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Select your favorite New York landmarks<span class="token punctuation">"</span></span>
   <span class="token attr-name">description</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Choose from the options below<span class="token punctuation">"</span></span>
-  <span class="token attr-name">inverted</span>
   <span class="token punctuation">></span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-checkbox</span>
     <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Adirondacks<span class="token punctuation">"</span></span>
@@ -1184,6 +1183,18 @@ You can set <code>inverted</code> on <code>nys-checkboxgroup</code> to apply it 
       <td>both</td>
     </tr>
     <tr>
+      <td><code>hideLabel</code></td>
+      <td>String</td>
+      <td><code>""</code></td>
+      <td>both</td>
+    </tr>
+    <tr>
+      <td><code>labelledBy</code></td>
+      <td>String</td>
+      <td><code>""</code></td>
+      <td>both</td>
+    </tr>
+    <tr>
       <td><code>optional</code></td>
       <td>boolean</td>
       <td><code>false</code></td>
@@ -1225,6 +1236,12 @@ You can set <code>inverted</code> on <code>nys-checkboxgroup</code> to apply it 
       <td><code>null</code></td>
       <td>both</td>
     </tr>
+    <tr>
+      <td><code>tooltip</code></td>
+      <td>String</td>
+      <td><code>""</code></td>
+      <td>both</td>
+    </tr>
   </table>
 </nys-table>
 <h3 id="form-prop">Form Prop</h3>
@@ -1244,7 +1261,7 @@ Proposal</a>.
 <section>
     <h2 id="events">Events</h2>
 <p><nys-alert type="info"><span>Some components emit <code>nys-</code> events with a <code>detail</code> object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and <code>nys-</code> listeners for the same thing.</span></nys-alert></p>
-<p>The <code>&lt;nys-checkbox&gt;</code> component emits <strong>three</strong> custom Javascript events:</p>
+<p>The <code>&lt;nys-checkbox&gt;</code> component emits <strong>four</strong> custom Javascript events:</p>
 <h3 id="event-details">Event details</h3>
 <nys-table striped="">
   <table>
@@ -1274,6 +1291,17 @@ Proposal</a>.
       <td><code>nys-blur</code></td>
       <td>Fired when the checkbox loses focus.</td>
       <td>—</td>
+    </tr>
+    <tr>
+      <td><code>nys-other-input</code></td>
+      <td>Fired when "other" text input value changes.</td>
+      <td>
+        <ul>
+          <li><code>id</code> (string): The id of the checkbox.</li>
+          <li><code>name</code> (string): The checkbox's name attribute (useful in forms).</li>
+          <li><code>value</code> (string): The checkbox's value attribute.</li>
+        </ul>
+      </td>
     </tr>
   </table>
 </nys-table>

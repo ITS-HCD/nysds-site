@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-21T19:09:19.422Z -->
+    <!-- Latest Build: 2026-12-21T19:44:38.508Z -->
   </head>
   
   <body class="single-page page-radiobutton section-components">
@@ -739,9 +739,9 @@
   <div class="code-preview__preview  solid" data-pagefind-ignore="all">
 <div class="code-preview__preview-root-inner"><nys-radiogroup label="Choose your preferred work operating system.">
   <nys-radiobutton name="op-system" label="Windows 11" description="HP Elitebook" value="windows"></nys-radiobutton>
-  <nys-radiobutton name="op-system" label="Sequoia" description="Macbook Air" value="mac" <="" nys-radiobutton="">
-  <nys-radiobutton name="op-system" label="Linux" value="windows" disabled="" <="" nys-radiobutton="">
-</nys-radiobutton></nys-radiobutton></nys-radiogroup>
+  <nys-radiobutton name="op-system" label="Sequoia" description="Macbook Air" value="mac"></nys-radiobutton>
+  <nys-radiobutton name="op-system" label="Linux" value="linux" disabled=""></nys-radiobutton>
+</nys-radiogroup>
 </div>
   </div>
   <div class="code-preview__source">
@@ -764,18 +764,18 @@
     <span class="token attr-name">description</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>HP Elitebook<span class="token punctuation">"</span></span>
     <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>windows<span class="token punctuation">"</span></span>
   <span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-radiobutton</span><span class="token punctuation">></span></span>
-  &lt;nys-radiobutton
-    name="op-system"
-    label="Sequoia"
-    description="Macbook Air"
-    value="mac"
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-radiobutton</span><span class="token punctuation">></span></span>
-  &lt;nys-radiobutton
-    name="op-system"
-    label="Linux"
-    value="windows"
-    disabled
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-radiobutton</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-radiobutton</span>
+    <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>op-system<span class="token punctuation">"</span></span>
+    <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Sequoia<span class="token punctuation">"</span></span>
+    <span class="token attr-name">description</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Macbook Air<span class="token punctuation">"</span></span>
+    <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mac<span class="token punctuation">"</span></span>
+  <span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-radiobutton</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-radiobutton</span>
+    <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>op-system<span class="token punctuation">"</span></span>
+    <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Linux<span class="token punctuation">"</span></span>
+    <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>linux<span class="token punctuation">"</span></span>
+    <span class="token attr-name">disabled</span>
+  <span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-radiobutton</span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-radiogroup</span><span class="token punctuation">></span></span></code></pre>
       </div>
     </div>
@@ -1069,44 +1069,6 @@ Note: The <code>showError</code> attribute is a boolean that toggles automatical
     </div>
   </div>
 </div>
-<h3 id="inverted">Inverted</h3>
-<p><nys-alert type="danger" heading="Work in progress" text="Dark mode for `inverted` isn't working yet. Color contrast requirements aren't met, and design is still working on it. Expect mistakes until this is fixed."></nys-alert></p>
-<p>Set the <code>inverted</code> on <code>&lt;nys-radiogroup&gt;</code> when the component is on a dark background.</p>
-<div class="code-preview-container" data-pagefind-ignore="all">
-  <div class="code-preview__preview inverted solid" data-pagefind-ignore="all">
-<div class="code-preview__preview-root-inner"><nys-radiogroup label="What is your primary work location?" inverted="">
-  <label slot="description">This is the location you use for your in office days.<a href="https://www.ny.gov/" target="__blank">(slot)</a></label>
-  <nys-radiobutton name="office" label="Albany" description="Upstate New York (prop)" value="albany"></nys-radiobutton>
-  <nys-radiobutton name="office" label="Manhattan" value="manhattan">
-    <label slot="description"> New York City <a href="https://www.ny.gov/" target="__blank">(slot)</a></label>
-  </nys-radiobutton>
-</nys-radiogroup>
-</div>
-  </div>
-  <div class="code-preview__source">
-    <div class="code-preview__buttons">
-      <button class="code-preview__dropdown" onClick="showSourceCode(this)">
-        <nys-icon class="code-preview__dropdown-icon" name="chevron_right" size="xl"></nys-icon>
-        <p>Example Code</p>
-      </button>
-      <div class="copy-button-wrapper" data-pagefind-ignore="all">
-        <nys-button class="copy-btn" prefixIcon="content_copy" label="Copy" variant="ghost" size="xl" onClick="copyCode(this)"></nys-button>
-        <div class="copy-tooltip">Copy Code</div>
-      </div>
-    </div>
-    <div class="code-preview__code-container ">
-      <div class="code-preview__code-block">
-        <pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-radiogroup</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>What is your primary work location?<span class="token punctuation">"</span></span> <span class="token attr-name">inverted</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">slot</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>description<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>This is the location you use for your in office days.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://www.ny.gov/<span class="token punctuation">"</span></span> <span class="token attr-name">target</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>__blank<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>(slot)<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-radiobutton</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>office<span class="token punctuation">"</span></span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Albany<span class="token punctuation">"</span></span> <span class="token attr-name">description</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Upstate New York (prop)<span class="token punctuation">"</span></span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>albany<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-radiobutton</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nys-radiobutton</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>office<span class="token punctuation">"</span></span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Manhattan<span class="token punctuation">"</span></span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>manhattan<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">slot</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>description<span class="token punctuation">"</span></span><span class="token punctuation">></span></span> New York City <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://www.ny.gov/<span class="token punctuation">"</span></span> <span class="token attr-name">target</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>__blank<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>(slot)<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-radiobutton</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nys-radiogroup</span><span class="token punctuation">></span></span></code></pre>
-      </div>
-    </div>
-  </div>
-</div>
 </section>
 <section>
     <h2 id="usage">Usage</h2><div class="nys-grid-row nys-grid-gap">
@@ -1177,6 +1139,18 @@ Note: The <code>showError</code> attribute is a boolean that toggles automatical
       <td>both</td>
     </tr>
     <tr>
+      <td><code>labelledby</code></td>
+      <td>String</td>
+      <td><code>""</code></td>
+      <td><code>&lt;radiobutton&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>hideLabel</code></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+      <td><code>&lt;radiobutton&gt;</code></td>
+    </tr>
+    <tr>
       <td><code>value</code></td>
       <td>String</td>
       <td><code>""</code></td>
@@ -1216,7 +1190,7 @@ Note: The <code>showError</code> attribute is a boolean that toggles automatical
       <td><code>required</code></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td><code>&lt;nys-radiogroup&gt;</code></td>
+      <td>both</td>
     </tr>
     <tr>
       <td><code>showError</code></td>
@@ -1225,13 +1199,25 @@ Note: The <code>showError</code> attribute is a boolean that toggles automatical
       <td><code>&lt;nys-radiogroup&gt;</code></td>
     </tr>
     <tr>
+      <td><code>showOtherError</code></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+      <td><code>&lt;nys-radiobutton&gt;</code></td>
+    </tr>
+    <tr>
       <td><code>size</code></td>
       <td><code>"sm"</code>, <code>"md"</code></td>
       <td><code>"md"</code></td>
-      <td><code>&lt;nys-radiogroup&gt;</code></td>
+      <td>both</td>
     </tr>
     <tr>
       <td><code>tile</code></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+      <td>both</td>
+    </tr>
+    <tr>
+      <td><code>tooltip</code></td>
       <td>boolean</td>
       <td><code>false</code></td>
       <td><code>&lt;nys-radiogroup&gt;</code></td>
@@ -1246,7 +1232,7 @@ Note: The <code>showError</code> attribute is a boolean that toggles automatical
       <td><code>form</code></td>
       <td>String, <code>null</code></td>
       <td><code>null</code></td>
-      <td><code>&lt;nys-radiogroup&gt;</code></td>
+      <td>both</td>
     </tr>
   </table>
 </nys-table>
@@ -1267,7 +1253,7 @@ Proposal</a>.
 <section>
     <h2 id="events">Events</h2>
 <p><nys-alert type="info"><span>Some components emit <code>nys-</code> events with a <code>detail</code> object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and <code>nys-</code> listeners for the same thing.</span></nys-alert></p>
-<p>The <code>&lt;nys-radiogroup&gt;</code> component emits <strong>three</strong> custom Javascript events:</p>
+<p>The <code>&lt;nys-radiogroup&gt;</code> component emits <strong>four</strong> custom Javascript events:</p>
 <h3 id="event-details">Event details</h3>
 <nys-table striped="">
   <table>
@@ -1297,6 +1283,17 @@ Proposal</a>.
       <td><code>nys-blur</code></td>
       <td>Fired when the radiobutton loses focus.</td>
       <td>—</td>
+    </tr>
+    <tr>
+      <td><code>nys-other-input</code></td>
+      <td>Fired as the "other" free-text input changes.</td>
+      <td>
+        <ul>
+          <li><code>id</code> (string): The id of the radiobutton.</li>
+          <li><code>name</code> (string): The radiobutton group name.</li>
+          <li><code>value</code> (string): The radiobutton's value.</li>
+        </ul>
+      </td>
     </tr>
   </table>
 </nys-table>
