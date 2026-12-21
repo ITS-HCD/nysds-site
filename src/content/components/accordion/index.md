@@ -96,9 +96,9 @@ set, only one `nys-accordionitem` in the wrapper can be open at a time.
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
 
-### Bordered The `bordered` prop is available on `nys-accordion`. When set,
+### Bordered
 
-all `nys-accordionitem` inside the wrapper will display borders.
+The `bordered` prop is available on `nys-accordion`. When set, all `nys-accordionitem` inside the wrapper will display borders.
 
 {% set preview %}
 <nys-accordion singleSelect bordered>
@@ -140,6 +140,12 @@ all `nys-accordionitem` inside the wrapper will display borders.
 <td><code>nys-accordionitem</code></td>
 </tr>
 <tr>
+<td><code>headingLevel</code></td>
+<td>String</td>
+<td><code>""</code></td>
+<td>both</td>
+</tr>
+<tr>
 <td><code>expanded</code></td>
 <td>boolean</td>
 <td><code>false</code></td>
@@ -149,7 +155,7 @@ all `nys-accordionitem` inside the wrapper will display borders.
 <td><code>bordered</code></td>
 <td>boolean</td>
 <td><code>false</code></td>
-<td><code>nys-accordion</code></td>
+<td>both</td>
 </tr>
 <tr>
 <td><code>singleSelect</code></td>
@@ -175,9 +181,9 @@ all `nys-accordionitem` inside the wrapper will display borders.
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.<span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.<span></nys-alert>
 
-The `<nys-accordionitem>` component emits **one** custom Javascript event:
+The `<nys-accordionitem>` component emits **one** custom event:
 
 ### Event details
 
@@ -210,11 +216,11 @@ const accordion = document.querySelector("nys-accordionitem");
 
 // Listen for the 'nys-accordionitem-toggle' event
 accordion.addEventListener("nys-accordionitem-toggle", (event) => {
-  console.log("Accordion toggled:", {
-    id: event.detail.id,
-    heading: event.detail.heading,
-    expanded: event.detail.expanded
-  });
+console.log("Accordion toggled:", {
+id: event.detail.id,
+heading: event.detail.heading,
+expanded: event.detail.expanded
+});
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

@@ -76,8 +76,9 @@ The component automatically highlights the active link based on the current URL 
 Use the prop `homepageLink` to link your `agencyName` to your homepage.
 
 {% set preview %}
-<nys-globalheader agencyName="Office of Information Technology Services">
-</nys-globalheader>
+<nys-globalheader 
+  agencyName="Office of Information Technology Services"
+></nys-globalheader>
 {% endset %}
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
@@ -155,6 +156,16 @@ The NYS Brand Logo can be toggled on via the `nysLogo` property for back-office 
     <tr>
       <td><code>homepageLink</code></td>
       <td>String (URL)</td>
+      <td><code>""</code></td>
+    </tr>
+    <tr>
+      <td><code>nysLogo</code></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+    </tr>
+    <tr>
+      <td><code>landmarkLabel</code></td>
+      <td>String</td>
       <td><code>""</code></td>
     </tr>
   </table>

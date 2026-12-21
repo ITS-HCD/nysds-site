@@ -279,6 +279,21 @@ Set the `inverted` when the component is on a dark background.
       <td>String, <code>null</code></td>
       <td><code>null</code></td>
     </tr>
+    <tr>
+      <td><code>ariaLabel</code></td>
+      <td>String</td>
+      <td><code>""</code></td>
+    </tr>
+    <tr>
+      <td><code>tooltip</code></td>
+      <td>String</td>
+      <td><code>""</code></td>
+    </tr>
+    <tr>
+      <td><code>inverted</code></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+    </tr>
   </table>
 </nys-table>
 
@@ -292,9 +307,9 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-textarea>` component emits **four** custom Javascript events:
+The `<nys-textarea>` component emits **six** custom Javascript events:
 
 ### Event details
 
@@ -335,6 +350,27 @@ The `<nys-textarea>` component emits **four** custom Javascript events:
         </ul>
       </td>
     </tr>
+    <tr>
+      <td><code>nys-change</code></td>
+      <td>Fired when the value is committed (native `change`).</td>
+      <td>
+        <ul>
+          <li><code>id</code> (string): The id of the textarea.</li>
+           <li><code>name</code> (string): The name of the textarea.</li>
+          <li><code>value</code> (string): The currently selected text.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td><code>nys-selectionchange</code></td>
+      <td>Fired when the text selection changes.</td>
+      <td>
+        <ul>
+          <li><code>id</code> (string): The id of the textarea.</li>
+          <li><code>value</code> (string): The currently selected text.</li>
+        </ul>
+      </td>
+    </tr>
   </table>
 </nys-table>
 
@@ -344,6 +380,7 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the textarea component
 const textarea = document.querySelector('nys-textarea');
+
 // Listen for the 'nys-input' event
 textarea.addEventListener('nys-input', (event) => {
   const { id, value } = event.detail;

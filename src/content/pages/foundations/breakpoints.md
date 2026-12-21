@@ -2,7 +2,7 @@
 permalink: /foundations/breakpoints/
 title: "How NYSDS Breakpoints Work"
 navTitle: "Breakpoints"
-description: "Understand how NYSDS web components work — custom elements, shadow DOM, slots, CSS custom properties, and the patterns you need to use them effectively."
+description: "Understand how NYSDS breakpoints work, how to configure them, and where they break."
 layout: layouts/3-col.njk
 ---
 
@@ -36,7 +36,7 @@ Gutters increase from 20px on mobile to 64px on desktop large.
     </tr>
     <tr>
       <td>Mobile Large</td>
-      <td>480px-767px</td>
+      <td>480-767px</td>
       <td>20px</td>
     </tr>
     <tr>
@@ -51,7 +51,7 @@ Gutters increase from 20px on mobile to 64px on desktop large.
     </tr>
     <tr>
       <td>Widescreen</td>
-      <td>1280-2500px</td>
+      <td>1280-beyond</td>
       <td>64px</td>
     </tr>
   </table>

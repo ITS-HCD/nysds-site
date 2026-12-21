@@ -279,6 +279,36 @@ Set the `inverted` when the button is on a dark background.
           <td><code>""</code></td>
       </tr>
       <tr>
+          <td><code>ariaControls</code></td>
+          <td>String</td>
+          <td><code>""</code></td>
+      </tr>
+      <tr>
+          <td><code>ariaExpanded</code></td>
+          <td>String</td>
+          <td><code>""</code></td>
+      </tr>
+      <tr>
+          <td><code>ariaCurrent</code></td>
+          <td>String</td>
+          <td><code>""</code></td>
+      </tr>
+      <tr>
+          <td><code>ariaDescribedBy</code></td>
+          <td>String</td>
+          <td><code>""</code></td>
+      </tr>
+      <tr>
+          <td><code>circle</code></td>
+          <td>boolean</td>
+          <td><code>false</code></td>
+      </tr>
+      <tr>
+          <td><code>icon</code></td>
+          <td>String</td>
+          <td><code>""</code></td>
+      </tr>
+      <tr>
           <td><code>disabled</code></td>
           <td>boolean</td>
           <td><code>false</code></td>
@@ -361,7 +391,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 {% block events %}
 
-<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object containing the relevant data, instead of relying on native events alone. Stick to one approach per interaction, don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
+<nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
 The `<nys-button>` component emits **three** custom Javascript events:
 
@@ -398,9 +428,10 @@ You can listen to these events using JavaScript:
 {% set code %}
 // Select the button component
 const button = document.querySelector('nys-button');
+
 // Listen for the 'nys-click' event
 button.addEventListener("nys-click", () => {
-    console.log("Button clicked");
+  console.log("Button clicked");
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

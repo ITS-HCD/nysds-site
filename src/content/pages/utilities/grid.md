@@ -377,6 +377,158 @@ Items wrap when the sum of the grid columns is more than 12 as shown in the foll
 {% include "partials/code-preview.njk" %}
 
 </section>
+<section id="order">
+
+## Order
+
+Order utilities change the visual order of grid columns without changing the DOM order. Use `.nys-order-first` to move a column to the beginning, `.nys-order-last` to the end, or `.nys-order-0` through `.nys-order-11` for specific positions. Apply them directly to `.nys-grid-col-*` items inside a `.nys-grid-row`.
+
+<nys-table striped>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>CSS value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.nys-order-first</code></td>
+<td><code>order: -1</code></td>
+</tr>
+<tr>
+<td><code>.nys-order-last</code></td>
+<td><code>order: 999</code></td>
+</tr>
+<tr>
+<td><code>.nys-order-initial</code></td>
+<td><code>order: 0</code></td>
+</tr>
+<tr>
+<td><code>.nys-order-0</code> – <code>.nys-order-11</code></td>
+<td><code>order: 0</code> – <code>order: 11</code></td>
+</tr>
+</tbody>
+</table>
+</nys-table>
+
+All order utilities support [responsive prefixes](/utilities/responsive/) (e.g., `nys-tablet:nys-order-first`). For example, you can keep the DOM order on mobile and reorder columns at the tablet breakpoint and wider. Also see [Flexbox order](/utilities/flex/#order).
+
+{% set preview %}
+
+<div class="nys-grid-row nys-grid-gap-2px">
+    <div class="nys-grid-col-auto nys-order-11">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 1</span>
+        <span class="utility-class">.nys-order-11</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-10">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 2</span>
+        <span class="utility-class">.nys-order-10</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-9">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 3</span>
+        <span class="utility-class">.nys-order-9</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-8">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 4</span>
+        <span class="utility-class">.nys-order-8</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-7">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 5</span>
+        <span class="utility-class">.nys-order-7</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-6">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 6</span>
+        <span class="utility-class">.nys-order-6</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-5">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 7</span>
+        <span class="utility-class">.nys-order-5</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-4">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 8</span>
+        <span class="utility-class">.nys-order-4</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-3">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 9</span>
+        <span class="utility-class">.nys-order-3</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-2">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 10</span>
+        <span class="utility-class">.nys-order-2</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-1">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 11</span>
+        <span class="utility-class">.nys-order-1</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-0">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 12</span>
+        <span class="utility-class">.nys-order-0</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-initial">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 13</span>
+        <span class="utility-class">.nys-order-initial</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-last">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 14</span>
+        <span class="utility-class">.nys-order-last</span>
+      </div>
+    </div>
+    <div class="nys-grid-col-auto nys-order-first">
+      <div class="padding-x-1 padding-y-1 border border-secondary-light bg-white margin-y-1px nys-display-flex nys-flex-column nys-flex-align-start">
+        <span class="font-lang-3xs text-red-warm-50v margin-bottom-2">initial: 15</span>
+        <span class="utility-class">.nys-order-first</span>
+      </div>
+    </div>
+</div>
+{% endset %}
+{% set code %}<div class="nys-grid-row">
+  <div class="nys-grid-col nys-order-11"></div>
+  <div class="nys-grid-col nys-order-10"></div>
+  <div class="nys-grid-col nys-order-9"></div>
+  <div class="nys-grid-col nys-order-8"></div>
+  <div class="nys-grid-col nys-order-7"></div>
+  <div class="nys-grid-col nys-order-6"></div>
+  <div class="nys-grid-col nys-order-5"></div>
+  <div class="nys-grid-col nys-order-4"></div>
+  <div class="nys-grid-col nys-order-3"></div>
+  <div class="nys-grid-col nys-order-2"></div>
+  <div class="nys-grid-col nys-order-1"></div>
+  <div class="nys-grid-col nys-order-0"></div>
+  <div class="nys-grid-col nys-order-initial"></div>
+  <div class="nys-grid-col nys-order-last"></div>
+  <div class="nys-grid-col nys-order-first"></div>
+</div>{% endset %}
+{% include "partials/code-preview.njk" %}
+
+</section>
 <section id="gutters">
 
 ## Gutters

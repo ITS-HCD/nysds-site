@@ -13,10 +13,6 @@
       "Don't use an accordion when users need to compare details from multiple sections at once. Consider a table or side-by-side layout instead."
     ]
   },
-  "nys-accordionitem": {
-    "dos": [],
-    "donts": []
-  },
   "nys-alert": {
     "dos": [
       "Communicate important, time-sensitive information to users in a visually prominent way.",
@@ -153,14 +149,10 @@
       "Use `nys-checkboxgroup` to group checkboxes with a shared label and description."
     ],
     "donts": [
-      "Don't use when users need to select only one option. Use a `<nys-radiobutton>` for 1–6 choices or a <nys-select> for 7 or more.",
+      "Don't use when users need to select only one option. Use a `<nys-radiobutton>` for 1–6 choices or a `<nys-select>` for 7 or more.",
       "Don't use when you have more than 10 options to choose from.",
       "Don't change the state of one checkbox based on another being clicked."
     ]
-  },
-  "nys-checkboxgroup": {
-    "dos": [],
-    "donts": []
   },
   "nys-combobox": {
     "dos": [
@@ -216,10 +208,6 @@
       "Don't use vague labels like \"Manage\" or \"Options\"."
     ]
   },
-  "nys-dropdownmenuitem": {
-    "dos": [],
-    "donts": []
-  },
   "nys-errormessage": {
     "dos": [],
     "donts": []
@@ -235,10 +223,6 @@
       "Don't use when file preview of uploaded content is needed.",
       "Don't use when file upload is not necessary for the task."
     ]
-  },
-  "nys-fileitem": {
-    "dos": [],
-    "donts": []
   },
   "nys-globalfooter": {
     "dos": [
@@ -282,7 +266,7 @@
       "Pair icons with a text label—few icons are universally understood alone.",
       "Use icons consistently: same icon and label for the same meaning throughout your app.",
       "Use `ariaLabel` when the icon conveys meaning, so screen readers can announce its purpose.",
-      "Use icons from the NYS Design System library; if unavailable, use Google Material Symbols (rounded, unfilled).",
+      "Use icons from the NYS Design System library. If it doesn't have the icon you need, register another library with `registerIconLibrary()` and set `library`.",
       "Match icon size and color to the design system."
     ],
     "donts": [
@@ -309,10 +293,6 @@
       "Don't place interactive controls such as buttons inside list items."
     ]
   },
-  "nys-iconlistitem": {
-    "dos": [],
-    "donts": []
-  },
   "nys-label": {
     "dos": [],
     "donts": []
@@ -329,6 +309,26 @@
       "Don't use for trivial information or inline status messages. Use `<nys-alert>` instead.",
       "Don't use for quick hints on form fields. Use `<nys-tooltip>` instead.",
       "Don't force the `mandatory` prop unnecessarily."
+    ]
+  },
+  "nys-onthispage": {
+    "dos": [
+      "Use as a table of contents on lengthy pages to give a structural overview and let users jump to a section.",
+      "Use on pages with at least three distinct sections, or content longer than three screen heights.",
+      "Keep the link order the same as the order of the section headings on the page.",
+      "Use \"On this page\" as the heading so the nav is clearly labeled and stands apart from other links.",
+      "Keep the link text identical to the heading it links to.",
+      "Let link text wrap to a second line instead of truncating it.",
+      "Clearly show the active link so users can track their position as they scroll or after they click a link.",
+      "On desktop, place it in the left sidebar. If vertical navigation is on the left, place it in the right sidebar.",
+      "On tablet and mobile, place it above the main content and below the page heading.",
+      "Place it before `<main>` in the source so reading and tab order match its position above the content on mobile and tablet."
+    ],
+    "donts": [
+      "Don't use on pages with minimal content or a small number of sections, where scrolling isn't an issue.",
+      "Don't use to link to other pages. Use `<nys-verticalnav>` instead.",
+      "Don't use for heading levels lower than H3, such as H4, H5, or H6.",
+      "Don't shorten, rephrase, or summarize a heading for its link."
     ]
   },
   "nys-pagination": {
@@ -361,21 +361,19 @@
       "Don't place interactive controls such as buttons inside a step."
     ]
   },
-  "nys-processlistitem": {
-    "dos": [],
-    "donts": []
-  },
   "nys-radiobutton": {
-    "dos": [],
-    "donts": []
-  },
-  "nys-radiogroup": {
-    "dos": [],
-    "donts": []
-  },
-  "nys-option": {
-    "dos": [],
-    "donts": []
+    "dos": [
+      "Use when a user needs to select only one option from a list of 7 or fewer choices.",
+      "Always wrap a group of `<nys-radiobutton>` with a `<nys-radiogroup>`.",
+      "Group radio buttons vertically for easier scanning, especially when labels are lengthy.",
+      "Set a clear default when one choice is recommended or most common. Don't leave all options unselected if a helpful default can guide users.",
+      "Use concise, descriptive labels for each option."
+    ],
+    "donts": [
+      "Don't use when users need to select multiple options. Use checkboxes instead.",
+      "Don't use when there are more than 7 options. Use a dropdown for better space utilization.",
+      "Don't use for yes/no questions. Consider `<nys-toggle>` or `<nys-checkbox>` instead."
+    ]
   },
   "nys-select": {
     "dos": [
@@ -398,10 +396,6 @@
       "Don't mismatch the `href` and target `id`."
     ]
   },
-  "nys-step": {
-    "dos": [],
-    "donts": []
-  },
   "nys-stepper": {
     "dos": [
       "Use for linear, ordered forms with more than 2 sections to show progress through a multi-step process.",
@@ -413,10 +407,6 @@
     ]
   },
   "nys-tab": {
-    "dos": [],
-    "donts": []
-  },
-  "nys-tabgroup": {
     "dos": [
       "Use to organize related content into distinct sections within the same context (e.g., Overview, Specs, Reviews), especially when a page would otherwise be overwhelmingly long.",
       "Keep tab labels short and clear, limited to 2–9 tabs and one row. Avoid wrapping.",
@@ -429,10 +419,6 @@
       "Don't nest tabs inside other tabs.",
       "Don't use tabs for page navigation."
     ]
-  },
-  "nys-tabpanel": {
-    "dos": [],
-    "donts": []
   },
   "nys-table": {
     "dos": [
@@ -459,7 +445,8 @@
       "Use to collect short, single-line, open-ended text input (e.g., names, email addresses, or short descriptions).",
       "Use clear, concise labels that describe the expected input.",
       "Add helper text with the `description` property for context.",
-      "Validate input live to catch errors early (e.g., invalid email formats)."
+      "Validate input live to catch errors early (e.g., invalid email formats).",
+      "Set `autocomplete` on fields that collect information about the user (name, email, phone)."
     ],
     "donts": [
       "Don't use for long or multi-line responses. Use `<nys-textarea>` instead.",
@@ -537,10 +524,6 @@
       "Don't nest more than one level of sub-items.",
       "Don't overload with excessive use of icons, colors, or badges in navigation items."
     ]
-  },
-  "nys-verticalnavgroup": {
-    "dos": [],
-    "donts": []
   },
   "nys-video": {
     "dos": [
