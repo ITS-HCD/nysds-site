@@ -71,7 +71,7 @@ Key facts:
 - [Styles Framework](https://designsystem.ny.gov/foundations/styles/): The @nysds/styles package provides design tokens, a CSS reset, typography styles, and utility classes as composable CSS endpoints.
 - [Design Tokens](https://designsystem.ny.gov/foundations/tokens/): How the NYS Design System uses layered design tokens — primitive, semantic, and theme — to deliver consistent, themeable styles across every component and application.
 - [Agency Themes](https://designsystem.ny.gov/foundations/themes/): How to apply agency-specific color themes to NYSDS components using the data-theme attribute and theme tokens.
-- [How NYSDS Breakpoints Work](https://designsystem.ny.gov/foundations/breakpoints/): Understand how NYSDS web components work — custom elements, shadow DOM, slots, CSS custom properties, and the patterns you need to use them effectively.
+- [How NYSDS Breakpoints Work](https://designsystem.ny.gov/foundations/breakpoints/): Understand how NYSDS breakpoints work, how to configure them, and where they break.
 - [How Components Work](https://designsystem.ny.gov/foundations/components/): Understand how NYSDS web components work — custom elements, shadow DOM, slots, CSS custom properties, and the patterns you need to use them effectively.
 - [Design](https://designsystem.ny.gov/foundations/design/): Good design starts before pixels. How the NYS Design System fits into the broader UX process.
 - [Form Patterns](https://designsystem.ny.gov/foundations/forms/): Cross-cutting patterns for building forms with NYSDS web components, including form association, validation, event handling, and submission.
@@ -94,8 +94,8 @@ Key facts:
 - [Hiding Content](https://designsystem.ny.gov/utilities/hiding/): Not all techniques for hiding web content are created equal. The choice of which to use can have dramatic consequences for accessibility.
 - [Margin and Padding](https://designsystem.ny.gov/utilities/margin-padding/): Utility classes for adding consistent spacing inside and outside elements in the NYS Design System.
 - [Opacity](https://designsystem.ny.gov/utilities/opacity/): Utility classes for controlling element transparency in the NYS Design System.
-- [Position](https://designsystem.ny.gov/utilities/position/): Utility classes for controlling element positioning in the NYS Design System.
 - [Overflow](https://designsystem.ny.gov/utilities/overflow/): Utility classes for managing content overflow and scrolling behavior in the NYS Design System.
+- [Position](https://designsystem.ny.gov/utilities/position/): Utility classes for controlling element positioning in the NYS Design System.
 - [Responsive Utilities](https://designsystem.ny.gov/utilities/responsive/): Responsive utilities for adjusting applied styles based on screen width.
 - [Typography](https://designsystem.ny.gov/utilities/typography/): The New York State Design System makes it easier to build usable, accessible, mobile-friendly websites for New York State residents.
 - [Z-Index](https://designsystem.ny.gov/utilities/zindex/): Utility classes for controlling the stacking order of overlapping elements in the NYS Design System.

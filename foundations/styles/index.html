@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-17T20:43:50.491Z -->
+    <!-- Latest Build: 2026-12-21T19:09:19.422Z -->
   </head>
   
   <body class="single-page page-styles section-foundations">
@@ -303,7 +303,7 @@
 </nys-table>
 <section id="stylesheet-endpoints">
 <h2 id="stylesheet-endpoints">Stylesheet Endpoints</h2>
-<p>The <code>@nysds/styles</code> package ships three CSS files, each building on the last. Choose the one that matches your project's needs.</p>
+<p>The <code>@nysds/styles</code> package ships three CSS files. Choose the one that matches your project's needs.</p>
 <h3 id="default-tokens-only">Default — Tokens Only</h3>
 <p><strong>File:</strong> <code>nysds.min.css</code>
 <strong>Import path:</strong> <code>@nysds/styles</code></p>
@@ -329,7 +329,7 @@
 </div>
 <p>This is the smallest stylesheet. It includes:</p>
 <ul>
-<li><strong>Design tokens</strong> — All NYSDS color, spacing, typography, and sizing values as CSS custom properties (e.g., <code>--nys-color-theme-primary</code>, <code>--nys-space-200</code>, <code>--nys-font-size-md</code>)</li>
+<li><strong>Design tokens</strong> — All NYSDS color, spacing, typography, and sizing values as CSS custom properties (e.g., <code>--nys-color-theme</code>, <code>--nys-space-200</code>, <code>--nys-font-size-md</code>)</li>
 <li><strong>FOUC prevention</strong> — Rules that hide NYSDS web components (via <code>:not(:defined)</code>) until they finish registering, preventing a flash of unstyled content</li>
 </ul>
 <p>Use this when you want access to the design system's token values in your CSS but plan to handle typography, layout, and resets yourself.</p>
@@ -481,7 +481,7 @@
 <li><strong>Body defaults</strong> — Sets the base font to <code>--nys-font-size-md</code> with <code>--nys-font-lineheight-md</code> using the <code>--nys-font-family-body</code> font family, and sets text color to <code>--nys-color-ink</code></li>
 <li><strong>Headings</strong> — Applies <code>--nys-font-family-heading</code> with appropriate font sizes, line heights, letter spacing, and margin spacing for <code>h1</code> through <code>h6</code></li>
 <li><strong>Links</strong> — Colors links with <code>--nys-color-link</code>, with hover/focus and active states using <code>--nys-color-link-strong</code> and <code>--nys-color-link-strongest</code></li>
-<li><strong>List markers</strong> — Colors list markers with <code>--nys-color-theme-primary</code></li>
+<li><strong>List markers</strong> — Colors list markers with <code>--nys-color-theme</code></li>
 <li><strong>Smooth scrolling</strong> — Enables <code>scroll-behavior: smooth</code> on the <code>html</code> element</li>
 </ul>
 <p>The reset is included only in the <strong>full</strong> stylesheet (<code>nysds-full.min.css</code>). If you use the default tokens-only stylesheet, you are responsible for your own reset.</p>
@@ -555,7 +555,7 @@
     
   <div class="edit-page-link" data-pagefind-ignore="all">
     <p><a href="https://github.com/its-hcd/nysds-site/edit/main/src/content/pages/foundations/styles.md">Edit this page on GitHub</a> (Permissions required)</p>
-    <p>Last updated: December 17, 2026</p>
+    <p>Last updated: December 21, 2026</p>
   </div>
 
   </div>
