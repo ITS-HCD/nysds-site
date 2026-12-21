@@ -299,16 +299,17 @@ The `<nys-alert>` component emits **one** custom event:
 You can listen to these events using JavaScript:
 
 {% set code %}
+/**
+ * For dismissal alerts: consider persisting dismissal state (e.g., to localStorage or analytics)
+ * This can be used to prevent the alert from appearing again
+ */
 // Select the alert component
 const alert = document.querySelector("nys-alert");
-/*
-Consider persisting dismissal state (e.g., to localStorage or analytics)
-This can be used to prevent the alert from appearing again
-*/
+
 // Listen for the 'nys-close' event
 alert.addEventListener("nys-close", (event) => {
-const { id, type, label } = event.detail;
-console.log(\`Alert ${id} closed. Type: ${type}, Label: ${label}\`);
+  const { id, type, label } = event.detail;
+  console.log(\`Alert ${id} closed. Type: ${type}, Label: ${label}\`);
 });
 {% endset %}
 {% set accordionLabel = "Sample Code" %}

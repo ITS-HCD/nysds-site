@@ -417,7 +417,7 @@ const radiogroup = document.querySelector('nys-radiogroup');
 radiogroup.addEventListener('nys-change', (event) => {
   const { id, checked, name, value } = event.detail;
   console.log(`Radiobutton with id="${id}" in group "${name}" was selected. Value="${value}", checked=${checked}`);
-  });
+});
 {% endset %}
 {% set accordionLabel = "Sample Code" %}
 {% set codeExpanded = true %}
