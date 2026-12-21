@@ -321,8 +321,7 @@
       "Let link text wrap to a second line instead of truncating it.",
       "Clearly show the active link so users can track their position as they scroll or after they click a link.",
       "On desktop, place it in the left sidebar. If vertical navigation is on the left, place it in the right sidebar.",
-      "On tablet and mobile, place it above the main content and below the page heading.",
-      "Place it before `<main>` in the source so reading and tab order match its position above the content on mobile and tablet."
+      "On tablet and mobile, place it above the main content and below the page heading."
     ],
     "donts": [
       "Don't use on pages with minimal content or a small number of sections, where scrolling isn't an issue.",
