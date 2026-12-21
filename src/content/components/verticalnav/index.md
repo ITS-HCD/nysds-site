@@ -475,18 +475,7 @@ The `<nys-verticalnav>` component emits **three** custom Javascript event:
       </td>
     </tr>
     <tr>
-      <td><code>nys-verticalnavgroup:nys-verticalnav-toggle</code></td>
-      <td>Fired when the mobile accordion group is expanded or collapsed. Only applies on smaller screens, where the nav collapses into an accordion (see <a href="#page-layout">Page layout</a>). On desktop the nav is always visible and this event does not fire.</td>
-      <td>
-        <ul>
-          <li><code>id</code> (string): The id of the vertical nav group.</li>
-          <li><code>label</code> (string).</li>
-          <li><code>expanded</code> (boolean): Whether the nav group is now expanded.</li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td><code>nys-verticalnavgroup:nys-child-resize</code></td>
+      <td><code>nys-child-resize</code></td>
       <td>Fired when the group toggles so ancestor containers (for example nys-accordionitem) can resize.</td>
       <td></td>
     </tr>
