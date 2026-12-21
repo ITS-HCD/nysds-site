@@ -51,7 +51,7 @@ Gutters increase from 20px on mobile to 64px on desktop large.
     </tr>
     <tr>
       <td>Widescreen</td>
-      <td>1280-2500px</td>
+      <td>1280-beyond</td>
       <td>64px</td>
     </tr>
   </table>

@@ -231,7 +231,7 @@ On mobile and tablet, the navigation stacks above the content. On desktop, it mo
   <h1 class="nys-grid-row">Welcome to the Empire State of Mind</h1>
   <div class="nys-grid-row nys-grid-gap">
     <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
-      <nys-verticalnav heading="NYS Info" headingLevel="h2" >
+      <nys-verticalnav heading="NYS Info" headingLevel="h2">
         <ul>
           <li><a href="/">Home</a></li>
           <li><a href="/explore">About</a></li>
