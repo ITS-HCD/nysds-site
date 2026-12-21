@@ -25,10 +25,8 @@ All flexbox utilities support [responsive prefixes](/utilities/responsive/).
 
 {% set preview %}
 
-<div class="border padding-1 radius-md margin-bottom-2">
-  <div class="padding-bottom-4 border-bottom margin-bottom-2">
-    <span class="utility-class">.nys-display-flex</span>
-  </div>
+  <span class="utility-class">.nys-display-flex</span>
+
   <div class="nys-display-flex margin-top-2 border-bottom border-base-light padding-bottom-2 margin-bottom-2">
     <div class="padding-1px">
       <div class="height-full minh-7 minw-7 width-full nys-display-flex nys-flex-align-center bg-secondary-light nys-flex-justify-center">
@@ -61,7 +59,6 @@ All flexbox utilities support [responsive prefixes](/utilities/responsive/).
     <div class="padding-1px">
       <div class="height-full minh-9 minw-9 width-full nys-display-flex nys-flex-align-center bg-secondary-light nys-flex-justify-center">
       </div>
-    </div>
   </div>
 </div>   
 {% endset %}
