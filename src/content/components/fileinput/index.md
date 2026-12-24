@@ -173,39 +173,45 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 <nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-fileinput>` component emits **one** custom event:
+The `<nys-fileinput>` component emits **three** custom Javascript event:
 
 ### Event details
 
 <nys-table striped>
   <table>
-    <thead>
-      <tr>
-        <th scope="col">Name</th>
-        <th scope="col">Description</th>
-        <th scope="col">Return details</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>nys-change</code></td>
-        <td>Fired when the file list is updated, either by selecting new files or removing existing ones.</td>
-        <td>
-          <ul>
-            <li><code>id</code> (string): The id of the file input.</li>
-            <li><code>files</code> (array): The full current selection.</li>
-            <li><code>changedFiles</code> (array): The entries added or removed by this action.</li>
-          </ul>
-          <p>Each entry (in both <code>files</code> and <code>changedFiles</code>) has:</p>
-          <ul>
-            <li><code>file</code> (File)</li>
-            <li><code>progress</code> (number, 0–100)</li>
-            <li><code>status</code> (<code>"pending"</code> | <code>"processing"</code> | <code>"done"</code> | <code>"error"</code>)</li>
-            <li><code>errorMsg</code> (string, optional)</li>
-          </ul>
-        </td>
-      </tr>
-    </tbody>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Return details</th>
+    </tr>
+    <tr>
+      <td><code>nys-change</code></td>
+      <td>Fired when the file list is updated, either by selecting new files or removing existing ones.</td>
+      <td>
+        <ul>
+          <li><code>id</code> (string): The id of the file input.</li>
+          <li><code>files</code> (array): The full current selection.</li>
+          <li><code>changedFiles</code> (array): The entries added or removed by this action.</li>
+        </ul></br>
+        <p>Each entry (in both <code>files</code> and <code>changedFiles</code>) has:</p>
+        <ul>
+          <li><code>file</code> (File)</li>
+          <li><code>progress</code> (number, 0–100)</li>
+          <li><code>status</code> (<code>"pending"</code> | <code>"processing"</code> | <code>"done"</code> | <code>"error"</code>)</li>
+          <li><code>errorMsg</code> (string, optional)</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td><code>nys-focus</code></td>
+      <td>Fired when focus enters the component from outside.</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>nys-blur</code></td>
+      <td>Fired when focus leaves the component. Triggers validation.</td>
+      <td>-</td>
+    </tr>
   </table>
 </nys-table>
 

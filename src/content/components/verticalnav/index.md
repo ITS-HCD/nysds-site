@@ -380,7 +380,7 @@ Call `open()`, `close()`, or `toggle()` on the mobile version of `nys-verticalna
 
 <nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-verticalnav>` component emits **one** custom event:
+The `<nys-verticalnav>` component emits **three** custom Javascript event:
 
 ### Event details
 
@@ -400,6 +400,11 @@ The `<nys-verticalnav>` component emits **one** custom event:
           <li><code>expanded</code> (boolean): Whether the nav is now expanded.</li>
         </ul>
       </td>
+    </tr>
+    <tr>
+      <td><code>nys-child-resize</code></td>
+      <td>Fired when the group toggles so ancestor containers (for example nys-accordionitem) can resize.</td>
+      <td></td>
     </tr>
   </table>
 </nys-table>

@@ -199,7 +199,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 <nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-textarea>` component emits **four** custom Javascript events:
+The `<nys-textarea>` component emits **six** custom Javascript events:
 
 ### Event details
 
@@ -233,6 +233,27 @@ The `<nys-textarea>` component emits **four** custom Javascript events:
     <tr>
       <td><code>nys-select</code></td>
       <td>Fired when the user selects text within the textarea.</td>
+      <td>
+        <ul>
+          <li><code>id</code> (string): The id of the textarea.</li>
+          <li><code>value</code> (string): The currently selected text.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td><code>nys-change</code></td>
+      <td>Fired when the value is committed (native `change`).</td>
+      <td>
+        <ul>
+          <li><code>id</code> (string): The id of the textarea.</li>
+           <li><code>name</code> (string): The name of the textarea.</li>
+          <li><code>value</code> (string): The currently selected text.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td><code>nys-selectionchange</code></td>
+      <td>Fired when the text selection changes.</td>
       <td>
         <ul>
           <li><code>id</code> (string): The id of the textarea.</li>
