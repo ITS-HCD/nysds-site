@@ -433,6 +433,53 @@ this year's stats."
   </head>
 
   <body>
+    <div class="snow-layer" aria-hidden="true">
+  <span class="flake" style="--x: 10vw; --size: 8px; --dur: 9s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 35vw; --size: 6px; --dur: 12s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 62vw; --size: 10px; --dur: 8s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 85vw; --size: 7px; --dur: 11s; --delay: -1s;"></span>
+  <span class="flake" style="--x: 20vw; --size: 11px; --dur: 8s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 55vw; --size: 12px; --dur: 7s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 75vw; --size: 13px; --dur: 6s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 99vw; --size: 14px; --dur: 12s; --delay: -1s;"></span>
+  <span class="flake" style="--x: 12vw; --size: 8px; --dur: 13s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 58vw; --size: 6px; --dur: 11s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 89vw; --size: 10px; --dur: 6s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 67vw; --size: 7px; --dur: 14s; --delay: -1s;"></span>
+  <span class="flake" style="--x: 56vw; --size: 11px; --dur: 10s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 69vw; --size: 12px; --dur: 11s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 96vw; --size: 13px; --dur: 9s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 39vw; --size: 14px; --dur: 15s; --delay: -1s;"></span>
+</div>
+
+<style>
+  .snow-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .flake {
+    position: absolute;
+    top: -16px;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--nys-color-theme-weak);
+    opacity: 0.85;
+    will-change: transform;
+    animation: fall var(--dur) linear var(--delay) infinite;
+  }
+  @keyframes fall {
+    to { transform: translate3d(24px, 105vh, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flake { animation: none; display: none; }
+  }
+</style>
+
       <nys-globalheader nysLogo appName="2026 Wrapped">
         <img
           slot="user-actions"
