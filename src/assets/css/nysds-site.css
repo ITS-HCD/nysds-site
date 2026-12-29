@@ -1661,7 +1661,7 @@ li > .section-nav__list {
   color: var(--nys-color-neutral-600);
   font-size: var(--nys-font-size-xs);
   white-space: pre-wrap;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .token-list__info > div {

@@ -1,3 +1,5 @@
+const packageTokens = require("../packageTokens");
+
 // Convert HEX to RGB
 function hexToRgb(hex) {
   if (!hex) {
@@ -47,69 +49,59 @@ function getContrastRatio(fg_hex, bg_hex) {
   return Math.round(ratio * 100) / 100; // Round to 2 decimal places (let's be sensible)
 }
 
-// Each text color's counterpart for the opposite kind of surface. A swatch recommends whichever of the pair
+// Text colors to recommend on a swatch. Each is a pair for opposite kinds of surface, and the swatch shows whichever
 // has more contrast, so mid-range colors can land on either side depending on the agency theme.
-const COUNTERPARTS = {
-  "--nys-color-text": "--nys-color-text-reverse",
-  "--nys-color-text-reverse": "--nys-color-text",
-  "--nys-color-link": "--nys-color-link-reverse",
-  "--nys-color-link-reverse": "--nys-color-link"
-};
+const TEXT_PAIR = ["--nys-color-text", "--nys-color-text-reverse"];
+const LINK_PAIR = ["--nys-color-link", "--nys-color-link-reverse"];
 
 function getColorCategory(name) {
   if (name.includes('-transparent-')) return 'transparency';
   if (name.startsWith('--nys-color-theme')) return 'theme';
   if (/^--nys-color-(accent|info|success|warning|danger|emergency)/.test(name)) return 'intent';
   if (name.startsWith('--nys-color-neutral-')) return 'neutral';
-  if (/^--nys-color-(base|ink|text|link|focus|surface)/.test(name)) return 'semantic';
   return 'semantic';
 }
 
-module.exports = function(collectionApi) {
-  const tokens = collectionApi.items[0].data.tokens; // Pull tokens from _data/
+// Semantic sizes are named for where they're used (h1, body-md); the rest are the primitive scale
+function getTypographyCategory(token) {
+  if (token.type === "font-family") return token.isAlias ? "semantic" : "primitive";
+  return /^--nys-font-[a-z]+-(h\d|body|ui|display|agency)\b/.test(token.name) ? "semantic" : "primitive";
+}
+
+// Which text colors to show on a swatch. Only surfaces that text sits on get any; links only suit the light tints.
+function getRecommendedText(token, rawValues) {
+  if (!/^--nys-color-(theme|accent|info|success|warning|danger|emergency|base)/.test(token.name)) return undefined;
+
+  const pickBest = (pair) => {
+      const candidates = pair.map(name => ({
+          variableName: name,
+          color: rawValues[name],
+          contrastRatio: getContrastRatio(rawValues[name], token.rawvalue)
+      }));
+      const best = candidates.reduce((a, b) => (b.contrastRatio > a.contrastRatio ? b : a));
+      return { ...best, candidates: pair }; // candidates lets the theme switcher pick again
+  };
+
+  const recommended = { [TEXT_PAIR[0]]: pickBest(TEXT_PAIR) };
+  if (/-(weak|weaker|faint)$/.test(token.name)) {
+      const link = pickBest(LINK_PAIR);
+      if (link.contrastRatio >= 4.5) recommended[LINK_PAIR[0]] = link;
+  }
+  return recommended;
+}
+
+module.exports = function() {
+  const tokens = packageTokens();
   const rawValues = Object.fromEntries(tokens.map(token => [token.name, token.rawvalue]));
 
-  tokens.forEach(token => {
+  return tokens.reduce((acc, token) => {
       if (token.type === "color") {
           token.colorCategory = getColorCategory(token.name);
+          token.recommendedtype = getRecommendedText(token, rawValues);
+      } else if (token.type.startsWith("font-") || token.type === "line-height" || token.type === "letter-spacing") {
+          token.typographyCategory = getTypographyCategory(token);
       }
-      if (token.type === "color" && token.recommendedtype) {
-          Object.entries(token.recommendedtype).forEach(([textColor, fgColor]) => {
-              let bgColor = token.rawvalue; // Background should be token.rawvalue
-
-              // The authored recommendation comes first, so it wins a tie with its counterpart
-              let candidates = [{ variableName: textColor, color: fgColor }];
-              let counterpart = COUNTERPARTS[textColor];
-              if (counterpart && rawValues[counterpart]) {
-                  candidates.push({ variableName: counterpart, color: rawValues[counterpart] });
-              }
-
-              try {
-                  let best = candidates
-                      .map(candidate => ({ ...candidate, contrastRatio: getContrastRatio(candidate.color, bgColor) }))
-                      .reduce((a, b) => (b.contrastRatio > a.contrastRatio ? b : a));
-
-                  token.recommendedtype[textColor] = {
-                      variableName: best.variableName, // Store token reference (e.g., --nys-color-ink-reverse)
-                      color: best.color, // Store actual HEX value so we can calculate contrast
-                      contrastRatio: best.contrastRatio,
-                      candidates: candidates.map(candidate => candidate.variableName) // Lets the theme switcher pick again
-                  };
-              } catch (error) {
-                  token.recommendedtype[textColor] = {
-                      variableName: textColor,
-                      color: fgColor,
-                      contrastRatio: "N/A",
-                      candidates: [textColor]
-                  };
-              }
-          });
-      }
-  });
-
-  return tokens.reduce((acc, token) => {
-      if (!acc[token.type]) acc[token.type] = [];
-      acc[token.type].push(token);
+      (acc[token.type] ??= []).push(token);
       return acc;
   }, {});
 };
