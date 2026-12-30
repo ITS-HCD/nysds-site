@@ -1,3 +1,5 @@
+{# Font stacks are too long for the example column, so they go under the description #}
+{% set isFontStack = token.type == "font-family" and not token.isAlias %}
 <div class="token-list__item nys-grid-row nys-grid-gap">
   <div class="token-list__example nys-tablet:nys-grid-col-3">
     {% if token.type == "color" %}
@@ -38,11 +40,13 @@
     {% elif token.type == "shadow" %}
       <div class="token-list__shadow" style="box-shadow: var({{ token.name }});"></div>
     {% endif %}
+    {% if not isFontStack %}
     <pre data-no-copy><code class="token-list__raw {{token.name}}">{{ token.rawvalue }}</code></pre>
+    {% endif %}
   </div>
   <div class="token-list__details nys-tablet:nys-grid-col-5">
     <h3 class="token-list__name">{{ token.displayname }}</h3>
-    <p class="token-list__desc">{{ token.description }}</p>
+    <p class="token-list__desc">{{ token.description }}{% if isFontStack %}<br>{{ token.rawvalue }}{% endif %}</p>
   </div>
   <div class="token-list__info nys-tablet:nys-grid-col-4">
       <div class="nys-grid-row nys-display-flex nys-flex-align-center">

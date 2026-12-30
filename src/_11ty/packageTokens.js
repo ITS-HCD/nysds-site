@@ -2,7 +2,6 @@
 // so names, values, and order can't drift from what the package ships.
 
 const fs = require("fs");
-const fallbackDescriptions = require("../_data/tokenDescriptions.json");
 
 // Package groups shown on the /tokens/ pages, and how the templates refer to them
 const GROUPS = {
@@ -83,7 +82,7 @@ module.exports = function packageTokens() {
         tokens.push({
           name,
           displayname: `${label} ${suffix}`.trim(),
-          description: node.$description ?? fallbackDescriptions[name] ?? "",
+          description: node.$description ?? "",
           type,
           // Colors show the hex they resolve to; other aliases show the token they point at
           rawvalue: isAlias(value) && type !== "color" ? `var(${cssVariable(value.slice(1, -1))})` : resolved,
