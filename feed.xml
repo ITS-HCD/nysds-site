@@ -111,7 +111,7 @@
 <h2>Breaking changes</h2>
 <ul>
 <li>In this release: 1.25.0 - <strong>On Dec 31, 2026, ITS will no longer provide access to Smartling™ translation services.</strong> We have moved to a new translation provider, which <a href="https://designsystem.ny.gov/components/unavheader/#translate-key">we support in the <code>&lt;nys-unavheader&gt;</code></a>. Migration instructions for the translation provider can be found on the <a href="https://github.com/ITS-HCD/unav-next/blob/main/README.md">unav-next repo</a>. You can <a href="https://designsystem.ny.gov/about/contribute/">contact us with any questions you may have.</a></li>
-<li>In this release: 1.25.0 - ALL custom elements have now set their defaule <code>display</code> values to be the same as the base components. If you were overriding the display property for the custom elements, you can remove that workaround now. You should check your code and layouts when upgrading to ensure they still look like they should.</li>
+<li>In this release: 1.25.0 - ALL custom elements have now set their default <code>display</code> values to be the same as the base components. If you were overriding the display property for the custom elements, you can remove that workaround now. You should check your code and layouts when upgrading to ensure they still look like they should.</li>
 <li>In this release: 1.25.0 - <code>&lt;nys-select&gt;</code> no longer injects a blank option as the first option in the list. <a href="https://designsystem.ny.gov/components/select">Read how to customize the first option in a select list</a></li>
 </ul>
 <h2>Known issues</h2>
@@ -223,7 +223,7 @@
 <h2>Breaking changes</h2>
 <ul>
 <li>In this release: 1.25.0 - <strong>On Dec 31, 2026, ITS will no longer provide access to Smartling™ translation services.</strong> We have moved to a new translation provider, which <a href="https://designsystem.ny.gov/components/unavheader/#translate-key">we support in the <code>&lt;nys-unavheader&gt;</code></a>. Migration instructions for the translation provider can be found on the <a href="https://github.com/ITS-HCD/unav-next/blob/main/README.md">unav-next repo</a>. You can <a href="https://designsystem.ny.gov/about/contribute/">contact us with any questions you may have.</a></li>
-<li>In this release: 1.25.0 - ALL custom elements have now set their defaule <code>display</code> values to be the same as the base components. If you were overriding the display property for the custom elements, you can remove that workaround now. You should check your code and layouts when upgrading to ensure they still look like they should.</li>
+<li>In this release: 1.25.0 - ALL custom elements have now set their default <code>display</code> values to be the same as the base components. If you were overriding the display property for the custom elements, you can remove that workaround now. You should check your code and layouts when upgrading to ensure they still look like they should.</li>
 <li>In this release: 1.25.0 - <code>&lt;nys-select&gt;</code> no longer injects a blank option as the first option in the list. <a href="https://designsystem.ny.gov/components/select">Read how to customize the first option in a select list</a></li>
 </ul>
 <h2>Known issues</h2>
