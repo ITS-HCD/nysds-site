@@ -3,12 +3,18 @@
  * ------------------------------------------- */
 
 :root {
+  /* Primary theme color. USE for primary buttons, links, and key UI accents. */
   --nys-color-theme: var(--nys-color-transportation-blue-700);
+  /* Faintest theme tint. USE for subtle backgrounds and hover states. */
   --nys-color-theme-faint: var(--nys-color-transportation-blue-10);
+  /* Mid-range theme color. USE for secondary buttons and active states. */
   --nys-color-theme-mid: var(--nys-color-transportation-blue-500);
+  /* Dark theme variant. USE for hover states on primary elements. */
   --nys-color-theme-strong: var(--nys-color-transportation-blue-800);
+  /* Darkest theme variant. USE for active/pressed states on primary elements. */
   --nys-color-theme-stronger: var(--nys-color-transportation-blue-900);
+  /* Light theme tint. USE for borders and light accent backgrounds. */
   --nys-color-theme-weak: var(--nys-color-transportation-blue-100);
+  /* Very light theme tint. USE for secondary backgrounds and disabled states. */
   --nys-color-theme-weaker: var(--nys-color-transportation-blue-50);
 }
-

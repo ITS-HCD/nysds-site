@@ -1,35 +1,35 @@
-import { LitElement as P, unsafeCSS as $, html as y, nothing as X } from "lit";
+import { LitElement as P, unsafeCSS as E, html as y, nothing as W } from "lit";
 import { property as l, state as C, query as fo } from "lit/decorators.js";
 import { ifDefined as _ } from "lit/directives/if-defined.js";
 import { unsafeHTML as vd } from "lit/directives/unsafe-html.js";
 /*!
-   * New York State Design System v1.24.2
+   * New York State Design System v1.25.0
    * Description: A design system for New York State's digital products.
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
  */
 /*!
-  * New York State Design System v1.24.2
+  * New York State Design System v1.25.0
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
 */
 let _d = 0;
-function gd(r) {
-  return `${r}-${Date.now()}-${_d++}`;
+function gd(s) {
+  return `${s}-${Date.now()}-${_d++}`;
 }
-function J(r, e, t) {
-  r.dispatchEvent(
+function J(s, e, t) {
+  s.dispatchEvent(
     new CustomEvent(e, { detail: t, bubbles: !0, composed: !0 })
   );
 }
-function ue(r, e) {
-  r.dispatchEvent(
+function ue(s, e) {
+  s.dispatchEvent(
     new Event(`nys-${e}`, { bubbles: !0, composed: !0 })
   );
 }
-function md(r) {
-  return r.filter((e) => !!e);
+function md(s) {
+  return s.filter((e) => !!e);
 }
 const xd = {
   labelledby: "ariaLabelledByElements",
@@ -38,14 +38,14 @@ const xd = {
   labelledby: "aria-label",
   describedby: "aria-description"
 };
-function Rr(r, e, t) {
-  const n = md(t), o = xd[e], s = wd[e], i = r;
-  if (o && o in r && (i[o] = n.length ? n : null), !s) return;
+function Rs(s, e, t) {
+  const n = md(t), o = xd[e], r = wd[e], i = s;
+  if (o && o in s && (i[o] = n.length ? n : null), !r) return;
   const u = n.map((p) => p.textContent?.trim() ?? "").filter(Boolean).join(" ");
-  u ? r.setAttribute(s, u) : r.removeAttribute(s);
+  u ? s.setAttribute(r, u) : s.removeAttribute(r);
 }
-const gc = (r) => {
-  class e extends r {
+const gc = (s) => {
+  class e extends s {
     get idPrefix() {
       return this.localName || "nys-element";
     }
@@ -57,8 +57,8 @@ const gc = (r) => {
     }
   }
   return e;
-}, I = /* @__PURE__ */ gc(P), mc = (r) => {
-  class e extends gc(r) {
+}, I = /* @__PURE__ */ gc(P), mc = (s) => {
+  class e extends gc(s) {
     constructor() {
       super(...arguments), this.__internals = null;
     }
@@ -76,9 +76,9 @@ const gc = (r) => {
       return null;
     }
     setHostAria(n, o) {
-      const s = this.internals;
-      if (s && n in s) {
-        s[n] = o;
+      const r = this.internals;
+      if (r && n in r) {
+        r[n] = o;
         return;
       }
       const i = kd(n);
@@ -94,15 +94,15 @@ const gc = (r) => {
   }
   return e;
 };
-function kd(r) {
-  if (r === "role") return "role";
-  const e = r.replace(/^aria/, "");
+function kd(s) {
+  if (s === "role") return "role";
+  const e = s.replace(/^aria/, "");
   return "aria-" + e.charAt(0).toLowerCase() + e.slice(1);
 }
-const Cd = /* @__PURE__ */ mc(P), $d = (r) => {
-  const e = class extends mc(r) {
+const Cd = /* @__PURE__ */ mc(P), Ed = (s) => {
+  const e = class extends mc(s) {
     constructor() {
-      super(...arguments), this.__internalValidationMessage = "";
+      super(...arguments), this.__internalValidationMessage = "", this._showError = !1, this._errorSetByComponent = !1;
     }
     get internalValidationMessage() {
       return this.__internalValidationMessage;
@@ -113,14 +113,33 @@ const Cd = /* @__PURE__ */ mc(P), $d = (r) => {
     resolvedErrorMessage() {
       return this.errorMessage || this.internalValidationMessage;
     }
+    /** Shows error message when true. Set by validation or manually. */
+    get showError() {
+      return this._showError;
+    }
+    set showError(o) {
+      const r = this._showError;
+      this._showError = !!o, this._errorSetByComponent = !1, this.requestUpdate("showError", r);
+    }
+    get componentErrorShowing() {
+      return this._showError && this._errorSetByComponent;
+    }
+    // Internal validation uses this instead of the showError setter,
+    // so a user-set showError is never overwritten.
+    setComponentError(o) {
+      if (o) {
+        if (this._showError) return;
+        this.showError = !0, this._errorSetByComponent = !0;
+      } else this._errorSetByComponent && (this.showError = !1);
+    }
     setFormValue(o) {
       this.internals?.setFormValue(o ?? null);
     }
-    setValidityFromState(o, s, i) {
+    setValidityFromState(o, r, i) {
       const u = this.internals;
       if (!u) return;
       const p = Object.values(o).some(Boolean);
-      p ? u.setValidity(o, s ?? "Invalid value", i) : u.setValidity({}), this.setHostAria("ariaInvalid", p ? "true" : "false");
+      p ? u.setValidity(o, r ?? "Invalid value", i) : u.setValidity({}), this.setHostAria("ariaInvalid", p ? "true" : "false");
     }
     clearValidity() {
       this.internals?.setValidity({}), this.setHostAria("ariaInvalid", "false");
@@ -132,33 +151,33 @@ const Cd = /* @__PURE__ */ mc(P), $d = (r) => {
       return this.internals?.reportValidity() ?? !0;
     }
     formResetCallback() {
-      this.internalValidationMessage = "", this.clearValidity();
+      this.showError = !1, this.internalValidationMessage = "", this.clearValidity();
     }
   };
   return e.formAssociated = !0, e;
-}, kt = /* @__PURE__ */ $d(P);
+}, Ct = /* @__PURE__ */ Ed(P);
 /*!
    * █▄  █  █   █  █▀▀▀█  █▀▀▄  █▀▀▀█
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Icon Component v1.24.2
+   * Icon Component v1.25.0
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.2
+  * New York State Design System v1.25.0
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
 */
-let Ed = 0;
-function Sd(r) {
-  return `${r}-${Date.now()}-${Ed++}`;
+let $d = 0;
+function Sd(s) {
+  return `${s}-${Date.now()}-${$d++}`;
 }
-const Ad = (r) => {
-  class e extends r {
+const Ad = (s) => {
+  class e extends s {
     get idPrefix() {
       return this.localName || "nys-element";
     }
@@ -170,11 +189,11 @@ const Ad = (r) => {
     }
   }
   return e;
-}, Dd = /* @__PURE__ */ Ad(P), la = globalThis.__nysIconRegistry ??= /* @__PURE__ */ new Map(), us = globalThis.__nysIconWatchers ??= /* @__PURE__ */ new Map();
+}, Dd = /* @__PURE__ */ Ad(P), la = globalThis.__nysIconRegistry ??= /* @__PURE__ */ new Map(), ur = globalThis.__nysIconWatchers ??= /* @__PURE__ */ new Map();
 let nl = null, ol = null;
 async function Ld() {
-  return nl || (ol ??= import("./nys-icon.library-jWcDpLUq-CibLZYXt.js").then(
-    (r) => nl = r.default
+  return nl || (ol ??= import("./nys-icon.library-wZroun9P-DuwSpydd.js").then(
+    (s) => nl = s.default
   ), ol);
 }
 function Td() {
@@ -183,35 +202,35 @@ function Td() {
     return;
   }
   globalThis.__nysIconDefaultRegistered = !0, la.set("default", {
-    resolver: async (r) => {
-      if (!r) return;
-      const e = (await Ld())[r];
+    resolver: async (s) => {
+      if (!s) return;
+      const e = (await Ld())[s];
       return e ? { type: "svg", content: e } : void 0;
     }
   });
 }
-function zd(r) {
-  return Td(), la.get(r);
+function zd(s) {
+  return Td(), la.get(s);
 }
-function rl(r, e) {
-  us.has(r) || us.set(r, /* @__PURE__ */ new Set()), us.get(r).add(e);
+function sl(s, e) {
+  ur.has(s) || ur.set(s, /* @__PURE__ */ new Set()), ur.get(s).add(e);
 }
-function sl(r, e) {
-  us.get(r)?.delete(e);
+function rl(s, e) {
+  ur.get(s)?.delete(e);
 }
 /*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE */
-function il(r, e) {
-  (e == null || e > r.length) && (e = r.length);
-  for (var t = 0, n = Array(e); t < e; t++) n[t] = r[t];
+function il(s, e) {
+  (e == null || e > s.length) && (e = s.length);
+  for (var t = 0, n = Array(e); t < e; t++) n[t] = s[t];
   return n;
 }
-function Md(r, e) {
-  var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
-  if (Array.isArray(r) && (t == null || t === (typeof Symbol < "u" && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+function Md(s, e) {
+  var t = s == null ? null : typeof Symbol < "u" && s[Symbol.iterator] || s["@@iterator"];
+  if (Array.isArray(s) && (t == null || t === (typeof Symbol < "u" && [][Symbol.iterator]) || t === []["@@iterator"])) return s;
   if (t != null) {
-    var n, o, s, i, u = [], p = !0, b = !1;
+    var n, o, r, i, u = [], p = !0, b = !1;
     try {
-      if (s = (t = t.call(r)).next, e !== 0) for (; !(p = (n = s.call(t)).done) && (u.push(n.value), u.length !== e); p = !0) ;
+      if (r = (t = t.call(s)).next, e !== 0) for (; !(p = (n = r.call(t)).done) && (u.push(n.value), u.length !== e); p = !0) ;
     } catch (g) {
       b = !0, o = g;
     } finally {
@@ -229,134 +248,134 @@ function Id() {
 In order to be iterable, non-array objects must have a [Symbol.iterator]() method.`);
 }
 /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */
-function Od(r, e) {
-  return Md(r, e) || Rd(r, e) || Id();
+function Od(s, e) {
+  return Md(s, e) || Rd(s, e) || Id();
 }
-function Rd(r, e) {
-  if (r) {
-    if (typeof r == "string") return il(r, e);
-    var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? il(r, e) : void 0;
+function Rd(s, e) {
+  if (s) {
+    if (typeof s == "string") return il(s, e);
+    var t = {}.toString.call(s).slice(8, -1);
+    return t === "Object" && s.constructor && (t = s.constructor.name), t === "Map" || t === "Set" ? Array.from(s) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? il(s, e) : void 0;
   }
 }
 const xc = Object.entries, Bd = Object.keys, al = Object.setPrototypeOf, Pd = Object.isFrozen, wc = Object.getPrototypeOf, kc = Object.getOwnPropertyDescriptor;
-let we = Object.freeze, oe = Object.seal, $n = Object.create, Cc = typeof Reflect < "u" && Reflect, hs = Cc.apply, ca = Cc.construct;
-we || (we = function(r) {
-  return r;
+let we = Object.freeze, oe = Object.seal, En = Object.create, Cc = typeof Reflect < "u" && Reflect, hr = Cc.apply, ca = Cc.construct;
+we || (we = function(s) {
+  return s;
 });
-oe || (oe = function(r) {
-  return r;
+oe || (oe = function(s) {
+  return s;
 });
-hs || (hs = function(r, e) {
+hr || (hr = function(s, e) {
   for (var t = arguments.length, n = new Array(t > 2 ? t - 2 : 0), o = 2; o < t; o++) n[o - 2] = arguments[o];
-  return r.apply(e, n);
+  return s.apply(e, n);
 });
-ca || (ca = function(r) {
+ca || (ca = function(s) {
   for (var e = arguments.length, t = new Array(e > 1 ? e - 1 : 0), n = 1; n < e; n++) t[n - 1] = arguments[n];
-  return new r(...t);
+  return new s(...t);
 });
-const tt = W(Array.prototype.forEach), Fd = W(Array.prototype.lastIndexOf), ll = W(Array.prototype.pop), _r = W(Array.prototype.push), cl = W(Array.prototype.slice), Nd = W(Array.prototype.splice), $o = Array.isArray, Bi = ba(Set), Pi = W(Set.prototype.add), gr = W(Set.prototype.has), qd = W(Set.prototype.delete), Vd = ba(Map), dl = W(Map.prototype.get), ul = W(Map.prototype.set), hn = W(String.prototype.toLowerCase), Fi = W(String.prototype.toString), Hd = W(String.prototype.match), mr = W(String.prototype.replace), Ni = W(String.prototype.indexOf), Ud = W(String.prototype.trim), jd = W(Number.prototype.toString), Wd = W(Boolean.prototype.toString), hl = typeof BigInt > "u" ? null : W(BigInt.prototype.toString), yl = typeof Symbol > "u" ? null : W(Symbol.prototype.toString), Ve = W(Object.prototype.hasOwnProperty), xr = W(Object.prototype.toString), Yd = RegExp.prototype.test, be = function(r, e) {
-  return r instanceof RegExp && (r.lastIndex = 0), hs(Yd, r, [e]);
-}, qt = ba(TypeError);
-function W(r) {
+const nt = Y(Array.prototype.forEach), Fd = Y(Array.prototype.lastIndexOf), ll = Y(Array.prototype.pop), _s = Y(Array.prototype.push), cl = Y(Array.prototype.slice), Nd = Y(Array.prototype.splice), Eo = Array.isArray, Bi = ba(Set), Pi = Y(Set.prototype.add), gs = Y(Set.prototype.has), qd = Y(Set.prototype.delete), Vd = ba(Map), dl = Y(Map.prototype.get), ul = Y(Map.prototype.set), hn = Y(String.prototype.toLowerCase), Fi = Y(String.prototype.toString), Hd = Y(String.prototype.match), ms = Y(String.prototype.replace), Ni = Y(String.prototype.indexOf), Ud = Y(String.prototype.trim), jd = Y(Number.prototype.toString), Wd = Y(Boolean.prototype.toString), hl = typeof BigInt > "u" ? null : Y(BigInt.prototype.toString), yl = typeof Symbol > "u" ? null : Y(Symbol.prototype.toString), Ve = Y(Object.prototype.hasOwnProperty), xs = Y(Object.prototype.toString), Yd = RegExp.prototype.test, be = function(s, e) {
+  return s instanceof RegExp && (s.lastIndex = 0), hr(Yd, s, [e]);
+}, Vt = ba(TypeError);
+function Y(s) {
   return function(e) {
     for (var t = arguments.length, n = new Array(t > 1 ? t - 1 : 0), o = 1; o < t; o++) n[o - 1] = arguments[o];
-    return hs(r, e, n);
+    return hr(s, e, n);
   };
 }
-function ba(r) {
+function ba(s) {
   return function() {
     for (var e = arguments.length, t = new Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-    return ca(r, t);
+    return ca(s, t);
   };
 }
-function R(r, e) {
+function R(s, e) {
   let t = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : hn;
-  if (al && al(r, null), !$o(e)) return r;
+  if (al && al(s, null), !Eo(e)) return s;
   let n = e.length;
   for (; n--; ) {
     let o = e[n];
     if (typeof o == "string") {
-      const s = t(o);
-      s !== o && (Pd(e) || (e[n] = s), o = s);
+      const r = t(o);
+      r !== o && (Pd(e) || (e[n] = r), o = r);
     }
-    r[o] = !0;
+    s[o] = !0;
   }
-  return r;
+  return s;
 }
-function Gd(r) {
-  for (let e = 0; e < r.length; e++) Ve(r, e) || (r[e] = null);
-  return r;
+function Gd(s) {
+  for (let e = 0; e < s.length; e++) Ve(s, e) || (s[e] = null);
+  return s;
 }
-function ys(r) {
-  const e = $n(null);
-  for (const n of xc(r)) {
+function yr(s) {
+  const e = En(null);
+  for (const n of xc(s)) {
     var t = Od(n, 2);
-    const o = t[0], s = t[1];
-    Ve(r, o) && ($o(s) ? e[o] = Gd(s) : s && typeof s == "object" && s.constructor === Object ? e[o] = ys(s) : e[o] = s);
+    const o = t[0], r = t[1];
+    Ve(s, o) && (Eo(r) ? e[o] = Gd(r) : r && typeof r == "object" && r.constructor === Object ? e[o] = yr(r) : e[o] = r);
   }
   return e;
 }
-function Dr(r) {
-  const e = $n(null), t = Bd(r);
+function Ds(s) {
+  const e = En(null), t = Bd(s);
   let n = t.length;
-  for (; n--; ) e[t[n]] = r[t[n]];
+  for (; n--; ) e[t[n]] = s[t[n]];
   return e;
 }
-function Kd(r) {
-  switch (typeof r) {
+function Kd(s) {
+  switch (typeof s) {
     case "string":
-      return r;
+      return s;
     case "number":
-      return jd(r);
+      return jd(s);
     case "boolean":
-      return Wd(r);
+      return Wd(s);
     case "bigint":
-      return hl ? hl(r) : "0";
+      return hl ? hl(s) : "0";
     case "symbol":
-      return yl ? yl(r) : "Symbol()";
+      return yl ? yl(s) : "Symbol()";
     case "undefined":
-      return xr(r);
+      return xs(s);
     case "function":
     case "object": {
-      if (r === null) return xr(r);
-      const e = r, t = mt(e, "toString");
+      if (s === null) return xs(s);
+      const e = s, t = xt(e, "toString");
       if (typeof t == "function") {
         const n = t(e);
-        return typeof n == "string" ? n : xr(n);
+        return typeof n == "string" ? n : xs(n);
       }
-      return xr(r);
+      return xs(s);
     }
     default:
-      return xr(r);
+      return xs(s);
   }
 }
-function mt(r, e) {
-  for (; r !== null; ) {
-    const n = kc(r, e);
+function xt(s, e) {
+  for (; s !== null; ) {
+    const n = kc(s, e);
     if (n) {
-      if (n.get) return W(n.get);
-      if (typeof n.value == "function") return W(n.value);
+      if (n.get) return Y(n.get);
+      if (typeof n.value == "function") return Y(n.value);
     }
-    r = wc(r);
+    s = wc(s);
   }
   function t() {
     return null;
   }
   return t;
 }
-function Zd(r, e) {
-  for (; r !== null; ) {
-    const t = kc(r, e);
-    if (t) return t.get ? W(t.get) : null;
-    r = wc(r);
+function Zd(s, e) {
+  for (; s !== null; ) {
+    const t = kc(s, e);
+    if (t) return t.get ? Y(t.get) : null;
+    s = wc(s);
   }
   return null;
 }
-function Qd(r) {
-  if (!r) return !1;
+function Qd(s) {
+  if (!s) return !1;
   try {
-    return be(r, ""), !0;
+    return be(s, ""), !0;
   } catch {
     return !1;
   }
@@ -988,13 +1007,13 @@ const pl = we([
   "voffset",
   "width",
   "xmlns"
-]), Jr = we([
+]), Js = we([
   "xlink:href",
   "xml:id",
   "xlink:title",
   "xml:space",
   "xmlns:xlink"
-]), eu = oe(/{{[\w\W]*|^[\w\W]*}}/g), tu = oe(/<%[\w\W]*|^[\w\W]*%>/g), nu = oe(/\${[\w\W]*/g), _l = oe(/{{|}}|\${|<%|%>/), ou = oe(/[^\t\n\f\r ]/), gl = oe(/\u0000/g), ru = oe(/^data-[\-\w.\u00B7-\uFFFF]+$/), su = oe(/^aria-[\-\w]+$/), ml = oe(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i), iu = oe(/^(?:\w+script|data):/i), au = oe(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g), lu = oe(/^html$/i), cu = oe(/^[a-z][.\w]*(-[.\w]+)+$/i), ji = oe(/<[/\w!]/g), du = oe(/<[/\w]/g), uu = oe(/<[/\w]|^-?>|--!?>|<!-$/g), hu = oe(/<\/no(script|embed|frames)/i), xl = oe(/\/>/i), yu = oe(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i), pu = oe(/^[\r\n\t ]+/), U = {
+]), eu = oe(/{{[\w\W]*|^[\w\W]*}}/g), tu = oe(/<%[\w\W]*|^[\w\W]*%>/g), nu = oe(/\${[\w\W]*/g), _l = oe(/{{|}}|\${|<%|%>/), ou = oe(/[^\t\n\f\r ]/), gl = oe(/\u0000/g), su = oe(/^data-[\-\w.\u00B7-\uFFFF]+$/), ru = oe(/^aria-[\-\w]+$/), ml = oe(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i), iu = oe(/^(?:\w+script|data):/i), au = oe(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g), lu = oe(/^html$/i), cu = oe(/^[a-z][.\w]*(-[.\w]+)+$/i), ji = oe(/<[/\w!]/g), du = oe(/<[/\w]/g), uu = oe(/<[/\w]|^-?>|--!?>|<!-$/g), hu = oe(/<\/no(script|embed|frames)/i), xl = oe(/\/>/i), yu = oe(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i), pu = oe(/^[\r\n\t ]+/), U = {
   element: 1,
   text: 3,
   processingInstruction: 7,
@@ -1031,19 +1050,19 @@ const pl = we([
   "wbr"
 ])), _u = function() {
   return typeof window > "u" ? null : window;
-}, gu = function(r, e) {
-  if (typeof r != "object" || typeof r.createPolicy != "function") return null;
+}, gu = function(s, e) {
+  if (typeof s != "object" || typeof s.createPolicy != "function") return null;
   let t = null;
   const n = "data-tt-policy-suffix";
   e && e.hasAttribute(n) && (t = e.getAttribute(n));
   const o = "dompurify" + (t ? "#" + t : "");
   try {
-    return r.createPolicy(o, {
-      createHTML(s) {
-        return s;
+    return s.createPolicy(o, {
+      createHTML(r) {
+        return r;
       },
-      createScriptURL(s) {
-        return s;
+      createScriptURL(r) {
+        return r;
       }
     });
   } catch {
@@ -1061,57 +1080,57 @@ const pl = we([
     uponSanitizeElement: [],
     uponSanitizeShadowNode: []
   };
-}, kn = function(r, e, t, n) {
-  return Ve(r, e) && $o(r[e]) ? R(n.base ? Dr(n.base) : {}, r[e], n.transform) : t;
-}, Wi = function(r, e, t) {
-  const n = Ve(r, e) ? r[e] : void 0;
-  return n && typeof n == "object" ? ys(n) : t;
+}, kn = function(s, e, t, n) {
+  return Ve(s, e) && Eo(s[e]) ? R(n.base ? Ds(n.base) : {}, s[e], n.transform) : t;
+}, Wi = function(s, e, t) {
+  const n = Ve(s, e) ? s[e] : void 0;
+  return n && typeof n == "object" ? yr(n) : t;
 };
-function $c() {
-  let r = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : _u();
-  const e = (c) => $c(c);
-  if (e.version = "3.5.1", e.removed = [], !r || !r.document || r.document.nodeType !== U.document || !r.Element)
+function Ec() {
+  let s = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : _u();
+  const e = (c) => Ec(c);
+  if (e.version = "3.5.1", e.removed = [], !s || !s.document || s.document.nodeType !== U.document || !s.Element)
     return e.isSupported = !1, e;
-  let t = r.document;
-  const n = t, o = n.currentScript, s = r.HTMLTemplateElement, i = r.Node, u = r.Element, p = r.NodeFilter, b = r.DOMParser, g = r.MutationObserver, x = r.trustedTypes, k = u.prototype, T = mt(k, "remove"), me = mt(k, "removeChild"), Fe = mt(k, "removeAttributeNode"), $t = mt(k, "nextSibling"), Se = mt(k, "childNodes"), ce = mt(k, "parentNode"), Kt = mt(k, "shadowRoot"), Zt = mt(k, "attributes"), Ke = i && i.prototype ? mt(i.prototype, "nodeType") : null, Ne = i && i.prototype ? mt(i.prototype, "nodeName") : null, Pn = i && i.prototype ? mt(i.prototype, "ownerDocument") : null, O = function(c) {
-    return Ke ? Ke(c) : c.nodeType;
+  let t = s.document;
+  const n = t, o = n.currentScript, r = s.HTMLTemplateElement, i = s.Node, u = s.Element, p = s.NodeFilter, b = s.DOMParser, g = s.MutationObserver, x = s.trustedTypes, k = u.prototype, T = xt(k, "remove"), me = xt(k, "removeChild"), Fe = xt(k, "removeAttributeNode"), St = xt(k, "nextSibling"), Se = xt(k, "childNodes"), ce = xt(k, "parentNode"), Kt = xt(k, "shadowRoot"), Zt = xt(k, "attributes"), Ze = i && i.prototype ? xt(i.prototype, "nodeType") : null, Ne = i && i.prototype ? xt(i.prototype, "nodeName") : null, Pn = i && i.prototype ? xt(i.prototype, "ownerDocument") : null, O = function(c) {
+    return Ze ? Ze(c) : c.nodeType;
   }, he = function(c) {
     return Ne ? Ne(c) : c.nodeName;
-  }, Fn = Zd(k, "namespaceURI"), Et = function(c) {
+  }, Fn = Zd(k, "namespaceURI"), At = function(c) {
     return Fn ? Fn(c) : c.namespaceURI;
-  }, Us = function(c) {
+  }, Ur = function(c) {
     return O(c) === U.element ? Zt(c) : null;
   };
-  if (typeof s == "function") {
+  if (typeof r == "function") {
     const c = t.createElement("template");
     c.content && c.content.ownerDocument && (t = c.content.ownerDocument);
   }
-  let q, Ze = "", Nn, qo = !1, St = 0;
+  let q, Qe = "", Nn, qo = !1, Dt = 0;
   const Vo = function() {
-    if (St > 0) throw qt('A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the "DOMPurify and Trusted Types" section of the README.');
-  }, At = function(c) {
-    Vo(), St++;
+    if (Dt > 0) throw Vt('A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the "DOMPurify and Trusted Types" section of the README.');
+  }, Lt = function(c) {
+    Vo(), Dt++;
     try {
       return q.createHTML(c);
     } finally {
-      St--;
+      Dt--;
     }
   }, Ho = function(c) {
-    return q && Yn ? At(c) : c;
-  }, js = function(c) {
-    Vo(), St++;
+    return q && Yn ? Lt(c) : c;
+  }, jr = function(c) {
+    Vo(), Dt++;
     try {
       return q.createScriptURL(c);
     } finally {
-      St--;
+      Dt--;
     }
-  }, Ws = function() {
+  }, Wr = function() {
     return qo || (Nn = gu(x, o), qo = !0), Nn;
-  }, Qt = t, qn = Qt.implementation, Ys = Qt.createNodeIterator, Gs = Qt.createDocumentFragment, Ks = Qt.getElementsByTagName, Zs = n.importNode;
+  }, Qt = t, qn = Qt.implementation, Yr = Qt.createNodeIterator, Gr = Qt.createDocumentFragment, Kr = Qt.getElementsByTagName, Zr = n.importNode;
   let L = wl();
   e.isSupported = typeof xc == "function" && typeof ce == "function" && qn && qn.createHTMLDocument !== void 0;
-  const Qs = eu, Xs = tu, Js = nu, ei = ru, ti = su, ni = iu, oi = au, ri = cu;
-  let Uo = ml, E = null;
+  const Qr = eu, Xr = tu, Jr = nu, ei = su, ti = ru, ni = iu, oi = au, si = cu;
+  let Uo = ml, $ = null;
   const Vn = R({}, [
     ...pl,
     ...qi,
@@ -1124,10 +1143,10 @@ function $c() {
     ...bl,
     ...Ui,
     ...vl,
-    ...Jr
+    ...Js
   ]);
-  let ye = null, Dt = null, jo = null;
-  const Re = Object.seal($n(null, {
+  let ye = null, Tt = null, jo = null;
+  const Re = Object.seal(En(null, {
     tagCheck: {
       writable: !0,
       configurable: !1,
@@ -1141,9 +1160,9 @@ function $c() {
       value: null
     }
   }));
-  let Wo = !0, Un = !0, Yo = !1, jn = !0, Ae = !1, Qe = !0, Xe = !1, Xt = !1, Jt = null, en = null, Wn = !1, lt = !1, tn = !1, Yn = !1, Go = !0, Ko = !1;
+  let Wo = !0, Un = !0, Yo = !1, jn = !0, Ae = !1, Xe = !0, Je = !1, Xt = !1, Jt = null, en = null, Wn = !1, lt = !1, tn = !1, Yn = !1, Go = !0, Ko = !1;
   const Zo = "user-content-";
-  let Gn = !0, Kn = !1, De = null, Je = null, ct = !1, et = null;
+  let Gn = !0, Kn = !1, De = null, et = null, ct = !1, tt = null;
   const Qo = R({}, [
     "annotation-xml",
     "audio",
@@ -1181,8 +1200,8 @@ function $c() {
     "image",
     "track"
   ]);
-  let er = null;
-  const tr = R({}, [
+  let es = null;
+  const ts = R({}, [
     "alt",
     "class",
     "for",
@@ -1198,8 +1217,8 @@ function $c() {
     "style",
     "xmlns"
   ]), nn = "http://www.w3.org/1998/Math/MathML", on = "http://www.w3.org/2000/svg", ne = "http://www.w3.org/1999/xhtml";
-  let dt = ne, Zn = !1, nr = null;
-  const si = R({}, [
+  let dt = ne, Zn = !1, ns = null;
+  const ri = R({}, [
     nn,
     on,
     ne
@@ -1213,7 +1232,7 @@ function $c() {
   let Qn = null;
   const ai = we(R({}, ["annotation-xml"]));
   let Xn = null;
-  const li = we($n(null)), ci = R({}, [
+  const li = we(En(null)), ci = R({}, [
     "title",
     "style",
     "font",
@@ -1222,57 +1241,57 @@ function $c() {
   ]);
   let ut = null;
   const di = ["application/xhtml+xml", "text/html"], ui = "text/html";
-  let A = null, Lt = null, rn = null;
-  const hi = t.createElement("form"), or = function(c) {
+  let A = null, zt = null, sn = null;
+  const hi = t.createElement("form"), os = function(c) {
     return c instanceof RegExp || c instanceof Function;
-  }, sn = function() {
+  }, rn = function() {
     let c = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-    (!c || typeof c != "object") && (c = {}), c = ys(c), ut = di.indexOf(c.PARSER_MEDIA_TYPE) === -1 ? ui : c.PARSER_MEDIA_TYPE, A = ut === "application/xhtml+xml" ? Fi : hn, E = kn(c, "ALLOWED_TAGS", Vn, { transform: A }), S = kn(c, "ALLOWED_ATTR", Hn, { transform: A }), nr = kn(c, "ALLOWED_NAMESPACES", si, { transform: Fi }), er = kn(c, "ADD_URI_SAFE_ATTR", tr, {
+    (!c || typeof c != "object") && (c = {}), c = yr(c), ut = di.indexOf(c.PARSER_MEDIA_TYPE) === -1 ? ui : c.PARSER_MEDIA_TYPE, A = ut === "application/xhtml+xml" ? Fi : hn, $ = kn(c, "ALLOWED_TAGS", Vn, { transform: A }), S = kn(c, "ALLOWED_ATTR", Hn, { transform: A }), ns = kn(c, "ALLOWED_NAMESPACES", ri, { transform: Fi }), es = kn(c, "ADD_URI_SAFE_ATTR", ts, {
       transform: A,
-      base: tr
+      base: ts
     }), Xo = kn(c, "ADD_DATA_URI_TAGS", Jo, {
       transform: A,
       base: Jo
-    }), et = kn(c, "FORBID_CONTENTS", Qo, { transform: A }), Dt = kn(c, "FORBID_TAGS", $n(null), { transform: A }), jo = kn(c, "FORBID_ATTR", $n(null), { transform: A }), ct = Ve(c, "USE_PROFILES") ? c.USE_PROFILES && typeof c.USE_PROFILES == "object" ? ys(c.USE_PROFILES) : c.USE_PROFILES : !1, Wo = c.ALLOW_ARIA_ATTR !== !1, Un = c.ALLOW_DATA_ATTR !== !1, Yo = c.ALLOW_UNKNOWN_PROTOCOLS || !1, jn = c.ALLOW_SELF_CLOSE_IN_ATTR !== !1, Ae = c.SAFE_FOR_TEMPLATES || !1, Qe = c.SAFE_FOR_XML !== !1, Xe = c.WHOLE_DOCUMENT || !1, lt = c.RETURN_DOM || !1, tn = c.RETURN_DOM_FRAGMENT || !1, Yn = c.RETURN_TRUSTED_TYPE || !1, Wn = c.FORCE_BODY || !1, Go = c.SANITIZE_DOM !== !1, Ko = c.SANITIZE_NAMED_PROPS || !1, Gn = c.KEEP_CONTENT !== !1, Kn = c.IN_PLACE || !1, Uo = Qd(c.ALLOWED_URI_REGEXP) ? c.ALLOWED_URI_REGEXP : ml, dt = typeof c.NAMESPACE == "string" ? c.NAMESPACE : ne, Qn = Wi(c, "MATHML_TEXT_INTEGRATION_POINTS", ii), Xn = Wi(c, "HTML_INTEGRATION_POINTS", ai);
+    }), tt = kn(c, "FORBID_CONTENTS", Qo, { transform: A }), Tt = kn(c, "FORBID_TAGS", En(null), { transform: A }), jo = kn(c, "FORBID_ATTR", En(null), { transform: A }), ct = Ve(c, "USE_PROFILES") ? c.USE_PROFILES && typeof c.USE_PROFILES == "object" ? yr(c.USE_PROFILES) : c.USE_PROFILES : !1, Wo = c.ALLOW_ARIA_ATTR !== !1, Un = c.ALLOW_DATA_ATTR !== !1, Yo = c.ALLOW_UNKNOWN_PROTOCOLS || !1, jn = c.ALLOW_SELF_CLOSE_IN_ATTR !== !1, Ae = c.SAFE_FOR_TEMPLATES || !1, Xe = c.SAFE_FOR_XML !== !1, Je = c.WHOLE_DOCUMENT || !1, lt = c.RETURN_DOM || !1, tn = c.RETURN_DOM_FRAGMENT || !1, Yn = c.RETURN_TRUSTED_TYPE || !1, Wn = c.FORCE_BODY || !1, Go = c.SANITIZE_DOM !== !1, Ko = c.SANITIZE_NAMED_PROPS || !1, Gn = c.KEEP_CONTENT !== !1, Kn = c.IN_PLACE || !1, Uo = Qd(c.ALLOWED_URI_REGEXP) ? c.ALLOWED_URI_REGEXP : ml, dt = typeof c.NAMESPACE == "string" ? c.NAMESPACE : ne, Qn = Wi(c, "MATHML_TEXT_INTEGRATION_POINTS", ii), Xn = Wi(c, "HTML_INTEGRATION_POINTS", ai);
     const a = Wi(c, "CUSTOM_ELEMENT_HANDLING", li);
-    if (ye = $n(null), Ve(a, "tagNameCheck") && or(a.tagNameCheck) && (ye.tagNameCheck = a.tagNameCheck), Ve(a, "attributeNameCheck") && or(a.attributeNameCheck) && (ye.attributeNameCheck = a.attributeNameCheck), Ve(a, "allowCustomizedBuiltInElements") && typeof a.allowCustomizedBuiltInElements == "boolean" && (ye.allowCustomizedBuiltInElements = a.allowCustomizedBuiltInElements), oe(ye), Ae && (Un = !1), tn && (lt = !0), ct && ((Ve(c, "ALLOWED_TAGS") || Ve(c, "ALLOWED_ATTR")) && typeof console < "u" && typeof console.warn == "function" && console.warn("DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together."), E = R({}, fl), S = $n(null), ct.html === !0 && (R(E, pl), R(S, bl)), ct.svg === !0 && (R(E, qi), R(S, Ui), R(S, Jr)), ct.svgFilters === !0 && (R(E, Vi), R(S, Ui), R(S, Jr)), ct.mathMl === !0 && (R(E, Hi), R(S, vl), R(S, Jr))), Re.tagCheck = null, Re.attributeCheck = null, Ve(c, "ADD_TAGS") && (typeof c.ADD_TAGS == "function" ? Re.tagCheck = c.ADD_TAGS : $o(c.ADD_TAGS) && (E === Vn && (E = Dr(E)), R(E, c.ADD_TAGS, A))), Ve(c, "ADD_ATTR") && (typeof c.ADD_ATTR == "function" ? Re.attributeCheck = c.ADD_ATTR : $o(c.ADD_ATTR) && (S === Hn && (S = Dr(S)), R(S, c.ADD_ATTR, A))), Ve(c, "ADD_FORBID_CONTENTS") && $o(c.ADD_FORBID_CONTENTS) && (et === Qo && (et = Dr(et)), R(et, c.ADD_FORBID_CONTENTS, A)), Gn && (E["#text"] = !0), Xe && R(E, [
+    if (ye = En(null), Ve(a, "tagNameCheck") && os(a.tagNameCheck) && (ye.tagNameCheck = a.tagNameCheck), Ve(a, "attributeNameCheck") && os(a.attributeNameCheck) && (ye.attributeNameCheck = a.attributeNameCheck), Ve(a, "allowCustomizedBuiltInElements") && typeof a.allowCustomizedBuiltInElements == "boolean" && (ye.allowCustomizedBuiltInElements = a.allowCustomizedBuiltInElements), oe(ye), Ae && (Un = !1), tn && (lt = !0), ct && ((Ve(c, "ALLOWED_TAGS") || Ve(c, "ALLOWED_ATTR")) && typeof console < "u" && typeof console.warn == "function" && console.warn("DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together."), $ = R({}, fl), S = En(null), ct.html === !0 && (R($, pl), R(S, bl)), ct.svg === !0 && (R($, qi), R(S, Ui), R(S, Js)), ct.svgFilters === !0 && (R($, Vi), R(S, Ui), R(S, Js)), ct.mathMl === !0 && (R($, Hi), R(S, vl), R(S, Js))), Re.tagCheck = null, Re.attributeCheck = null, Ve(c, "ADD_TAGS") && (typeof c.ADD_TAGS == "function" ? Re.tagCheck = c.ADD_TAGS : Eo(c.ADD_TAGS) && ($ === Vn && ($ = Ds($)), R($, c.ADD_TAGS, A))), Ve(c, "ADD_ATTR") && (typeof c.ADD_ATTR == "function" ? Re.attributeCheck = c.ADD_ATTR : Eo(c.ADD_ATTR) && (S === Hn && (S = Ds(S)), R(S, c.ADD_ATTR, A))), Ve(c, "ADD_FORBID_CONTENTS") && Eo(c.ADD_FORBID_CONTENTS) && (tt === Qo && (tt = Ds(tt)), R(tt, c.ADD_FORBID_CONTENTS, A)), Gn && ($["#text"] = !0), Je && R($, [
       "html",
       "head",
       "body"
-    ]), E.table && (E.tbody = !0, delete Dt.tbody), c.TRUSTED_TYPES_POLICY) {
-      if (typeof c.TRUSTED_TYPES_POLICY.createHTML != "function") throw qt('TRUSTED_TYPES_POLICY configuration option must provide a "createHTML" hook.');
-      if (typeof c.TRUSTED_TYPES_POLICY.createScriptURL != "function") throw qt('TRUSTED_TYPES_POLICY configuration option must provide a "createScriptURL" hook.');
+    ]), $.table && ($.tbody = !0, delete Tt.tbody), c.TRUSTED_TYPES_POLICY) {
+      if (typeof c.TRUSTED_TYPES_POLICY.createHTML != "function") throw Vt('TRUSTED_TYPES_POLICY configuration option must provide a "createHTML" hook.');
+      if (typeof c.TRUSTED_TYPES_POLICY.createScriptURL != "function") throw Vt('TRUSTED_TYPES_POLICY configuration option must provide a "createScriptURL" hook.');
       const d = q;
       q = c.TRUSTED_TYPES_POLICY;
       try {
-        Ze = At("");
+        Qe = Lt("");
       } catch (h) {
         throw q = d, h;
       }
-    } else c.TRUSTED_TYPES_POLICY === null ? (q = void 0, Ze = "") : (q === void 0 && (q = Ws()), q && typeof Ze == "string" && (Ze = At("")));
-    Lt = we(c);
-  }, rr = R({}, [
+    } else c.TRUSTED_TYPES_POLICY === null ? (q = void 0, Qe = "") : (q === void 0 && (q = Wr()), q && typeof Qe == "string" && (Qe = Lt("")));
+    zt = we(c);
+  }, ss = R({}, [
     ...qi,
     ...Vi,
     ...Xd
-  ]), sr = R({}, [...Hi, ...Jd]), yi = function(c, a, d) {
-    return a === ne ? c === "svg" : a === nn ? c === "svg" && (d === "annotation-xml" || Qn[d]) : !!rr[c];
+  ]), rs = R({}, [...Hi, ...Jd]), yi = function(c, a, d) {
+    return a === ne ? c === "svg" : a === nn ? c === "svg" && (d === "annotation-xml" || Qn[d]) : !!ss[c];
   }, pi = function(c, a, d) {
-    return a === ne ? c === "math" : a === on ? c === "math" && Xn[d] : !!sr[c];
+    return a === ne ? c === "math" : a === on ? c === "math" && Xn[d] : !!rs[c];
   }, fi = function(c, a, d) {
-    return a === on && !Xn[d] || a === nn && !Qn[d] ? !1 : !sr[c] && (ci[c] || !rr[c]);
+    return a === on && !Xn[d] || a === nn && !Qn[d] ? !1 : !rs[c] && (ci[c] || !ss[c]);
   }, bi = function(c) {
-    const a = Et(c), d = hn(he(c)), h = ce(c);
+    const a = At(c), d = hn(he(c)), h = ce(c);
     let f = dt, v = "template";
-    return h && O(h) === U.element && (f = Et(h), v = hn(he(h))), nr[a] ? a === on ? yi(d, f, v) : a === nn ? pi(d, f, v) : a === ne ? fi(d, f, v) : ut === "application/xhtml+xml" : !1;
+    return h && O(h) === U.element && (f = At(h), v = hn(he(h))), ns[a] ? a === on ? yi(d, f, v) : a === nn ? pi(d, f, v) : a === ne ? fi(d, f, v) : ut === "application/xhtml+xml" : !1;
   }, qe = function(c) {
-    _r(e.removed, { element: c }), cr(c);
+    _s(e.removed, { element: c }), cs(c);
     try {
       ce(c).removeChild(c);
     } catch {
-      if (T(c), !ce(c)) throw qt("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");
+      if (T(c), !ce(c)) throw Vt("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");
     }
-  }, ir = function(c, a, d) {
+  }, is = function(c, a, d) {
     try {
       Fe(c, a);
     } catch {
@@ -1282,9 +1301,9 @@ function $c() {
       }
     }
   }, vi = function(c) {
-    Tt(c);
+    Mt(c);
     const a = Se(c);
-    a && tt(cl(a), (d) => {
+    a && nt(cl(a), (d) => {
       try {
         me(c, d);
       } catch {
@@ -1296,10 +1315,10 @@ function $c() {
     } catch {
       d = null;
     }
-    if (_r(e.removed, {
+    if (_s(e.removed, {
       attribute: d || null,
       from: a
-    }), d) ir(a, d, c);
+    }), d) is(a, d, c);
     else try {
       a.removeAttribute(c);
     } catch {
@@ -1318,7 +1337,7 @@ function $c() {
     if (d)
       for (let h = d.length - 1; h >= 0; --h) {
         const f = d[h], v = f && f.name;
-        typeof v == "string" && !(a && S[A(v)]) && ir(c, f, v);
+        typeof v == "string" && !(a && S[A(v)]) && is(c, f, v);
       }
   }, eo = function(c, a) {
     let d = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : !1;
@@ -1333,7 +1352,7 @@ function $c() {
       const v = Se(f);
       if (v) for (let m = v.length - 1; m >= 0; --m) h.push(v[m]);
     }
-  }, Tt = function(c) {
+  }, Mt = function(c) {
     eo(c, (a) => {
       O(a) === U.element && Jn(a, !0);
     });
@@ -1344,42 +1363,42 @@ function $c() {
     }, !0), a;
   }, _i = function(c) {
     let a = null;
-    return g && tt(c, (d) => {
+    return g && nt(c, (d) => {
       O(d) === U.element && A(he(d)) === "selectedcontent" && (a = a || new g(() => {
       }), a.observe(d, { childList: !0 }));
     }), a;
   }, gi = function(c) {
-    tt(c.takeRecords(), (a) => {
-      tt(a.addedNodes, Tt), tt(a.removedNodes, Tt);
+    nt(c.takeRecords(), (a) => {
+      nt(a.addedNodes, Mt), nt(a.removedNodes, Mt);
     }), c.disconnect();
   }, mi = function(c, a) {
     const d = Bi();
-    tt(to(c), (h) => {
+    nt(to(c), (h) => {
       O(h) === U.element && Pi(d, h);
-    }), tt(a, (h) => {
-      O(h) === U.element && !gr(d, h) && Jn(h, !0);
+    }), nt(a, (h) => {
+      O(h) === U.element && !gs(d, h) && Jn(h, !0);
     });
-  }, ar = function(c, a) {
+  }, as = function(c, a) {
     let d = !1;
-    return tt(e.removed, (h) => {
-      h.element && (d = d || h.element === c, Tt(h.element));
+    return nt(e.removed, (h) => {
+      h.element && (d = d || h.element === c, Mt(h.element));
     }), mi(c, a), d;
   }, no = function(c, a) {
-    vi(c), ar(c, a);
-  }, lr = 8, xi = function(c, a) {
+    vi(c), as(c, a);
+  }, ls = 8, xi = function(c, a) {
     const d = De;
     let h = null;
-    const f = () => (h || (h = Bi(), tt(a, (v) => {
+    const f = () => (h || (h = Bi(), nt(a, (v) => {
       Pi(h, v);
     })), h);
     for (let v = 0; ; v++) {
       const m = to(c), w = [c];
       let z = !1;
-      if (tt(m, (xe) => {
-        O(xe) === U.documentFragment ? _r(w, xe) : !z && !gr(d, xe) && (z = gr(f(), xe));
+      if (nt(m, (xe) => {
+        O(xe) === U.documentFragment ? _s(w, xe) : !z && !gs(d, xe) && (z = gs(f(), xe));
       }), !z) return;
-      if (v >= lr) throw qt("the tree kept changing during in-place sanitization; refusing to return it");
-      tt(w, (xe, fe) => {
+      if (v >= ls) throw Vt("the tree kept changing during in-place sanitization; refusing to return it");
+      nt(w, (xe, fe) => {
         wi(xe, fe > 0, c, f());
       });
     }
@@ -1387,21 +1406,21 @@ function $c() {
     const f = an(c);
     let v;
     for (; v = f.nextNode(); )
-      !gr(h, v) || gr(De, v) || (a && pe(L.uponSanitizeShadowNode, v, null), so(v, d));
+      !gs(h, v) || gs(De, v) || (a && pe(L.uponSanitizeShadowNode, v, null), ro(v, d));
   }, ki = function(c) {
     if (!De) return;
     Pi(De, c);
-    const a = dl(Je, c);
+    const a = dl(et, c);
     if (a !== void 0) {
-      if (a >= lr) throw qt("the tree kept changing during in-place sanitization; refusing to return it");
-      ul(Je, c, a + 1);
+      if (a >= ls) throw Vt("the tree kept changing during in-place sanitization; refusing to return it");
+      ul(et, c, a + 1);
     }
-  }, cr = function(c) {
-    De && (qd(De, c), dl(Je, c) === void 0 && ul(Je, c, 0));
-  }, dr = function(c, a) {
-    return Qe ? c === "patchsrc" ? !0 : c === "for" && a !== "label" && a !== "output" : !1;
+  }, cs = function(c) {
+    De && (qd(De, c), dl(et, c) === void 0 && ul(et, c, 0));
+  }, ds = function(c, a) {
+    return Xe ? c === "patchsrc" ? !0 : c === "for" && a !== "label" && a !== "output" : !1;
   }, Ci = function(c) {
-    Qe && eo(c, (a) => {
+    Xe && eo(c, (a) => {
       const d = O(a);
       if (d === U.processingInstruction || d === U.comment && be(du, a.data)) {
         try {
@@ -1413,13 +1432,13 @@ function $c() {
       if (d === U.element) {
         const h = a, f = A(he(a));
         try {
-          h.hasAttribute && h.hasAttribute("patchsrc") && h.removeAttribute("patchsrc"), h.hasAttribute && h.hasAttribute("for") && dr("for", f) && h.removeAttribute("for");
+          h.hasAttribute && h.hasAttribute("patchsrc") && h.removeAttribute("patchsrc"), h.hasAttribute && h.hasAttribute("for") && ds("for", f) && h.removeAttribute("for");
         } catch {
         }
       }
       return !0;
     });
-  }, ur = function(c) {
+  }, us = function(c) {
     let a = null, d = null;
     if (Wn) c = "<remove></remove>" + c;
     else {
@@ -1427,7 +1446,7 @@ function $c() {
       d = v && v[0];
     }
     ut === "application/xhtml+xml" && dt === ne && (c = '<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>' + c + "</body></html>");
-    const h = q ? At(c) : c;
+    const h = q ? Lt(c) : c;
     if (dt === ne) try {
       a = new b().parseFromString(h, ut);
     } catch {
@@ -1435,26 +1454,26 @@ function $c() {
     if (!a || !a.documentElement) {
       a = qn.createDocument(dt, "template", null);
       try {
-        a.documentElement.innerHTML = Zn ? Ze : h;
+        a.documentElement.innerHTML = Zn ? Qe : h;
       } catch {
       }
     }
     const f = a.body || a.documentElement;
-    return c && d && f.insertBefore(t.createTextNode(d), f.childNodes[0] || null), dt === ne ? Ks.call(a, Xe ? "html" : "body")[0] : Xe ? a.documentElement : f;
+    return c && d && f.insertBefore(t.createTextNode(d), f.childNodes[0] || null), dt === ne ? Kr.call(a, Je ? "html" : "body")[0] : Je ? a.documentElement : f;
   }, an = function(c) {
     let a = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : !1;
     const d = Pn ? Pn(c) : c.ownerDocument;
-    return Ys.call(d || c, c, (a ? 0 : p.SHOW_ELEMENT) | p.SHOW_COMMENT | p.SHOW_TEXT | p.SHOW_PROCESSING_INSTRUCTION | p.SHOW_CDATA_SECTION, null);
+    return Yr.call(d || c, c, (a ? 0 : p.SHOW_ELEMENT) | p.SHOW_COMMENT | p.SHOW_TEXT | p.SHOW_PROCESSING_INSTRUCTION | p.SHOW_CDATA_SECTION, null);
   }, ln = function(c) {
-    return c = mr(c, Qs, " "), c = mr(c, Xs, " "), c = mr(c, Js, " "), c;
+    return c = ms(c, Qr, " "), c = ms(c, Xr, " "), c = ms(c, Jr, " "), c;
   }, oo = function(c) {
     var a;
-    ro(c);
+    so(c);
     const d = (a = c.querySelectorAll) === null || a === void 0 ? void 0 : a.call(c, "template");
-    d && tt(d, (h) => {
+    d && nt(d, (h) => {
       yt(h.content) && oo(h.content);
     });
-  }, $i = "table,tbody,thead,tfoot,tr,colgroup", Ei = R({}, [
+  }, Ei = "table,tbody,thead,tfoot,tr,colgroup", $i = R({}, [
     "caption",
     "colgroup",
     "col",
@@ -1470,11 +1489,11 @@ function $c() {
   ]), Si = function(c) {
     var a;
     if (ut === "application/xhtml+xml") return;
-    const d = (a = c.querySelectorAll) === null || a === void 0 ? void 0 : a.call(c, $i);
-    !d || d.length === 0 || tt(d, (h) => {
-      tt(cl(Se(h)), (f) => {
+    const d = (a = c.querySelectorAll) === null || a === void 0 ? void 0 : a.call(c, Ei);
+    !d || d.length === 0 || nt(d, (h) => {
+      nt(cl(Se(h)), (f) => {
         const v = O(f);
-        if (!(v === U.text ? be(ou, f.data) : v === U.element && !Ei[hn(he(f))])) return;
+        if (!(v === U.text ? be(ou, f.data) : v === U.element && !$i[hn(he(f))])) return;
         let m = h;
         for (; m && hn(he(m)) !== "table"; ) m = m === c ? null : ce(m);
         const w = m && m !== c ? ce(m) : null;
@@ -1484,13 +1503,13 @@ function $c() {
         }
       });
     });
-  }, ro = function(c) {
+  }, so = function(c) {
     Si(c), c.normalize();
     const a = an(c, !0);
     let d = null, h = a.nextNode();
     for (; h; ) {
       let f = h.data;
-      if (be(gl, f) && (f = mr(f, gl, ""), h.data = f), be(_l, f) && (f = ln(f), h.data = f), f && O(h) === U.text) {
+      if (be(gl, f) && (f = ms(f, gl, ""), h.data = f), be(_l, f) && (f = ln(f), h.data = f), f && O(h) === U.text) {
         if (d) {
           const v = d.data, m = v[v.length - 1] + f[0];
           be(_l, m) && (d.data = ln(v + f[0]));
@@ -1501,30 +1520,30 @@ function $c() {
     }
   }, cn = function(c) {
     const a = Ne ? Ne(c) : null;
-    return typeof a != "string" || A(a) !== "form" ? !1 : typeof c.nodeName != "string" || typeof c.textContent != "string" || typeof c.removeChild != "function" || c.attributes !== Zt(c) || typeof c.removeAttribute != "function" || typeof c.removeAttributeNode != "function" || typeof c.getAttributeNode != "function" || typeof c.setAttribute != "function" || typeof c.namespaceURI != "string" || typeof c.insertBefore != "function" || typeof c.hasChildNodes != "function" || c.nodeType !== Ke(c) || c.childNodes !== Se(c);
-  }, hr = function(c) {
-    if (!Ke || typeof c != "object" || c === null) return null;
+    return typeof a != "string" || A(a) !== "form" ? !1 : typeof c.nodeName != "string" || typeof c.textContent != "string" || typeof c.removeChild != "function" || c.attributes !== Zt(c) || typeof c.removeAttribute != "function" || typeof c.removeAttributeNode != "function" || typeof c.getAttributeNode != "function" || typeof c.setAttribute != "function" || typeof c.namespaceURI != "string" || typeof c.insertBefore != "function" || typeof c.hasChildNodes != "function" || c.nodeType !== Ze(c) || c.childNodes !== Se(c);
+  }, hs = function(c) {
+    if (!Ze || typeof c != "object" || c === null) return null;
     try {
-      const a = Ke(c);
+      const a = Ze(c);
       return typeof a == "number" ? a : null;
     } catch {
       return null;
     }
   }, yt = function(c) {
-    return hr(c) === U.documentFragment;
-  }, zt = function(c) {
-    return hr(c) !== null;
+    return hs(c) === U.documentFragment;
+  }, It = function(c) {
+    return hs(c) !== null;
   };
   function pe(c, a, d) {
-    c.length !== 0 && tt(c, (h) => {
-      h.call(e, a, d, Lt);
+    c.length !== 0 && nt(c, (h) => {
+      h.call(e, a, d, zt);
     });
   }
   const Ai = function(c, a) {
     const d = !!vu[a], h = !!fu[a];
-    return !d && !h && !bu[a] || Et(c) !== ne ? !1 : d ? c.hasChildNodes() : zt(c.firstElementChild) ? !0 : h && typeof c.textContent == "string" && be(ji, c.textContent);
+    return !d && !h && !bu[a] || At(c) !== ne ? !1 : d ? c.hasChildNodes() : It(c.firstElementChild) ? !0 : h && typeof c.textContent == "string" && be(ji, c.textContent);
   }, Di = function(c, a, d, h) {
-    return !!(Qe && d === U.element && !(a === "body" && ce(c) === h) && c.hasChildNodes() && !zt(c.firstElementChild) && be(ji, c.textContent) && be(ji, c.innerHTML) || Qe && d === U.element && Ai(c, a) || d === U.processingInstruction || Qe && d === U.comment && be(uu, c.data));
+    return !!(Xe && d === U.element && !(a === "body" && ce(c) === h) && c.hasChildNodes() && !It(c.firstElementChild) && be(ji, c.textContent) && be(ji, c.innerHTML) || Xe && d === U.element && Ai(c, a) || d === U.processingInstruction || Xe && d === U.comment && be(uu, c.data));
   }, dn = function(c, a) {
     if (c instanceof RegExp) return be(c, a);
     if (c instanceof Function) {
@@ -1533,45 +1552,45 @@ function $c() {
     }
     return !1;
   }, Li = function(c, a, d) {
-    if (!Dt[a] && fr(a) && dn(ye.tagNameCheck, a)) return !1;
-    if (Gn && !et[a] && !et[hn(a)]) {
+    if (!Tt[a] && fs(a) && dn(ye.tagNameCheck, a)) return !1;
+    if (Gn && !tt[a] && !tt[hn(a)]) {
       const h = ce(c), f = Se(c);
       if (f && h && c !== d) {
         const v = f.length;
-        for (let m = v - 1; m >= 0; --m) h.insertBefore(f[m], $t(c));
+        for (let m = v - 1; m >= 0; --m) h.insertBefore(f[m], St(c));
       }
     }
     return qe(c), !0;
-  }, yr = function(c, a, d, h) {
-    return c.length === 0 ? a : a === d || a === h ? Dr(a) : a;
-  }, Mt = function(c, a) {
-    return c === a || ce(c) !== null ? !1 : (Kn && Tt(c), cr(c), !0);
+  }, ys = function(c, a, d, h) {
+    return c.length === 0 ? a : a === d || a === h ? Ds(a) : a;
+  }, Ot = function(c, a) {
+    return c === a || ce(c) !== null ? !1 : (Kn && Mt(c), cs(c), !0);
   }, Ti = function(c, a) {
-    if (ki(c), pe(L.beforeSanitizeElements, c, null), Mt(c, a)) return !0;
+    if (ki(c), pe(L.beforeSanitizeElements, c, null), Ot(c, a)) return !0;
     if (cn(c))
       return qe(c), !0;
     const d = A(he(c)), h = O(c);
-    if (E = yr(L.uponSanitizeElement, E, Vn, Jt), pe(L.uponSanitizeElement, c, {
+    if ($ = ys(L.uponSanitizeElement, $, Vn, Jt), pe(L.uponSanitizeElement, c, {
       tagName: d,
-      allowedTags: E
-    }), Mt(c, a)) return !0;
+      allowedTags: $
+    }), Ot(c, a)) return !0;
     if (Di(c, d, h, a))
       return qe(c), !0;
-    if ((Dt[d] || !(Re.tagCheck instanceof Function && Re.tagCheck(d)) && !E[d]) && Li(c, d, a)) return !0;
+    if ((Tt[d] || !(Re.tagCheck instanceof Function && Re.tagCheck(d)) && !$[d]) && Li(c, d, a)) return !0;
     if (h === U.element && !bi(c) || (d === "noscript" || d === "noembed" || d === "noframes") && be(hu, c.innerHTML))
       return qe(c), !0;
     if (Ae && h === U.text) {
       const f = c.textContent, v = ln(f);
-      f !== v && (_r(e.removed, { element: c.cloneNode() }), c.textContent = v);
+      f !== v && (_s(e.removed, { element: c.cloneNode() }), c.textContent = v);
     }
-    return pe(L.afterSanitizeElements, c, null), Mt(c, a);
-  }, pr = function(c, a, d) {
-    if (jo[a] || dr(a, c) || Go && (a === "id" || a === "name") && (d in t || d in hi)) return !1;
+    return pe(L.afterSanitizeElements, c, null), Ot(c, a);
+  }, ps = function(c, a, d) {
+    if (jo[a] || ds(a, c) || Go && (a === "id" || a === "name") && (d in t || d in hi)) return !1;
     const h = S[a] || Re.attributeCheck instanceof Function && Re.attributeCheck(a, c);
     if (Un && be(ei, a) || Wo && be(ti, a)) return !0;
-    if (!h) return fr(c) && dn(ye.tagNameCheck, c) && dn(ye.attributeNameCheck, a, c) || a === "is" && ye.allowCustomizedBuiltInElements && dn(ye.tagNameCheck, d);
-    if (er[a]) return !0;
-    const f = mr(d, oi, "");
+    if (!h) return fs(c) && dn(ye.tagNameCheck, c) && dn(ye.attributeNameCheck, a, c) || a === "is" && ye.allowCustomizedBuiltInElements && dn(ye.tagNameCheck, d);
+    if (es[a]) return !0;
+    const f = ms(d, oi, "");
     return be(Uo, f) || (a === "src" || a === "xlink:href" || a === "href") && c !== "script" && Ni(d, "data:") === 0 && Xo[c] || Yo && !be(ni, f) ? !0 : !d;
   }, zi = R({}, [
     "annotation-xml",
@@ -1582,14 +1601,14 @@ function $c() {
     "font-face-src",
     "font-face-uri",
     "missing-glyph"
-  ]), fr = function(c) {
-    return !zi[hn(c)] && be(ri, c);
+  ]), fs = function(c) {
+    return !zi[hn(c)] && be(si, c);
   }, Mi = function(c, a, d, h) {
     if (q && typeof x == "object" && typeof x.getAttributeType == "function" && !d) switch (x.getAttributeType(c, a)) {
       case "TrustedHTML":
-        return At(h);
+        return Lt(h);
       case "TrustedScriptURL":
-        return js(h);
+        return jr(h);
     }
     return h;
   }, Ii = function(c, a, d, h) {
@@ -1598,13 +1617,13 @@ function $c() {
     } catch {
       return ht(a, c), !1;
     }
-  }, br = function(c, a) {
-    return Qe && be(yu, a) ? !0 : hn(c) === "attributename" && Ni(a, "href") !== -1;
+  }, bs = function(c, a) {
+    return Xe && be(yu, a) ? !0 : hn(c) === "attributename" && Ni(a, "href") !== -1;
   }, Oi = function(c, a) {
-    if (pe(L.beforeSanitizeAttributes, c, null), Mt(c, a)) return;
-    const d = Us(c);
+    if (pe(L.beforeSanitizeAttributes, c, null), Ot(c, a)) return;
+    const d = Ur(c);
     if (!d || cn(c)) return;
-    S = yr(L.uponSanitizeAttribute, S, Hn, en);
+    S = ys(L.uponSanitizeAttribute, S, Hn, en);
     const h = {
       attrName: "",
       attrValue: "",
@@ -1617,9 +1636,9 @@ function $c() {
     for (; f--; ) {
       const m = d[f];
       if (!m) continue;
-      const w = m.name, z = m.namespaceURI, xe = m.value, fe = A(w), ze = xe;
-      let H = w === "value" ? ze : Ud(ze), M = !1;
-      if (h.attrName = fe, h.attrValue = H, h.keepAttr = !0, h.forceKeepAttr = void 0, pe(L.uponSanitizeAttribute, c, h), H = h.attrValue, Ko && (fe === "id" || fe === "name") && Ni(H, Zo) !== 0 && (ht(w, c, m), H = Zo + H, M = !0), br(w, H)) {
+      const w = m.name, z = m.namespaceURI, xe = m.value, fe = A(w), Me = xe;
+      let H = w === "value" ? Me : Ud(Me), M = !1;
+      if (h.attrName = fe, h.attrValue = H, h.keepAttr = !0, h.forceKeepAttr = void 0, pe(L.uponSanitizeAttribute, c, h), H = h.attrValue, Ko && (fe === "id" || fe === "name") && Ni(H, Zo) !== 0 && (ht(w, c, m), H = Zo + H, M = !0), bs(w, H)) {
         ht(w, c, m);
         continue;
       }
@@ -1632,25 +1651,25 @@ function $c() {
           ht(w, c, m);
           continue;
         }
-        if (Ae && (H = ln(H)), !pr(v, fe, H)) {
+        if (Ae && (H = ln(H)), !ps(v, fe, H)) {
           ht(w, c, m);
           continue;
         }
-        H = Mi(v, fe, z, H), H !== ze && Ii(c, w, z, H) && M && ll(e.removed);
+        H = Mi(v, fe, z, H), H !== Me && Ii(c, w, z, H) && M && ll(e.removed);
       }
     }
-    pe(L.afterSanitizeAttributes, c, null), Mt(c, a);
-  }, so = function(c, a) {
+    pe(L.afterSanitizeAttributes, c, null), Ot(c, a);
+  }, ro = function(c, a) {
     Ti(c, a), Oi(c, a), yt(c.content) && io(c.content);
   }, io = function(c) {
     let a = null;
     const d = an(c);
     for (pe(L.beforeSanitizeShadowDOM, c, null); a = d.nextNode(); )
-      if (pe(L.uponSanitizeShadowNode, a, null), so(a, c), O(a) === U.element) {
+      if (pe(L.uponSanitizeShadowNode, a, null), ro(a, c), O(a) === U.element) {
         const h = Kt(a);
         yt(h) && (ao(h), io(h));
       }
-    Ae && ro(c), pe(L.afterSanitizeShadowDOM, c, null);
+    Ae && so(c), pe(L.afterSanitizeShadowDOM, c, null);
   }, ao = function(c) {
     const a = [{
       node: c,
@@ -1690,82 +1709,82 @@ function $c() {
     }
   }, Ri = function(c) {
     let a = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, d = null, h = null, f = null, v = null;
-    if (Zn = !c, Zn && (c = "<!-->"), typeof c != "string" && !zt(c) && (c = Kd(c), typeof c != "string"))
-      throw qt("dirty is not a string, aborting");
+    if (Zn = !c, Zn && (c = "<!-->"), typeof c != "string" && !It(c) && (c = Kd(c), typeof c != "string"))
+      throw Vt("dirty is not a string, aborting");
     if (!e.isSupported) return c;
-    Xt ? (E = Jt, S = en) : sn(a), rn = Lt, e.removed = [];
-    const m = Kn && typeof c != "string" && zt(c);
+    Xt ? ($ = Jt, S = en) : rn(a), sn = zt, e.removed = [];
+    const m = Kn && typeof c != "string" && It(c);
     let w = [];
-    const z = De, xe = Je;
+    const z = De, xe = et;
     if (m) {
       Ci(c), w = to(c);
       const M = he(c);
       if (typeof M == "string") {
         const de = A(M);
-        if (!E[de] || Dt[de])
-          throw no(c, w), qt("root node is forbidden and cannot be sanitized in-place");
+        if (!$[de] || Tt[de])
+          throw no(c, w), Vt("root node is forbidden and cannot be sanitized in-place");
       }
       if (cn(c))
-        throw no(c, w), qt("root node is clobbered and cannot be sanitized in-place");
-      De = Bi(), Je = Vd();
-    } else if (zt(c)) {
-      d = ur("<!---->");
+        throw no(c, w), Vt("root node is clobbered and cannot be sanitized in-place");
+      De = Bi(), et = Vd();
+    } else if (It(c)) {
+      d = us("<!---->");
       const M = d.ownerDocument;
       h = M.importNode(c, !0);
-      const de = h.nodeType === U.element && Et(h) === ne;
+      const de = h.nodeType === U.element && At(h) === ne;
       de && M.body && h.nodeName === "BODY" ? (M.documentElement.replaceChild(h, M.body), d = h) : de && h.nodeName === "HTML" ? (M.replaceChild(h, M.documentElement), d = h) : d.appendChild(h), ao(d);
     } else {
-      if (!lt && !Ae && !Xe && c.indexOf("<") === -1) return Ho(c);
-      if (d = ur(c), !d) return lt ? null : Yn ? Ze : "";
+      if (!lt && !Ae && !Je && c.indexOf("<") === -1) return Ho(c);
+      if (d = us(c), !d) return lt ? null : Yn ? Qe : "";
     }
     d && Wn && qe(d.firstChild);
     const fe = m ? c : d;
-    let ze = null;
+    let Me = null;
     try {
-      m && (ze = _i(w), ao(c));
+      m && (Me = _i(w), ao(c));
       const M = an(fe);
-      for (; f = M.nextNode(); ) so(f, fe);
+      for (; f = M.nextNode(); ) ro(f, fe);
       m && xi(c, w);
     } catch (M) {
       throw m && no(c, w), M;
     } finally {
-      ze && gi(ze), De = z, Je = xe;
+      Me && gi(Me), De = z, et = xe;
     }
     if (m) {
-      if (ar(c, w)) throw qt("a node selected for removal could not be safely returned; refusing to sanitize in place");
+      if (as(c, w)) throw Vt("a node selected for removal could not be safely returned; refusing to sanitize in place");
       return Ae && oo(c), c;
     }
     if (lt) {
       if (Ae && oo(d), tn)
-        for (v = Gs.call(d.ownerDocument); d.firstChild; ) v.appendChild(d.firstChild);
+        for (v = Gr.call(d.ownerDocument); d.firstChild; ) v.appendChild(d.firstChild);
       else v = d;
-      return (S.shadowroot || S.shadowrootmode) && (v = Zs.call(n, v, !0)), v;
+      return (S.shadowroot || S.shadowrootmode) && (v = Zr.call(n, v, !0)), v;
     }
-    Ae && ro(d);
-    let H = Xe ? d.outerHTML : d.innerHTML;
-    return Xe && E["!doctype"] && d.ownerDocument && d.ownerDocument.doctype && d.ownerDocument.doctype.name && be(lu, d.ownerDocument.doctype.name) && (H = "<!DOCTYPE " + d.ownerDocument.doctype.name + `>
+    Ae && so(d);
+    let H = Je ? d.outerHTML : d.innerHTML;
+    return Je && $["!doctype"] && d.ownerDocument && d.ownerDocument.doctype && d.ownerDocument.doctype.name && be(lu, d.ownerDocument.doctype.name) && (H = "<!DOCTYPE " + d.ownerDocument.doctype.name + `>
 ` + H), Ho(H);
   };
   return e.sanitize = function(c) {
     let a = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
-    const d = rn, h = E, f = S, v = e.removed;
-    rn = null;
+    const d = sn, h = $, f = S, v = e.removed;
+    sn = null;
     try {
       return Ri(c, a);
     } finally {
-      rn = d, d && (Xt || sn(d), E = h, S = f, e.removed = v);
+      sn = d, d && (Xt || rn(d), $ = h, S = f, e.removed = v);
     }
   }, e.setConfig = function() {
     let c = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-    sn(c), Xt = !0, Jt = E, en = S;
+    rn(c), Xt = !0, Jt = $, en = S;
   }, e.clearConfig = function() {
-    Lt = null, Xt = !1, Jt = null, en = null, q = Nn, Ze = "";
+    zt = null, Xt = !1, Jt = null, en = null, q = Nn, Qe = "";
   }, e.isValidAttribute = function(c, a, d) {
-    Lt || sn({});
+    zt || rn({});
     const h = A(c), f = A(a);
-    return typeof d == "string" && (br(a, d) || !jn && be(xl, d)) ? !1 : pr(h, f, d);
+    return typeof d == "string" && (bs(a, d) || !jn && be(xl, d)) ? !1 : ps(h, f, d);
   }, e.addHook = function(c, a) {
-    typeof a == "function" && Ve(L, c) && _r(L[c], a);
+    typeof a == "function" && Ve(L, c) && _s(L[c], a);
   }, e.removeHook = function(c, a) {
     if (Ve(L, c)) {
       if (a !== void 0) {
@@ -1780,10 +1799,10 @@ function $c() {
     L = wl();
   }, e;
 }
-var mu = $c();
+var mu = Ec();
 const Yi = /* @__PURE__ */ new Map(), kl = /* @__PURE__ */ new Map();
-function Ec(r, e) {
-  const t = mu.sanitize(r, {
+function $c(s, e) {
+  const t = mu.sanitize(s, {
     USE_PROFILES: { svg: !0, svgFilters: !0 },
     FORBID_TAGS: ["script", "use"],
     // <use> can SSRF to external hrefs
@@ -1793,41 +1812,41 @@ function Ec(r, e) {
     throw new Error(`Invalid SVG from ${e}`);
   return n;
 }
-async function xu(r) {
-  const e = await fetch(r);
+async function xu(s) {
+  const e = await fetch(s);
   if (!e.ok)
     throw new Error(`Failed to load icon: ${e.status}`);
-  return Ec(await e.text(), r);
+  return $c(await e.text(), s);
 }
-async function Cl(r) {
-  return Yi.has(r) || Yi.set(r, xu(r)), (await Yi.get(r)).cloneNode(!0);
+async function Cl(s) {
+  return Yi.has(s) || Yi.set(s, xu(s)), (await Yi.get(s)).cloneNode(!0);
 }
-function wu(r) {
-  let e = kl.get(r);
-  return e || (e = Ec(r, "inline SVG source"), kl.set(r, e)), e.cloneNode(!0);
+function wu(s) {
+  let e = kl.get(s);
+  return e || (e = $c(s, "inline SVG source"), kl.set(s, e)), e.cloneNode(!0);
 }
-const ku = ":host{display:inline-block;width:fit-content;height:fit-content;--_nys-icon-size: var( --nys-icon-size, .7em );box-sizing:content-box!important;vertical-align:middle}@supports (font-size: 1cap){:host{--_nys-icon-size: var(--nys-icon-size, 1cap)}}.nys-icon--svg{width:var(--_nys-icon-size, 1em);height:var(--_nys-icon-size, 1em);display:block;white-space:nowrap}.nys-icon--xs{width:calc(var(--_nys-icon-size) * .75);height:calc(var(--_nys-icon-size) * .75)}.nys-icon--sm{width:calc(var(--_nys-icon-size) * .875);height:calc(var(--_nys-icon-size) * .875)}.nys-icon--md{width:var(--_nys-icon-size);height:var(--_nys-icon-size)}.nys-icon--lg{width:calc(var(--_nys-icon-size) * 1.125);height:calc(var(--_nys-icon-size) * 1.125)}.nys-icon--xl{width:calc(var(--_nys-icon-size) * 1.25);height:calc(var(--_nys-icon-size) * 1.25)}.nys-icon--2xl{width:calc(var(--_nys-icon-size) * 1.5);height:calc(var(--_nys-icon-size) * 1.5)}.nys-icon--3xl{width:calc(var(--_nys-icon-size) * 1.875);height:calc(var(--_nys-icon-size) * 1.875)}.nys-icon--4xl{width:calc(var(--_nys-icon-size) * 2.25);height:calc(var(--_nys-icon-size) * 2.25)}.nys-icon--5xl{width:calc(var(--_nys-icon-size) * 3);height:calc(var(--_nys-icon-size) * 3)}.nys-icon--12{width:.75rem;height:.75rem}.nys-icon--14{width:.875rem;height:.875rem}.nys-icon--16{width:1rem;height:1rem}.nys-icon--18{width:1.125rem;height:1.125rem}.nys-icon--20{width:1.25rem;height:1.25rem}.nys-icon--24{width:1.5rem;height:1.5rem}.nys-icon--32{width:2rem;height:2rem}.nys-icon--40{width:2.5rem;height:2.5rem}.nys-icon--50{width:3.125rem;height:3.125rem}.nys-icon--flip-horizontal{transform:scaleX(-1)}.nys-icon--flip-vertical{transform:scaleY(-1)}.nys-icon--flip-both{transform:scale(-1)}";
-var Cu = Object.defineProperty, In = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const ku = ":host{display:inline-block;width:fit-content;height:fit-content;--_nys-icon-size: var( --nys-icon-size, .7em );box-sizing:content-box!important;vertical-align:middle}@supports (font-size: 1cap){:host{--_nys-icon-size: var(--nys-icon-size, 1cap)}}.nys-icon--svg{width:var(--_nys-icon-size, 1em);height:var(--_nys-icon-size, 1em);display:block;white-space:nowrap}.nys-icon--xs{width:calc(var(--_nys-icon-size) * .75);height:calc(var(--_nys-icon-size) * .75)}.nys-icon--sm{width:calc(var(--_nys-icon-size) * .875);height:calc(var(--_nys-icon-size) * .875)}.nys-icon--md{width:var(--_nys-icon-size);height:var(--_nys-icon-size)}.nys-icon--lg{width:calc(var(--_nys-icon-size) * 1.125);height:calc(var(--_nys-icon-size) * 1.125)}.nys-icon--xl{width:calc(var(--_nys-icon-size) * 1.25);height:calc(var(--_nys-icon-size) * 1.25)}.nys-icon--2xl{width:calc(var(--_nys-icon-size) * 1.5);height:calc(var(--_nys-icon-size) * 1.5)}.nys-icon--3xl{width:calc(var(--_nys-icon-size) * 1.875);height:calc(var(--_nys-icon-size) * 1.875)}.nys-icon--4xl{width:calc(var(--_nys-icon-size) * 2.25);height:calc(var(--_nys-icon-size) * 2.25)}.nys-icon--5xl{width:calc(var(--_nys-icon-size) * 3);height:calc(var(--_nys-icon-size) * 3)}.nys-icon--12{width:.75rem;height:.75rem}.nys-icon--14{width:.875rem;height:.875rem}.nys-icon--16{width:1rem;height:1rem}.nys-icon--18{width:1.125rem;height:1.125rem}.nys-icon--20{width:1.25rem;height:1.25rem}.nys-icon--24{width:1.5rem;height:1.5rem}.nys-icon--32{width:2rem;height:2rem}.nys-icon--40{width:2.5rem;height:2.5rem}.nys-icon--50{width:3.125rem;height:3.125rem}.nys-icon--flip-horizontal{transform:scaleX(-1)}.nys-icon--flip-vertical{transform:scaleY(-1)}.nys-icon--flip-both{transform:scale(-1)}:host([hidden]){display:none}";
+var Cu = Object.defineProperty, In = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Cu(e, t, o), o;
-}, wr;
-const mn = (wr = class extends Dd {
+}, ws;
+const mn = (ws = class extends Dd {
   constructor() {
     super(...arguments), this.name = "", this.library = "default", this.ariaLabel = "", this.rotate = "0", this.flip = "", this.color = "", this.size = "md", this._svg = null, this._loadSeq = 0, this._loadPromise = null;
   }
   /** Resolves when the current icon load (if any) is complete. */
   get updateComplete() {
     return (async () => {
-      const r = await super.updateComplete;
-      return await this._loadPromise, r;
+      const s = await super.updateComplete;
+      return await this._loadPromise, s;
     })();
   }
   connectedCallback() {
-    super.connectedCallback(), this._reflectHostSemantics(), rl(this.library, this);
+    super.connectedCallback(), this._reflectHostSemantics(), sl(this.library, this);
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), sl(this.library, this);
+    super.disconnectedCallback(), rl(this.library, this);
   }
   /** Called by the icon library registry when the current library changes. */
   redraw() {
@@ -1843,22 +1862,22 @@ const mn = (wr = class extends Dd {
   firstUpdated() {
     this._loadIcon();
   }
-  updated(r) {
-    if (r.has("name") && !wr._validName.test(this.name)) {
+  updated(s) {
+    if (s.has("name") && !ws._validName.test(this.name)) {
       console.warn(`nys-icon: invalid name "${this.name}" \u2014 ignored`), this._svg = null;
       return;
     }
-    if (r.has("name") || r.has("library")) {
-      if (r.has("library")) {
-        const e = r.get("library");
-        e && sl(e, this), rl(this.library, this);
+    if (s.has("name") || s.has("library")) {
+      if (s.has("library")) {
+        const e = s.get("library");
+        e && rl(e, this), sl(this.library, this);
       }
       this._loadIcon();
     }
-    this._svg && (r.has("ariaLabel") || r.has("rotate") || r.has("flip") || r.has("color") || r.has("size")) ? this._applyAttributes(this._svg) : r.has("ariaLabel") && this._reflectHostSemantics();
+    this._svg && (s.has("ariaLabel") || s.has("rotate") || s.has("flip") || s.has("color") || s.has("size")) ? this._applyAttributes(this._svg) : s.has("ariaLabel") && this._reflectHostSemantics();
   }
   _loadIcon() {
-    const r = ++this._loadSeq;
+    const s = ++this._loadSeq;
     this._loadPromise = (async () => {
       const e = zd(this.library);
       if (!e || !this.name) {
@@ -1867,21 +1886,21 @@ const mn = (wr = class extends Dd {
       }
       try {
         const t = await e.resolver(this.name);
-        if (r !== this._loadSeq) return;
+        if (s !== this._loadSeq) return;
         if (!t) {
           this._svg = null;
           return;
         }
         const n = typeof t == "string" ? await Cl(t) : t.type === "url" ? await Cl(t.href) : wu(t.content);
-        if (r !== this._loadSeq) return;
+        if (s !== this._loadSeq) return;
         e.mutator?.(n), this._applyAttributes(n), this._svg = n;
       } catch {
-        r === this._loadSeq && (this._svg = null);
+        s === this._loadSeq && (this._svg = null);
       }
     })();
   }
-  _applyAttributes(r) {
-    r.setAttribute("role", "img"), this.ariaLabel ? (r.setAttribute("aria-label", this.ariaLabel), r.removeAttribute("aria-hidden")) : (r.setAttribute("aria-hidden", "true"), r.removeAttribute("aria-label")), this.rotate && this.rotate !== "0" ? r.style.rotate = `${this.rotate}deg` : r.style.removeProperty("rotate"), r.style.color = this.color || "currentcolor", r.classList.add(`nys-icon--${this.size}`), r.classList.add("nys-icon--svg"), this.flip && r.classList.add(`nys-icon--flip-${this.flip}`), this._reflectHostSemantics();
+  _applyAttributes(s) {
+    s.setAttribute("role", "img"), this.ariaLabel ? (s.setAttribute("aria-label", this.ariaLabel), s.removeAttribute("aria-hidden")) : (s.setAttribute("aria-hidden", "true"), s.removeAttribute("aria-label")), this.rotate && this.rotate !== "0" ? s.style.rotate = `${this.rotate}deg` : s.style.removeProperty("rotate"), s.style.color = this.color || "currentcolor", s.classList.add(`nys-icon--${this.size}`), s.classList.add("nys-icon--svg"), this.flip && s.classList.add(`nys-icon--flip-${this.flip}`), this._reflectHostSemantics();
   }
   /**
    * Reflects the icon's accessible state onto the host:
@@ -1901,7 +1920,7 @@ const mn = (wr = class extends Dd {
   render() {
     return this._svg ? y`${this._svg}` : null;
   }
-}, wr.styles = $(ku), wr._validName = /^[a-zA-Z0-9_-]+$/, wr);
+}, ws.styles = E(ku), ws._validName = /^[a-zA-Z0-9_-]+$/, ws);
 In([
   l({ type: String, reflect: !0 })
 ], mn.prototype, "name");
@@ -1926,21 +1945,21 @@ In([
 In([
   C()
 ], mn.prototype, "_svg");
-let $u = mn;
-customElements.get("nys-icon") || customElements.define("nys-icon", $u);
-const Sc = ':host{--_nys-accordion-border-radius: var(--nys-radius-md, 4px);--_nys-accordion-border-width: var(--nys-border-width-md, 2px);--_nys-accordion-border-color: var(--nys-color-neutral-50, #ededed);--_nys-accordion-padding--x: var(--nys-space-250, 20px);--_nys-accordion-padding--y: var(--nys-space-200, 16px);--_nys-accordion-outline-width: var(--nys-border-width-md, 2px);--_nys-accordion-outline-offset: var(--nys-space-2px, 2px);--_nys-accordion-outline-color: var(--nys-color-focus, #004dd1);--_nys-accordion-gap: var(--nys-space-100, 8px);--_nys-accordion-color--header: var( --nys-accordion-color--header, var(--nys-color-text, #1b1b1b) );--_nys-accordion-background-color--header: var( --nys-accordion-background-color--header, var(--nys-color-neutral-50, #ededed) );--_nys-accordion-background-color--header--hover: var( --nys-accordion-background-color--header--hover, var(--nys-color-neutral-100, #d0d0ce) );--_nys-accordionitem-gap: var(--nys-space-200, 16px);--_nys-accordionitem-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-accordionitem-padding: var( --nys-accordionitem-padding, var(--nys-space-200, 16px) var(--nys-space-250, 20px) );--_nys-accordion-content-max-width: var( --nys-accordion-content-max-width, 80ch );--_nys-accordion-font-size: var(--nys-font-size-ui-xl, 20px);--_nys-accordion-font-weight: var(--nys-font-weight-bold, 700);--_nys-accordion-line-height: var(--nys-font-lineheight-ui-xl, 28px);--_nys-accordion-letter-spacing: var(--nys-font-letterspacing-ui-xl, .017px);--_nys-accordion-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}::slotted(p),p{margin:0!important}.nys-accordionitem{font-family:var(--_nys-accordion-font-family);font-size:var(--_nys-accordion-font-size);font-weight:var(--_nys-accordion-font-weight);line-height:var(--_nys-accordion-line-height);letter-spacing:var(--_nys-accordion-letter-spacing);display:flex;flex-direction:column}.nys-accordionitem__title{margin:0;font:inherit;color:inherit;display:flex;flex:1;align-self:stretch}.nys-accordionitem__heading{all:unset;color:var(--_nys-accordion-color--header);flex:1;gap:var(--_nys-accordionitem-gap);display:flex;padding:var(--_nys-accordion-padding--y) var(--_nys-accordion-padding--x);align-items:center;align-self:stretch;border-radius:var(--_nys-accordion-border-radius);background-color:var(--_nys-accordion-background-color--header);cursor:pointer;transition:.05s all ease-in-out}.nys-accordionitem__heading:hover{border-radius:var(--_nys-accordion-border-radius);background-color:var(--_nys-accordion-background-color--header--hover)}.nys-accordionitem__heading:focus-visible{outline-offset:var(--_nys-accordion-outline-offset);outline:solid var(--_nys-accordion-outline-width) var(--_nys-accordion-outline-color);position:relative;z-index:1}.nys-accordionitem__heading .nys-accordionitem__heading-title{flex:1}.nys-accordionitem__content{height:0;overflow:hidden;transition:all .3s cubic-bezier(.4,0,.2,1) 0ms;visibility:hidden}.nys-accordionitem__content[hidden]{display:none}.nys-accordionitem__content.expanded{visibility:visible}.nys-accordionitem__content-slot-container{display:flex;flex-direction:column;gap:var(--_nys-accordion-gap);align-self:stretch;padding:var(--_nys-accordionitem-padding);background-color:var(--_nys-accordionitem-background-color)}.nys-accordionitem__content-slot-container-text{max-width:var(--_nys-accordion-content-max-width)}.expand-icon{transition:all .3s cubic-bezier(.4,0,.2,1) 0ms}:host([expanded]) .expand-icon{transform:rotate(180deg)}:host([bordered][expanded]) .nys-accordionitem__heading{border-radius:var(--_nys-accordion-border-radius) var(--_nys-accordion-border-radius) 0 0}:host([bordered]) .nys-accordionitem__content-slot-container{border:var(--_nys-accordion-border-width) solid var(--_nys-accordion-border-color);border-top:none;border-radius:0 0 var(--_nys-accordion-border-radius) var(--_nys-accordion-border-radius)}.nys-accordion{display:flex;flex-direction:column;gap:var(--_nys-accordion-gap)}';
-var Eu = Object.defineProperty, To = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
-  return o && Eu(e, t, o), o;
+let Eu = mn;
+customElements.get("nys-icon") || customElements.define("nys-icon", Eu);
+const Sc = ':host{display:block;--_nys-accordion-border-radius: var(--nys-radius-md, 4px);--_nys-accordion-border-width: var(--nys-border-width-md, 2px);--_nys-accordion-border-color: var(--nys-color-neutral-50, #ededed);--_nys-accordion-padding--x: var(--nys-space-250, 20px);--_nys-accordion-padding--y: var(--nys-space-200, 16px);--_nys-accordion-outline-width: var(--nys-border-width-md, 2px);--_nys-accordion-outline-offset: var(--nys-space-2px, 2px);--_nys-accordion-outline-color: var(--nys-color-focus, #004dd1);--_nys-accordion-gap: var(--nys-space-100, 8px);--_nys-accordion-color--header: var( --nys-accordion-color--header, var(--nys-color-text, #1b1b1b) );--_nys-accordion-background-color--header: var( --nys-accordion-background-color--header, var(--nys-color-neutral-50, #ededed) );--_nys-accordion-background-color--header--hover: var( --nys-accordion-background-color--header--hover, var(--nys-color-neutral-100, #d0d0ce) );--_nys-accordionitem-gap: var(--nys-space-200, 16px);--_nys-accordionitem-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-accordionitem-padding: var( --nys-accordionitem-padding, var(--nys-space-200, 16px) var(--nys-space-250, 20px) );--_nys-accordion-content-max-width: var( --nys-accordion-content-max-width, 80ch );--_nys-accordion-font-size: var(--nys-font-size-ui-xl, 20px);--_nys-accordion-font-weight: var(--nys-font-weight-bold, 700);--_nys-accordion-line-height: var(--nys-font-lineheight-ui-xl, 28px);--_nys-accordion-letter-spacing: var(--nys-font-letterspacing-ui-xl, .017px);--_nys-accordion-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}:host([hidden]){display:none}::slotted(p),p{margin:0!important}.nys-accordionitem{font-family:var(--_nys-accordion-font-family);font-size:var(--_nys-accordion-font-size);font-weight:var(--_nys-accordion-font-weight);line-height:var(--_nys-accordion-line-height);letter-spacing:var(--_nys-accordion-letter-spacing);display:flex;flex-direction:column}.nys-accordionitem__title{margin:0;font:inherit;color:inherit;display:flex;flex:1;align-self:stretch}.nys-accordionitem__heading{all:unset;color:var(--_nys-accordion-color--header);flex:1;gap:var(--_nys-accordionitem-gap);display:flex;padding:var(--_nys-accordion-padding--y) var(--_nys-accordion-padding--x);align-items:center;align-self:stretch;border-radius:var(--_nys-accordion-border-radius);background-color:var(--_nys-accordion-background-color--header);cursor:pointer;transition:.05s all ease-in-out}.nys-accordionitem__heading:hover{border-radius:var(--_nys-accordion-border-radius);background-color:var(--_nys-accordion-background-color--header--hover)}.nys-accordionitem__heading:focus-visible{outline-offset:var(--_nys-accordion-outline-offset);outline:solid var(--_nys-accordion-outline-width) var(--_nys-accordion-outline-color);position:relative;z-index:1}.nys-accordionitem__heading .nys-accordionitem__heading-title{flex:1}.nys-accordionitem__content{height:0;overflow:hidden;transition:all .3s cubic-bezier(.4,0,.2,1) 0ms;visibility:hidden}.nys-accordionitem__content[hidden]{display:none}.nys-accordionitem__content.expanded{visibility:visible}.nys-accordionitem__content-slot-container{display:flex;flex-direction:column;gap:var(--_nys-accordion-gap);align-self:stretch;padding:var(--_nys-accordionitem-padding);background-color:var(--_nys-accordionitem-background-color)}.nys-accordionitem__content-slot-container-text{max-width:var(--_nys-accordion-content-max-width)}.expand-icon{transition:all .3s cubic-bezier(.4,0,.2,1) 0ms}:host([expanded]) .expand-icon{transform:rotate(180deg)}:host([bordered][expanded]) .nys-accordionitem__heading{border-radius:var(--_nys-accordion-border-radius) var(--_nys-accordion-border-radius) 0 0}:host([bordered]) .nys-accordionitem__content-slot-container{border:var(--_nys-accordion-border-width) solid var(--_nys-accordion-border-color);border-top:none;border-radius:0 0 var(--_nys-accordion-border-radius) var(--_nys-accordion-border-radius)}.nys-accordion{display:flex;flex-direction:column;gap:var(--_nys-accordion-gap)}';
+var $u = Object.defineProperty, To = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
+  return o && $u(e, t, o), o;
 };
 const Su = "h3", Au = ["h2", "h3", "h4", "h5", "h6"];
-function $l(r) {
-  if (typeof r != "string") return null;
-  const e = r.trim().toLowerCase();
+function El(s) {
+  if (typeof s != "string") return null;
+  const e = s.trim().toLowerCase();
   return Au.includes(e) ? e : null;
 }
-const $a = class $a extends I {
+const Ea = class Ea extends I {
   constructor() {
     super(...arguments), this.id = "", this.heading = "", this.headingLevel = void 0, this.expanded = !1, this.bordered = !1;
   }
@@ -1966,10 +1985,10 @@ const $a = class $a extends I {
    */
   /** The item's own level, else the parent accordion's, else `h3`. */
   _resolveHeadingLevel() {
-    const e = $l(this.headingLevel);
+    const e = El(this.headingLevel);
     if (e) return e;
     const t = this.closest("nys-accordion");
-    return $l(t?.headingLevel) ?? Su;
+    return El(t?.headingLevel) ?? Su;
   }
   _dispatchEvent() {
     this.dispatchEvent(
@@ -2041,8 +2060,8 @@ const $a = class $a extends I {
     `;
   }
 };
-$a.styles = $(Sc);
-let pn = $a;
+Ea.styles = E(Sc);
+let pn = Ea;
 To([
   l({ type: String, reflect: !0 })
 ], pn.prototype, "id");
@@ -2062,12 +2081,12 @@ To([
   fo(".nys-accordionitem__content")
 ], pn.prototype, "_contentContainer");
 customElements.get("nys-accordionitem") || customElements.define("nys-accordionitem", pn);
-var Du = Object.defineProperty, Is = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+var Du = Object.defineProperty, Ir = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Du(e, t, o), o;
 };
-const Ea = class Ea extends I {
+const $a = class $a extends I {
   constructor() {
     super(...arguments), this.id = "", this.singleSelect = !1, this.bordered = !1, this.headingLevel = "h3";
   }
@@ -2121,18 +2140,18 @@ const Ea = class Ea extends I {
     </div>`;
   }
 };
-Ea.styles = $(Sc);
-let co = Ea;
-Is([
+$a.styles = E(Sc);
+let co = $a;
+Ir([
   l({ type: String, reflect: !0 })
 ], co.prototype, "id");
-Is([
+Ir([
   l({ type: Boolean, reflect: !0 })
 ], co.prototype, "singleSelect");
-Is([
+Ir([
   l({ type: Boolean, reflect: !0 })
 ], co.prototype, "bordered");
-Is([
+Ir([
   l({ type: String, reflect: !0 })
 ], co.prototype, "headingLevel");
 customElements.get("nys-accordion") || customElements.define("nys-accordion", co);
@@ -2141,33 +2160,33 @@ customElements.get("nys-accordion") || customElements.define("nys-accordion", co
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Button Component v1.24.2
+   * Button Component v1.25.0
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.2
+  * New York State Design System v1.25.0
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
 */
 let Lu = 0;
-function Tu(r) {
-  return `${r}-${Date.now()}-${Lu++}`;
+function Tu(s) {
+  return `${s}-${Date.now()}-${Lu++}`;
 }
-function zu(r, e, t) {
-  r.dispatchEvent(
+function zu(s, e, t) {
+  s.dispatchEvent(
     new CustomEvent(e, { detail: t, bubbles: !0, composed: !0 })
   );
 }
-function El(r, e) {
-  r.dispatchEvent(
+function $l(s, e) {
+  s.dispatchEvent(
     new Event(`nys-${e}`, { bubbles: !0, composed: !0 })
   );
 }
-const Mu = (r) => {
-  class e extends r {
+const Mu = (s) => {
+  class e extends s {
     get idPrefix() {
       return this.localName || "nys-element";
     }
@@ -2179,8 +2198,8 @@ const Mu = (r) => {
     }
   }
   return e;
-}, Iu = (r) => {
-  class e extends Mu(r) {
+}, Iu = (s) => {
+  class e extends Mu(s) {
     constructor() {
       super(...arguments), this.__internals = null;
     }
@@ -2198,9 +2217,9 @@ const Mu = (r) => {
       return null;
     }
     setHostAria(n, o) {
-      const s = this.internals;
-      if (s && n in s) {
-        s[n] = o;
+      const r = this.internals;
+      if (r && n in r) {
+        r[n] = o;
         return;
       }
       const i = Ou(n);
@@ -2216,15 +2235,15 @@ const Mu = (r) => {
   }
   return e;
 };
-function Ou(r) {
-  if (r === "role") return "role";
-  const e = r.replace(/^aria/, "");
+function Ou(s) {
+  if (s === "role") return "role";
+  const e = s.replace(/^aria/, "");
   return "aria-" + e.charAt(0).toLowerCase() + e.slice(1);
 }
-const Ru = (r) => {
-  const e = class extends Iu(r) {
+const Ru = (s) => {
+  const e = class extends Iu(s) {
     constructor() {
-      super(...arguments), this.__internalValidationMessage = "";
+      super(...arguments), this.__internalValidationMessage = "", this._showError = !1, this._errorSetByComponent = !1;
     }
     get internalValidationMessage() {
       return this.__internalValidationMessage;
@@ -2235,14 +2254,33 @@ const Ru = (r) => {
     resolvedErrorMessage() {
       return this.errorMessage || this.internalValidationMessage;
     }
+    /** Shows error message when true. Set by validation or manually. */
+    get showError() {
+      return this._showError;
+    }
+    set showError(t) {
+      const n = this._showError;
+      this._showError = !!t, this._errorSetByComponent = !1, this.requestUpdate("showError", n);
+    }
+    get componentErrorShowing() {
+      return this._showError && this._errorSetByComponent;
+    }
+    // Internal validation uses this instead of the showError setter,
+    // so a user-set showError is never overwritten.
+    setComponentError(t) {
+      if (t) {
+        if (this._showError) return;
+        this.showError = !0, this._errorSetByComponent = !0;
+      } else this._errorSetByComponent && (this.showError = !1);
+    }
     setFormValue(t) {
       this.internals?.setFormValue(t ?? null);
     }
     setValidityFromState(t, n, o) {
-      const s = this.internals;
-      if (!s) return;
+      const r = this.internals;
+      if (!r) return;
       const i = Object.values(t).some(Boolean);
-      i ? s.setValidity(t, n ?? "Invalid value", o) : s.setValidity({}), this.setHostAria("ariaInvalid", i ? "true" : "false");
+      i ? r.setValidity(t, n ?? "Invalid value", o) : r.setValidity({}), this.setHostAria("ariaInvalid", i ? "true" : "false");
     }
     clearValidity() {
       this.internals?.setValidity({}), this.setHostAria("ariaInvalid", "false");
@@ -2254,14 +2292,14 @@ const Ru = (r) => {
       return this.internals?.reportValidity() ?? !0;
     }
     formResetCallback() {
-      this.internalValidationMessage = "", this.clearValidity();
+      this.showError = !1, this.internalValidationMessage = "", this.clearValidity();
     }
   };
   return e.formAssociated = !0, e;
-}, Bu = /* @__PURE__ */ Ru(P), Pu = ':host{--_nys-button-width: fit-content;--_nys-button-height: var(--nys-size-600, 48px);--_nys-button-border-radius: var(--nys-radius-xl, 12px);--_nys-button-padding--y: calc( var(--nys-space-150, 12px) - var(--nys-border-width-md, 2px) );--_nys-button-cursor: pointer;--_nys-button-padding--x: calc( var(--nys-space-250, 20px) - var(--nys-border-width-md, 2px) );--_nys-button-gap: var(--nys-space-100, 8px);--_nys-button-justify-content: center;--_nys-button-border-style: solid;--_nys-button-border-width: var(--nys-border-width-md, 2px);--_nys-button-outline-width: var(--nys-border-width-md, 2px);--_nys-button-outline-offset: var(--nys-space-2px, 2px);--_nys-button-outline-color: var(--nys-color-focus, #004dd1);--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-theme, #154973) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-theme-strong, #0e324f) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-theme-stronger, #081b2b) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00);--_nys-button-font-size: var(--nys-font-size-ui-md, 16px);--_nys-button-font-weight: var(--nys-font-weight-semibold, 600);--_nys-button-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-button-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-button-text-decoration: none;display:inline-flex;width:var(--_nys-button-width);vertical-align:middle}:host([size=sm]){--_nys-button-height: var(--nys-size-500, 40px);--_nys-button-padding--y: calc( var(--nys-space-100, 8px) - var(--nys-border-width-md, 2px) );--_nys-button-padding--x: calc( var(--nys-space-200, 16px) - var(--nys-border-width-md, 2px) )}:host([size=lg]){--_nys-button-height: var(--nys-size-700, 56px);--_nys-button-padding--y: calc( var(--nys-space-200, 16px) - var(--nys-border-width-md, 2px) );--_nys-button-padding--x: calc( var(--nys-space-300, 24px) - var(--nys-border-width-md, 2px) )}:host([fullWidth]){width:100%}:host([fullWidth]) .nys-button__linkwrapper{width:100%}:host([fullWidth]) .nys-button{width:100%}:host([variant=filled]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-theme, #154973) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-theme-strong, #0e324f) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--hover: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-theme-stronger, #081b2b) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1)}:host([variant=outline]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-surface, #ffffff) );--_nys-button-color: var(--nys-button-color, var(--nys-color-theme, #154973));--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-theme, #154973) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-theme-weaker, #eff6fb) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-theme, #154973) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-theme, #154973) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-theme-weak, #cddde9) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-theme, #154973) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-theme, #154973) );--_nys-button-background-color--disabled: var(--nys-color-surface, #ffffff);--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-neutral-100, #d0d0ce)}:host([variant=text]){--_nys-button-height: fit-content;--_nys-button-border-radius: var(--nys-radius-md, 4px);--_nys-button-padding--y: var(--nys-space-2px, 2px);--_nys-button-padding--x: 0;--_nys-button-border-width: 0px;--_nys-button-text-decoration: underline;--_nys-button-text-decoration-thickness: var( --nys-font-decoration-thickness-regular, 7% );--_nys-button-text-decoration-thickness--hover: var( --nys-font-decoration-thickness-strong, 14% );--_nys-button-text-decoration-thickness--active: var( --nys-font-decoration-thickness-strong, 14% );--_nys-button-gap: var(--nys-space-50, 4px);--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var(--nys-button-color, var(--nys-color-link, #004dd1));--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-link-strong, #003ba1) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-link-strongest, #002971) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([variant=ghost]){--_nys-button-gap: var(--nys-space-50, 4px);--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var(--nys-button-color, var(--nys-color-text, #1b1b1b));--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-black-transparent-100, #0000001a) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text, #1b1b1b) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-black-transparent-200, #00000033) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text, #1b1b1b) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([variant=filled][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-surface, #ffffff) );--_nys-button-color: var(--nys-button-color, var(--nys-color-text, #1b1b1b));--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00);--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-neutral-100, #d0d0ce) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text, #1b1b1b) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-neutral-300, #a7a9ab) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text, #1b1b1b) );--_nys-button-background-color--disabled: var(--nys-color-text, #1b1b1b);--_nys-button-color--disabled: var(--nys-color-text-disabled, #62666a)}:host([variant=outline][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-surface-reverse, #1b1b1b) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-ink-reverse, #ffffff) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-surface-reverse, #1b1b1b) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse-weak, #d0d0ce) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-neutral-100, #d0d0ce) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-surface-reverse, #1b1b1b) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse-weaker, #bec0c1) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-neutral-300, #a7a9ab) );--_nys-button-background-color--disabled: var( --nys-color-surface-reverse, #1b1b1b );--_nys-button-color--disabled: var( --nys-color-text-reverse-disabled, #62666a );--_nys-button-border-color--disabled: var(--nys-color-neutral-600, #62666a)}:host([variant=text][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var( --nys-button-color, var(--nys-color-link-reverse, #a7a9ab) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-link-reverse-strong, #ededed) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-reverse-strongest, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var( --nys-color-text-reverse-disabled, #62666a );--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([variant=ghost][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-white-transparent-200, #ffffff33) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-white-transparent-300, #ffffff4d) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #62666a);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([inverted]){--_nys-button-outline-color: var(--nys-color-focus-reverse, #7aa5e7)}:host([circle]){--_nys-button-width: var(--_nys-button-height);--_nys-button-border-radius: var(--nys-radius-round, 1776px);--_nys-button-padding--y: 0;--_nys-button-padding--x: 0}:host([circle]) .nys-button{max-width:var(--_nys-button-height);max-height:var(--_nys-button-height)}.nys-button{width:var(--_nys-button-width);min-height:var(--_nys-button-height);border-radius:var(--_nys-button-border-radius);padding:var(--_nys-button-padding--y) var(--_nys-button-padding--x);display:flex;align-items:center;justify-content:var(--_nys-button-justify-content);gap:var(--_nys-button-gap);font-family:var(--_nys-button-font-family);font-size:var(--_nys-button-font-size);font-weight:var(--_nys-button-font-weight);line-height:var(--_nys-button-line-height);text-decoration:var(--_nys-button-text-decoration);box-sizing:border-box;background-color:var(--_nys-button-background-color);color:var(--_nys-button-color);border-color:var(--_nys-button-border-color);border-style:var(--_nys-button-border-style);border-width:var(--_nys-button-border-width);cursor:var(--_nys-button-cursor)}.nys-button:hover{background-color:var(--_nys-button-background-color--hover);color:var(--_nys-button-color--hover);border-color:var(--_nys-button-border-color--hover);text-decoration-thickness:var(--_nys-button-text-decoration-thickness--hover, auto)}.nys-button:active,.nys-button.active{background-color:var(--_nys-button-background-color--active);color:var(--_nys-button-color--active);border-color:var(--_nys-button-border-color--active);text-decoration-thickness:var(--_nys-button-text-decoration-thickness--active, auto)}.nys-button:disabled,a[disabled]{background-color:var(--_nys-button-background-color--disabled);color:var(--_nys-button-color--disabled);border-color:var(--_nys-button-border-color--disabled);--_nys-button-cursor: not-allowed}a[disabled]{pointer-events:none}.nys-button:focus-visible,.active-focus{outline-offset:var(--_nys-button-outline-offset);outline:solid var(--_nys-button-outline-width) var(--_nys-button-outline-color)}.nys-button__text{display:flex;align-items:center;-webkit-user-select:none;user-select:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}';
-var Fu = Object.defineProperty, ee = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+}, Bu = /* @__PURE__ */ Ru(P), Pu = ':host{--_nys-button-width: fit-content;--_nys-button-height: var(--nys-size-600, 48px);--_nys-button-border-radius: var(--nys-radius-xl, 12px);--_nys-button-padding--y: calc( var(--nys-space-150, 12px) - var(--nys-border-width-md, 2px) );--_nys-button-cursor: pointer;--_nys-button-padding--x: calc( var(--nys-space-250, 20px) - var(--nys-border-width-md, 2px) );--_nys-button-gap: var(--nys-space-100, 8px);--_nys-button-justify-content: center;--_nys-button-border-style: solid;--_nys-button-border-width: var(--nys-border-width-md, 2px);--_nys-button-outline-width: var(--nys-border-width-md, 2px);--_nys-button-outline-offset: var(--nys-space-2px, 2px);--_nys-button-outline-color: var(--nys-color-focus, #004dd1);--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-theme, #154973) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-theme-strong, #0e324f) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-theme-stronger, #081b2b) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00);--_nys-button-font-size: var(--nys-font-size-ui-md, 16px);--_nys-button-font-weight: var(--nys-font-weight-semibold, 600);--_nys-button-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-button-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-button-text-decoration: none;display:inline-flex;width:var(--_nys-button-width);vertical-align:middle}:host([size=sm]){--_nys-button-height: var(--nys-size-500, 40px);--_nys-button-padding--y: calc( var(--nys-space-100, 8px) - var(--nys-border-width-md, 2px) );--_nys-button-padding--x: calc( var(--nys-space-200, 16px) - var(--nys-border-width-md, 2px) )}:host([size=lg]){--_nys-button-height: var(--nys-size-700, 56px);--_nys-button-padding--y: calc( var(--nys-space-200, 16px) - var(--nys-border-width-md, 2px) );--_nys-button-padding--x: calc( var(--nys-space-300, 24px) - var(--nys-border-width-md, 2px) )}:host([fullWidth]){width:100%}:host([fullWidth]) .nys-button__linkwrapper{width:100%}:host([fullWidth]) .nys-button{width:100%}:host([variant=filled]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-theme, #154973) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-theme-strong, #0e324f) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--hover: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-theme-stronger, #081b2b) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1)}:host([variant=outline]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-surface, #ffffff) );--_nys-button-color: var(--nys-button-color, var(--nys-color-theme, #154973));--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-theme, #154973) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-theme-weaker, #eff6fb) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-theme, #154973) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-theme, #154973) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-theme-weak, #cddde9) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-theme, #154973) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-theme, #154973) );--_nys-button-background-color--disabled: var(--nys-color-surface, #ffffff);--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-neutral-100, #d0d0ce)}:host([variant=text]){--_nys-button-height: fit-content;--_nys-button-border-radius: var(--nys-radius-md, 4px);--_nys-button-padding--y: var(--nys-space-2px, 2px);--_nys-button-padding--x: 0;--_nys-button-border-width: 0px;--_nys-button-text-decoration: underline;--_nys-button-text-decoration-thickness: var( --nys-font-decoration-thickness-regular, 7% );--_nys-button-text-decoration-thickness--hover: var( --nys-font-decoration-thickness-strong, 14% );--_nys-button-text-decoration-thickness--active: var( --nys-font-decoration-thickness-strong, 14% );--_nys-button-gap: var(--nys-space-50, 4px);--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var(--nys-button-color, var(--nys-color-link, #004dd1));--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-link-strong, #003ba1) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-link-strongest, #002971) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([variant=ghost]){--_nys-button-gap: var(--nys-space-50, 4px);--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var(--nys-button-color, var(--nys-color-text, #1b1b1b));--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-black-transparent-100, #0000001a) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text, #1b1b1b) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-black-transparent-200, #00000033) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text, #1b1b1b) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([variant=filled][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-surface, #ffffff) );--_nys-button-color: var(--nys-button-color, var(--nys-color-text, #1b1b1b));--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00);--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-neutral-100, #d0d0ce) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text, #1b1b1b) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-neutral-300, #a7a9ab) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text, #1b1b1b) );--_nys-button-background-color--disabled: var(--nys-color-text, #1b1b1b);--_nys-button-color--disabled: var(--nys-color-text-disabled, #62666a)}:host([variant=outline][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-surface-reverse, #1b1b1b) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-ink-reverse, #ffffff) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-surface-reverse, #1b1b1b) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse-weak, #d0d0ce) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-neutral-100, #d0d0ce) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-surface-reverse, #1b1b1b) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse-weaker, #bec0c1) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-neutral-300, #a7a9ab) );--_nys-button-background-color--disabled: var( --nys-color-surface-reverse, #1b1b1b );--_nys-button-color--disabled: var( --nys-color-text-reverse-disabled, #62666a );--_nys-button-border-color--disabled: var(--nys-color-neutral-600, #62666a)}:host([variant=text][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var( --nys-button-color, var(--nys-color-link-reverse, #a7a9ab) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-link-reverse-strong, #ededed) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-reverse-strongest, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var( --nys-color-text-reverse-disabled, #62666a );--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([variant=ghost][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-white-transparent-200, #ffffff33) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-white-transparent-300, #ffffff4d) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #62666a);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([inverted]){--_nys-button-outline-color: var(--nys-color-focus-reverse, #7aa5e7)}:host([circle]){--_nys-button-width: var(--_nys-button-height);--_nys-button-border-radius: var(--nys-radius-round, 1776px);--_nys-button-padding--y: 0;--_nys-button-padding--x: 0}:host([circle]) .nys-button{max-width:var(--_nys-button-height);max-height:var(--_nys-button-height)}.nys-button{width:var(--_nys-button-width);min-height:var(--_nys-button-height);border-radius:var(--_nys-button-border-radius);padding:var(--_nys-button-padding--y) var(--_nys-button-padding--x);display:flex;align-items:center;justify-content:var(--_nys-button-justify-content);gap:var(--_nys-button-gap);font-family:var(--_nys-button-font-family);font-size:var(--_nys-button-font-size);font-weight:var(--_nys-button-font-weight);line-height:var(--_nys-button-line-height);text-decoration:var(--_nys-button-text-decoration);box-sizing:border-box;background-color:var(--_nys-button-background-color);color:var(--_nys-button-color);border-color:var(--_nys-button-border-color);border-style:var(--_nys-button-border-style);border-width:var(--_nys-button-border-width);cursor:var(--_nys-button-cursor)}.nys-button:hover{background-color:var(--_nys-button-background-color--hover);color:var(--_nys-button-color--hover);border-color:var(--_nys-button-border-color--hover);text-decoration-thickness:var(--_nys-button-text-decoration-thickness--hover, auto)}.nys-button:active,.nys-button.active{background-color:var(--_nys-button-background-color--active);color:var(--_nys-button-color--active);border-color:var(--_nys-button-border-color--active);text-decoration-thickness:var(--_nys-button-text-decoration-thickness--active, auto)}.nys-button:disabled,a[disabled]{background-color:var(--_nys-button-background-color--disabled);color:var(--_nys-button-color--disabled);border-color:var(--_nys-button-border-color--disabled);--_nys-button-cursor: not-allowed}a[disabled]{pointer-events:none}.nys-button:focus-visible,.active-focus{outline-offset:var(--_nys-button-outline-offset);outline:solid var(--_nys-button-outline-width) var(--_nys-button-outline-color)}.nys-button__text{display:flex;align-items:center;-webkit-user-select:none;user-select:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}:host([hidden]){display:none}';
+var Fu = Object.defineProperty, ee = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Fu(e, t, o), o;
 };
 const da = class extends Bu {
@@ -2313,10 +2351,10 @@ const da = class extends Bu {
    * --------------------------------------------------------------------------
    */
   _handleFocus() {
-    El(this, "focus");
+    $l(this, "focus");
   }
   _handleBlur() {
-    this.shadowRoot?.querySelector(".nys-button")?.classList.remove("active-focus"), El(this, "blur");
+    this.shadowRoot?.querySelector(".nys-button")?.classList.remove("active-focus"), $l(this, "blur");
   }
   _handleClick(e) {
     if (this.disabled) {
@@ -2472,91 +2510,91 @@ const da = class extends Bu {
     `;
   }
 };
-da.styles = $(Pu), da.shadowRootOptions = {
+da.styles = E(Pu), da.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
-let K = da;
+let Z = da;
 ee([
   l({ type: String, reflect: !0 })
-], K.prototype, "id");
+], Z.prototype, "id");
 ee([
   l({ type: String, reflect: !0 })
-], K.prototype, "name");
+], Z.prototype, "name");
 ee([
   l({ type: String, reflect: !0 })
-], K.prototype, "size");
+], Z.prototype, "size");
 ee([
   l({ type: Boolean, reflect: !0 })
-], K.prototype, "fullWidth");
+], Z.prototype, "fullWidth");
 ee([
   l({ type: String, reflect: !0 })
-], K.prototype, "variant");
+], Z.prototype, "variant");
 ee([
   l({ type: Boolean, reflect: !0 })
-], K.prototype, "inverted");
+], Z.prototype, "inverted");
 ee([
   l({ type: String })
-], K.prototype, "label");
+], Z.prototype, "label");
 ee([
   l({ type: String })
-], K.prototype, "ariaControls");
+], Z.prototype, "ariaControls");
 ee([
   l({ type: String })
-], K.prototype, "ariaExpanded");
+], Z.prototype, "ariaExpanded");
 ee([
   l({ type: String })
-], K.prototype, "ariaCurrent");
+], Z.prototype, "ariaCurrent");
 ee([
   l({ type: String })
-], K.prototype, "prefixIcon");
+], Z.prototype, "prefixIcon");
 ee([
   l({ type: String })
-], K.prototype, "suffixIcon");
+], Z.prototype, "suffixIcon");
 ee([
   l({ type: Boolean, reflect: !0 })
-], K.prototype, "circle");
+], Z.prototype, "circle");
 ee([
   l({ type: String })
-], K.prototype, "icon");
+], Z.prototype, "icon");
 ee([
   l({ type: Boolean, reflect: !0 })
-], K.prototype, "disabled");
+], Z.prototype, "disabled");
 ee([
   l({ type: String, reflect: !0 })
-], K.prototype, "form");
+], Z.prototype, "form");
 ee([
   l({ type: String })
-], K.prototype, "value");
+], Z.prototype, "value");
 ee([
   l({ type: String })
-], K.prototype, "ariaDescription");
+], Z.prototype, "ariaDescription");
 ee([
   l({ type: String, reflect: !0 })
-], K.prototype, "type");
+], Z.prototype, "type");
 ee([
   l({ attribute: !1 })
-], K.prototype, "onClick");
+], Z.prototype, "onClick");
 ee([
   l({ type: String })
-], K.prototype, "href");
+], Z.prototype, "href");
 ee([
   l({ type: String, reflect: !0 })
-], K.prototype, "target");
+], Z.prototype, "target");
 ee([
   C()
-], K.prototype, "_hasPrefixSlot");
+], Z.prototype, "_hasPrefixSlot");
 ee([
   C()
-], K.prototype, "_hasSuffixSlot");
+], Z.prototype, "_hasSuffixSlot");
 ee([
   C()
-], K.prototype, "_hasCircleSlot");
-customElements.get("nys-button") || customElements.define("nys-button", K);
-const Nu = ':host{--_nys-alert-border-width: var(--nys-border-width-lg, 4px);--_nys-alert-border-radius: var(--nys-radius-md, 4px);--_nys-alert-color: var( --nys-alert-color, var(--nys-color-text, var(--nys-color-neutral-900, #1b1b1b)) );--_nys-alert-color--link: var( --nys-alert-color--link, var(--nys-color-link, var(--nys-color-blue-600, #004dd1)) );--_nys-alert-color--link--hover: var( --nys-alert-color--link--hover, var(--nys-color-link-strong, var(--nys-color-blue-700, #003ba1)) );--_nys-alert-color--link--active: var( --nys-alert-color--link--active, var(--nys-color-link-strongest, var(--nys-color-blue-800, #002971)) );--_nys-alert-padding: var(--nys-space-250, 20px);--_nys-alert-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-alert-font-size: var(--nys-font-size-ui-md, 16px);--_nys-alert-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-alert-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) );--_nys-alert-font-weight--regular: var(--nys-font-weight-regular, 400);--_nys-alert-font-weight--semibold: var(--nys-font-weight-semibold, 600);--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-base, var(--nys-color-neutral-600, #62666a)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-base-weak, var(--nys-color-neutral-10, #f6f6f6)) );--_nys-alert-gap--icon: var(--nys-space-150, 12px);--_nys-alert-gap--text: var(--nys-space-50, 4px);--_nys-alert-gap--actions: var(--nys-space-150, 12px)}.nys-alert__container{display:flex;background-color:var(--_nys-alert-background-color);border-inline-start:var(--_nys-alert-border-width) solid var(--_nys-alert-border-color);border-radius:var(--_nys-alert-border-radius);color:var(--_nys-alert-color);padding:var(--_nys-alert-padding);font-style:normal;font-family:var(--_nys-alert-font-family);font-size:var(--_nys-alert-font-size);line-height:var(--_nys-alert-line-height);letter-spacing:var(--_nys-alert-letter-spacing);gap:var(--_nys-alert-gap--icon)}p{margin:0}::slotted(p){margin-bottom:0!important}.nys-alert__icon{margin-top:-2px}::slotted(a){color:var(--_nys-alert-color--link)}.nys-alert__texts{display:flex;flex-direction:column;flex:1;gap:var(--_nys-alert-gap--text)}.nys-alert__header{margin:0;font-weight:var(--_nys-alert-font-weight--semibold)}.nys-alert__text{font-weight:var(--_nys-alert-font-weight--regular);margin:0}::slotted(*){font-weight:var(--_nys-alert-font-weight--regular);margin:0}.nys-alert--centered{display:flex;align-items:center}.nys-alert--centered .nys-alert__header{margin-bottom:-3px}.nys-alert--centered div[part=nys-alert__icon]{margin-top:0;display:flex;align-items:center;justify-content:center}.nys-alert__actions{display:flex;gap:var(--_nys-alert-gap--actions);flex-wrap:wrap}.nys-alert__actions nys-button{--_nys-button-padding--y: 0}#dismiss-btn{margin-top:-8px}:host([type=info]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-info, var(--nys-color-blue-600, #004dd1)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-info-weak, var(--nys-color-blue-50, #e5effa)) )}:host([type=success]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-success, var(--nys-color-green-600, #1e752e)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-success-weak, var(--nys-color-green-50, #e8f1ea)) )}:host([type=warning]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-warning, var(--nys-color-yellow-400, #face00)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-warning-weak, var(--nys-color-yellow-50, #fefae5)) )}:host([type=danger]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-danger, var(--nys-color-red-600, #b52c2c)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-danger-weak, var(--nys-color-red-50, #f7eaea)) )}:host([type=emergency]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-emergency, var(--nys-color-red-800, #721c1c)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-emergency, var(--nys-color-red-800, #721c1c)) );--_nys-alert-color: var( --nys-alert-color, var(--nys-color-text-reverse, var(--nys-color-white, #ffffff)) );--_nys-alert-color--link: var( --nys-alert-color--link, var(--nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff)) );--_nys-alert-color--link--hover: var( --nys-alert-color--link--hover, var(--nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff)) );--_nys-alert-color--link--active: var( --nys-alert-color--link--active, var(--nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff)) )}:host([type=emergency]) nys-button{--nys-button-color: var(--_nys-alert-color--link);--nys-button-color--hover: var(--_nys-alert-color--link--hover);--nys-button-color--active: var(--_nys-alert-color--link--active);--_nys-button-text-decoration-thickness--hover: 2px;--_nys-button-text-decoration-thickness--active: 3px}';
-var qu = Object.defineProperty, vt = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+], Z.prototype, "_hasCircleSlot");
+customElements.get("nys-button") || customElements.define("nys-button", Z);
+const Nu = ':host{display:block;--_nys-alert-border-width: var(--nys-border-width-lg, 4px);--_nys-alert-border-radius: var(--nys-radius-md, 4px);--_nys-alert-color: var( --nys-alert-color, var(--nys-color-text, var(--nys-color-neutral-900, #1b1b1b)) );--_nys-alert-color--link: var( --nys-alert-color--link, var(--nys-color-link, var(--nys-color-blue-600, #004dd1)) );--_nys-alert-color--link--hover: var( --nys-alert-color--link--hover, var(--nys-color-link-strong, var(--nys-color-blue-700, #003ba1)) );--_nys-alert-color--link--active: var( --nys-alert-color--link--active, var(--nys-color-link-strongest, var(--nys-color-blue-800, #002971)) );--_nys-alert-padding: var(--nys-space-250, 20px);--_nys-alert-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-alert-font-size: var(--nys-font-size-ui-md, 16px);--_nys-alert-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-alert-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) );--_nys-alert-font-weight--regular: var(--nys-font-weight-regular, 400);--_nys-alert-font-weight--semibold: var(--nys-font-weight-semibold, 600);--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-base, var(--nys-color-neutral-600, #62666a)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-base-weak, var(--nys-color-neutral-10, #f6f6f6)) );--_nys-alert-gap--icon: var(--nys-space-150, 12px);--_nys-alert-gap--text: var(--nys-space-50, 4px);--_nys-alert-gap--actions: var(--nys-space-150, 12px)}:host([hidden]){display:none}.nys-alert__container{display:flex;background-color:var(--_nys-alert-background-color);border-inline-start:var(--_nys-alert-border-width) solid var(--_nys-alert-border-color);border-radius:var(--_nys-alert-border-radius);color:var(--_nys-alert-color);padding:var(--_nys-alert-padding);font-style:normal;font-family:var(--_nys-alert-font-family);font-size:var(--_nys-alert-font-size);line-height:var(--_nys-alert-line-height);letter-spacing:var(--_nys-alert-letter-spacing);gap:var(--_nys-alert-gap--icon)}p{margin:0}::slotted(p){margin-bottom:0!important}.nys-alert__icon{margin-top:-2px}::slotted(a){color:var(--_nys-alert-color--link)}.nys-alert__texts{display:flex;flex-direction:column;flex:1;gap:var(--_nys-alert-gap--text)}.nys-alert__header{margin:0;font-weight:var(--_nys-alert-font-weight--semibold)}.nys-alert__text{font-weight:var(--_nys-alert-font-weight--regular);margin:0}::slotted(*){font-weight:var(--_nys-alert-font-weight--regular);margin:0}.nys-alert--centered{display:flex;align-items:center}.nys-alert--centered .nys-alert__header{margin-bottom:-3px}.nys-alert--centered div[part=nys-alert__icon]{margin-top:0;display:flex;align-items:center;justify-content:center}.nys-alert__actions{display:flex;gap:var(--_nys-alert-gap--actions);flex-wrap:wrap}.nys-alert__actions nys-button{--_nys-button-padding--y: 0}#dismiss-btn{margin-top:-8px}:host([type=info]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-info, var(--nys-color-blue-600, #004dd1)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-info-weak, var(--nys-color-blue-50, #e5effa)) )}:host([type=success]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-success, var(--nys-color-green-600, #1e752e)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-success-weak, var(--nys-color-green-50, #e8f1ea)) )}:host([type=warning]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-warning, var(--nys-color-yellow-400, #face00)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-warning-weak, var(--nys-color-yellow-50, #fefae5)) )}:host([type=danger]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-danger, var(--nys-color-red-600, #b52c2c)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-danger-weak, var(--nys-color-red-50, #f7eaea)) )}:host([type=emergency]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-emergency, var(--nys-color-red-800, #721c1c)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-emergency, var(--nys-color-red-800, #721c1c)) );--_nys-alert-color: var( --nys-alert-color, var(--nys-color-text-reverse, var(--nys-color-white, #ffffff)) );--_nys-alert-color--link: var( --nys-alert-color--link, var(--nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff)) );--_nys-alert-color--link--hover: var( --nys-alert-color--link--hover, var(--nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff)) );--_nys-alert-color--link--active: var( --nys-alert-color--link--active, var(--nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff)) )}:host([type=emergency]) nys-button{--nys-button-color: var(--_nys-alert-color--link);--nys-button-color--hover: var(--_nys-alert-color--link--hover);--nys-button-color--active: var(--_nys-alert-color--link--active);--_nys-button-text-decoration-thickness--hover: 2px;--_nys-button-text-decoration-thickness--active: 3px}';
+var qu = Object.defineProperty, vt = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && qu(e, t, o), o;
 };
 const Sa = class Sa extends I {
@@ -2679,7 +2717,7 @@ const Sa = class Sa extends I {
     `;
   }
 };
-Sa.styles = $(Nu);
+Sa.styles = E(Nu);
 let Ue = Sa;
 vt([
   l({ type: String, reflect: !0 })
@@ -2721,10 +2759,10 @@ vt([
   C()
 ], Ue.prototype, "_slotHasContent");
 customElements.get("nys-alert") || customElements.define("nys-alert", Ue);
-const Vu = ":host{--_nys-avatar-border-radius: var(--nys-radius-round, 1776px);--_nys-avatar-size: var(--nys-avatar-size, var(--nys-font-size-6xl, 36px));--_nys-avatar-shape: var(--nys-radius-round, 1776px);--_nys-avatar-border-color: var(--nys-color-ink-reverse, #ffffff);--_nys-avatar-border-size: var(--nys-border-width-sm, 1px);--_nys-avatar-width: var(--nys-font-size-6xl, 36px);--_nys-avatar-color: var(--nys-color-theme, #154973);--_nys-avatar-background-color: var(--nys-color-theme-weaker, #eff6fb);--_nys-avatar-outline-color: var(--nys-color-focus, #004dd1);--_nys-avatar-outline-width: var(--nys-border-width-md, 2px);--_nys-avatar-outline-offset: var(--nys-space-2px, 2px)}.nys-avatar{display:inline-block}.nys-avatar__component{display:flex;justify-content:center;align-items:center;border-radius:var(--_nys-avatar-border-radius);width:var(--_nys-avatar-size);height:var(--_nys-avatar-size);font-size:var(--_nys-avatar-size);overflow:hidden;box-sizing:border-box;color:var(--_nys-avatar-color);background-color:var(--_nys-avatar-background-color);border:var(--_nys-avatar-border-size) solid var(--_nys-avatar-border-color);outline-offset:var(--_nys-avatar-outline-offset);transition:all .15s ease-in-out;-webkit-user-select:none;user-select:none}:host([interactive]:not([disabled])) button.nys-avatar__component{appearance:none;border:var(--_nys-avatar-border-size) solid var(--_nys-avatar-border-color);padding:0;cursor:pointer}:host([interactive]:not([disabled])) button.nys-avatar__component:hover{--_nys-avatar-background-color: var(--nys-color-theme-mid, #457aa5);--_nys-avatar-color: var(--nys-color-text-reverse, #ffffff)}:host([interactive]:not([disabled])) button.nys-avatar__component:active{--_nys-avatar-background-color: var(--nys-color-theme-strong, #0e324f);--_nys-avatar-color: var(--nys-color-text-reverse, #ffffff)}:host([interactive]:not([disabled])) button.nys-avatar__component:focus-visible{outline:solid var(--_nys-avatar-outline-width) var(--_nys-avatar-outline-color);outline-offset:var(--_nys-avatar-outline-offset)}:host([disabled]) .nys-avatar__component{--_nys-avatar-color: var(--nys-color-text-disabled, #bec0c1);--_nys-avatar-background-color: var(--nys-color-neutral-10, #f6f6f6);cursor:not-allowed}:host([disabled]) .nys-avatar__component:focus-within{outline:solid var(--_nys-avatar-outline-width) var(--_nys-avatar-outline-color)}div[part=nys-avatar__icon]{display:flex;align-items:center;justify-content:center}.nys-avatar__initials{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:calc(var(--_nys-avatar-width) * .5);font-weight:700;text-transform:uppercase}.nys-avatar__image{width:100%;height:100%;object-fit:cover}.nys-avatar__icon{width:100%;height:100%;fill:currentcolor}";
-var Hu = Object.defineProperty, Wt = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const Vu = ":host{display:inline-block;--_nys-avatar-border-radius: var(--nys-radius-round, 1776px);--_nys-avatar-size: var(--nys-avatar-size, var(--nys-font-size-6xl, 36px));--_nys-avatar-shape: var(--nys-radius-round, 1776px);--_nys-avatar-border-color: var(--nys-color-ink-reverse, #ffffff);--_nys-avatar-border-size: var(--nys-border-width-sm, 1px);--_nys-avatar-width: var(--nys-font-size-6xl, 36px);--_nys-avatar-color: var(--nys-color-theme, #154973);--_nys-avatar-background-color: var(--nys-color-theme-weaker, #eff6fb);--_nys-avatar-outline-color: var(--nys-color-focus, #004dd1);--_nys-avatar-outline-width: var(--nys-border-width-md, 2px);--_nys-avatar-outline-offset: var(--nys-space-2px, 2px)}:host([hidden]){display:none}.nys-avatar{display:inline-block}.nys-avatar__component{display:flex;justify-content:center;align-items:center;border-radius:var(--_nys-avatar-border-radius);width:var(--_nys-avatar-size);height:var(--_nys-avatar-size);font-size:var(--_nys-avatar-size);overflow:hidden;box-sizing:border-box;color:var(--_nys-avatar-color);background-color:var(--_nys-avatar-background-color);border:var(--_nys-avatar-border-size) solid var(--_nys-avatar-border-color);outline-offset:var(--_nys-avatar-outline-offset);transition:all .15s ease-in-out;-webkit-user-select:none;user-select:none}:host([interactive]:not([disabled])) button.nys-avatar__component{appearance:none;border:var(--_nys-avatar-border-size) solid var(--_nys-avatar-border-color);padding:0;cursor:pointer}:host([interactive]:not([disabled])) button.nys-avatar__component:hover{--_nys-avatar-background-color: var(--nys-color-theme-mid, #457aa5);--_nys-avatar-color: var(--nys-color-text-reverse, #ffffff)}:host([interactive]:not([disabled])) button.nys-avatar__component:active{--_nys-avatar-background-color: var(--nys-color-theme-strong, #0e324f);--_nys-avatar-color: var(--nys-color-text-reverse, #ffffff)}:host([interactive]:not([disabled])) button.nys-avatar__component:focus-visible{outline:solid var(--_nys-avatar-outline-width) var(--_nys-avatar-outline-color);outline-offset:var(--_nys-avatar-outline-offset)}:host([disabled]) .nys-avatar__component{--_nys-avatar-color: var(--nys-color-text-disabled, #bec0c1);--_nys-avatar-background-color: var(--nys-color-neutral-10, #f6f6f6);cursor:not-allowed}:host([disabled]) .nys-avatar__component:focus-within{outline:solid var(--_nys-avatar-outline-width) var(--_nys-avatar-outline-color)}div[part=nys-avatar__icon]{display:flex;align-items:center;justify-content:center}.nys-avatar__initials{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:calc(var(--_nys-avatar-width) * .5);font-weight:700;text-transform:uppercase}.nys-avatar__image{width:100%;height:100%;object-fit:cover}.nys-avatar__icon{width:100%;height:100%;fill:currentcolor}";
+var Hu = Object.defineProperty, Yt = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Hu(e, t, o), o;
 };
 const Aa = class Aa extends I {
@@ -2802,10 +2840,10 @@ const Aa = class Aa extends I {
   getContrastForeground() {
     const e = "var(--nys-color-ink, #000)", t = "var(--nys-color-ink-reverse, #fff)", n = "var(--nys-color-text, #000)", o = "var(--nys-color-text-reverse, #fff)";
     if (!this.color) return;
-    const s = document.createElement("div");
-    s.style.color = this.color, document.body.appendChild(s);
-    const i = getComputedStyle(s).color;
-    document.body.removeChild(s);
+    const r = document.createElement("div");
+    r.style.color = this.color, document.body.appendChild(r);
+    const i = getComputedStyle(r).color;
+    document.body.removeChild(r);
     const u = i.match(/\d+/g);
     if (!u) return;
     const p = Number(u[0]), b = Number(u[1]), g = Number(u[2]), k = (0.299 * p + 0.587 * b + 0.114 * g) / 255 < 0.5;
@@ -2854,43 +2892,43 @@ const Aa = class Aa extends I {
     `;
   }
 };
-Aa.styles = $(Vu);
+Aa.styles = E(Vu);
 let ft = Aa;
-Wt([
+Yt([
   l({ type: String, reflect: !0 })
 ], ft.prototype, "id");
-Wt([
+Yt([
   l({ type: String })
 ], ft.prototype, "ariaLabel");
-Wt([
+Yt([
   l({ type: String })
 ], ft.prototype, "image");
-Wt([
+Yt([
   l({ type: String })
 ], ft.prototype, "initials");
-Wt([
+Yt([
   l({ type: String })
 ], ft.prototype, "icon");
-Wt([
+Yt([
   l({ type: String })
 ], ft.prototype, "color");
-Wt([
+Yt([
   l({ type: Boolean, reflect: !0 })
 ], ft.prototype, "interactive");
-Wt([
+Yt([
   l({ type: Boolean, reflect: !0 })
 ], ft.prototype, "disabled");
-Wt([
+Yt([
   l({ type: Boolean, reflect: !0 })
 ], ft.prototype, "lazy");
-Wt([
+Yt([
   C()
 ], ft.prototype, "_slotHasContent");
 customElements.get("nys-avatar") || customElements.define("nys-avatar", ft);
-const Uu = ".nys-backtotop{--_nys-button-border-radius: var(--nys-radius-round, 1776px);--_nys-button-padding--y: var(--nys-space-100, 8px);--_nys-button-padding--x: var(--nys-space-200, 16px);position:fixed;bottom:1rem;right:1rem;z-index:9999;display:none}.left{left:1rem;right:auto}.visible{display:inline-flex}";
-var ju = Object.defineProperty, Hr = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const Uu = ":host{display:block}:host([hidden]){display:none}.nys-backtotop{--_nys-button-border-radius: var(--nys-radius-round, 1776px);--_nys-button-padding--y: var(--nys-space-100, 8px);--_nys-button-padding--x: var(--nys-space-200, 16px);position:fixed;bottom:1rem;right:1rem;z-index:9999;display:none}.left{left:1rem;right:auto}.visible{display:inline-flex}";
+var ju = Object.defineProperty, Hs = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && ju(e, t, o), o;
 };
 const Da = class Da extends I {
@@ -2954,41 +2992,41 @@ const Da = class Da extends I {
     ></nys-button>`;
   }
 };
-Da.styles = $(Uu);
+Da.styles = E(Uu);
 let An = Da;
-Hr([
+Hs([
   l({ type: String, reflect: !0 })
 ], An.prototype, "id");
-Hr([
+Hs([
   l({ type: String })
 ], An.prototype, "position");
-Hr([
+Hs([
   l({ type: Boolean, reflect: !0 })
 ], An.prototype, "visible");
-Hr([
+Hs([
   C()
 ], An.prototype, "isMobile");
-Hr([
+Hs([
   C()
 ], An.prototype, "forceVisible");
 customElements.get("nys-backtotop") || customElements.define("nys-backtotop", An);
-const Wu = '@charset "UTF-8";:host{--_nys-breadcrumbs-padding: var(--nys-space-150, 12px) var(--nys-space-250, 20px);--_nys-breadcrumbs-gap: var(--nys-space-100, 8px);--_nys-breadcrumbs-background: transparent;--_nys-breadcrumbitem-gap: var(--nys-space-50, 4px);--_nys-breadcrumbitem-color: var(--nys-color-text-weak, #4a4d4f);--_nys-breadcrumbitem-color--focus: var(--nys-color-focus, #004dd1);--_nys-breadcrumbitem-outline-width: var(--nys-border-width-md, 2px);--_nys-breadcrumbitem-outline-radius: var(--nys-radius-md, 4px);--_nys-breadcrumb-gap--ellipsis: var(--nys-space-100, 8px);--_nys-breadcrumb-color--ellipsis: var(--nys-color-text-weak, #4a4d4f);--_nys-breadcrumbs-font-size: var(--nys-font-size-ui-md, 16px);--_nys-breadcrumbs-font-weight: var(--nys-font-weight-semibold, 600);--_nys-breadcrumbs-font-weight--current: var(--nys-font-weight-regular, 400);--_nys-breadcrumbs-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-breadcrumbs-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-breadcrumbs-max-width--content: var( --nys-max-width--content, var(--nys-breadcrumbs-max-width--content, 1280px) )}.nys-breadcrumbs{padding:var(--_nys-breadcrumbs-padding);background:var(--_nys-breadcrumbs-background);display:flex;justify-content:center}.nys-breadcrumbs.nys-breadcrumbs--background-bar{--_nys-breadcrumbs-background: var(--nys-color-theme-faint, #f7fafd)}:host([size=sm]){--_nys-breadcrumbs-font-size: var(--nys-font-size-ui-sm, 14px)}@media(min-width:480px){:host{--_nys-breadcrumbs-padding: var(--nys-space-150, 12px) var(--nys-space-250, 20px)}}@media(min-width:768px){:host{--_nys-breadcrumbs-padding: var(--nys-space-150, 12px) var(--nys-space-400, 32px)}}@media(min-width:1024px){:host{--_nys-breadcrumbs-padding: var(--nys-space-150, 12px) var(--nys-space-400, 32px)}}@media(min-width:1280px){:host{--_nys-breadcrumbs-padding: var(--nys-space-150, 12px) var(--nys-space-800, 64px)}}', Yu = "nys-breadcrumbs:not(#_) ol{padding:0;margin:0;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:var(--_nys-breadcrumbs-gap);list-style:none;max-width:var(--_nys-breadcrumbs-max-width--content);width:100%}nys-breadcrumbs:not(#_) li{margin:0}nys-breadcrumbs:not(#_) .nys-breadcrumbitem{padding:0;display:flex;align-items:center;gap:var(--_nys-breadcrumbitem-gap);color:var(--_nys-breadcrumbitem-color);font-family:var(--_nys-breadcrumbs-font-family);font-size:var(--_nys-breadcrumbs-font-size);font-weight:var(--_nys-breadcrumbs-font-weight--current);line-height:var(--_nys-breadcrumbs-line-height);white-space:nowrap}nys-breadcrumbs:not(#_) .nys-breadcrumbitem.hide{display:none}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a{text-decoration:none;color:var(--_nys-breadcrumbitem-color);font-family:var(--_nys-breadcrumbs-font-family);font-size:var(--_nys-breadcrumbs-font-size);font-weight:var(--_nys-breadcrumbs-font-weight);line-height:var(--_nys-breadcrumbs-line-height)}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a:visited{color:var(--_nys-breadcrumbitem-color)}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a:hover{color:var(--_nys-breadcrumbitem-color);text-decoration-line:underline;text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:14%;text-underline-offset:auto}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a:active{color:var(--nys-color-text);text-decoration-thickness:14%}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a:focus-visible{border-radius:var(--_nys-breadcrumbitem-outline-radius);outline:var(--_nys-breadcrumbitem-outline-width) solid var(--_nys-breadcrumbitem-color--focus);outline-offset:2px}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a[aria-disabled=true]{cursor:not-allowed;color:var(--nys-color-text-disabled, #cec0c1)}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a[aria-disabled=true]:hover{text-decoration:none}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis{display:flex;gap:var(--_nys-breadcrumb-gap--ellipsis);margin:0;align-items:center;color:var(--_nys-breadcrumb-color--ellipsis)}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis .ellipsis-btn{border:none;padding:0;background-color:inherit;text-decoration:none;font-family:var(--_nys-breadcrumbs-font-family);font-size:var(--_nys-breadcrumbs-font-size);font-weight:var(--_nys-breadcrumbs-font-weight);line-height:var(--_nys-breadcrumbs-line-height);color:var(--_nys-breadcrumb-color--ellipsis);cursor:pointer}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis .ellipsis-btn:visited{color:var(--_nys-breadcrumb-color--ellipsis)}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis .ellipsis-btn:hover{color:var(--_nys-breadcrumb-color--ellipsis);text-decoration-line:underline;text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:7%;text-underline-offset:auto}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis .ellipsis-btn:active{color:var(--_nys-breadcrumb-color--ellipsis);text-decoration-thickness:14%}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis .ellipsis-btn:focus{color:var(--_nys-breadcrumb-color--ellipsis)}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis .ellipsis-btn:focus-visible{border-radius:var(--_nys-breadcrumbitem-outline-radius);outline:var(--_nys-breadcrumbitem-outline-width) solid var(--_nys-breadcrumbitem-color--focus);outline-offset:2px}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis nys-icon{margin-top:-3px}nys-breadcrumbs:not(#_)[disabled] nys-icon{color:var(--nys-color-text-disabled, #cec0c1)}nys-breadcrumbs:not(#_)[disabled] .nys-breadcrumbs__ellipsis .ellipsis-btn{cursor:not-allowed;opacity:.4;pointer-events:none}nys-breadcrumbs:not(#_)[disabled] .nys-breadcrumbs__ellipsis .ellipsis-btn:hover{text-decoration:none}[dir=rtl] nys-breadcrumbs nys-icon{transform:scaleX(-1)}";
-var Gu = Object.defineProperty, bo = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const Wu = '@charset "UTF-8";:host{display:block;--_nys-breadcrumbs-padding: var(--nys-space-150, 12px) var(--nys-space-250, 20px);--_nys-breadcrumbs-gap: var(--nys-space-100, 8px);--_nys-breadcrumbs-background: transparent;--_nys-breadcrumbitem-gap: var(--nys-space-50, 4px);--_nys-breadcrumbitem-color: var(--nys-color-text-weak, #4a4d4f);--_nys-breadcrumbitem-color--focus: var(--nys-color-focus, #004dd1);--_nys-breadcrumbitem-outline-width: var(--nys-border-width-md, 2px);--_nys-breadcrumbitem-outline-radius: var(--nys-radius-md, 4px);--_nys-breadcrumb-gap--ellipsis: var(--nys-space-100, 8px);--_nys-breadcrumb-color--ellipsis: var(--nys-color-text-weak, #4a4d4f);--_nys-breadcrumbs-font-size: var(--nys-font-size-ui-md, 16px);--_nys-breadcrumbs-font-weight: var(--nys-font-weight-semibold, 600);--_nys-breadcrumbs-font-weight--current: var(--nys-font-weight-regular, 400);--_nys-breadcrumbs-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-breadcrumbs-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-breadcrumbs-max-width--content: var( --nys-max-width--content, var(--nys-breadcrumbs-max-width--content, 1280px) )}:host([hidden]){display:none}.nys-breadcrumbs{padding:var(--_nys-breadcrumbs-padding);background:var(--_nys-breadcrumbs-background);display:flex;justify-content:center}.nys-breadcrumbs.nys-breadcrumbs--background-bar{--_nys-breadcrumbs-background: var(--nys-color-theme-faint, #f7fafd)}:host([size=sm]){--_nys-breadcrumbs-font-size: var(--nys-font-size-ui-sm, 14px)}@media(min-width:480px){:host{--_nys-breadcrumbs-padding: var(--nys-space-150, 12px) var(--nys-space-250, 20px)}}@media(min-width:768px){:host{--_nys-breadcrumbs-padding: var(--nys-space-150, 12px) var(--nys-space-400, 32px)}}@media(min-width:1024px){:host{--_nys-breadcrumbs-padding: var(--nys-space-150, 12px) var(--nys-space-400, 32px)}}@media(min-width:1280px){:host{--_nys-breadcrumbs-padding: var(--nys-space-150, 12px) var(--nys-space-800, 64px)}}', Yu = "nys-breadcrumbs:not(#_) ol{padding:0;margin:0;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:var(--_nys-breadcrumbs-gap);list-style:none;max-width:var(--_nys-breadcrumbs-max-width--content);width:100%}nys-breadcrumbs:not(#_) li{margin:0}nys-breadcrumbs:not(#_) .nys-breadcrumbitem{padding:0;display:flex;align-items:center;gap:var(--_nys-breadcrumbitem-gap);color:var(--_nys-breadcrumbitem-color);font-family:var(--_nys-breadcrumbs-font-family);font-size:var(--_nys-breadcrumbs-font-size);font-weight:var(--_nys-breadcrumbs-font-weight--current);line-height:var(--_nys-breadcrumbs-line-height);white-space:nowrap}nys-breadcrumbs:not(#_) .nys-breadcrumbitem.hide{display:none}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a{text-decoration:none;color:var(--_nys-breadcrumbitem-color);font-family:var(--_nys-breadcrumbs-font-family);font-size:var(--_nys-breadcrumbs-font-size);font-weight:var(--_nys-breadcrumbs-font-weight);line-height:var(--_nys-breadcrumbs-line-height)}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a:visited{color:var(--_nys-breadcrumbitem-color)}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a:hover{color:var(--_nys-breadcrumbitem-color);text-decoration-line:underline;text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:14%;text-underline-offset:auto}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a:active{color:var(--nys-color-text);text-decoration-thickness:14%}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a:focus-visible{border-radius:var(--_nys-breadcrumbitem-outline-radius);outline:var(--_nys-breadcrumbitem-outline-width) solid var(--_nys-breadcrumbitem-color--focus);outline-offset:2px}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a[aria-disabled=true]{cursor:not-allowed;color:var(--nys-color-text-disabled, #cec0c1)}nys-breadcrumbs:not(#_) .nys-breadcrumbitem a[aria-disabled=true]:hover{text-decoration:none}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis{display:flex;gap:var(--_nys-breadcrumb-gap--ellipsis);margin:0;align-items:center;color:var(--_nys-breadcrumb-color--ellipsis)}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis .ellipsis-btn{border:none;padding:0;background-color:inherit;text-decoration:none;font-family:var(--_nys-breadcrumbs-font-family);font-size:var(--_nys-breadcrumbs-font-size);font-weight:var(--_nys-breadcrumbs-font-weight);line-height:var(--_nys-breadcrumbs-line-height);color:var(--_nys-breadcrumb-color--ellipsis);cursor:pointer}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis .ellipsis-btn:visited{color:var(--_nys-breadcrumb-color--ellipsis)}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis .ellipsis-btn:hover{color:var(--_nys-breadcrumb-color--ellipsis);text-decoration-line:underline;text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:7%;text-underline-offset:auto}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis .ellipsis-btn:active{color:var(--_nys-breadcrumb-color--ellipsis);text-decoration-thickness:14%}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis .ellipsis-btn:focus{color:var(--_nys-breadcrumb-color--ellipsis)}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis .ellipsis-btn:focus-visible{border-radius:var(--_nys-breadcrumbitem-outline-radius);outline:var(--_nys-breadcrumbitem-outline-width) solid var(--_nys-breadcrumbitem-color--focus);outline-offset:2px}nys-breadcrumbs:not(#_) .nys-breadcrumbs__ellipsis nys-icon{margin-top:-3px}nys-breadcrumbs:not(#_)[disabled] nys-icon{color:var(--nys-color-text-disabled, #cec0c1)}nys-breadcrumbs:not(#_)[disabled] .nys-breadcrumbs__ellipsis .ellipsis-btn{cursor:not-allowed;opacity:.4;pointer-events:none}nys-breadcrumbs:not(#_)[disabled] .nys-breadcrumbs__ellipsis .ellipsis-btn:hover{text-decoration:none}[dir=rtl] nys-breadcrumbs nys-icon{transform:scaleX(-1)}";
+var Gu = Object.defineProperty, bo = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Gu(e, t, o), o;
 };
-let es = null;
+let er = null;
 function Ku() {
-  es || typeof document > "u" || (es = new CSSStyleSheet(), es.replaceSync(Yu), document.adoptedStyleSheets = [...document.adoptedStyleSheets, es]);
+  er || typeof document > "u" || (er = new CSSStyleSheet(), er.replaceSync(Yu), document.adoptedStyleSheets = [...document.adoptedStyleSheets, er]);
 }
-const kr = "data-nys-injected", La = class La extends I {
+const ks = "data-nys-injected", La = class La extends I {
   /**
    * Lifecycle methods
    * --------------------------------------------------------------------------
    */
   constructor() {
-    super(), this.id = "", this.ariaLabel = "", this.size = "md", this.backToParent = !1, this.collapsed = !1, this.backgroundBar = !1, this.disabled = !1, this._collapseThreshold = 5, this._manuallyExpanded = !1, this._mediaQuery = null, this._updateCollapseThreshold = () => {
+    super(), this.id = "", this.ariaLabel = "Breadcrumb", this.size = "md", this.backToParent = !1, this.collapsed = !1, this.backgroundBar = !1, this.disabled = !1, this._collapseThreshold = 5, this._manuallyExpanded = !1, this._mediaQuery = null, this._updateCollapseThreshold = () => {
       const t = this._mediaQuery?.matches ?? window.innerWidth < 768 ? 3 : 5;
       t !== this._collapseThreshold && (this._collapseThreshold = t, this._manuallyExpanded = !1, this._handleSlotChange());
     }, this._boundDisabledClickGuard = (e) => {
@@ -3016,7 +3054,7 @@ const kr = "data-nys-injected", La = class La extends I {
   }
   _getSlottedItems(e) {
     return Array.from(e.children).filter(
-      (t) => t.tagName === "LI" && !t.hasAttribute(kr)
+      (t) => t.tagName === "LI" && !t.hasAttribute(ks)
     );
   }
   _getAnchor(e) {
@@ -3027,7 +3065,7 @@ const kr = "data-nys-injected", La = class La extends I {
   }
   _createIcon(e, t) {
     const n = document.createElement("nys-icon");
-    return n.setAttribute("name", e), n.setAttribute("size", t), n.setAttribute(kr, "true"), n;
+    return n.setAttribute("name", e), n.setAttribute("size", t), n.setAttribute(ks, "true"), n;
   }
   _resetItem(e) {
     e.classList.remove(
@@ -3035,7 +3073,7 @@ const kr = "data-nys-injected", La = class La extends I {
       "back-to-parent",
       "hide",
       "intermediate"
-    ), e.removeAttribute("aria-current"), e.querySelectorAll(`[${kr}]`).forEach((n) => n.remove());
+    ), e.removeAttribute("aria-current"), e.querySelectorAll(`[${ks}]`).forEach((n) => n.remove());
     const t = this._getAnchor(e);
     t && (t.removeAttribute("aria-disabled"), t.removeAttribute("tabindex"));
   }
@@ -3063,14 +3101,14 @@ const kr = "data-nys-injected", La = class La extends I {
   }
   _insertEllipsis(e) {
     const t = document.createElement("li");
-    t.classList.add("nys-breadcrumbs__ellipsis"), t.setAttribute(kr, "true");
+    t.classList.add("nys-breadcrumbs__ellipsis"), t.setAttribute(ks, "true");
     const n = document.createElement("a");
     n.classList.add("ellipsis-btn"), n.setAttribute("aria-label", "Show more links"), n.setAttribute("role", "button"), n.setAttribute("href", "#"), n.textContent = "\u2026";
-    const o = (s) => {
-      s.preventDefault(), this._manuallyExpanded = !0, this.collapsed = !1, this._handleSlotChange(), this._dispatchExpandEvent(), this._moveFocusToFirstExpandCrumb();
+    const o = (r) => {
+      r.preventDefault(), this._manuallyExpanded = !0, this.collapsed = !1, this._handleSlotChange(), this._dispatchExpandEvent(), this._moveFocusToFirstExpandCrumb();
     };
-    n.addEventListener("click", o), n.addEventListener("keydown", (s) => {
-      s.key === " " && o(s);
+    n.addEventListener("click", o), n.addEventListener("keydown", (r) => {
+      r.key === " " && o(r);
     }), t.appendChild(n), t.appendChild(this._createIcon("chevron_right", "14")), e.insertAdjacentElement("afterend", t);
   }
   /**
@@ -3080,7 +3118,7 @@ const kr = "data-nys-injected", La = class La extends I {
   _handleSlotChange() {
     const e = this._mediaQuery?.matches ?? window.innerWidth < 768, t = this._getSlottedOl();
     if (!t) return;
-    t.querySelectorAll(`li[${kr}]`).forEach((g) => g.remove());
+    t.querySelectorAll(`li[${ks}]`).forEach((g) => g.remove());
     const n = this._getSlottedItems(t);
     if (n.length === 0) return;
     if (n.forEach((g) => this._resetItem(g)), n.length === 1) {
@@ -3094,13 +3132,13 @@ const kr = "data-nys-injected", La = class La extends I {
       });
       return;
     }
-    const o = !this._manuallyExpanded && n.length > this._collapseThreshold, s = this.collapsed || o, i = n[n.length - 1], u = this._isCurrentPage(i), p = Math.min(1, n.length - 1), b = Math.min(
+    const o = !this._manuallyExpanded && n.length > this._collapseThreshold, r = this.collapsed || o, i = n[n.length - 1], u = this._isCurrentPage(i), p = Math.min(1, n.length - 1), b = Math.min(
       u ? 2 : 1,
       n.length - p
     );
     n.forEach((g, x) => {
-      const k = x < p, T = x >= n.length - b, me = k || T, Fe = s && !me;
-      this._applyCrumbStyle(g, this._isCurrentPage(g)), Fe && g.classList.add("hide"), me || g.classList.add("intermediate"), x === p - 1 && s && n.length > 2 && this._insertEllipsis(g);
+      const k = x < p, T = x >= n.length - b, me = k || T, Fe = r && !me;
+      this._applyCrumbStyle(g, this._isCurrentPage(g)), Fe && g.classList.add("hide"), me || g.classList.add("intermediate"), x === p - 1 && r && n.length > 2 && this._insertEllipsis(g);
     });
   }
   _moveFocusToFirstExpandCrumb() {
@@ -3130,37 +3168,37 @@ const kr = "data-nys-injected", La = class La extends I {
     </nav>`;
   }
 };
-La.styles = $(Wu);
-let Ut = La;
+La.styles = E(Wu);
+let jt = La;
 bo([
   l({ type: String, reflect: !0 })
-], Ut.prototype, "id");
+], jt.prototype, "id");
 bo([
   l({ type: String })
-], Ut.prototype, "ariaLabel");
+], jt.prototype, "ariaLabel");
 bo([
   l({ type: String, reflect: !0 })
-], Ut.prototype, "size");
+], jt.prototype, "size");
 bo([
   l({ type: Boolean })
-], Ut.prototype, "backToParent");
+], jt.prototype, "backToParent");
 bo([
   l({ type: Boolean })
-], Ut.prototype, "collapsed");
+], jt.prototype, "collapsed");
 bo([
   l({ type: Boolean })
-], Ut.prototype, "backgroundBar");
+], jt.prototype, "backgroundBar");
 bo([
   l({ type: Boolean, reflect: !0 })
-], Ut.prototype, "disabled");
-customElements.get("nys-breadcrumbs") || customElements.define("nys-breadcrumbs", Ut);
-const Zu = ':host{--_nys-button-width: fit-content;--_nys-button-height: var(--nys-size-600, 48px);--_nys-button-border-radius: var(--nys-radius-xl, 12px);--_nys-button-padding--y: calc( var(--nys-space-150, 12px) - var(--nys-border-width-md, 2px) );--_nys-button-cursor: pointer;--_nys-button-padding--x: calc( var(--nys-space-250, 20px) - var(--nys-border-width-md, 2px) );--_nys-button-gap: var(--nys-space-100, 8px);--_nys-button-justify-content: center;--_nys-button-border-style: solid;--_nys-button-border-width: var(--nys-border-width-md, 2px);--_nys-button-outline-width: var(--nys-border-width-md, 2px);--_nys-button-outline-offset: var(--nys-space-2px, 2px);--_nys-button-outline-color: var(--nys-color-focus, #004dd1);--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-theme, #154973) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-theme-strong, #0e324f) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-theme-stronger, #081b2b) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00);--_nys-button-font-size: var(--nys-font-size-ui-md, 16px);--_nys-button-font-weight: var(--nys-font-weight-semibold, 600);--_nys-button-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-button-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-button-text-decoration: none;display:inline-flex;width:var(--_nys-button-width);vertical-align:middle}:host([size=sm]){--_nys-button-height: var(--nys-size-500, 40px);--_nys-button-padding--y: calc( var(--nys-space-100, 8px) - var(--nys-border-width-md, 2px) );--_nys-button-padding--x: calc( var(--nys-space-200, 16px) - var(--nys-border-width-md, 2px) )}:host([size=lg]){--_nys-button-height: var(--nys-size-700, 56px);--_nys-button-padding--y: calc( var(--nys-space-200, 16px) - var(--nys-border-width-md, 2px) );--_nys-button-padding--x: calc( var(--nys-space-300, 24px) - var(--nys-border-width-md, 2px) )}:host([fullWidth]){width:100%}:host([fullWidth]) .nys-button__linkwrapper{width:100%}:host([fullWidth]) .nys-button{width:100%}:host([variant=filled]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-theme, #154973) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-theme-strong, #0e324f) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--hover: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-theme-stronger, #081b2b) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1)}:host([variant=outline]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-surface, #ffffff) );--_nys-button-color: var(--nys-button-color, var(--nys-color-theme, #154973));--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-theme, #154973) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-theme-weaker, #eff6fb) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-theme, #154973) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-theme, #154973) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-theme-weak, #cddde9) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-theme, #154973) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-theme, #154973) );--_nys-button-background-color--disabled: var(--nys-color-surface, #ffffff);--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-neutral-100, #d0d0ce)}:host([variant=text]){--_nys-button-height: fit-content;--_nys-button-border-radius: var(--nys-radius-md, 4px);--_nys-button-padding--y: var(--nys-space-2px, 2px);--_nys-button-padding--x: 0;--_nys-button-border-width: 0px;--_nys-button-text-decoration: underline;--_nys-button-text-decoration-thickness: var( --nys-font-decoration-thickness-regular, 7% );--_nys-button-text-decoration-thickness--hover: var( --nys-font-decoration-thickness-strong, 14% );--_nys-button-text-decoration-thickness--active: var( --nys-font-decoration-thickness-strong, 14% );--_nys-button-gap: var(--nys-space-50, 4px);--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var(--nys-button-color, var(--nys-color-link, #004dd1));--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-link-strong, #003ba1) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-link-strongest, #002971) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([variant=ghost]){--_nys-button-gap: var(--nys-space-50, 4px);--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var(--nys-button-color, var(--nys-color-text, #1b1b1b));--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-black-transparent-100, #0000001a) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text, #1b1b1b) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-black-transparent-200, #00000033) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text, #1b1b1b) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([variant=filled][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-surface, #ffffff) );--_nys-button-color: var(--nys-button-color, var(--nys-color-text, #1b1b1b));--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00);--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-neutral-100, #d0d0ce) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text, #1b1b1b) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-neutral-300, #a7a9ab) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text, #1b1b1b) );--_nys-button-background-color--disabled: var(--nys-color-text, #1b1b1b);--_nys-button-color--disabled: var(--nys-color-text-disabled, #62666a)}:host([variant=outline][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-surface-reverse, #1b1b1b) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-ink-reverse, #ffffff) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-surface-reverse, #1b1b1b) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse-weak, #d0d0ce) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-neutral-100, #d0d0ce) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-surface-reverse, #1b1b1b) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse-weaker, #bec0c1) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-neutral-300, #a7a9ab) );--_nys-button-background-color--disabled: var( --nys-color-surface-reverse, #1b1b1b );--_nys-button-color--disabled: var( --nys-color-text-reverse-disabled, #62666a );--_nys-button-border-color--disabled: var(--nys-color-neutral-600, #62666a)}:host([variant=text][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var( --nys-button-color, var(--nys-color-link-reverse, #a7a9ab) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-link-reverse-strong, #ededed) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-reverse-strongest, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var( --nys-color-text-reverse-disabled, #62666a );--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([variant=ghost][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-white-transparent-200, #ffffff33) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-white-transparent-300, #ffffff4d) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #62666a);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([inverted]){--_nys-button-outline-color: var(--nys-color-focus-reverse, #7aa5e7)}:host([circle]){--_nys-button-width: var(--_nys-button-height);--_nys-button-border-radius: var(--nys-radius-round, 1776px);--_nys-button-padding--y: 0;--_nys-button-padding--x: 0}:host([circle]) .nys-button{max-width:var(--_nys-button-height);max-height:var(--_nys-button-height)}.nys-button{width:var(--_nys-button-width);min-height:var(--_nys-button-height);border-radius:var(--_nys-button-border-radius);padding:var(--_nys-button-padding--y) var(--_nys-button-padding--x);display:flex;align-items:center;justify-content:var(--_nys-button-justify-content);gap:var(--_nys-button-gap);font-family:var(--_nys-button-font-family);font-size:var(--_nys-button-font-size);font-weight:var(--_nys-button-font-weight);line-height:var(--_nys-button-line-height);text-decoration:var(--_nys-button-text-decoration);box-sizing:border-box;background-color:var(--_nys-button-background-color);color:var(--_nys-button-color);border-color:var(--_nys-button-border-color);border-style:var(--_nys-button-border-style);border-width:var(--_nys-button-border-width);cursor:var(--_nys-button-cursor)}.nys-button:hover{background-color:var(--_nys-button-background-color--hover);color:var(--_nys-button-color--hover);border-color:var(--_nys-button-border-color--hover);text-decoration-thickness:var(--_nys-button-text-decoration-thickness--hover, auto)}.nys-button:active,.nys-button.active{background-color:var(--_nys-button-background-color--active);color:var(--_nys-button-color--active);border-color:var(--_nys-button-border-color--active);text-decoration-thickness:var(--_nys-button-text-decoration-thickness--active, auto)}.nys-button:disabled,a[disabled]{background-color:var(--_nys-button-background-color--disabled);color:var(--_nys-button-color--disabled);border-color:var(--_nys-button-border-color--disabled);--_nys-button-cursor: not-allowed}a[disabled]{pointer-events:none}.nys-button:focus-visible,.active-focus{outline-offset:var(--_nys-button-outline-offset);outline:solid var(--_nys-button-outline-width) var(--_nys-button-outline-color)}.nys-button__text{display:flex;align-items:center;-webkit-user-select:none;user-select:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}';
-var Qu = Object.defineProperty, te = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+], jt.prototype, "disabled");
+customElements.get("nys-breadcrumbs") || customElements.define("nys-breadcrumbs", jt);
+const Zu = ':host{--_nys-button-width: fit-content;--_nys-button-height: var(--nys-size-600, 48px);--_nys-button-border-radius: var(--nys-radius-xl, 12px);--_nys-button-padding--y: calc( var(--nys-space-150, 12px) - var(--nys-border-width-md, 2px) );--_nys-button-cursor: pointer;--_nys-button-padding--x: calc( var(--nys-space-250, 20px) - var(--nys-border-width-md, 2px) );--_nys-button-gap: var(--nys-space-100, 8px);--_nys-button-justify-content: center;--_nys-button-border-style: solid;--_nys-button-border-width: var(--nys-border-width-md, 2px);--_nys-button-outline-width: var(--nys-border-width-md, 2px);--_nys-button-outline-offset: var(--nys-space-2px, 2px);--_nys-button-outline-color: var(--nys-color-focus, #004dd1);--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-theme, #154973) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-theme-strong, #0e324f) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-theme-stronger, #081b2b) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00);--_nys-button-font-size: var(--nys-font-size-ui-md, 16px);--_nys-button-font-weight: var(--nys-font-weight-semibold, 600);--_nys-button-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-button-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-button-text-decoration: none;display:inline-flex;width:var(--_nys-button-width);vertical-align:middle}:host([size=sm]){--_nys-button-height: var(--nys-size-500, 40px);--_nys-button-padding--y: calc( var(--nys-space-100, 8px) - var(--nys-border-width-md, 2px) );--_nys-button-padding--x: calc( var(--nys-space-200, 16px) - var(--nys-border-width-md, 2px) )}:host([size=lg]){--_nys-button-height: var(--nys-size-700, 56px);--_nys-button-padding--y: calc( var(--nys-space-200, 16px) - var(--nys-border-width-md, 2px) );--_nys-button-padding--x: calc( var(--nys-space-300, 24px) - var(--nys-border-width-md, 2px) )}:host([fullWidth]){width:100%}:host([fullWidth]) .nys-button__linkwrapper{width:100%}:host([fullWidth]) .nys-button{width:100%}:host([variant=filled]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-theme, #154973) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-theme-strong, #0e324f) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--hover: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-theme-stronger, #081b2b) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1)}:host([variant=outline]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-surface, #ffffff) );--_nys-button-color: var(--nys-button-color, var(--nys-color-theme, #154973));--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-theme, #154973) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-theme-weaker, #eff6fb) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-theme, #154973) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-theme, #154973) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-theme-weak, #cddde9) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-theme, #154973) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-theme, #154973) );--_nys-button-background-color--disabled: var(--nys-color-surface, #ffffff);--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-neutral-100, #d0d0ce)}:host([variant=text]){--_nys-button-height: fit-content;--_nys-button-border-radius: var(--nys-radius-md, 4px);--_nys-button-padding--y: var(--nys-space-2px, 2px);--_nys-button-padding--x: 0;--_nys-button-border-width: 0px;--_nys-button-text-decoration: underline;--_nys-button-text-decoration-thickness: var( --nys-font-decoration-thickness-regular, 7% );--_nys-button-text-decoration-thickness--hover: var( --nys-font-decoration-thickness-strong, 14% );--_nys-button-text-decoration-thickness--active: var( --nys-font-decoration-thickness-strong, 14% );--_nys-button-gap: var(--nys-space-50, 4px);--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var(--nys-button-color, var(--nys-color-link, #004dd1));--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-link-strong, #003ba1) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-link-strongest, #002971) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([variant=ghost]){--_nys-button-gap: var(--nys-space-50, 4px);--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var(--nys-button-color, var(--nys-color-text, #1b1b1b));--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-black-transparent-100, #0000001a) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text, #1b1b1b) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-black-transparent-200, #00000033) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text, #1b1b1b) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([variant=filled][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-surface, #ffffff) );--_nys-button-color: var(--nys-button-color, var(--nys-color-text, #1b1b1b));--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00);--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-neutral-100, #d0d0ce) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text, #1b1b1b) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-neutral-300, #a7a9ab) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text, #1b1b1b) );--_nys-button-background-color--disabled: var(--nys-color-text, #1b1b1b);--_nys-button-color--disabled: var(--nys-color-text-disabled, #62666a)}:host([variant=outline][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-surface-reverse, #1b1b1b) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-ink-reverse, #ffffff) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-surface-reverse, #1b1b1b) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse-weak, #d0d0ce) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-neutral-100, #d0d0ce) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-surface-reverse, #1b1b1b) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse-weaker, #bec0c1) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-neutral-300, #a7a9ab) );--_nys-button-background-color--disabled: var( --nys-color-surface-reverse, #1b1b1b );--_nys-button-color--disabled: var( --nys-color-text-reverse-disabled, #62666a );--_nys-button-border-color--disabled: var(--nys-color-neutral-600, #62666a)}:host([variant=text][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var( --nys-button-color, var(--nys-color-link-reverse, #a7a9ab) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-link-reverse-strong, #ededed) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-reverse-strongest, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var( --nys-color-text-reverse-disabled, #62666a );--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([variant=ghost][inverted]){--_nys-button-background-color: var( --nys-button-background-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-color: var( --nys-button-color, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color: var( --nys-button-border-color, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--hover: var( --nys-button-background-color--hover, var(--nys-color-white-transparent-200, #ffffff33) );--_nys-button-color--hover: var( --nys-button-color--hover, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--hover: var( --nys-button-border-color--hover, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--active: var( --nys-button-background-color--active, var(--nys-color-white-transparent-300, #ffffff4d) );--_nys-button-color--active: var( --nys-button-color--active, var(--nys-color-text-reverse, #ffffff) );--_nys-button-border-color--active: var( --nys-button-border-color--active, var(--nys-color-transparent, #ffffff00) );--_nys-button-background-color--disabled: var( --nys-color-transparent, #ffffff00 );--_nys-button-color--disabled: var(--nys-color-text-disabled, #62666a);--_nys-button-border-color--disabled: var(--nys-color-transparent, #ffffff00)}:host([inverted]){--_nys-button-outline-color: var(--nys-color-focus-reverse, #7aa5e7)}:host([circle]){--_nys-button-width: var(--_nys-button-height);--_nys-button-border-radius: var(--nys-radius-round, 1776px);--_nys-button-padding--y: 0;--_nys-button-padding--x: 0}:host([circle]) .nys-button{max-width:var(--_nys-button-height);max-height:var(--_nys-button-height)}.nys-button{width:var(--_nys-button-width);min-height:var(--_nys-button-height);border-radius:var(--_nys-button-border-radius);padding:var(--_nys-button-padding--y) var(--_nys-button-padding--x);display:flex;align-items:center;justify-content:var(--_nys-button-justify-content);gap:var(--_nys-button-gap);font-family:var(--_nys-button-font-family);font-size:var(--_nys-button-font-size);font-weight:var(--_nys-button-font-weight);line-height:var(--_nys-button-line-height);text-decoration:var(--_nys-button-text-decoration);box-sizing:border-box;background-color:var(--_nys-button-background-color);color:var(--_nys-button-color);border-color:var(--_nys-button-border-color);border-style:var(--_nys-button-border-style);border-width:var(--_nys-button-border-width);cursor:var(--_nys-button-cursor)}.nys-button:hover{background-color:var(--_nys-button-background-color--hover);color:var(--_nys-button-color--hover);border-color:var(--_nys-button-border-color--hover);text-decoration-thickness:var(--_nys-button-text-decoration-thickness--hover, auto)}.nys-button:active,.nys-button.active{background-color:var(--_nys-button-background-color--active);color:var(--_nys-button-color--active);border-color:var(--_nys-button-border-color--active);text-decoration-thickness:var(--_nys-button-text-decoration-thickness--active, auto)}.nys-button:disabled,a[disabled]{background-color:var(--_nys-button-background-color--disabled);color:var(--_nys-button-color--disabled);border-color:var(--_nys-button-border-color--disabled);--_nys-button-cursor: not-allowed}a[disabled]{pointer-events:none}.nys-button:focus-visible,.active-focus{outline-offset:var(--_nys-button-outline-offset);outline:solid var(--_nys-button-outline-width) var(--_nys-button-outline-color)}.nys-button__text{display:flex;align-items:center;-webkit-user-select:none;user-select:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}:host([hidden]){display:none}';
+var Qu = Object.defineProperty, te = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Qu(e, t, o), o;
 };
-const ws = class ws extends kt {
+const wr = class wr extends Ct {
   constructor() {
     super(...arguments), this.id = "", this.name = "", this.size = "md", this.fullWidth = !1, this.variant = "filled", this.inverted = !1, this.label = "", this.ariaControls = "", this.ariaExpanded = "", this.ariaCurrent = "", this.prefixIcon = "", this.suffixIcon = "", this.circle = !1, this.icon = "", this.disabled = !1, this.form = null, this.value = "", this.ariaDescription = "", this.type = "button", this.onClick = null, this.href = "", this.target = "_self", this._hasPrefixSlot = !1, this._hasSuffixSlot = !1, this._hasCircleSlot = !1;
   }
@@ -3368,11 +3406,11 @@ const ws = class ws extends kt {
     `;
   }
 };
-ws.styles = $(Zu), ws.shadowRootOptions = {
+wr.styles = E(Zu), wr.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
-let N = ws;
+let N = wr;
 te([
   l({ type: String, reflect: !0 })
 ], N.prototype, "id");
@@ -3449,15 +3487,15 @@ te([
   C()
 ], N.prototype, "_hasCircleSlot");
 customElements.get("nys-button") || customElements.define("nys-button", N);
-const Xu = ':host{--_nys-badge-width: fit-content;--_nys-badge-height: var(--nys-size-600, 48px);--_nys-badge-radius: var(--nys-radius-round, 1776px);--_nys-badge-padding: var(--nys-space-2-px, 2px) var(--nys-space-100, 8px);--_nys-badge-gap: var(--nys-space-50, 4px);--_nys-badge-color: var(--nys-color-ink, #000000);--_nys-badge-background-color: var(--nys-color-base-weak, #f6f6f6);--_nys-badge-border-color: var(--nys-color-base, #62666a);--_nys-badge-border-width: var(--nys-border-width-sm, 1px);--_nys-badge-font-size: var(--nys-font-size-ui-sm, 14px);--_nys-badge-font-weight: var(--nys-font-weight-semibold, 600);--_nys-badge-line-height: var(--nys-font-lineheight-ui-sm, 24px);--_nys-badge-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-badge-prefix-font-weight: var(--nys-font-weight-regular, 400)}:host([size=sm]){--_nys-badge-font-size: var(--nys-font-size-ui-xs, 12px);--_nys-badge-line-height: var(--nys-font-lineheight-ui-xs, 20px)}:host([intent=base]){--_nys-badge-background-color: var(--nys-color-base-weak, #f6f6f6);--_nys-badge-border-color: var(--nys-color-base, #62666a)}:host([intent=danger]),:host([intent=error]){--_nys-badge-background-color: var(--nys-color-danger-weak, #f7eaea);--_nys-badge-border-color: var(--nys-color-danger-strong, #721c1c)}:host([intent=emergency]){--_nys-badge-background-color: var(--nys-color-emergency, #721c1c);--_nys-badge-border-color: var(--nys-color-danger-strong, #721c1c);--_nys-badge-color: var(--nys-color-white, #ffffff)}:host([intent=emergency]) .nys-badge{--nys-icon-color: var(--nys-color-white, #ffffff)}:host([intent=info]){--_nys-badge-background-color: var(--nys-color-info-weak, #e5effa);--_nys-badge-border-color: var(--nys-color-info-strong, #002971)}:host([intent=success]){--_nys-badge-background-color: var(--nys-color-success-weak, #e8f1ea);--_nys-badge-border-color: var(--nys-color-success-strong, #0f3d18)}:host([intent=warning]){--_nys-badge-background-color: var(--nys-color-warning-weak, #fefae5);--_nys-badge-border-color: var(--nys-color-warning-strong, #6a5700)}:host([strong]){--_nys-badge-background-color: var(--_nys-badge-border-color);--_nys-badge-color: var(--nys-color-white, #ffffff)}:host([strong]) .nys-badge{--nys-icon-color: var(--nys-color-white, #ffffff)}:host([strong][intent=info]){--_nys-badge-border-color: var(--nys-color-info, #004dd1)}:host([strong][intent=success]){--_nys-badge-border-color: var(--nys-color-success, #1e752e)}:host([strong][intent=danger]),:host([strong][intent=error]){--_nys-badge-border-color: var(--nys-color-danger, #b52c2c)}:host([strong][intent=emergency]){--_nys-badge-border-color: var(--nys-color-emergency, #721c1c)}:host([strong][intent=warning]){--_nys-badge-border-color: var(--nys-color-warning, #face00);--_nys-badge-color: var(--nys-color-ink, #000000)}:host([strong][intent=warning]) .nys-badge{--nys-icon-color: var(--nys-color-ink, #000000)}.nys-badge{display:flex;width:fit-content;align-items:center;justify-content:center;gap:var(--_nys-badge-gap);padding:var(--_nys-badge-padding);border:var(--_nys-badge-border-width) solid var(--_nys-badge-border-color);background-color:var(--_nys-badge-background-color);color:var(--_nys-badge-color);border-radius:var(--_nys-badge-radius);font-family:var(--_nys-badge-font-family);font-size:var(--_nys-badge-font-size);font-weight:var(--_nys-badge-font-weight);line-height:var(--_nys-badge-line-height);cursor:default;--nys-icon-color: var(--_nys-badge-border-color)}.nys-badge__prefix{font-weight:var(--_nys-badge-prefix-font-weight)}.nys-badge__sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}';
-var Ju = Object.defineProperty, Yt = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const Xu = ':host{display:inline-flex;--_nys-badge-width: fit-content;--_nys-badge-height: var(--nys-size-600, 48px);--_nys-badge-radius: var(--nys-radius-round, 1776px);--_nys-badge-padding: var(--nys-space-2-px, 2px) var(--nys-space-100, 8px);--_nys-badge-gap: var(--nys-space-50, 4px);--_nys-badge-color: var(--nys-color-ink, #000000);--_nys-badge-background-color: var(--nys-color-base-weak, #f6f6f6);--_nys-badge-border-color: var(--nys-color-base, #62666a);--_nys-badge-border-width: var(--nys-border-width-sm, 1px);--_nys-badge-font-size: var(--nys-font-size-ui-sm, 14px);--_nys-badge-font-weight: var(--nys-font-weight-semibold, 600);--_nys-badge-line-height: var(--nys-font-lineheight-ui-sm, 24px);--_nys-badge-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-badge-prefix-font-weight: var(--nys-font-weight-regular, 400)}:host([hidden]){display:none}:host([size=sm]){--_nys-badge-font-size: var(--nys-font-size-ui-xs, 12px);--_nys-badge-line-height: var(--nys-font-lineheight-ui-xs, 20px)}:host([intent=base]){--_nys-badge-background-color: var(--nys-color-base-weak, #f6f6f6);--_nys-badge-border-color: var(--nys-color-base, #62666a)}:host([intent=danger]),:host([intent=error]){--_nys-badge-background-color: var(--nys-color-danger-weak, #f7eaea);--_nys-badge-border-color: var(--nys-color-danger-strong, #721c1c)}:host([intent=emergency]){--_nys-badge-background-color: var(--nys-color-emergency, #721c1c);--_nys-badge-border-color: var(--nys-color-danger-strong, #721c1c);--_nys-badge-color: var(--nys-color-white, #ffffff)}:host([intent=emergency]) .nys-badge{--nys-icon-color: var(--nys-color-white, #ffffff)}:host([intent=info]){--_nys-badge-background-color: var(--nys-color-info-weak, #e5effa);--_nys-badge-border-color: var(--nys-color-info-strong, #002971)}:host([intent=success]){--_nys-badge-background-color: var(--nys-color-success-weak, #e8f1ea);--_nys-badge-border-color: var(--nys-color-success-strong, #0f3d18)}:host([intent=warning]){--_nys-badge-background-color: var(--nys-color-warning-weak, #fefae5);--_nys-badge-border-color: var(--nys-color-warning-strong, #6a5700)}:host([strong]){--_nys-badge-background-color: var(--_nys-badge-border-color);--_nys-badge-color: var(--nys-color-white, #ffffff)}:host([strong]) .nys-badge{--nys-icon-color: var(--nys-color-white, #ffffff)}:host([strong][intent=info]){--_nys-badge-border-color: var(--nys-color-info, #004dd1)}:host([strong][intent=success]){--_nys-badge-border-color: var(--nys-color-success, #1e752e)}:host([strong][intent=danger]),:host([strong][intent=error]){--_nys-badge-border-color: var(--nys-color-danger, #b52c2c)}:host([strong][intent=emergency]){--_nys-badge-border-color: var(--nys-color-emergency, #721c1c)}:host([strong][intent=warning]){--_nys-badge-border-color: var(--nys-color-warning, #face00);--_nys-badge-color: var(--nys-color-ink, #000000)}:host([strong][intent=warning]) .nys-badge{--nys-icon-color: var(--nys-color-ink, #000000)}.nys-badge{display:flex;width:fit-content;align-items:center;justify-content:center;gap:var(--_nys-badge-gap);padding:var(--_nys-badge-padding);border:var(--_nys-badge-border-width) solid var(--_nys-badge-border-color);background-color:var(--_nys-badge-background-color);color:var(--_nys-badge-color);border-radius:var(--_nys-badge-radius);font-family:var(--_nys-badge-font-family);font-size:var(--_nys-badge-font-size);font-weight:var(--_nys-badge-font-weight);line-height:var(--_nys-badge-line-height);cursor:default;--nys-icon-color: var(--_nys-badge-border-color)}.nys-badge__prefix{font-weight:var(--_nys-badge-prefix-font-weight)}.nys-badge__sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}';
+var Ju = Object.defineProperty, Et = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Ju(e, t, o), o;
-}, Ht;
-const Pt = (Ht = class extends I {
+}, Ut;
+const _t = (Ut = class extends I {
   constructor() {
-    super(...arguments), this.id = "", this.name = "", this.size = "md", this.intent = "base", this.prefixLabel = "", this.label = "", this.srText = "", this.strong = !1, this.prefixIcon = null, this.suffixIcon = null;
+    super(...arguments), this.id = "", this.name = "", this.size = "md", this.intent = "base", this.prefixLabel = "", this.label = "", this.srText = "", this.strong = !1, this.prefixIcon = null, this.suffixIcon = null, this._hasPrefixSlot = !1, this._hasSuffixSlot = !1;
   }
   /**
    * Lifecycle methods
@@ -3471,7 +3509,7 @@ const Pt = (Ht = class extends I {
    * Returns null when no intent description should be announced.
    */
   resolveIntentSrText() {
-    return this.srText ? null : Ht.INTENT_SR_TEXT[this.intent] ?? null;
+    return this.srText ? null : Ut.INTENT_SR_TEXT[this.intent] ?? null;
   }
   /**
    * Resolves which icon should be rendered.
@@ -3479,13 +3517,27 @@ const Pt = (Ht = class extends I {
    * @returns Icon name or null if no icon should be rendered
    */
   resolveIcon(e) {
-    return e === !0 || e === "" ? Ht.DEFAULT_ICONS[this.intent] ?? "info" : typeof e == "string" && e.trim() !== "" && e !== "false" ? e : null;
+    return e === !0 || e === "" ? Ut.DEFAULT_ICONS[this.intent] ?? "info" : typeof e == "string" && e.trim() !== "" && e !== "false" ? e : null;
+  }
+  _onPrefixSlotChange(e) {
+    const t = e.target;
+    this._hasPrefixSlot = t.assignedElements({ flatten: !0 }).length > 0;
+  }
+  _onSuffixSlotChange(e) {
+    const t = e.target;
+    this._hasSuffixSlot = t.assignedElements({ flatten: !0 }).length > 0;
   }
   render() {
     const e = this.resolveIcon(this.prefixIcon), t = this.resolveIcon(this.suffixIcon), n = this.resolveIntentSrText();
     return y`
       <mark class="nys-badge">
-        ${e ? y`<nys-icon size="16" name=${e}></nys-icon>` : ""}
+        <slot
+          name="prefix-icon"
+          @slotchange=${this._onPrefixSlotChange}
+          ?hidden=${!e && !this._hasPrefixSlot}
+        >
+          ${e ? y`<nys-icon size="16" name=${e}></nys-icon>` : ""}
+        </slot>
         ${this.prefixLabel ? y`<div class="nys-badge__prefix">${this.prefixLabel}</div>` : ""}
         <div class="nys-badge__label">
           ${n ? y`<span class="nys-badge__sr-only"
@@ -3497,11 +3549,17 @@ const Pt = (Ht = class extends I {
               >` : ""}
         </div>
 
-        ${t ? y`<nys-icon size="16" name=${t}></nys-icon>` : ""}
+        <slot
+          name="suffix-icon"
+          @slotchange=${this._onSuffixSlotChange}
+          ?hidden=${!t && !this._hasSuffixSlot}
+        >
+          ${t ? y`<nys-icon size="16" name=${t}></nys-icon>` : ""}
+        </slot>
       </mark>
     `;
   }
-}, Ht.styles = $(Xu), Ht.DEFAULT_ICONS = {
+}, Ut.styles = E(Xu), Ut.DEFAULT_ICONS = {
   base: "info",
   info: "info",
   success: "check_circle",
@@ -3509,62 +3567,68 @@ const Pt = (Ht = class extends I {
   danger: "error",
   error: "error",
   emergency: "emergency_home"
-}, Ht.INTENT_SR_TEXT = {
+}, Ut.INTENT_SR_TEXT = {
   info: "Info",
   success: "Success",
   warning: "Warning",
   danger: "Danger",
   error: "Danger",
   emergency: "Emergency"
-}, Ht);
-Yt([
+}, Ut);
+Et([
   l({
     type: String,
     reflect: !0,
     converter: {
-      toAttribute: (r) => r || void 0
+      toAttribute: (s) => s || void 0
     }
   })
-], Pt.prototype, "id");
-Yt([
+], _t.prototype, "id");
+Et([
   l({
     type: String,
     reflect: !0,
     converter: {
-      toAttribute: (r) => r || void 0
+      toAttribute: (s) => s || void 0
     }
   })
-], Pt.prototype, "name");
-Yt([
+], _t.prototype, "name");
+Et([
   l({ type: String, reflect: !0 })
-], Pt.prototype, "size");
-Yt([
+], _t.prototype, "size");
+Et([
   l({ type: String, reflect: !0 })
-], Pt.prototype, "intent");
-Yt([
+], _t.prototype, "intent");
+Et([
   l({ type: String })
-], Pt.prototype, "prefixLabel");
-Yt([
+], _t.prototype, "prefixLabel");
+Et([
   l({ type: String })
-], Pt.prototype, "label");
-Yt([
+], _t.prototype, "label");
+Et([
   l({ type: String })
-], Pt.prototype, "srText");
-Yt([
+], _t.prototype, "srText");
+Et([
   l({ type: Boolean, reflect: !0 })
-], Pt.prototype, "strong");
-Yt([
+], _t.prototype, "strong");
+Et([
   l({ type: String })
-], Pt.prototype, "prefixIcon");
-Yt([
+], _t.prototype, "prefixIcon");
+Et([
   l({ type: String })
-], Pt.prototype, "suffixIcon");
-let eh = Pt;
+], _t.prototype, "suffixIcon");
+Et([
+  C()
+], _t.prototype, "_hasPrefixSlot");
+Et([
+  C()
+], _t.prototype, "_hasSuffixSlot");
+let eh = _t;
 customElements.get("nys-badge") || customElements.define("nys-badge", eh);
 const th = '@charset "UTF-8";:host{--_nys-card-width: 100%;--_nys-card-height: var( --nys-card-height, fit-content );--_nys-card-border-radius: var(--nys-radius-xl, 12px);--_nys-card-border-radius--media: 0;--_nys-card-border-color: var(--nys-color-neutral-200, #bec0c1);--_nys-card-padding--t: var(--nys-space-200, 16px);--_nys-card-padding--x: var(--nys-space-300, 24px);--_nys-card-padding--b: var(--nys-space-250, 20px);--_nys-card-padding-bottom--preheading: var(--nys-space-150, 12px);--_nys-card-background-color: var(--nys-color-surface, #ffffff);--_nys-card-gap: var(--nys-space-100, 8px);--_nys-card-padding--media-inset: var(--nys-space-300, 24px);--_nys-card-size--media-accent: var(--nys-space-800, 64px);--_nys-card-offset--media-accent: var(--nys-space-300, 24px);--_nys-card-border-radius--media-accent: var(--nys-radius-xxl, 16px);--_nys-card-background-color--media-accent: var(--nys-color-accent, #face00);--_nys-card-cursor: pointer;--_nys-card-border-color--hover: var(--nys-color-neutral-700, #4a4d4f);--_nys-card-border-color--active: var(--nys-color-neutral-900, #1b1b1b);--_nys-card-outline-color: var(--nys-color-focus, #004dd1);--_nys-card-outline-width: var(--nys-border-width-md, 2px);--_nys-card-outline-offset: var(--nys-space-2px, 2px);--_nys-card-color: var(--nys-color-text-weak, #4a4d4f);--_nys-card-font-family: var(--nys-font-family-ui, "Proxima Nova");--_nys-card-font-style: normal;--_nys-card-font-weight: 400;--_nys-card-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-card-letter-spacing: var(--nys-font-letterspacing-ui-md, .044px);--_nys-card-font-size--preheading: var( --nys-card-font-size--preheading, var(--nys-font-size-ui-sm, 14px) );--_nys-card-line-height--preheading: var( --nys-card-line-height--preheading, var(--nys-font-lineheight-ui-sm, 24px) );--_nys-card-font-size--heading: var( --nys-card-font-size--heading, var(--nys-font-size-h4, 22px) );--_nys-card-line-height--heading: var( --nys-card-line-height--heading, var(--nys-font-lineheight-h4, 32px) );--_nys-card-font-size--subheading: var( --nys-card-font-size--subheading, var(--nys-font-size-ui-md, 16px) );--_nys-card-line-height--subheading: var( --nys-card-line-height--subheading, var(--nys-font-lineheight-ui-md, 24px) );--_nys-card-font-size--description: var( --nys-card-font-size--description, var(--nys-font-size-ui-sm, 14px) );--_nys-card-line-height--description: var( --nys-card-line-height--description, var(--nys-font-lineheight-ui-sm, 24px) );display:block;width:var(--_nys-card-width);max-width:100%}:host([hidden]){display:none}:host([inset]){--_nys-card-border-radius--media: var(--nys-radius-md, 4px)}:host([inset]) .nys-card__media-container{padding:var(--_nys-card-padding--media-inset) var(--_nys-card-padding--media-inset) 0}:host([inset]) .nys-card--media-accent{inset-inline-end:calc(var(--_nys-card-offset--media-accent) + var(--_nys-card-padding--media-inset))}:host([elevated]) .nys-card{box-shadow:var(--nys-shadow-raised)}:host([size=sm]){--_nys-card-font-size--preheading: var(--nys-font-size-ui-xs, 12px);--_nys-card-line-height--preheading: var(--nys-font-lineheight-ui-xs, 20px);--_nys-card-font-size--heading: var(--nys-font-size-h6, 18px);--_nys-card-line-height--heading: var(--nys-font-lineheight-h6, 28px);--_nys-card-font-size--subheading: var(--nys-font-size-ui-sm, 14px);--_nys-card-line-height--subheading: var(--nys-font-lineheight-ui-sm, 24px);--_nys-card-font-size--description: var(--nys-font-size-ui-xs, 12px);--_nys-card-line-height--description: var(--nys-font-lineheight-ui-xs, 20px)}:host([size=lg]){--_nys-card-font-size--preheading: var(--nys-font-size-ui-md, 16px);--_nys-card-line-height--preheading: var(--nys-font-lineheight-ui-md, 24px);--_nys-card-font-size--heading: var(--nys-font-size-h2, 28px);--_nys-card-line-height--heading: var(--nys-font-lineheight-h2, 36px);--_nys-card-font-size--subheading: var(--nys-font-size-ui-lg, 18px);--_nys-card-line-height--subheading: var(--nys-font-lineheight-ui-lg, 28px);--_nys-card-font-size--description: var(--nys-font-size-ui-md, 16px);--_nys-card-line-height--description: var(--nys-font-lineheight-ui-md, 24px);--_nys-card-gap: var(--nys-space-150, 12px)}.nys-card{color:var(--_nys-card-color);font-family:var(--_nys-card-font-family);font-size:var(--_nys-card-font-size--description);font-style:var(--_nys-card-font-style);font-weight:var(--_nys-card-font-weight);line-height:var(--_nys-card-line-height);letter-spacing:var(--_nys-card-letter-spacing);width:100%;height:var(--_nys-card-height);display:flex;flex-direction:column;align-items:start;justify-content:center;border-radius:var(--_nys-card-border-radius);border:var(--nys-border-width-sm, 1px) solid var(--_nys-card-border-color);background-color:var(--_nys-card-background-color);overflow:hidden}.nys-card__media-container{position:relative;box-sizing:border-box;width:100%;height:fit-content}.nys-card__media-container ::slotted([slot=media]){display:block;max-width:100%;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--_nys-card-border-radius--media)}.nys-card__media-container .nys-card--media-accent{position:absolute;inset-inline-end:var(--_nys-card-offset--media-accent);bottom:var(--_nys-card-offset--media-accent);width:var(--_nys-card-size--media-accent);height:var(--_nys-card-size--media-accent);overflow:hidden;background-color:var(--_nys-card-background-color--media-accent);border-radius:var(--_nys-card-border-radius--media-accent);display:flex;justify-content:center;flex-direction:column;align-items:center;color:var(--nys-color-text);font-family:var(--nys-font-family-ui, "Proxima Nova");font-style:normal;font-weight:700}.nys-card__media-container .nys-card--media-accent[hidden]{display:none}.nys-card__media-container .nys-card--media-accent-month{padding:0;margin:0;font-size:var(--nys-font-size-ui-md, 16px);line-height:var(--nys-font-size-ui-md, 16px);letter-spacing:var(--nys-font-letterspacing-ui-md, .044px)}.nys-card__media-container .nys-card--media-accent-day{padding:0;margin:0;font-size:var(--nys-font-size-ui-xl, 20px);line-height:var(--nys-font-size-ui-xl, 20px);letter-spacing:var(--nys-font-letterspacing-ui-xl, .017px)}.nys-card__main-content{margin:var(--_nys-card-padding--t) var(--_nys-card-padding--x) var(--_nys-card-padding--b);display:flex;flex-direction:column;gap:var(--_nys-card-gap);flex:1 1 auto;width:-webkit-fill-available;width:-moz-available;width:fill-available}.nys-card__preheading{padding:0;margin:0;color:var(--nys-color-text-weak, #4a4d4f);font-family:var(--nys-font-family-ui, "Proxima Nova");font-size:var(--_nys-card-font-size--preheading);font-style:normal;font-weight:700;line-height:var(--_nys-card-line-height--preheading);letter-spacing:var(--nys-font-letterspacing-ui-md, .044px)}.nys-card__preheading-slot{display:flex;flex-direction:row;padding-bottom:var(--_nys-card-padding-bottom--preheading)}.nys-card__preheading-slot[hidden]{display:none}.nys-card__heading{padding:0;margin:0;color:var(--nys-color-text);font-family:var(--nys-font-family-heading, "Proxima Nova");font-size:var(--_nys-card-font-size--heading);font-style:normal;font-weight:700;line-height:var(--_nys-card-line-height--heading);letter-spacing:var(--nys-font-letterspacing-h2, .013px)}.nys-card__subheading{padding:0;margin:0;overflow:hidden;color:var(--nys-color-text-weak, #4a4d4f);text-overflow:ellipsis;font-family:var(--nys-font-family-ui, "Proxima Nova");font-size:var(--_nys-card-font-size--subheading);font-style:normal;font-weight:600;line-height:var(--_nys-card-line-height--subheading);letter-spacing:var(--nys-font-letterspacing-ui-lg, .028px)}.nys-card__description{padding:0;margin:0;color:var(--nys-color-text-weak, #4a4d4f);font-family:var(--nys-font-family-ui, "Proxima Nova");font-size:var(--_nys-card-font-size--description);font-style:normal;font-weight:400;line-height:var(--_nys-card-line-height--description);letter-spacing:var(--nys-font-letterspacing-ui-md, .044px)}.nys-card__footer{display:contents}.nys-card--clickable{appearance:none;padding:0;text-align:start;text-decoration:none;cursor:var(--_nys-card-cursor)}.nys-card--clickable:hover{border-color:var(--_nys-card-border-color--hover)}.nys-card--clickable:active{border-color:var(--_nys-card-border-color--active)}.nys-card--clickable:focus-visible{outline:solid var(--_nys-card-outline-width) var(--_nys-card-outline-color);outline-offset:var(--_nys-card-outline-offset)}::slotted([slot=preheading]){display:flex;flex-direction:row}::slotted([slot=footer]){width:-webkit-fill-available;width:-moz-available;width:fill-available;display:flex;flex-direction:row;margin:0 var(--_nys-card-padding--x) var(--nys-space-300)}';
-var nh = Object.defineProperty, We = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+var nh = Object.defineProperty, We = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && nh(e, t, o), o;
 };
 const Ta = class Ta extends I {
@@ -3691,7 +3755,7 @@ const Ta = class Ta extends I {
     </button>` : y`<div class="nys-card">${n}</div>`;
   }
 };
-Ta.styles = $(th);
+Ta.styles = E(th);
 let Le = Ta;
 We([
   l({ type: String, reflect: !0 })
@@ -3747,38 +3811,38 @@ customElements.get("nys-card") || customElements.define("nys-card", Le);
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Tooltip Component v1.24.2
+   * Tooltip Component v1.25.0
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.2
+  * New York State Design System v1.25.0
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
 */
 let oh = 0;
-function rh(r) {
-  return `${r}-${Date.now()}-${oh++}`;
+function sh(s) {
+  return `${s}-${Date.now()}-${oh++}`;
 }
-const sh = (r) => {
-  class e extends r {
+const rh = (s) => {
+  class e extends s {
     get idPrefix() {
       return this.localName || "nys-element";
     }
     ensureId() {
-      this.id || (this.id = rh(this.idPrefix));
+      this.id || (this.id = sh(this.idPrefix));
     }
     connectedCallback() {
       super.connectedCallback(), this.ensureId();
     }
   }
   return e;
-}, ih = /* @__PURE__ */ sh(P), ah = `:host{--_nys-tooltip-color: var(--nys-color-text-reverse, #ffffff);--_nys-tooltip-background-color: var(--nys-color-ink, #1b1b1b);--_nys-tooltip-border-radius: var(--nys-radius-md, 4px);--_nys-tooltip-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-tooltip-font-size: var(--nys-font-size-ui-sm, 14px);--_nys-tooltip-letter-spacing: var(--nys-font-letterspacing-ui-sm, .044px);--_nys-tooltip-line-height: var(--nys-font-lineheight-ui-sm, 24px)}.nys-tooltip__content{position:fixed;top:0;left:0;max-width:400px;width:max-content;max-height:120px;padding:var(--nys-space-50, 4px) var(--nys-space-100, 8px);background-color:var(--_nys-tooltip-background-color);border-radius:var(--_nys-tooltip-border-radius);cursor:auto;z-index:1}.nys-tooltip__inner{color:var(--_nys-tooltip-color);font-family:var(--_nys-tooltip-font-family);font-size:var(--_nys-tooltip-font-size);font-weight:400;line-height:var(--_nys-tooltip-line-height);letter-spacing:var(--_nys-tooltip-letter-spacing);white-space:normal;overflow-wrap:anywhere;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical}.nys-tooltip__arrow{position:absolute;width:14px;height:6px;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="15" height="6" viewBox="0 0 15 6" fill="none"><path d="M8.15079 5.44218C7.7763 5.76317 7.2237 5.76317 6.84921 5.44218L0.5 0H14.5L8.15079 5.44218Z" fill="%231B1B1B"/></svg>') no-repeat center}.nys-tooltip__content[active]{display:block}.fade-out{opacity:0;transition:opacity .2s ease-out}@media(prefers-reduced-motion:reduce){.fade-out{transition:none}}:host([position=top]) .nys-tooltip__arrow{top:100%;left:var(--arrow-offset-x, 50%);transform:translate(-50%)}:host([position=bottom]) .nys-tooltip__arrow{bottom:100%;left:var(--arrow-offset-x, 50%);transform:translate(-50%) rotate(180deg)}:host([position=left]) .nys-tooltip__arrow{left:100%;top:50%;transform:translateY(-50%) rotate(-90deg);margin-left:-4px}:host([position=right]) .nys-tooltip__arrow{right:100%;top:50%;transform:translateY(-50%) rotate(90deg);margin-right:-4px}:host([inverted]) .nys-tooltip__content{--_nys-tooltip-color: var(--nys-color-text, #1b1b1b);--_nys-tooltip-background-color: var(--nys-color-ink-reverse, #ffffff)}:host([inverted]) .nys-tooltip__arrow{background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="15" height="6" viewBox="0 0 15 6" fill="none"><path d="M8.15079 5.44218C7.7763 5.76317 7.2237 5.76317 6.84921 5.44218L0.5 0H14.5L8.15079 5.44218Z" fill="white"/></svg>') no-repeat center}@media(max-width:400px){.nys-tooltip__content{max-width:calc(100vw - 2rem)}}`;
-var lh = Object.defineProperty, ch = Object.getOwnPropertyDescriptor, zo = (r, e, t, n) => {
-  for (var o = n > 1 ? void 0 : n ? ch(e, t) : e, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = (n ? i(e, t, o) : i(o)) || o);
+}, ih = /* @__PURE__ */ rh(P), ah = `:host{--_nys-tooltip-color: var(--nys-color-text-reverse, #ffffff);--_nys-tooltip-background-color: var(--nys-color-ink, #1b1b1b);--_nys-tooltip-border-radius: var(--nys-radius-md, 4px);--_nys-tooltip-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-tooltip-font-size: var(--nys-font-size-ui-sm, 14px);--_nys-tooltip-letter-spacing: var(--nys-font-letterspacing-ui-sm, .044px);--_nys-tooltip-line-height: var(--nys-font-lineheight-ui-sm, 24px)}.nys-tooltip__content{position:fixed;top:0;left:0;max-width:400px;width:max-content;max-height:120px;padding:var(--nys-space-50, 4px) var(--nys-space-100, 8px);background-color:var(--_nys-tooltip-background-color);border-radius:var(--_nys-tooltip-border-radius);cursor:auto;z-index:1}.nys-tooltip__inner{color:var(--_nys-tooltip-color);font-family:var(--_nys-tooltip-font-family);font-size:var(--_nys-tooltip-font-size);font-weight:400;line-height:var(--_nys-tooltip-line-height);letter-spacing:var(--_nys-tooltip-letter-spacing);white-space:normal;overflow-wrap:anywhere;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical}.nys-tooltip__arrow{position:absolute;width:14px;height:6px;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="15" height="6" viewBox="0 0 15 6" fill="none"><path d="M8.15079 5.44218C7.7763 5.76317 7.2237 5.76317 6.84921 5.44218L0.5 0H14.5L8.15079 5.44218Z" fill="%231B1B1B"/></svg>') no-repeat center}.nys-tooltip__content[active]{display:block}.fade-out{opacity:0;transition:opacity .2s ease-out}@media(prefers-reduced-motion:reduce){.fade-out{transition:none}}:host([position=top]) .nys-tooltip__arrow{top:100%;left:var(--arrow-offset-x, 50%);transform:translate(-50%)}:host([position=bottom]) .nys-tooltip__arrow{bottom:100%;left:var(--arrow-offset-x, 50%);transform:translate(-50%) rotate(180deg)}:host([position=left]) .nys-tooltip__arrow{left:100%;top:50%;transform:translateY(-50%) rotate(-90deg);margin-left:-4px}:host([position=right]) .nys-tooltip__arrow{right:100%;top:50%;transform:translateY(-50%) rotate(90deg);margin-right:-4px}:host([inverted]) .nys-tooltip__content{--_nys-tooltip-color: var(--nys-color-text, #1b1b1b);--_nys-tooltip-background-color: var(--nys-color-ink-reverse, #ffffff)}:host([inverted]) .nys-tooltip__arrow{background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="15" height="6" viewBox="0 0 15 6" fill="none"><path d="M8.15079 5.44218C7.7763 5.76317 7.2237 5.76317 6.84921 5.44218L0.5 0H14.5L8.15079 5.44218Z" fill="white"/></svg>') no-repeat center}@media(max-width:400px){.nys-tooltip__content{max-width:calc(100vw - 2rem)}}`;
+var lh = Object.defineProperty, ch = Object.getOwnPropertyDescriptor, zo = (s, e, t, n) => {
+  for (var o = n > 1 ? void 0 : n ? ch(e, t) : e, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = (n ? i(e, t, o) : i(o)) || o);
   return n && o && lh(e, t, o), o;
 };
 const Ac = class extends ih {
@@ -3805,8 +3869,8 @@ const Ac = class extends ih {
         ".nys-tooltip__content"
       ), t = this._getReferenceElement();
       if (!e || !t) return;
-      const n = e.matches(":hover"), o = t.matches(":hover"), s = document.activeElement === t;
-      !n && !o && !s || (this._hideTimeout && (clearTimeout(this._hideTimeout), this._hideTimeout = null), e.classList.remove("fade-out"), this._active = !0);
+      const n = e.matches(":hover"), o = t.matches(":hover"), r = document.activeElement === t;
+      !n && !o && !r || (this._hideTimeout && (clearTimeout(this._hideTimeout), this._hideTimeout = null), e.classList.remove("fade-out"), this._active = !0);
     }, this._handleScrollOrResize = () => {
       !this._active || this._hideTimeout || this._showTooltip();
     }, this._handleEscapeKey = (e) => {
@@ -3868,8 +3932,8 @@ const Ac = class extends ih {
     let t = document.getElementById(e);
     if (t) return t;
     const n = (o) => {
-      for (const s of Array.from(o.querySelectorAll("*"))) {
-        const i = s.shadowRoot;
+      for (const r of Array.from(o.querySelectorAll("*"))) {
+        const i = r.shadowRoot;
         if (i) {
           const u = i.getElementById(e);
           if (u) return u;
@@ -3927,17 +3991,17 @@ const Ac = class extends ih {
   _doesPositionFit(e) {
     const t = this._getReferenceElement(), n = this.shadowRoot?.querySelector(".nys-tooltip__content");
     if (!t || !n || e == null) return;
-    const o = t.getBoundingClientRect(), s = n.getBoundingClientRect(), i = 8, u = {
+    const o = t.getBoundingClientRect(), r = n.getBoundingClientRect(), i = 8, u = {
       top: o.top - i,
       left: o.left - i,
       bottom: window.innerHeight - o.bottom - i,
       right: window.innerWidth - o.right - i
     };
     return {
-      top: u.top >= s.height,
-      bottom: u.bottom >= s.height,
-      left: u.left >= s.width,
-      right: u.right >= s.width
+      top: u.top >= r.height,
+      bottom: u.bottom >= r.height,
+      left: u.left >= r.width,
+      right: u.right >= r.width
     }[e];
   }
   _userPositionTooltip() {
@@ -3952,7 +4016,7 @@ const Ac = class extends ih {
       ".nys-tooltip__content"
     );
     if (!e || !t) return;
-    const n = e.getBoundingClientRect(), o = 8, s = {
+    const n = e.getBoundingClientRect(), o = 8, r = {
       top: n.top - o,
       left: n.left - o,
       bottom: window.innerHeight - n.bottom - o,
@@ -3973,9 +4037,9 @@ const Ac = class extends ih {
         this._setInternalPosition(b), await this.updateComplete, this._positionTooltipElement(e, t, b), this._shiftTooltipIntoViewport(t);
         return;
       }
-    let u = "top", p = s.top;
+    let u = "top", p = r.top;
     for (const b of i)
-      s[b] > p && (p = s[b], u = b);
+      r[b] > p && (p = r[b], u = b);
     this._setInternalPosition(u), await this.updateComplete, this._positionTooltipElement(e, t, u), this._shiftTooltipIntoViewport(t);
   }
   _positionStartingBase() {
@@ -3985,23 +4049,23 @@ const Ac = class extends ih {
     e && (e.style.top = "0px", e.style.left = "0px");
   }
   _positionTooltipElement(e, t, n) {
-    const o = e.getBoundingClientRect(), s = t.getBoundingClientRect(), i = 8;
+    const o = e.getBoundingClientRect(), r = t.getBoundingClientRect(), i = 8;
     let u = 0, p = 0;
     switch (n) {
       case "top":
-        u = o.top - s.height - i, p = o.left + o.width / 2 - s.width / 2;
+        u = o.top - r.height - i, p = o.left + o.width / 2 - r.width / 2;
         break;
       case "bottom":
-        u = o.bottom + i, p = o.left + o.width / 2 - s.width / 2;
+        u = o.bottom + i, p = o.left + o.width / 2 - r.width / 2;
         break;
       case "left":
-        u = o.top + o.height / 2 - s.height / 2, p = o.left - s.width - i;
+        u = o.top + o.height / 2 - r.height / 2, p = o.left - r.width - i;
         break;
       case "right":
-        u = o.top + o.height / 2 - s.height / 2, p = o.right + i;
+        u = o.top + o.height / 2 - r.height / 2, p = o.right + i;
         break;
       default:
-        u = o.top - s.height - i, p = o.left + o.width / 2 - s.width / 2;
+        u = o.top - r.height - i, p = o.left + o.width / 2 - r.width / 2;
         break;
     }
     t.style.top = `${u}px`, t.style.left = `${p}px`;
@@ -4020,9 +4084,9 @@ const Ac = class extends ih {
   _shiftTooltipIntoViewport(e) {
     const t = this._getReferenceElement();
     if (!t) return;
-    const n = t.getBoundingClientRect(), o = e.getBoundingClientRect(), s = n.left + n.width / 2, i = o.left < 0, u = o.right > window.innerWidth;
+    const n = t.getBoundingClientRect(), o = e.getBoundingClientRect(), r = n.left + n.width / 2, i = o.left < 0, u = o.right > window.innerWidth;
     i ? (e.style.left = "10px", e.style.transform = "none") : u && (e.style.right = "0px", e.style.left = "auto", e.style.transform = "none");
-    const p = e.getBoundingClientRect(), b = (s - p.left) / p.width, g = Math.max(0, Math.min(1, b)) * 100;
+    const p = e.getBoundingClientRect(), b = (r - p.left) / p.width, g = Math.max(0, Math.min(1, b)) * 100;
     e.style.setProperty("--arrow-offset-x", `${g}%`);
   }
   // Reposition tooltip back to original set position (e.g. top, left, bottom, right) to avoid positioning issue base on last position
@@ -4047,7 +4111,7 @@ const Ac = class extends ih {
     `;
   }
 };
-Ac.styles = $(ah);
+Ac.styles = E(ah);
 let vo = Ac;
 zo([
   l({ type: String, reflect: !0 })
@@ -4073,15 +4137,15 @@ customElements.get("nys-tooltip") || customElements.define("nys-tooltip", vo);
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Label Component v1.24.2
+   * Label Component v1.25.0
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
-const dh = ':host{--_nys-label-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-label-font-weight: var(--nys-font-weight-semibold, 600);--_nys-label-font-size: var(--nys-font-size-ui-md, 16px);--_nys-label-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-label-letter-spacing: var(--nys-font-letterspacing-ui-md, .044px);--_nys-label-color: var(--nys-color-text, #1b1b1b);--_nys-label-cursor: normal;--_nys-description-font-weight: var(--nys-font-weight-regular, 400);--_nys-description-font-style: normal;--_nys-description-font-color: var(--nys-color-text-weak, #4a4d4f);--_nys-required-font-color: var(--nys-color-danger, #b52c2c);--_nys-optional-font-weight: var(--nys-font-weight-regular, 400);--_nys-optional-font-color: var(--nys-color-text-weak, #4a4d4f);--_nys-label-gap: var(--nys-space-4px, 4px)}p{margin:0}.nys-label{display:flex;flex-direction:column;align-items:flex-start;font-family:var(--_nys-label-font-family);font-size:var(--_nys-label-font-size);line-height:var(--_nys-label-line-height);letter-spacing:var(--_nys-label-letter-spacing)}.nys-label *{cursor:var(--_nys-label-cursor)}.nys-label__label{display:flex;gap:var(--_nys-label-gap);text-align:start;font-weight:var(--_nys-label-font-weight);color:var(--_nys-label-color)}.nys-label__description{text-align:start;font-weight:var(--_nys-description-font-weight);font-style:var(--_nys-description-font-style);color:var(--_nys-description-font-color)}.nys-label__required{display:contents;font-weight:var(--_nys-label-font-weight);color:var(--_nys-required-font-color)}.nys-label__optional{display:contents;font-weight:var(--_nys-optional-font-weight);color:var(--_nys-optional-font-color)}.nys-label__tooltip-wrapper{display:flex;gap:2px;align-items:center}.nys-label.invert .nys-label__label,.nys-label.invert .nys-label__description,.nys-label.invert .nys-label__optional{color:var(--nys-color-text-reverse, #ffffff)}.nys-label.invert .nys-label__tooltip-icon{color:var(--nys-color-ink-reverse, #ffffff)}';
-var uh = Object.defineProperty, Mo = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const dh = ':host{display:block;--_nys-label-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-label-font-weight: var(--nys-font-weight-semibold, 600);--_nys-label-font-size: var(--nys-font-size-ui-md, 16px);--_nys-label-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-label-letter-spacing: var(--nys-font-letterspacing-ui-md, .044px);--_nys-label-color: var(--nys-color-text, #1b1b1b);--_nys-label-cursor: normal;--_nys-description-font-weight: var(--nys-font-weight-regular, 400);--_nys-description-font-style: normal;--_nys-description-font-color: var(--nys-color-text-weak, #4a4d4f);--_nys-required-font-color: var(--nys-color-danger, #b52c2c);--_nys-optional-font-weight: var(--nys-font-weight-regular, 400);--_nys-optional-font-color: var(--nys-color-text-weak, #4a4d4f);--_nys-label-gap: var(--nys-space-4px, 4px)}:host([hidden]){display:none}p{margin:0}.nys-label{display:flex;flex-direction:column;align-items:flex-start;font-family:var(--_nys-label-font-family);font-size:var(--_nys-label-font-size);line-height:var(--_nys-label-line-height);letter-spacing:var(--_nys-label-letter-spacing)}.nys-label *{cursor:var(--_nys-label-cursor)}.nys-label__label{display:flex;gap:var(--_nys-label-gap);text-align:start;font-weight:var(--_nys-label-font-weight);color:var(--_nys-label-color)}.nys-label__description{text-align:start;font-weight:var(--_nys-description-font-weight);font-style:var(--_nys-description-font-style);color:var(--_nys-description-font-color)}.nys-label__required{display:contents;font-weight:var(--_nys-label-font-weight);color:var(--_nys-required-font-color)}.nys-label__optional{display:contents;font-weight:var(--_nys-optional-font-weight);color:var(--_nys-optional-font-color)}.nys-label__tooltip-wrapper{display:flex;gap:2px;align-items:center}.nys-label.invert .nys-label__label,.nys-label.invert .nys-label__description,.nys-label.invert .nys-label__optional{color:var(--nys-color-text-reverse, #ffffff)}.nys-label.invert .nys-label__tooltip-icon{color:var(--nys-color-ink-reverse, #ffffff)}';
+var uh = Object.defineProperty, Mo = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && uh(e, t, o), o;
 };
 let hh = 0;
@@ -4147,7 +4211,7 @@ const Dc = class extends P {
     `;
   }
 };
-Dc.styles = $(dh);
+Dc.styles = E(dh);
 let _o = Dc;
 Mo([
   l({ type: String, reflect: !0 })
@@ -4173,15 +4237,15 @@ customElements.get("nys-label") || customElements.define("nys-label", _o);
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Error message Component v1.24.2
+   * Error message Component v1.25.0
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
-const yh = ':host{--_nys-errormessage-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-errormessage-font-weight: var(--nys-font-weight-regular, 400);--_nys-errormessage-font-size: var(--nys-font-size-ui-md, 16px);--_nys-errormessage-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-errormessage-letter-spacing: var( --nys-font-letterspacing-ui-md, .044px );--_nys-errormessage-color: var(--nys-color-danger, #b52c2c);--_nys-errormessage-gap: var(--nys-space-100, 8px);--_nys-errormessage-padding--divider: var(--nys-space-50, 4px);--_nys-errormessage-width--divider: var(--nys-border-width-sm, 1px);--_nys-errormessage-margin-top: 0}.nys-errormessage{display:flex;align-items:center;gap:var(--_nys-errormessage-gap);font-family:var(--_nys-errormessage-font-family);font-weight:var(--_nys-errormessage-font-weight);font-size:var(--_nys-errormessage-font-size);line-height:var(--_nys-errormessage-line-height);letter-spacing:var(--_nys-errormessage-letter-spacing);color:var(--_nys-errormessage-color);margin-top:var(--_nys-errormessage-margin-top)}.nys-errormessage[showDivider]{padding-top:var(--_nys-errormessage-padding--divider);margin-top:var(--_nys-errormessage-padding--divider);border-top:var(--_nys-errormessage-width--divider) solid var(--_nys-errormessage-color)}nys-icon{margin-top:-2px}';
-var ph = Object.defineProperty, Os = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const yh = ':host{display:block;--_nys-errormessage-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-errormessage-font-weight: var(--nys-font-weight-regular, 400);--_nys-errormessage-font-size: var(--nys-font-size-ui-md, 16px);--_nys-errormessage-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-errormessage-letter-spacing: var( --nys-font-letterspacing-ui-md, .044px );--_nys-errormessage-color: var(--nys-color-danger, #b52c2c);--_nys-errormessage-gap: var(--nys-space-100, 8px);--_nys-errormessage-padding--divider: var(--nys-space-50, 4px);--_nys-errormessage-width--divider: var(--nys-border-width-sm, 1px);--_nys-errormessage-margin-top: 0}:host([hidden]){display:none}.nys-errormessage{display:flex;align-items:center;gap:var(--_nys-errormessage-gap);font-family:var(--_nys-errormessage-font-family);font-weight:var(--_nys-errormessage-font-weight);font-size:var(--_nys-errormessage-font-size);line-height:var(--_nys-errormessage-line-height);letter-spacing:var(--_nys-errormessage-letter-spacing);color:var(--_nys-errormessage-color);margin-top:var(--_nys-errormessage-margin-top)}.nys-errormessage[showDivider]{padding-top:var(--_nys-errormessage-padding--divider);margin-top:var(--_nys-errormessage-padding--divider);border-top:var(--_nys-errormessage-width--divider) solid var(--_nys-errormessage-color)}nys-icon{margin-top:-2px}';
+var ph = Object.defineProperty, Or = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && ph(e, t, o), o;
 };
 let fh = 0;
@@ -4210,30 +4274,30 @@ const Lc = class extends P {
     </div>`;
   }
 };
-Lc.styles = $(yh);
-let Ur = Lc;
-Os([
+Lc.styles = E(yh);
+let Us = Lc;
+Or([
   l({ type: String, reflect: !0 })
-], Ur.prototype, "id");
-Os([
+], Us.prototype, "id");
+Or([
   l({ type: Boolean })
-], Ur.prototype, "showError");
-Os([
+], Us.prototype, "showError");
+Or([
   l({ type: String })
-], Ur.prototype, "errorMessage");
-Os([
+], Us.prototype, "errorMessage");
+Or([
   l({ type: Boolean, reflect: !0 })
-], Ur.prototype, "showDivider");
-customElements.get("nys-errormessage") || customElements.define("nys-errormessage", Ur);
-const Tc = ':host{--_nys-checkbox-size: var(--nys-size-400, 32px);--_nys-checkbox-border-radius: var(--nys-radius-md, 4px);--_nys-checkbox-border-width: var(--nys-border-width-md, 2px);--_nys-checkbox-outline-color: var(--nys-color-focus, #004dd1);--_nys-checkbox-outline-width: var(--nys-border-width-md, 2px);--_nys-checkbox-outline-offset: var(--nys-space-2px, 2px);--_nys-checkbox-gap: var(--nys-space-150, 12px);--_nys-checkboxgroup-gap: var(--nys-space-200, 16px);--_nys-checkbox-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-checkbox-font-size: var(--nys-font-size-ui-md, 16px);--_nys-checkbox-font-weight: var(--nys-font-weight-regular, 400);--_nys-checkbox-font-weight--standalone: var(--nys-font-weight-semibold, 600);--_nys-checkbox-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-checkbox-color: var( --nys-color-ink, var(--nys-color-neutral-900, #1b1b1b) );--_nys-checkbox-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-checkbox-border-color: var(--nys-color-neutral-600, #62666a);--_nys-checkbox-background-color--hover: var(--nys-color-neutral-50, #ededed);--_nys-checkbox-border-color--hover: var(--nys-color-ink, #1b1b1b);--_nys-checkbox-background-color--active: var( --nys-color-neutral-100, #d0d0ce );--_nys-checkbox-border-color--active: var(--nys-color-ink, #1b1b1b);--_nys-checkbox-background-color--checked: var(--nys-color-theme, #154973);--_nys-checkbox-border-color--checked: var(--nys-color-theme, #154973);--_nys-checkbox-background-color--checked--hover: var( --nys-color-theme-strong, #0e324f );--_nys-checkbox-border-color--checked--hover: var( --nys-color-theme-strong, #0e324f );--_nys-checkbox-background-color--checked--active: var( --nys-color-theme-stronger, #081b2b );--_nys-checkbox-border-color--checked--active: var( --nys-color-theme-stronger, #081b2b );--_nys-checkbox-background-color--disabled: var( --nys-color-ink-reverse, #f0f0f0 );--_nys-checkbox-border-color--disabled: var(--nys-color-neutral-400, #757575);--_nys-checkbox-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-checkbox-background-color--checked--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-checkbox-border-color--checked--disabled: var( --nys-color-neutral-100, #d0d0ce )}:host([size=sm]){--_nys-checkbox-size: var(--nys-size-300, 24px);--_nys-checkbox-border-radius: var(--nys-radius-sm, 2px);--_nys-checkboxgroup-gap: var(--nys-space-100, 8px);--_nys-checkbox-gap: var(--nys-space-100, 8px)}:host([size=md]){--_nys-checkbox-size: var(--nys-size-400, 32px);--_nys-checkbox-border-radius: var(--nys-radius-md, 4px)}:host([tile]){--_nys-checkbox-border-width--tile: var(--nys-border-width-sm, 1px);--_nys-checkbox-border-radius--tile: var(--nys-radius-md, 4px);--_nys-checkbox-border-color--tile: var(--nys-color-neutral-100, #d0d0ce);--_nys-checkbox-background-color--tile: var(--nys-color-ink-reverse, #ffffff);--_nys-checkbox-padding--x--tile: var(--nys-space-250, 20px);--_nys-checkbox-padding--y--tile: var(--nys-space-200, 16px);--_nys-checkbox-border-color--tile--hover: var( --nys-color-neutral-700, #4a4d4f );--_nys-checkbox-background-color--tile--hover: var( --nys-color-ink-reverse, #ffffff );--_nys-checkbox-border-color--tile--active: var( --nys-color-neutral-900, #1b1b1b );--_nys-checkbox-background-color--tile--active: var( --nys-color-ink-reverse, #ffffff );--_nys-checkbox-border-color--tile--checked: var( --nys-color-theme-mid, #457aa5 );--_nys-checkbox-background-color--tile--checked: var( --nys-color-theme-faint, #f7fafd );--_nys-checkbox-background-color--tile--disabled: var( --nys-color-ink-reverse, #f0f0f0 );--_nys-checkbox-border-color--tile--disabled: var( --nys-color-neutral-100, #d0d0ce )}:host([tile][size=sm]){--_nys-checkbox-padding--x--tile: var(--nys-space-200, 16px);--_nys-checkbox-padding--y--tile: var(--nys-space-150, 12px)}:host([tile][showError]){--_nys-checkbox-border-color--tile: var(--nys-color-danger, #b52c2c);--_nys-checkbox-border-color--tile--hover: var(--nys-color-danger, #b52c2c);--_nys-checkbox-border-color--tile--active: var(--nys-color-danger, #b52c2c);--_nys-checkbox-border-color--tile--checked: var(--nys-color-danger, #b52c2c)}.single-error-message{--_nys-errormessage-margin-top: var(--nys-space-50, 4px)}.nys-checkboxgroup{display:flex;flex-direction:column;gap:var(--nys-space-200, 16px);font-family:var(--_nys-checkbox-font-family);font-size:var(--_nys-checkbox-font-size);line-height:var(--_nys-checkbox-line-height)}.nys-checkboxgroup__content{display:flex;flex-direction:column;gap:var(--_nys-checkboxgroup-gap)}.nys-checkbox{display:flex;flex-direction:column;border-radius:var(--_nys-checkbox-border-radius--tile);border:var(--_nys-checkbox-border-width--tile) solid var(--_nys-checkbox-border-color--tile);background:var(--_nys-checkbox-background-color--tile);padding:var(--_nys-checkbox-padding--y--tile) var(--_nys-checkbox-padding--x--tile)}.nys-checkbox .nys-checkbox__main-container{display:flex;font-family:var(--_nys-checkbox-font-family);font-size:var(--_nys-checkbox-font-size);line-height:var(--_nys-checkbox-line-height);align-items:center;gap:var(--_nys-checkbox-gap)}.nys-checkbox .nys-checkbox__main-container.has-description{align-items:flex-start}.nys-checkbox__checkbox-wrapper{position:relative;display:flex;justify-content:center;align-items:center;max-height:var(--_nys-checkbox-size)}.nys-checkbox__icon{position:absolute;top:50%;inset-inline-start:50%;transform:translate(-50%,-50%);pointer-events:none;color:var(--nys-color-ink-reverse, #ffffff)}.nys-checkbox__checkbox{appearance:none;background-repeat:no-repeat;background-position:center;width:var(--_nys-checkbox-size);min-width:var(--_nys-checkbox-size);min-height:var(--_nys-checkbox-size);height:var(--_nys-checkbox-size);max-width:var(--_nys-checkbox-size);max-height:var(--_nys-checkbox-size);border:solid var(--_nys-checkbox-border-width) var(--_nys-checkbox-border-color);background-color:var(--_nys-checkbox-background-color);border-radius:var(--_nys-checkbox-border-radius);outline-offset:var(--_nys-checkbox-outline-offset);outline:none;margin:0}.nys-checkbox:hover,.nys-checkbox:hover *{cursor:pointer}.nys-checkbox__checkbox:not(:disabled):checked{background-color:var(--_nys-checkbox-background-color--checked);border-color:var(--_nys-checkbox-border-color--checked)}:host([tile]) .nys-checkbox:has(.nys-checkbox__checkbox:not(:disabled):checked){border-color:var(--_nys-checkbox-border-color--tile--checked);background-color:var(--_nys-checkbox-background-color--tile--checked)}.nys-checkbox__checkbox:disabled:checked{background-color:var(--_nys-checkbox-background-color--checked--disabled);border-color:var(--_nys-checkbox-border-color--checked--disabled)}:host([tile]) .nys-checkbox:has(.nys-checkbox__checkbox:disabled:checked){border-color:var(--_nys-checkbox-border-color--tile--disabled);background-color:var(--_nys-checkbox-background-color--tile--disabled)}.nys-checkbox__checkbox:disabled{background-color:var(--_nys-checkbox-background-color--disabled);border-color:var(--_nys-checkbox-border-color--disabled);cursor:not-allowed}.nys-checkbox:has(.nys-checkbox__checkbox:disabled) *{color:var(--_nys-checkbox-color--disabled);cursor:not-allowed;--_nys-label-cursor: not-allowed;--_nys-label-color: var(--_nys-checkbox-color--disabled)}:host([tile]) .nys-checkbox:has(.nys-checkbox__checkbox:disabled){background-color:var(--_nys-checkbox-background-color--disabled);border-color:var(--_nys-checkbox-border-color--disabled);cursor:not-allowed}.nys-checkbox:hover .nys-checkbox__checkbox:not(:disabled):not(:checked),.nys-checkbox__checkbox:hover:not(:disabled):not(:checked){background-color:var(--_nys-checkbox-background-color--hover);border-color:var(--_nys-checkbox-border-color--hover)}:host([tile]) .nys-checkbox:hover:has(.nys-checkbox__checkbox:not(:disabled):not(:checked)){border-color:var(--_nys-checkbox-border-color--tile--hover);background-color:var(--_nys-checkbox-background-color--tile--hover);outline:solid var(--_nys-checkbox-border-width--tile) var(--_nys-checkbox-border-color--tile--hover)}.nys-checkbox:hover .nys-checkbox__checkbox:not(:disabled):checked,.nys-checkbox__checkbox:hover:not(:disabled):checked{border-color:var(--_nys-checkbox-border-color--checked--hover);background-color:var(--_nys-checkbox-background-color--checked--hover)}:host([tile]) .nys-checkbox:hover:has(.nys-checkbox__checkbox:not(:disabled):checked){outline:solid var(--_nys-checkbox-border-width--tile) var(--_nys-checkbox-border-color--tile--checked)}.nys-checkbox:active .nys-checkbox__checkbox:not(:disabled):not(:checked),.nys-checkbox__checkbox:active:not(:disabled):not(:checked){background-color:var(--_nys-checkbox-background-color--active);border-color:var(--_nys-checkbox-border-color--active)}:host([tile]) .nys-checkbox:has(.nys-checkbox__checkbox:active:not(:disabled):not(:checked)){border-color:var(--_nys-checkbox-border-color--tile--active);background-color:var(--_nys-checkbox-background-color--tile--active);outline:solid var(--_nys-checkbox-border-width--tile) var(--_nys-checkbox-border-color--tile--active)}.nys-checkbox:active .nys-checkbox__checkbox:not(:disabled):checked,.nys-checkbox__checkbox:active:not(:disabled):checked{border-color:var(--_nys-checkbox-border-color--checked--active);background-color:var(--_nys-checkbox-background-color--checked--active)}:host(:not([tile])) .nys-checkbox__checkbox:focus{outline:solid var(--_nys-checkbox-outline-width) var(--_nys-checkbox-outline-color)}:host([tile]) .nys-checkbox:has(*:focus-visible),:host([tile][showError]) .nys-checkbox:has(*:focus){outline:solid var(--_nys-checkbox-border-width--tile) var(--_nys-checkbox-outline-color)!important;border-color:var(--_nys-checkbox-outline-color)!important}:host(:not([tile])) .nys-checkbox__main-container>nys-label{--_nys-label-font-weight: var(--_nys-checkbox-font-weight)}:host(:not([tile])) .nys-checkbox__main-container>nys-label.standalone{--_nys-label-font-weight: var(--_nys-checkbox-font-weight--standalone)}:host([tile]) .nys-checkbox__main-container>nys-label{--_nys-description-font-style: normal}.nys-checkbox__required{color:var(--nys-color-danger, #b52c2c)}.nys-checkbox__requiredwrapper{display:flex;gap:3px}fieldset{all:unset;display:contents}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}.nys-checkbox__other-container{display:flex;padding-inline-start:calc(var(--_nys-checkbox-size) + var(--_nys-checkbox-gap))}';
-var bh = Object.defineProperty, vh = Object.getOwnPropertyDescriptor, Ye = (r, e, t, n) => {
-  for (var o = n > 1 ? void 0 : n ? vh(e, t) : e, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = (n ? i(e, t, o) : i(o)) || o);
+], Us.prototype, "showDivider");
+customElements.get("nys-errormessage") || customElements.define("nys-errormessage", Us);
+const Tc = ':host{display:block;--_nys-checkbox-size: var(--nys-size-400, 32px);--_nys-checkbox-border-radius: var(--nys-radius-md, 4px);--_nys-checkbox-border-width: var(--nys-border-width-md, 2px);--_nys-checkbox-outline-color: var(--nys-color-focus, #004dd1);--_nys-checkbox-outline-width: var(--nys-border-width-md, 2px);--_nys-checkbox-outline-offset: var(--nys-space-2px, 2px);--_nys-checkbox-gap: var(--nys-space-150, 12px);--_nys-checkboxgroup-gap: var(--nys-space-200, 16px);--_nys-checkbox-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-checkbox-font-size: var(--nys-font-size-ui-md, 16px);--_nys-checkbox-font-weight: var(--nys-font-weight-regular, 400);--_nys-checkbox-font-weight--standalone: var(--nys-font-weight-semibold, 600);--_nys-checkbox-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-checkbox-color: var( --nys-color-ink, var(--nys-color-neutral-900, #1b1b1b) );--_nys-checkbox-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-checkbox-border-color: var(--nys-color-neutral-600, #62666a);--_nys-checkbox-background-color--hover: var(--nys-color-neutral-50, #ededed);--_nys-checkbox-border-color--hover: var(--nys-color-ink, #1b1b1b);--_nys-checkbox-background-color--active: var( --nys-color-neutral-100, #d0d0ce );--_nys-checkbox-border-color--active: var(--nys-color-ink, #1b1b1b);--_nys-checkbox-background-color--checked: var(--nys-color-theme, #154973);--_nys-checkbox-border-color--checked: var(--nys-color-theme, #154973);--_nys-checkbox-background-color--checked--hover: var( --nys-color-theme-strong, #0e324f );--_nys-checkbox-border-color--checked--hover: var( --nys-color-theme-strong, #0e324f );--_nys-checkbox-background-color--checked--active: var( --nys-color-theme-stronger, #081b2b );--_nys-checkbox-border-color--checked--active: var( --nys-color-theme-stronger, #081b2b );--_nys-checkbox-background-color--disabled: var( --nys-color-ink-reverse, #f0f0f0 );--_nys-checkbox-border-color--disabled: var(--nys-color-neutral-400, #757575);--_nys-checkbox-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-checkbox-background-color--checked--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-checkbox-border-color--checked--disabled: var( --nys-color-neutral-100, #d0d0ce )}:host([hidden]){display:none}:host([size=sm]){--_nys-checkbox-size: var(--nys-size-300, 24px);--_nys-checkbox-border-radius: var(--nys-radius-sm, 2px);--_nys-checkboxgroup-gap: var(--nys-space-100, 8px);--_nys-checkbox-gap: var(--nys-space-100, 8px)}:host([size=md]){--_nys-checkbox-size: var(--nys-size-400, 32px);--_nys-checkbox-border-radius: var(--nys-radius-md, 4px)}:host([tile]){--_nys-checkbox-border-width--tile: var(--nys-border-width-sm, 1px);--_nys-checkbox-border-radius--tile: var(--nys-radius-md, 4px);--_nys-checkbox-border-color--tile: var(--nys-color-neutral-100, #d0d0ce);--_nys-checkbox-background-color--tile: var(--nys-color-ink-reverse, #ffffff);--_nys-checkbox-padding--x--tile: var(--nys-space-250, 20px);--_nys-checkbox-padding--y--tile: var(--nys-space-200, 16px);--_nys-checkbox-border-color--tile--hover: var( --nys-color-neutral-700, #4a4d4f );--_nys-checkbox-background-color--tile--hover: var( --nys-color-ink-reverse, #ffffff );--_nys-checkbox-border-color--tile--active: var( --nys-color-neutral-900, #1b1b1b );--_nys-checkbox-background-color--tile--active: var( --nys-color-ink-reverse, #ffffff );--_nys-checkbox-border-color--tile--checked: var( --nys-color-theme-mid, #457aa5 );--_nys-checkbox-background-color--tile--checked: var( --nys-color-theme-faint, #f7fafd );--_nys-checkbox-background-color--tile--disabled: var( --nys-color-ink-reverse, #f0f0f0 );--_nys-checkbox-border-color--tile--disabled: var( --nys-color-neutral-100, #d0d0ce )}:host([tile][size=sm]){--_nys-checkbox-padding--x--tile: var(--nys-space-200, 16px);--_nys-checkbox-padding--y--tile: var(--nys-space-150, 12px)}:host([tile][showError]){--_nys-checkbox-border-color--tile: var(--nys-color-danger, #b52c2c);--_nys-checkbox-border-color--tile--hover: var(--nys-color-danger, #b52c2c);--_nys-checkbox-border-color--tile--active: var(--nys-color-danger, #b52c2c);--_nys-checkbox-border-color--tile--checked: var(--nys-color-danger, #b52c2c)}.single-error-message{--_nys-errormessage-margin-top: var(--nys-space-50, 4px)}.nys-checkboxgroup{display:flex;flex-direction:column;gap:var(--nys-space-200, 16px);font-family:var(--_nys-checkbox-font-family);font-size:var(--_nys-checkbox-font-size);line-height:var(--_nys-checkbox-line-height)}.nys-checkboxgroup__content{display:flex;flex-direction:column;gap:var(--_nys-checkboxgroup-gap)}.nys-checkbox{display:flex;flex-direction:column;border-radius:var(--_nys-checkbox-border-radius--tile);border:var(--_nys-checkbox-border-width--tile) solid var(--_nys-checkbox-border-color--tile);background:var(--_nys-checkbox-background-color--tile);padding:var(--_nys-checkbox-padding--y--tile) var(--_nys-checkbox-padding--x--tile)}.nys-checkbox .nys-checkbox__main-container{display:flex;font-family:var(--_nys-checkbox-font-family);font-size:var(--_nys-checkbox-font-size);line-height:var(--_nys-checkbox-line-height);align-items:center;gap:var(--_nys-checkbox-gap)}.nys-checkbox .nys-checkbox__main-container.has-description{align-items:flex-start}.nys-checkbox__checkbox-wrapper{position:relative;display:flex;justify-content:center;align-items:center;max-height:var(--_nys-checkbox-size)}.nys-checkbox__icon{position:absolute;top:50%;inset-inline-start:50%;transform:translate(-50%,-50%);pointer-events:none;color:var(--nys-color-ink-reverse, #ffffff)}.nys-checkbox__checkbox{appearance:none;background-repeat:no-repeat;background-position:center;width:var(--_nys-checkbox-size);min-width:var(--_nys-checkbox-size);min-height:var(--_nys-checkbox-size);height:var(--_nys-checkbox-size);max-width:var(--_nys-checkbox-size);max-height:var(--_nys-checkbox-size);border:solid var(--_nys-checkbox-border-width) var(--_nys-checkbox-border-color);background-color:var(--_nys-checkbox-background-color);border-radius:var(--_nys-checkbox-border-radius);outline-offset:var(--_nys-checkbox-outline-offset);outline:none;margin:0}.nys-checkbox:hover,.nys-checkbox:hover *{cursor:pointer}.nys-checkbox__checkbox:not(:disabled):checked{background-color:var(--_nys-checkbox-background-color--checked);border-color:var(--_nys-checkbox-border-color--checked)}:host([tile]) .nys-checkbox:has(.nys-checkbox__checkbox:not(:disabled):checked){border-color:var(--_nys-checkbox-border-color--tile--checked);background-color:var(--_nys-checkbox-background-color--tile--checked)}.nys-checkbox__checkbox:disabled:checked{background-color:var(--_nys-checkbox-background-color--checked--disabled);border-color:var(--_nys-checkbox-border-color--checked--disabled)}:host([tile]) .nys-checkbox:has(.nys-checkbox__checkbox:disabled:checked){border-color:var(--_nys-checkbox-border-color--tile--disabled);background-color:var(--_nys-checkbox-background-color--tile--disabled)}.nys-checkbox__checkbox:disabled{background-color:var(--_nys-checkbox-background-color--disabled);border-color:var(--_nys-checkbox-border-color--disabled);cursor:not-allowed}.nys-checkbox:has(.nys-checkbox__checkbox:disabled) *{color:var(--_nys-checkbox-color--disabled);cursor:not-allowed;--_nys-label-cursor: not-allowed;--_nys-label-color: var(--_nys-checkbox-color--disabled)}:host([tile]) .nys-checkbox:has(.nys-checkbox__checkbox:disabled){background-color:var(--_nys-checkbox-background-color--disabled);border-color:var(--_nys-checkbox-border-color--disabled);cursor:not-allowed}.nys-checkbox:hover .nys-checkbox__checkbox:not(:disabled):not(:checked),.nys-checkbox__checkbox:hover:not(:disabled):not(:checked){background-color:var(--_nys-checkbox-background-color--hover);border-color:var(--_nys-checkbox-border-color--hover)}:host([tile]) .nys-checkbox:hover:has(.nys-checkbox__checkbox:not(:disabled):not(:checked)){border-color:var(--_nys-checkbox-border-color--tile--hover);background-color:var(--_nys-checkbox-background-color--tile--hover);outline:solid var(--_nys-checkbox-border-width--tile) var(--_nys-checkbox-border-color--tile--hover)}.nys-checkbox:hover .nys-checkbox__checkbox:not(:disabled):checked,.nys-checkbox__checkbox:hover:not(:disabled):checked{border-color:var(--_nys-checkbox-border-color--checked--hover);background-color:var(--_nys-checkbox-background-color--checked--hover)}:host([tile]) .nys-checkbox:hover:has(.nys-checkbox__checkbox:not(:disabled):checked){outline:solid var(--_nys-checkbox-border-width--tile) var(--_nys-checkbox-border-color--tile--checked)}.nys-checkbox:active .nys-checkbox__checkbox:not(:disabled):not(:checked),.nys-checkbox__checkbox:active:not(:disabled):not(:checked){background-color:var(--_nys-checkbox-background-color--active);border-color:var(--_nys-checkbox-border-color--active)}:host([tile]) .nys-checkbox:has(.nys-checkbox__checkbox:active:not(:disabled):not(:checked)){border-color:var(--_nys-checkbox-border-color--tile--active);background-color:var(--_nys-checkbox-background-color--tile--active);outline:solid var(--_nys-checkbox-border-width--tile) var(--_nys-checkbox-border-color--tile--active)}.nys-checkbox:active .nys-checkbox__checkbox:not(:disabled):checked,.nys-checkbox__checkbox:active:not(:disabled):checked{border-color:var(--_nys-checkbox-border-color--checked--active);background-color:var(--_nys-checkbox-background-color--checked--active)}:host(:not([tile])) .nys-checkbox__checkbox:focus{outline:solid var(--_nys-checkbox-outline-width) var(--_nys-checkbox-outline-color)}:host([tile]) .nys-checkbox:has(*:focus-visible),:host([tile][showError]) .nys-checkbox:has(*:focus){outline:solid var(--_nys-checkbox-border-width--tile) var(--_nys-checkbox-outline-color)!important;border-color:var(--_nys-checkbox-outline-color)!important}:host(:not([tile])) .nys-checkbox__main-container>nys-label{--_nys-label-font-weight: var(--_nys-checkbox-font-weight)}:host(:not([tile])) .nys-checkbox__main-container>nys-label.standalone{--_nys-label-font-weight: var(--_nys-checkbox-font-weight--standalone)}:host([tile]) .nys-checkbox__main-container>nys-label{--_nys-description-font-style: normal}.nys-checkbox__required{color:var(--nys-color-danger, #b52c2c)}.nys-checkbox__requiredwrapper{display:flex;gap:3px}fieldset{all:unset;display:contents}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}.nys-checkbox__other-container{display:flex;padding-inline-start:calc(var(--_nys-checkbox-size) + var(--_nys-checkbox-gap))}';
+var bh = Object.defineProperty, vh = Object.getOwnPropertyDescriptor, Ye = (s, e, t, n) => {
+  for (var o = n > 1 ? void 0 : n ? vh(e, t) : e, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = (n ? i(e, t, o) : i(o)) || o);
   return n && o && bh(e, t, o), o;
 };
-const ks = class ks extends kt {
+const kr = class kr extends Ct {
   constructor() {
-    super(...arguments), this.id = "", this.name = "", this.required = !1, this.optional = !1, this.showError = !1, this.errorMessage = "", this.label = "", this.description = "", this.tile = !1, this.tooltip = "", this.form = null, this.size = "md", this._value = [], this._syncingValueFromChildren = !1, this._slottedDescriptionText = "", this._hasOtherError = !1, this._otherErrorCheckbox = null, this._hasSharedNames = !1, this._handleFocusIn = (e) => {
+    super(...arguments), this.id = "", this.name = "", this.required = !1, this.optional = !1, this.label = "", this.description = "", this.tile = !1, this.tooltip = "", this.form = null, this.size = "md", this.errorMessage = "", this._value = [], this._syncingValueFromChildren = !1, this._slottedDescriptionText = "", this._hasOtherError = !1, this._otherErrorCheckbox = null, this._hasSharedNames = !1, this._handleFocusIn = (e) => {
       const t = e.relatedTarget;
       (!t || !this.contains(t)) && ue(this, "focus");
     }, this._handleFocusOut = (e) => {
@@ -4295,17 +4359,17 @@ const ks = class ks extends kt {
   // Updates the required attribute of each checkbox in the group
   async _manageRequire() {
     if (!this.required) {
-      this.clearValidity(), this.internalValidationMessage = "", this.showError = !1;
+      this.clearValidity(), this.internalValidationMessage = "", this.setComponentError(!1);
       return;
     }
     const e = Array.from(
       this.querySelectorAll("nys-checkbox")
     ), t = this._hasAtLeastOneChecked(), n = e ? await e[0].getInputElement().catch(() => null) : null;
-    this.clearValidity(), this.internalValidationMessage = "", this.showError = !1, t ? this._hasOtherError && this._otherErrorCheckbox && (this._setCustomOtherError(), this.showError = !0) : this._hasOtherError ? (this._setCustomOtherError(), this.showError = !0) : (this.internalValidationMessage = "You must make a selection to proceed.", this.setValidityFromState(
+    this.clearValidity(), this.internalValidationMessage = "", this.setComponentError(!1), t ? this._hasOtherError && this._otherErrorCheckbox && (this._setCustomOtherError(), this.setComponentError(!0)) : this._hasOtherError ? (this._setCustomOtherError(), this.setComponentError(!0)) : (this.internalValidationMessage = "You must make a selection to proceed.", this.setValidityFromState(
       { valueMissing: !0 },
       this.resolvedErrorMessage(),
       n ?? this
-    ), this.showError = !0);
+    ), this.setComponentError(!0));
   }
   _setCustomOtherError() {
     const t = this._otherErrorCheckbox?.shadowRoot?.querySelector("nys-textinput") || this._otherErrorCheckbox;
@@ -4351,20 +4415,20 @@ const ks = class ks extends kt {
   }
   async _handleInvalid(e) {
     if (e.preventDefault(), this.internals?.validity.customError) {
-      const s = Array.from(
+      const r = Array.from(
         this.querySelectorAll("nys-checkbox")
       ).find(
         (i) => i.other && i.checked
       );
-      if (s) {
-        const i = s.shadowRoot?.querySelector("nys-textinput");
+      if (r) {
+        const i = r.shadowRoot?.querySelector("nys-textinput");
         if (i) {
           await i.updateComplete, i.focus();
           return;
         }
       }
     }
-    this.showError = !0, await this._manageRequire();
+    this.setComponentError(!0), await this._manageRequire();
     const t = this.querySelector("nys-checkbox"), n = t ? await t.getInputElement() : null;
     if (n) {
       const o = this.internals?.form;
@@ -4392,8 +4456,8 @@ const ks = class ks extends kt {
       this.querySelectorAll("nys-checkbox")
     ), n = t.filter((o) => o.checked).map((o) => o.value);
     if (this._hasSharedNames) {
-      const o = e, { name: s } = o.detail;
-      this.name = s, this.setFormValue(n.join(", "));
+      const o = e, { name: r } = o.detail;
+      this.name = r, this.setFormValue(n.join(", "));
     }
     this._setValueFromChildren(n), this._checkOtherInputs(t), this._hasOtherError || this._manageRequire(), J(this, "nys-change", {
       id: this.id,
@@ -4404,11 +4468,11 @@ const ks = class ks extends kt {
   async _handleChildError(e) {
     e.stopPropagation();
     const { sourceCheckbox: t } = e.detail;
-    t && (this._hasOtherError = !0, this._otherErrorCheckbox = t, this.showError = !0, this._setCustomOtherError());
+    t && (this._hasOtherError = !0, this._otherErrorCheckbox = t, this.setComponentError(!0), this._setCustomOtherError());
   }
   _handleChildErrorClear(e) {
     const n = e.detail?.sourceCheckbox;
-    this._otherErrorCheckbox && n !== this._otherErrorCheckbox || (this._hasOtherError = !1, this._otherErrorCheckbox = null, this.clearValidity(), this.internalValidationMessage = "", this.showError = !1, this.required && !this._hasAtLeastOneChecked() && this._manageRequire());
+    this._otherErrorCheckbox && n !== this._otherErrorCheckbox || (this._hasOtherError = !1, this._otherErrorCheckbox = null, this.clearValidity(), this.internalValidationMessage = "", this.setComponentError(!1), this.required && !this._hasAtLeastOneChecked() && this._manageRequire());
   }
   _handleOtherInput() {
     const t = Array.from(
@@ -4456,11 +4520,11 @@ const ks = class ks extends kt {
         if (!t._hasUserInteracted)
           continue;
         if (!n || n === "") {
-          this._hasOtherError = !0, this._otherErrorCheckbox = t, this._setCustomOtherError(), this.showError = !0;
+          this._hasOtherError = !0, this._otherErrorCheckbox = t, this._setCustomOtherError(), this.setComponentError(!0);
           return;
         }
       }
-    this._hasOtherError && (this._hasOtherError = !1, this._otherErrorCheckbox = null, this.required ? this._manageRequire() : (this.clearValidity(), this.internalValidationMessage = "", this.showError = !1));
+    this._hasOtherError && (this._hasOtherError = !1, this._otherErrorCheckbox = null, this.required ? this._manageRequire() : (this.clearValidity(), this.internalValidationMessage = "", this.setComponentError(!1)));
   }
   /** Drupal-like naming support **/
   _checkSharedNames(e) {
@@ -4506,11 +4570,11 @@ const ks = class ks extends kt {
     `;
   }
 };
-ks.styles = $(Tc), ks.shadowRootOptions = {
+kr.styles = E(Tc), kr.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
-let Te = ks;
+let Te = kr;
 Ye([
   l({ type: String, reflect: !0 })
 ], Te.prototype, "id", 2);
@@ -4523,12 +4587,6 @@ Ye([
 Ye([
   l({ type: Boolean, reflect: !0 })
 ], Te.prototype, "optional", 2);
-Ye([
-  l({ type: Boolean, reflect: !0 })
-], Te.prototype, "showError", 2);
-Ye([
-  l({ type: String })
-], Te.prototype, "errorMessage", 2);
 Ye([
   l({ type: String })
 ], Te.prototype, "label", 2);
@@ -4548,6 +4606,12 @@ Ye([
   l({ type: String, reflect: !0 })
 ], Te.prototype, "size", 2);
 Ye([
+  l({ type: String })
+], Te.prototype, "errorMessage", 2);
+Ye([
+  l({ type: Boolean, reflect: !0, noAccessor: !0 })
+], Te.prototype, "showError", 2);
+Ye([
   l({ attribute: !1 })
 ], Te.prototype, "value", 1);
 Ye([
@@ -4565,33 +4629,33 @@ customElements.get("nys-checkboxgroup") || customElements.define("nys-checkboxgr
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Textinput Component v1.24.2
+   * Textinput Component v1.25.0
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.2
+  * New York State Design System v1.25.0
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
 */
 let _h = 0;
-function gh(r) {
-  return `${r}-${Date.now()}-${_h++}`;
+function gh(s) {
+  return `${s}-${Date.now()}-${_h++}`;
 }
-function Sl(r, e, t) {
-  r.dispatchEvent(
+function Sl(s, e, t) {
+  s.dispatchEvent(
     new CustomEvent(e, { detail: t, bubbles: !0, composed: !0 })
   );
 }
-function Al(r, e) {
-  r.dispatchEvent(
+function Al(s, e) {
+  s.dispatchEvent(
     new Event(`nys-${e}`, { bubbles: !0, composed: !0 })
   );
 }
-const mh = (r) => {
-  class e extends r {
+const mh = (s) => {
+  class e extends s {
     get idPrefix() {
       return this.localName || "nys-element";
     }
@@ -4603,8 +4667,8 @@ const mh = (r) => {
     }
   }
   return e;
-}, xh = (r) => {
-  class e extends mh(r) {
+}, xh = (s) => {
+  class e extends mh(s) {
     constructor() {
       super(...arguments), this.__internals = null;
     }
@@ -4622,9 +4686,9 @@ const mh = (r) => {
       return null;
     }
     setHostAria(n, o) {
-      const s = this.internals;
-      if (s && n in s) {
-        s[n] = o;
+      const r = this.internals;
+      if (r && n in r) {
+        r[n] = o;
         return;
       }
       const i = wh(n);
@@ -4640,15 +4704,15 @@ const mh = (r) => {
   }
   return e;
 };
-function wh(r) {
-  if (r === "role") return "role";
-  const e = r.replace(/^aria/, "");
+function wh(s) {
+  if (s === "role") return "role";
+  const e = s.replace(/^aria/, "");
   return "aria-" + e.charAt(0).toLowerCase() + e.slice(1);
 }
-const kh = (r) => {
-  const e = class extends xh(r) {
+const kh = (s) => {
+  const e = class extends xh(s) {
     constructor() {
-      super(...arguments), this.__internalValidationMessage = "";
+      super(...arguments), this.__internalValidationMessage = "", this._showError = !1, this._errorSetByComponent = !1;
     }
     get internalValidationMessage() {
       return this.__internalValidationMessage;
@@ -4659,14 +4723,33 @@ const kh = (r) => {
     resolvedErrorMessage() {
       return this.errorMessage || this.internalValidationMessage;
     }
+    /** Shows error message when true. Set by validation or manually. */
+    get showError() {
+      return this._showError;
+    }
+    set showError(t) {
+      const n = this._showError;
+      this._showError = !!t, this._errorSetByComponent = !1, this.requestUpdate("showError", n);
+    }
+    get componentErrorShowing() {
+      return this._showError && this._errorSetByComponent;
+    }
+    // Internal validation uses this instead of the showError setter,
+    // so a user-set showError is never overwritten.
+    setComponentError(t) {
+      if (t) {
+        if (this._showError) return;
+        this.showError = !0, this._errorSetByComponent = !0;
+      } else this._errorSetByComponent && (this.showError = !1);
+    }
     setFormValue(t) {
       this.internals?.setFormValue(t ?? null);
     }
     setValidityFromState(t, n, o) {
-      const s = this.internals;
-      if (!s) return;
+      const r = this.internals;
+      if (!r) return;
       const i = Object.values(t).some(Boolean);
-      i ? s.setValidity(t, n ?? "Invalid value", o) : s.setValidity({}), this.setHostAria("ariaInvalid", i ? "true" : "false");
+      i ? r.setValidity(t, n ?? "Invalid value", o) : r.setValidity({}), this.setHostAria("ariaInvalid", i ? "true" : "false");
     }
     clearValidity() {
       this.internals?.setValidity({}), this.setHostAria("ariaInvalid", "false");
@@ -4678,19 +4761,19 @@ const kh = (r) => {
       return this.internals?.reportValidity() ?? !0;
     }
     formResetCallback() {
-      this.internalValidationMessage = "", this.clearValidity();
+      this.showError = !1, this.internalValidationMessage = "", this.clearValidity();
     }
   };
   return e.formAssociated = !0, e;
-}, Ch = /* @__PURE__ */ kh(P), $h = '@charset "UTF-8";:host{--_nys-textinput-width: 100%;--_nys-textinput-height: var(--nys-size-500, 40px);--_nys-textinput-border-radius: var(--nys-radius-md, 4px);--_nys-textinput-border-width: var(--nys-border-width-sm, 1px);--_nys-textinput-border-color: var(--nys-color-neutral-400, #909395);--_nys-textinput-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-textinput-color--placeholder: var( --nys-color-text-weaker, var(--nys-color-neutral-500, #797c7f) );--_nys-textinput-padding: var(--nys-space-100, 8px);--_nys-textinput-gap: var(--nys-space-50, 4px);--_nys-textinput-background-color: var( --nys-color-ink-reverse, var(--nys-color-white, #ffffff) );--_nys-textinput-outline-color--hover: var(--nys-color-neutral-900, #1b1b1b);--_nys-textinput-outline-width: var(--nys-border-width-sm, 1px);--_nys-textinput-outline-color--focus: var(--nys-color-focus, #004dd1);--_nys-textinput-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-textinput-border-color--disabled: var( --nys-color-neutral-200, #bec0c1 );--_nys-textinput-color--disabled: var( --nys-color-text-disabled, var(--nys-color-neutral-200, #bec0c1) );--_nys-textinput-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-textinput-font-size: var(--nys-font-size-ui-md, 16px);--_nys-textinput-font-weight: var(--nys-font-weight-regular, 400);--_nys-textinput-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-textinput-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) )}:host([width=sm]){--_nys-textinput-width: var(--nys-form-width-sm, 88px)}:host([width=md]){--_nys-textinput-width: var(--nys-form-width-md, 200px)}:host([width=lg]){--_nys-textinput-width: var(--nys-form-width-lg, 384px)}:host([width=full]){--_nys-textinput-width: 100%;flex:1}:host([showError]){--_nys-textinput-border-color: var(--nys-color-danger, #b52c2c)}:host([inverted]){--_nys-textinput-outline-color--focus: var( --nys-color-focus-reverse, #7aa5e7 )}.nys-textinput{font-weight:var(--_nys-textinput-font-weight);font-family:var(--_nys-textinput-font-family);font-size:var(--_nys-textinput-font-size);line-height:var(--_nys-textinput-line-height);letter-spacing:var(--_nys-textinput-letter-spacing);color:var(--_nys-textinput-color);gap:var(--_nys-textinput-gap);display:flex;flex-direction:column}.nys-textinput__mask-overlay{position:absolute;margin:calc(var(--_nys-textinput-padding) + var(--_nys-textinput-border-width));color:var(--nys-color-text-weaker, #797c7f);display:inline;overflow:hidden;white-space:nowrap;font:inherit;letter-spacing:normal}.nys-textinput__input{color:var(--_nys-textinput-color);border-radius:var(--_nys-textinput-border-radius);border:solid var(--_nys-textinput-border-color) var(--_nys-textinput-border-width);outline:transparent solid var(--_nys-textinput-outline-width);padding:var(--_nys-textinput-padding);width:100%;height:var(--_nys-textinput-height);box-sizing:border-box;background-color:transparent;position:relative;font:inherit}.nys-textinput__input[type=search]::-webkit-search-cancel-button,.nys-textinput__input[type=search]::-webkit-search-decoration{appearance:none;display:none}.nys-textinput__input::placeholder{color:var(--_nys-textinput-color--placeholder)}.nys-textinput__buttoncontainer{width:var(--_nys-textinput-width);max-width:100%;display:flex}.nys-textinput__buttoncontainer.has-end-button .nys-textinput__input{border-start-end-radius:0;border-end-end-radius:0;border-inline-end:none}.nys-textinput__buttoncontainer.has-start-button .nys-textinput__input{border-start-start-radius:0;border-end-start-radius:0;border-inline-start:none}.nys-textinput__container{position:relative;display:flex;align-items:center;width:100%;background-color:var(--_nys-textinput-background-color);border-radius:var(--_nys-textinput-border-radius)}.nys-textinput__container:has(.inline-icon) .nys-textinput__input{padding-inline-end:var(--nys-space-500, 40px)}::slotted(nys-button){--_nys-button-height: var(--_nys-textinput-height);--_nys-button-border-radius: var(--_nys-textinput-border-radius);--_nys-button-background-color--disabled: var( --_nys-textinput-background-color--disabled );--_nys-button-border-color--disabled: var(--_nys-textinput-color--disabled);--_nys-button-color--disabled: var(--_nys-textinput-color--disabled);--_nys-button-border-width: var(--_nys-textinput-border-width);z-index:1}.nys-textinput__buttoncontainer.has-start-button ::slotted(nys-button),.nys-textinput__buttoncontainer.has-end-button:dir(rtl) ::slotted(nys-button){--_nys-button-border-radius: var(--_nys-textinput-border-radius) 0 0 var(--_nys-textinput-border-radius)}.nys-textinput__buttoncontainer.has-end-button ::slotted(nys-button),.nys-textinput__buttoncontainer.has-start-button:dir(rtl) ::slotted(nys-button){--_nys-button-border-radius: 0 var(--_nys-textinput-border-radius) var(--_nys-textinput-border-radius) 0}.inline-icon{position:absolute;inset-inline-end:var(--nys-space-50, 4px);top:50%;transform:translateY(-50%);cursor:pointer;color:var(--_nys-textinput-color--icon);--nys-button-background-color: var(--_nys-textinput-background-color);--nys-button-background-color--hover: var(--_nys-textinput-background-color);--nys-button-background-color--active: var(--_nys-textinput-background-color);--_nys-button-outline-focus: calc(var(--_nys-button-outline-width) * -1);--_nys-button-padding--y: var(--nys-space-50, 4px);--_nys-button-padding--x: var(--nys-space-50, 4px);--_nys-button-height: var(--nys-size-300, 32px);--_nys-button-width: var(--nys-size-400, 32px)}.nys-textinput__input:hover:not(:disabled):not(:focus):not([readonly]){outline-color:var(--_nys-textinput-outline-color--hover);border-color:var(--_nys-textinput-outline-color--hover)}.nys-textinput__input:focus:not([readonly]){outline-color:var(--_nys-textinput-outline-color--focus);border-color:var(--_nys-textinput-outline-color--focus);caret-color:var(--_nys-textinput-outline-color--focus)}.nys-textinput__input:disabled,.nys-textinput__input:disabled::placeholder,.nys-textinput__input:disabled+.eye-icon{background-color:var(--_nys-textinput-background-color--disabled);border-color:var(--_nys-textinput-border-color--disabled);color:var(--_nys-textinput-color--disabled);cursor:not-allowed}';
-var Eh = Object.defineProperty, Z = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
-  return o && Eh(e, t, o), o;
+}, Ch = /* @__PURE__ */ kh(P), Eh = '@charset "UTF-8";:host{display:block;--_nys-textinput-width: 100%;--_nys-textinput-height: var(--nys-size-500, 40px);--_nys-textinput-border-radius: var(--nys-radius-md, 4px);--_nys-textinput-border-width: var(--nys-border-width-sm, 1px);--_nys-textinput-border-color: var(--nys-color-neutral-400, #909395);--_nys-textinput-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-textinput-color--placeholder: var( --nys-color-text-weaker, var(--nys-color-neutral-500, #797c7f) );--_nys-textinput-padding: var(--nys-space-100, 8px);--_nys-textinput-gap: var(--nys-space-50, 4px);--_nys-textinput-background-color: var( --nys-color-ink-reverse, var(--nys-color-white, #ffffff) );--_nys-textinput-outline-color--hover: var(--nys-color-neutral-900, #1b1b1b);--_nys-textinput-outline-width: var(--nys-border-width-sm, 1px);--_nys-textinput-outline-color--focus: var(--nys-color-focus, #004dd1);--_nys-textinput-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-textinput-border-color--disabled: var( --nys-color-neutral-200, #bec0c1 );--_nys-textinput-color--disabled: var( --nys-color-text-disabled, var(--nys-color-neutral-200, #bec0c1) );--_nys-textinput-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-textinput-font-size: var(--nys-font-size-ui-md, 16px);--_nys-textinput-font-weight: var(--nys-font-weight-regular, 400);--_nys-textinput-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-textinput-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) )}:host([hidden]){display:none}:host([width=sm]){--_nys-textinput-width: var(--nys-form-width-sm, 88px)}:host([width=md]){--_nys-textinput-width: var(--nys-form-width-md, 200px)}:host([width=lg]){--_nys-textinput-width: var(--nys-form-width-lg, 384px)}:host([width=full]){--_nys-textinput-width: 100%;flex:1}:host([showError]){--_nys-textinput-border-color: var(--nys-color-danger, #b52c2c)}:host([inverted]){--_nys-textinput-outline-color--focus: var( --nys-color-focus-reverse, #7aa5e7 )}.nys-textinput{font-weight:var(--_nys-textinput-font-weight);font-family:var(--_nys-textinput-font-family);font-size:var(--_nys-textinput-font-size);line-height:var(--_nys-textinput-line-height);letter-spacing:var(--_nys-textinput-letter-spacing);color:var(--_nys-textinput-color);gap:var(--_nys-textinput-gap);display:flex;flex-direction:column}.nys-textinput__mask-overlay{position:absolute;margin:calc(var(--_nys-textinput-padding) + var(--_nys-textinput-border-width));color:var(--nys-color-text-weaker, #797c7f);display:inline;overflow:hidden;white-space:nowrap;font:inherit;letter-spacing:normal}.nys-textinput__input{color:var(--_nys-textinput-color);border-radius:var(--_nys-textinput-border-radius);border:solid var(--_nys-textinput-border-color) var(--_nys-textinput-border-width);outline:transparent solid var(--_nys-textinput-outline-width);padding:var(--_nys-textinput-padding);width:100%;height:var(--_nys-textinput-height);box-sizing:border-box;background-color:transparent;position:relative;font:inherit}.nys-textinput__input[type=search]::-webkit-search-cancel-button,.nys-textinput__input[type=search]::-webkit-search-decoration{appearance:none;display:none}.nys-textinput__input::placeholder{color:var(--_nys-textinput-color--placeholder)}.nys-textinput__buttoncontainer{width:var(--_nys-textinput-width);max-width:100%;display:flex}.nys-textinput__buttoncontainer.has-end-button .nys-textinput__input{border-start-end-radius:0;border-end-end-radius:0;border-inline-end:none}.nys-textinput__buttoncontainer.has-start-button .nys-textinput__input{border-start-start-radius:0;border-end-start-radius:0;border-inline-start:none}.nys-textinput__container{position:relative;display:flex;align-items:center;width:100%;background-color:var(--_nys-textinput-background-color);border-radius:var(--_nys-textinput-border-radius)}.nys-textinput__container:has(.inline-icon) .nys-textinput__input{padding-inline-end:var(--nys-space-500, 40px)}::slotted(nys-button){--_nys-button-height: var(--_nys-textinput-height);--_nys-button-border-radius: var(--_nys-textinput-border-radius);--_nys-button-background-color--disabled: var( --_nys-textinput-background-color--disabled );--_nys-button-border-color--disabled: var(--_nys-textinput-color--disabled);--_nys-button-color--disabled: var(--_nys-textinput-color--disabled);--_nys-button-border-width: var(--_nys-textinput-border-width);z-index:1}.nys-textinput__buttoncontainer.has-start-button ::slotted(nys-button),.nys-textinput__buttoncontainer.has-end-button:dir(rtl) ::slotted(nys-button){--_nys-button-border-radius: var(--_nys-textinput-border-radius) 0 0 var(--_nys-textinput-border-radius)}.nys-textinput__buttoncontainer.has-end-button ::slotted(nys-button),.nys-textinput__buttoncontainer.has-start-button:dir(rtl) ::slotted(nys-button){--_nys-button-border-radius: 0 var(--_nys-textinput-border-radius) var(--_nys-textinput-border-radius) 0}.inline-icon{position:absolute;inset-inline-end:var(--nys-space-50, 4px);top:50%;transform:translateY(-50%);cursor:pointer;color:var(--_nys-textinput-color--icon);--nys-button-background-color: var(--_nys-textinput-background-color);--nys-button-background-color--hover: var(--_nys-textinput-background-color);--nys-button-background-color--active: var(--_nys-textinput-background-color);--_nys-button-outline-focus: calc(var(--_nys-button-outline-width) * -1);--_nys-button-padding--y: var(--nys-space-50, 4px);--_nys-button-padding--x: var(--nys-space-50, 4px);--_nys-button-height: var(--nys-size-300, 32px);--_nys-button-width: var(--nys-size-400, 32px)}.nys-textinput__input:hover:not(:disabled):not(:focus):not([readonly]){outline-color:var(--_nys-textinput-outline-color--hover);border-color:var(--_nys-textinput-outline-color--hover)}.nys-textinput__input:focus:not([readonly]){outline-color:var(--_nys-textinput-outline-color--focus);border-color:var(--_nys-textinput-outline-color--focus);caret-color:var(--_nys-textinput-outline-color--focus)}.nys-textinput__input:disabled,.nys-textinput__input:disabled::placeholder,.nys-textinput__input:disabled+.eye-icon{background-color:var(--_nys-textinput-background-color--disabled);border-color:var(--_nys-textinput-border-color--disabled);color:var(--_nys-textinput-color--disabled);cursor:not-allowed}';
+var $h = Object.defineProperty, Q = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
+  return o && $h(e, t, o), o;
 };
 const ua = class extends Ch {
   constructor() {
-    super(...arguments), this.id = "", this.name = "", this.type = "text", this.label = "", this.description = "", this.placeholder = "", this.value = "", this.disabled = !1, this.readonly = !1, this.required = !1, this.optional = !1, this.tooltip = "", this.form = null, this.pattern = "", this.maxlength = null, this.ariaLabel = "", this.width = "full", this.step = null, this.min = null, this.max = null, this.inverted = !1, this.autocomplete = "", this.showError = !1, this.errorMessage = "", this.showPassword = !1, this._hasUserInteracted = !1, this._maskPatterns = {
+    super(...arguments), this.id = "", this.name = "", this.type = "text", this.label = "", this.description = "", this.placeholder = "", this.value = "", this.disabled = !1, this.readonly = !1, this.required = !1, this.optional = !1, this.tooltip = "", this.form = null, this.pattern = "", this.maxlength = null, this.ariaLabel = "", this.width = "full", this.step = null, this.min = null, this.max = null, this.inverted = !1, this.autocomplete = "", this.errorMessage = "", this.showPassword = !1, this._hasUserInteracted = !1, this._maskPatterns = {
       tel: "(___) ___-____"
     };
   }
@@ -4744,11 +4827,11 @@ const ua = class extends Ch {
   }
   _setValidityMessage(e = "") {
     const t = this._inputEl;
-    t && (this.showError = !!e, this.internalValidationMessage = e, e ? this.setValidityFromState(
+    t && (this.internalValidationMessage = e, e ? (this.setComponentError(!0), this.setValidityFromState(
       { customError: !0 },
       this.resolvedErrorMessage(),
       t
-    ) : this.clearValidity());
+    )) : (this.setComponentError(!1), this.clearValidity()));
   }
   _validate() {
     const e = this._inputEl;
@@ -4797,19 +4880,19 @@ const ua = class extends Ch {
       ".nys-textinput__mask-overlay"
     );
     if (!n) return;
-    const o = e, s = t.slice(o.length);
-    n.textContent = o + s;
+    const o = e, r = t.slice(o.length);
+    n.textContent = o + r;
   }
   _applyMask(e, t) {
     const n = e.replace(/\D/g, "");
     let o = "";
     if (this.type === "tel")
       return n.length > 0 && (o = "(" + n.substring(0, 3)), n.length >= 4 && (o += ") " + n.substring(3, 6)), n.length > 6 && (o += "-" + n.substring(6, 10)), o;
-    let s = 0;
+    let r = 0;
     for (let i = 0; i < t.length; i++)
       if (t[i] === "_" || t[i].match(/[d9]/i))
-        if (s < n.length)
-          o += n[s++];
+        if (r < n.length)
+          o += n[r++];
         else
           break;
       else
@@ -4859,13 +4942,13 @@ const ua = class extends Ch {
     );
     if (!t || !n) return;
     const o = t.assignedElements();
-    let s = !1;
+    let r = !1;
     o.forEach((i) => {
-      i instanceof HTMLElement && i.tagName.toLowerCase() === "nys-button" && !s ? (s = !0, i.setAttribute("size", "sm"), i.setAttribute("variant", "primary"), this.disabled ? i.setAttribute("disabled", "true") : i.removeAttribute("disabled")) : (console.warn(
+      i instanceof HTMLElement && i.tagName.toLowerCase() === "nys-button" && !r ? (r = !0, i.setAttribute("size", "sm"), i.setAttribute("variant", "primary"), this.disabled ? i.setAttribute("disabled", "true") : i.removeAttribute("disabled")) : (console.warn(
         "The '" + e + "' slot only accepts a single <nys-button> element. Removing invalid or extra node:",
         i
       ), i.remove());
-    }), e === "startButton" ? n.classList.toggle("has-start-button", s) : e === "endButton" && n.classList.toggle("has-end-button", s);
+    }), e === "startButton" ? n.classList.toggle("has-start-button", r) : e === "endButton" && n.classList.toggle("has-end-button", r);
   }
   render() {
     return y`
@@ -4886,7 +4969,7 @@ const ua = class extends Ch {
             @slotchange=${() => this._validateButtonSlot("startButton")}
           ></slot>
           <div class="nys-textinput__container">
-            ${this._maskPatterns[this.type] ? y`<span class="nys-textinput__mask-overlay"></span>` : X}
+            ${this._maskPatterns[this.type] ? y`<span class="nys-textinput__mask-overlay"></span>` : W}
             <input
               class="nys-textinput__input"
               type=${this.type === "password" ? this.showPassword ? "text" : "password" : this.type}
@@ -4941,7 +5024,7 @@ const ua = class extends Ch {
                     name=${this.showPassword ? "visibility_off" : "visibility"}
                     label=${this.showPassword ? "hide password" : "show password"}
                   ></nys-icon>
-                </nys-button>` : X}
+                </nys-button>` : W}
             ${this.type === "search" && this.value && !this.disabled && !this.readonly ? y` <nys-button
                   class="inline-icon"
                   id="search-clear"
@@ -4956,7 +5039,7 @@ const ua = class extends Ch {
                     size="2xl"
                     name="close"
                   ></nys-icon>
-                </nys-button>` : X}
+                </nys-button>` : W}
           </div>
           <slot
             name="endButton"
@@ -4972,98 +5055,98 @@ const ua = class extends Ch {
     `;
   }
 };
-ua.styles = $($h), ua.shadowRootOptions = {
+ua.styles = E(Eh), ua.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
 let V = ua;
-Z([
+Q([
   l({ type: String, reflect: !0 })
 ], V.prototype, "id");
-Z([
+Q([
   l({ type: String, reflect: !0 })
 ], V.prototype, "name");
-Z([
+Q([
   l({ type: String, reflect: !0 })
 ], V.prototype, "type");
-Z([
+Q([
   l({ type: String })
 ], V.prototype, "label");
-Z([
+Q([
   l({ type: String })
 ], V.prototype, "description");
-Z([
+Q([
   l({ type: String })
 ], V.prototype, "placeholder");
-Z([
+Q([
   l({ type: String })
 ], V.prototype, "value");
-Z([
+Q([
   l({ type: Boolean, reflect: !0 })
 ], V.prototype, "disabled");
-Z([
+Q([
   l({ type: Boolean, reflect: !0 })
 ], V.prototype, "readonly");
-Z([
+Q([
   l({ type: Boolean, reflect: !0 })
 ], V.prototype, "required");
-Z([
+Q([
   l({ type: Boolean, reflect: !0 })
 ], V.prototype, "optional");
-Z([
+Q([
   l({ type: String })
 ], V.prototype, "tooltip");
-Z([
+Q([
   l({ type: String, reflect: !0 })
 ], V.prototype, "form");
-Z([
+Q([
   l({ type: String })
 ], V.prototype, "pattern");
-Z([
+Q([
   l({ type: Number })
 ], V.prototype, "maxlength");
-Z([
+Q([
   l({ type: String })
 ], V.prototype, "ariaLabel");
-Z([
+Q([
   l({ type: String, reflect: !0 })
 ], V.prototype, "width");
-Z([
+Q([
   l({ type: Number })
 ], V.prototype, "step");
-Z([
+Q([
   l({ type: Number })
 ], V.prototype, "min");
-Z([
+Q([
   l({ type: Number })
 ], V.prototype, "max");
-Z([
+Q([
   l({ type: Boolean, reflect: !0 })
 ], V.prototype, "inverted");
-Z([
+Q([
   l({ type: String })
 ], V.prototype, "autocomplete");
-Z([
-  l({ type: Boolean, reflect: !0 })
-], V.prototype, "showError");
-Z([
+Q([
   l({ type: String })
 ], V.prototype, "errorMessage");
-Z([
+Q([
+  l({ type: Boolean, reflect: !0, noAccessor: !0 })
+], V.prototype, "showError");
+Q([
   fo("input")
 ], V.prototype, "_inputEl");
-Z([
+Q([
   C()
 ], V.prototype, "showPassword");
 customElements.get("nys-textinput") || customElements.define("nys-textinput", V);
-var Sh = Object.defineProperty, $e = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+var Sh = Object.defineProperty, Ee = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Sh(e, t, o), o;
 };
-const Cs = class Cs extends kt {
+const Cr = class Cr extends Ct {
   constructor() {
-    super(...arguments), this.checked = !1, this.disabled = !1, this.required = !1, this.label = "", this.description = "", this.id = "", this.name = "", this.value = "", this.form = null, this.showError = !1, this.errorMessage = "", this.groupExist = !1, this.tile = !1, this.tooltip = "", this.size = "md", this.other = !1, this.showOtherError = !1, this.labelledby = "", this.hideLabel = !1, this._mobileQuery = window.matchMedia("(max-width: 479px)"), this.isMobile = this._mobileQuery.matches, this._hasUserInteracted = !1, this._manageLabelClick = () => {
+    super(...arguments), this.checked = !1, this.disabled = !1, this.required = !1, this.label = "", this.description = "", this.id = "", this.name = "", this.value = "", this.form = null, this.errorMessage = "", this.groupExist = !1, this.tile = !1, this.tooltip = "", this.size = "md", this.other = !1, this.showOtherError = !1, this.labelledby = "", this.hideLabel = !1, this._mobileQuery = window.matchMedia("(max-width: 479px)"), this.isMobile = this._mobileQuery.matches, this._hasUserInteracted = !1, this._manageLabelClick = () => {
       const e = this.shadowRoot?.querySelector(
         ".nys-checkbox__main-container"
       ), t = this.shadowRoot?.querySelector("input");
@@ -5096,7 +5179,7 @@ const Cs = class Cs extends kt {
   willUpdate(e) {
     if (e.has("labelledby") && !this.labelledby) {
       const t = this.shadowRoot?.querySelector("input");
-      t && Rr(t, "labelledby", []);
+      t && Rs(t, "labelledby", []);
     }
     (e.has("checked") || e.has("value")) && !this.groupExist && this.setFormValue(this.checked ? this.value : null), e.has("required") && this.required && !this.checked && (this.internalValidationMessage = "This field is required");
   }
@@ -5119,7 +5202,7 @@ const Cs = class Cs extends kt {
     const t = this.getRootNode().getElementById(
       this.labelledby
     );
-    Rr(e, "labelledby", [t]);
+    Rs(e, "labelledby", [t]);
   }
   /**
    * Form Integration
@@ -5138,7 +5221,7 @@ const Cs = class Cs extends kt {
   }
   _setValidityMessage(e = "") {
     const t = this.shadowRoot?.querySelector("input");
-    t && (this.showError = !!e, this.internalValidationMessage = e, e ? this.setValidityFromState(
+    t && (this.setComponentError(!!e), this.internalValidationMessage = e, e ? this.setValidityFromState(
       { customError: !0 },
       this.resolvedErrorMessage(),
       t
@@ -5169,7 +5252,7 @@ const Cs = class Cs extends kt {
     return e ? e.checkValidity() : !0;
   }
   _handleInvalid(e) {
-    e.preventDefault(), this.showError = !0, this._validate();
+    e.preventDefault(), this.setComponentError(!0), this._validate();
     const t = this.shadowRoot?.querySelector("input");
     if (t) {
       const n = this.internals?.form;
@@ -5279,7 +5362,7 @@ const Cs = class Cs extends kt {
                   class="nys-checkbox__icon"
                 ></nys-icon>` : ""}
           </div>
-          ${this.hideLabel || this.labelledby || !(this.label || this.other) ? X : y`<nys-label
+          ${this.hideLabel || this.labelledby || !(this.label || this.other) ? W : y`<nys-label
                 id="${this.id}--label"
                 tooltip=${this.tooltip}
                 label="${this.label || (this.other ? "Other" : "")}"
@@ -5317,81 +5400,81 @@ const Cs = class Cs extends kt {
     `;
   }
 };
-Cs.styles = $(Tc), Cs.shadowRootOptions = {
+Cr.styles = E(Tc), Cr.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
-let re = Cs;
-$e([
+let se = Cr;
+Ee([
   l({ type: Boolean, reflect: !0 })
-], re.prototype, "checked");
-$e([
+], se.prototype, "checked");
+Ee([
   l({ type: Boolean, reflect: !0 })
-], re.prototype, "disabled");
-$e([
+], se.prototype, "disabled");
+Ee([
   l({ type: Boolean, reflect: !0 })
-], re.prototype, "required");
-$e([
+], se.prototype, "required");
+Ee([
   l({ type: String })
-], re.prototype, "label");
-$e([
+], se.prototype, "label");
+Ee([
   l({ type: String })
-], re.prototype, "description");
-$e([
+], se.prototype, "description");
+Ee([
   l({ type: String, reflect: !0 })
-], re.prototype, "id");
-$e([
+], se.prototype, "id");
+Ee([
   l({ type: String, reflect: !0 })
-], re.prototype, "name");
-$e([
+], se.prototype, "name");
+Ee([
   l({ type: String })
-], re.prototype, "value");
-$e([
+], se.prototype, "value");
+Ee([
   l({ type: String, reflect: !0 })
-], re.prototype, "form");
-$e([
-  l({ type: Boolean, reflect: !0 })
-], re.prototype, "showError");
-$e([
+], se.prototype, "form");
+Ee([
   l({ type: String })
-], re.prototype, "errorMessage");
-$e([
+], se.prototype, "errorMessage");
+Ee([
+  l({ type: Boolean, reflect: !0, noAccessor: !0 })
+], se.prototype, "showError");
+Ee([
   C()
-], re.prototype, "groupExist");
-$e([
+], se.prototype, "groupExist");
+Ee([
   l({ type: Boolean, reflect: !0 })
-], re.prototype, "tile");
-$e([
+], se.prototype, "tile");
+Ee([
   l({ type: String })
-], re.prototype, "tooltip");
-$e([
+], se.prototype, "tooltip");
+Ee([
   l({ type: String, reflect: !0 })
-], re.prototype, "size");
-$e([
+], se.prototype, "size");
+Ee([
   l({ type: Boolean, reflect: !0 })
-], re.prototype, "other");
-$e([
+], se.prototype, "other");
+Ee([
   l({ type: Boolean })
-], re.prototype, "showOtherError");
-$e([
+], se.prototype, "showOtherError");
+Ee([
   l({ type: String })
-], re.prototype, "labelledby");
-$e([
+], se.prototype, "labelledby");
+Ee([
   l({ type: Boolean })
-], re.prototype, "hideLabel");
-$e([
+], se.prototype, "hideLabel");
+Ee([
   C()
-], re.prototype, "isMobile");
-customElements.get("nys-checkbox") || customElements.define("nys-checkbox", re);
-const Ah = ':host{--_nys-combobox-width: 100%;--_nys-combobox-height: var(--nys-size-500, 40px);--_nys-combobox-border-radius: var(--nys-radius-md, 4px);--_nys-combobox-border-width: var(--nys-border-width-sm, 1px);--_nys-combobox-border-color: var(--nys-color-neutral-400, #909395);--_nys-combobox-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-combobox-padding: var(--nys-space-100, 8px) var(--nys-space-150, 12px);--_nys-combobox-gap: var(--nys-space-50, 4px);--_nys-combobox-background-color: var( --nys-color-ink-reverse, var(--nys-color-white, #ffffff) );--_nys-combobox-outline-color--hover: var(--nys-color-neutral-900, #1b1b1b);--_nys-combobox-outline-width: var(--nys-border-width-sm, 1px);--_nys-combobox-outline-color--focus: var(--nys-color-focus, #004dd1);--_nys-combobox-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-combobox-border-color--disabled: var(--nys-color-neutral-200, #bec0c1);--_nys-combobox-color--disabled: var( --nys-color-text-disabled, var(--nys-color-neutral-200, #bec0c1) );--_nys-combobox-background-color--dropdown: var( --nys-color-ink-reverse, var(--nys-color-white, #ffffff) );--_nys-combobox-border-color--dropdown: var(--nys-color-neutral-400, #909395);--_nys-combobox-shadow--dropdown: var( --nys-shadow-lg, 0 4px 8px rgba(0, 0, 0, .1) );--_nys-combobox-max-height--dropdown: var(--nys-size-3000, 300px);--_nys-combobox-padding--option: var(--nys-space-100, 8px) var(--nys-space-150, 12px);--_nys-combobox-background-color--option--hover: var( --nys-color-neutral-10, #f6f6f6 );--_nys-combobox-background-color--option--active: var( --nys-color-neutral-50, #ededed );--_nys-combobox-background-color--option--disabled: var( --nys-color-white, #ffffff );--_nys-combobox-color--option--disabled: var( --nys-color-text-disabled, #bec0c1 );--_nys-combobox-background-color--option--selected: var( --nys-theme-weaker, #eff6fb );--_nys-combobox-border-color--option--selected: var( --nys-color-theme-mid, #457aa5 );--_nys-combobox-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-combobox-font-size: var(--nys-font-size-ui-md, 16px);--_nys-combobox-font-weight: var(--nys-font-weight-regular, 400);--_nys-combobox-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-combobox-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) )}:host([width=sm]){--_nys-combobox-width: var(--nys-form-width-sm, 88px)}:host([width=md]){--_nys-combobox-width: var(--nys-form-width-md, 200px)}:host([width=lg]){--_nys-combobox-width: var(--nys-form-width-lg, 384px)}:host([width=full]){--_nys-combobox-width: 100%;flex:1}:host([showError]){--_nys-combobox-border-color: var(--nys-color-danger, #b52c2c)}:host([inverted]){--_nys-combobox-outline-color--focus: var(--nys-color-focus-reverse, #7aa5e7)}.nys-combobox{font-weight:var(--_nys-combobox-font-weight);font-family:var(--_nys-combobox-font-family);font-size:var(--_nys-combobox-font-size);line-height:var(--_nys-combobox-line-height);letter-spacing:var(--_nys-combobox-letter-spacing);color:var(--_nys-combobox-color);gap:var(--_nys-combobox-gap);display:flex;flex-direction:column;position:relative}.nys-combobox__container{width:var(--_nys-combobox-width);max-width:100%;position:relative}.nys-combobox__input-wrapper{position:relative;display:flex;align-items:center;background-color:var(--_nys-combobox-background-color);border-radius:var(--_nys-combobox-border-radius)}.nys-combobox__input{color:var(--_nys-combobox-color);border-radius:var(--_nys-combobox-border-radius);border:solid var(--_nys-combobox-border-color) var(--_nys-combobox-border-width);outline-color:transparent;outline-width:var(--_nys-combobox-outline-width);outline-style:solid;padding:var(--_nys-combobox-padding);padding-inline-end:calc(var(--nys-size-400, 32px) + var(--nys-space-100, 8px));width:100%;height:var(--_nys-combobox-height);box-sizing:border-box;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;background-color:transparent;font:inherit;cursor:text}.nys-combobox__input:not(:placeholder-shown){padding-inline-end:calc(var(--nys-size-400, 32px) * 2 + var(--nys-space-100, 8px))}.nys-combobox__input:hover:not(:disabled):not(:focus):not([readonly]){outline-color:var(--_nys-combobox-outline-color--hover);border-color:var(--_nys-combobox-outline-color--hover)}.nys-combobox__input:focus:not([readonly]){outline-color:var(--_nys-combobox-outline-color--focus);border-color:var(--_nys-combobox-outline-color--focus);caret-color:var(--_nys-combobox-outline-color--focus)}.nys-combobox__input:disabled{background-color:var(--_nys-combobox-background-color--disabled);border-color:var(--_nys-combobox-border-color--disabled);color:var(--_nys-combobox-color--disabled);cursor:not-allowed}.nys-combobox__buttons{display:flex;position:absolute;inset-inline-end:var(--nys-space-150, 12px);gap:var(--nys-space-150, 12px)}.nys-combobox__buttons nys-button{--_nys-button-padding--y: var(--nys-space-50, 4px);--_nys-button-padding--x: var(--nys-space-50, 4px);--_nys-button-height: var(--nys-size-300, 32px);--_nys-button-width: var(--nys-size-400, 32px)}.nys-combobox__buttons .nys-combobox__chevron{border-inline-start:solid var(--nys-color-neutral-200, #bec0c1) var(--nys-border-width-sm, 1px);padding-inline-start:var(--nys-space-150, 12px)}.nys-combobox__listbox{position:absolute;inset-inline-start:0;inset-inline-end:0;top:calc(100% + var(--nys-space-50, 4px));background-color:var(--_nys-combobox-background-color--dropdown);border:solid var(--_nys-combobox-border-color--dropdown) var(--_nys-combobox-border-width);border-radius:var(--_nys-combobox-border-radius);box-shadow:var(--_nys-combobox-shadow--dropdown);max-height:min(var(--_nys-combobox-max-height--dropdown),var(--_nys-combobox-available-height, 100vh));overflow-y:auto;z-index:1000;box-sizing:border-box}.nys-combobox__listbox--above{top:auto;bottom:calc(100% + var(--nys-space-50, 4px))}.nys-combobox__option{padding:var(--_nys-combobox-padding--option);cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color .15s ease;border-bottom:var(--nys-border-width-sm, 1px) solid var(--nys-color-neutral-50, #ededed);background-color:var(--_nys-combobox-background-color)}.nys-combobox__option:hover:not([disabled]):not(.nys-combobox__option--selected){background-color:var(--_nys-combobox-background-color--option--hover)}.nys-combobox__option:active:not([disabled]):not(.nys-combobox__option--selected){background-color:var(--_nys-combobox-background-color--option--active)}.nys-combobox__option--selected:not([disabled]){background-color:var(--_nys-combobox-background-color--option--selected);border:var(--_nys-combobox-border-color--option--selected) solid 1px}.nys-combobox__option--focused:not([disabled]):not(:hover){outline:var(--_nys-combobox-outline-color--focus) solid 2px;outline-offset:-2px}.nys-combobox__option[disabled]{background-color:var(--_nys-combobox-background-color--option--disabled);color:var(--_nys-combobox-color--option--disabled);cursor:not-allowed}.nys-combobox__optgroup{padding:var(--nys-space-100, 8px) var(--nys-space-150, 12px);border-bottom:var(--nys-border-width-sm, 1px) solid var(--nys-color-neutral-50, #ededed);-webkit-user-select:none;user-select:none;color:var(--nys-color-text);font-family:var(--nys-font-family-ui, "Proxima Nova");font-size:var(--nys-font-size-ui-md, 16px);font-style:normal;font-weight:700;line-height:var(--nys-font-lineheight-ui-md, 24px);letter-spacing:var(--nys-font-letterspacing-ui-md, .044px)}.nys-combobox__optgroup~.nys-combobox__option{padding-inline-start:var(--nys-space-300, 24px)}.nys-combobox__no-results{background-color:var(--_nys-combobox-background-color);padding:var(--_nys-combobox-padding--option);color:var(--_nys-combobox-color);cursor:not-allowed}.nys-combobox__listbox::-webkit-scrollbar{width:var(--nys-space-100, 8px)}.nys-combobox__listbox::-webkit-scrollbar-track{background:var(--nys-color-neutral-50, #eeeeee);border-radius:var(--_nys-combobox-border-radius)}.nys-combobox__listbox::-webkit-scrollbar-thumb{background:var(--nys-color-neutral-300, #a7a9ab);border-radius:var(--_nys-combobox-border-radius)}.nys-combobox__listbox::-webkit-scrollbar-thumb:hover{background:var(--nys-color-neutral-400, #909395)}';
-var Dh = Object.defineProperty, le = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+], se.prototype, "isMobile");
+customElements.get("nys-checkbox") || customElements.define("nys-checkbox", se);
+const Ah = ':host{display:block;--_nys-combobox-width: 100%;--_nys-combobox-height: var(--nys-size-500, 40px);--_nys-combobox-border-radius: var(--nys-radius-md, 4px);--_nys-combobox-border-width: var(--nys-border-width-sm, 1px);--_nys-combobox-border-color: var(--nys-color-neutral-400, #909395);--_nys-combobox-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-combobox-padding: var(--nys-space-100, 8px) var(--nys-space-150, 12px);--_nys-combobox-gap: var(--nys-space-50, 4px);--_nys-combobox-background-color: var( --nys-color-ink-reverse, var(--nys-color-white, #ffffff) );--_nys-combobox-outline-color--hover: var(--nys-color-neutral-900, #1b1b1b);--_nys-combobox-outline-width: var(--nys-border-width-sm, 1px);--_nys-combobox-outline-color--focus: var(--nys-color-focus, #004dd1);--_nys-combobox-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-combobox-border-color--disabled: var(--nys-color-neutral-200, #bec0c1);--_nys-combobox-color--disabled: var( --nys-color-text-disabled, var(--nys-color-neutral-200, #bec0c1) );--_nys-combobox-background-color--dropdown: var( --nys-color-ink-reverse, var(--nys-color-white, #ffffff) );--_nys-combobox-border-color--dropdown: var(--nys-color-neutral-400, #909395);--_nys-combobox-shadow--dropdown: var( --nys-shadow-lg, 0 4px 8px rgba(0, 0, 0, .1) );--_nys-combobox-max-height--dropdown: var(--nys-size-3000, 300px);--_nys-combobox-padding--option: var(--nys-space-100, 8px) var(--nys-space-150, 12px);--_nys-combobox-background-color--option--hover: var( --nys-color-neutral-10, #f6f6f6 );--_nys-combobox-background-color--option--active: var( --nys-color-neutral-50, #ededed );--_nys-combobox-background-color--option--disabled: var( --nys-color-white, #ffffff );--_nys-combobox-color--option--disabled: var( --nys-color-text-disabled, #bec0c1 );--_nys-combobox-background-color--option--selected: var( --nys-theme-weaker, #eff6fb );--_nys-combobox-border-color--option--selected: var( --nys-color-theme-mid, #457aa5 );--_nys-combobox-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-combobox-font-size: var(--nys-font-size-ui-md, 16px);--_nys-combobox-font-weight: var(--nys-font-weight-regular, 400);--_nys-combobox-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-combobox-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) )}:host([hidden]){display:none}:host([width=sm]){--_nys-combobox-width: var(--nys-form-width-sm, 88px)}:host([width=md]){--_nys-combobox-width: var(--nys-form-width-md, 200px)}:host([width=lg]){--_nys-combobox-width: var(--nys-form-width-lg, 384px)}:host([width=full]){--_nys-combobox-width: 100%;flex:1}:host([showError]){--_nys-combobox-border-color: var(--nys-color-danger, #b52c2c)}:host([inverted]){--_nys-combobox-outline-color--focus: var(--nys-color-focus-reverse, #7aa5e7)}.nys-combobox{font-weight:var(--_nys-combobox-font-weight);font-family:var(--_nys-combobox-font-family);font-size:var(--_nys-combobox-font-size);line-height:var(--_nys-combobox-line-height);letter-spacing:var(--_nys-combobox-letter-spacing);color:var(--_nys-combobox-color);gap:var(--_nys-combobox-gap);display:flex;flex-direction:column;position:relative}.nys-combobox__container{width:var(--_nys-combobox-width);max-width:100%;position:relative}.nys-combobox__input-wrapper{position:relative;display:flex;align-items:center;background-color:var(--_nys-combobox-background-color);border-radius:var(--_nys-combobox-border-radius)}.nys-combobox__input{color:var(--_nys-combobox-color);border-radius:var(--_nys-combobox-border-radius);border:solid var(--_nys-combobox-border-color) var(--_nys-combobox-border-width);outline-color:transparent;outline-width:var(--_nys-combobox-outline-width);outline-style:solid;padding:var(--_nys-combobox-padding);padding-inline-end:calc(var(--nys-size-400, 32px) + var(--nys-space-100, 8px));width:100%;height:var(--_nys-combobox-height);box-sizing:border-box;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;background-color:transparent;font:inherit;cursor:text}.nys-combobox__input:not(:placeholder-shown){padding-inline-end:calc(var(--nys-size-400, 32px) * 2 + var(--nys-space-100, 8px))}.nys-combobox__input:hover:not(:disabled):not(:focus):not([readonly]){outline-color:var(--_nys-combobox-outline-color--hover);border-color:var(--_nys-combobox-outline-color--hover)}.nys-combobox__input:focus:not([readonly]){outline-color:var(--_nys-combobox-outline-color--focus);border-color:var(--_nys-combobox-outline-color--focus);caret-color:var(--_nys-combobox-outline-color--focus)}.nys-combobox__input:disabled{background-color:var(--_nys-combobox-background-color--disabled);border-color:var(--_nys-combobox-border-color--disabled);color:var(--_nys-combobox-color--disabled);cursor:not-allowed}.nys-combobox__buttons{display:flex;position:absolute;inset-inline-end:var(--nys-space-150, 12px);gap:var(--nys-space-150, 12px)}.nys-combobox__buttons nys-button{--_nys-button-padding--y: var(--nys-space-50, 4px);--_nys-button-padding--x: var(--nys-space-50, 4px);--_nys-button-height: var(--nys-size-300, 32px);--_nys-button-width: var(--nys-size-400, 32px)}.nys-combobox__buttons .nys-combobox__chevron{border-inline-start:solid var(--nys-color-neutral-200, #bec0c1) var(--nys-border-width-sm, 1px);padding-inline-start:var(--nys-space-150, 12px)}.nys-combobox__listbox{position:absolute;inset-inline-start:0;inset-inline-end:0;top:calc(100% + var(--nys-space-50, 4px));background-color:var(--_nys-combobox-background-color--dropdown);border:solid var(--_nys-combobox-border-color--dropdown) var(--_nys-combobox-border-width);border-radius:var(--_nys-combobox-border-radius);box-shadow:var(--_nys-combobox-shadow--dropdown);max-height:min(var(--_nys-combobox-max-height--dropdown),var(--_nys-combobox-available-height, 100vh));overflow-y:auto;z-index:1000;box-sizing:border-box}.nys-combobox__listbox--above{top:auto;bottom:calc(100% + var(--nys-space-50, 4px))}.nys-combobox__option{padding:var(--_nys-combobox-padding--option);cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color .15s ease;border-bottom:var(--nys-border-width-sm, 1px) solid var(--nys-color-neutral-50, #ededed);background-color:var(--_nys-combobox-background-color)}.nys-combobox__option:hover:not([disabled]):not(.nys-combobox__option--selected){background-color:var(--_nys-combobox-background-color--option--hover)}.nys-combobox__option:active:not([disabled]):not(.nys-combobox__option--selected){background-color:var(--_nys-combobox-background-color--option--active)}.nys-combobox__option--selected:not([disabled]){background-color:var(--_nys-combobox-background-color--option--selected);border:var(--_nys-combobox-border-color--option--selected) solid 1px}.nys-combobox__option--focused:not([disabled]):not(:hover){outline:var(--_nys-combobox-outline-color--focus) solid 2px;outline-offset:-2px}.nys-combobox__option[disabled]{background-color:var(--_nys-combobox-background-color--option--disabled);color:var(--_nys-combobox-color--option--disabled);cursor:not-allowed}.nys-combobox__optgroup{padding:var(--nys-space-100, 8px) var(--nys-space-150, 12px);border-bottom:var(--nys-border-width-sm, 1px) solid var(--nys-color-neutral-50, #ededed);-webkit-user-select:none;user-select:none;color:var(--nys-color-text);font-family:var(--nys-font-family-ui, "Proxima Nova");font-size:var(--nys-font-size-ui-md, 16px);font-style:normal;font-weight:700;line-height:var(--nys-font-lineheight-ui-md, 24px);letter-spacing:var(--nys-font-letterspacing-ui-md, .044px)}.nys-combobox__optgroup~.nys-combobox__option{padding-inline-start:var(--nys-space-300, 24px)}.nys-combobox__no-results{background-color:var(--_nys-combobox-background-color);padding:var(--_nys-combobox-padding--option);color:var(--_nys-combobox-color);cursor:not-allowed}.nys-combobox__listbox::-webkit-scrollbar{width:var(--nys-space-100, 8px)}.nys-combobox__listbox::-webkit-scrollbar-track{background:var(--nys-color-neutral-50, #eeeeee);border-radius:var(--_nys-combobox-border-radius)}.nys-combobox__listbox::-webkit-scrollbar-thumb{background:var(--nys-color-neutral-300, #a7a9ab);border-radius:var(--_nys-combobox-border-radius)}.nys-combobox__listbox::-webkit-scrollbar-thumb:hover{background:var(--nys-color-neutral-400, #909395)}';
+var Dh = Object.defineProperty, le = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Dh(e, t, o), o;
 };
-const $s = class $s extends kt {
+const Er = class Er extends Ct {
   constructor() {
-    super(...arguments), this.id = "", this.name = "", this.label = "", this.description = "", this.value = "", this.disabled = !1, this.required = !1, this.optional = !1, this.tooltip = "", this.form = null, this.width = "full", this.inverted = !1, this.showError = !1, this.errorMessage = "", this._isOpen = !1, this._filterText = "", this._highlightedIndex = -1, this._options = [], this._filteredOptions = [], this._dropdownAbove = !1, this._announcement = "", this._hasUserInteracted = !1, this._selectedLabel = "", this._defaultValue = "", this._hasResolvedSlottedValue = !1, this._handleDocumentClick = (e) => {
+    super(...arguments), this.id = "", this.name = "", this.label = "", this.description = "", this.value = "", this.disabled = !1, this.required = !1, this.optional = !1, this.tooltip = "", this.form = null, this.width = "full", this.inverted = !1, this.errorMessage = "", this._isOpen = !1, this._filterText = "", this._highlightedIndex = -1, this._options = [], this._filteredOptions = [], this._dropdownAbove = !1, this._announcement = "", this._hasUserInteracted = !1, this._selectedLabel = "", this._defaultValue = "", this._hasResolvedSlottedValue = !1, this._handleDocumentClick = (e) => {
       e.target === this || this.shadowRoot?.contains(e.target) || this._closeDropdown();
     };
   }
@@ -5435,16 +5518,16 @@ const $s = class $s extends kt {
     if (!e) return;
     const t = e.assignedElements({ flatten: !0 }), n = [];
     let o = "";
-    if (t.forEach((s) => {
-      if (s.tagName === "OPTION") {
-        const i = s;
+    if (t.forEach((r) => {
+      if (r.tagName === "OPTION") {
+        const i = r;
         n.push({
           value: i.value,
           label: i.textContent?.trim() || i.value,
           disabled: i.disabled
         }), i.selected && !o && (o = i.value);
-      } else if (s.tagName === "OPTGROUP") {
-        const i = s, u = i.label;
+      } else if (r.tagName === "OPTGROUP") {
+        const i = r, u = i.label;
         Array.from(i.children).forEach((p) => {
           if (p.tagName === "OPTION") {
             const b = p;
@@ -5458,8 +5541,8 @@ const $s = class $s extends kt {
         });
       }
     }), this._options = n, this._filteredOptions = n, this._hasResolvedSlottedValue || (this._hasResolvedSlottedValue = !0, !this.value && o && (this.value = o), this._defaultValue = this.value), this.value) {
-      const s = this._options.find((i) => i.value === this.value);
-      s && (this._selectedLabel = s.label, this._filterText = s.label);
+      const r = this._options.find((i) => i.value === this.value);
+      r && (this._selectedLabel = r.label, this._filterText = r.label);
     }
   }
   /**
@@ -5480,11 +5563,11 @@ const $s = class $s extends kt {
     ) : (this.clearValidity(), this._hasUserInteracted = !1);
   }
   _setValidityMessage(e = "") {
-    this.showError = !!e, this.internalValidationMessage = e, e ? this.setValidityFromState(
+    this.internalValidationMessage = e, e ? (this.setComponentError(!0), this.setValidityFromState(
       { customError: !0 },
       this.resolvedErrorMessage(),
       this._input
-    ) : this.clearValidity();
+    )) : (this.setComponentError(!1), this.clearValidity());
   }
   _validate() {
     if (!this._input) return;
@@ -5503,7 +5586,7 @@ const $s = class $s extends kt {
     if (e.preventDefault(), this._hasUserInteracted = !0, this._validate(), this._input) {
       const t = this.internals?.form;
       t ? Array.from(t.elements).find(
-        (s) => typeof s.checkValidity == "function" && !s.checkValidity()
+        (r) => typeof r.checkValidity == "function" && !r.checkValidity()
       ) === this && this._input.focus() : this._input.focus();
     }
   }
@@ -5513,12 +5596,12 @@ const $s = class $s extends kt {
    */
   _positionDropdown() {
     if (!this._listbox || !this._input) return;
-    const e = this._listbox, t = "--_nys-combobox-available-height", n = 4, o = 8, s = 80;
+    const e = this._listbox, t = "--_nys-combobox-available-height", n = 4, o = 8, r = 80;
     e.style.removeProperty(t);
     const i = e.offsetHeight, u = this._input.getBoundingClientRect(), p = window.innerHeight - u.bottom - n - o, b = u.top - n - o, g = i > p && b > p, x = g ? b : p;
     this._dropdownAbove = g, i > x && e.style.setProperty(
       t,
-      `${Math.max(x, s)}px`
+      `${Math.max(x, r)}px`
     );
   }
   /**
@@ -5571,9 +5654,9 @@ const $s = class $s extends kt {
     for (n < 0 ? n = this._filteredOptions.length - 1 : n >= this._filteredOptions.length && (n = 0); this._filteredOptions[n]?.disabled; )
       n += e, n < 0 && (n = this._filteredOptions.length - 1), n >= this._filteredOptions.length && (n = 0);
     this._highlightedIndex = n, this._scrollToHighlighted();
-    const o = this._filteredOptions[n], s = this._filteredOptions[n - e], i = this._filteredOptions.filter(
+    const o = this._filteredOptions[n], r = this._filteredOptions[n - e], i = this._filteredOptions.filter(
       (x) => !x.disabled
-    ), u = i.findIndex((x) => x.value === o.value) + 1, p = o.value === this.value ? "selected" : "unselected", g = o.group && o.group !== s?.group ? `${o.group}, ` : "";
+    ), u = i.findIndex((x) => x.value === o.value) + 1, p = o.value === this.value ? "selected" : "unselected", g = o.group && o.group !== r?.group ? `${o.group}, ` : "";
     this._announcement = `${g} ${o.label} ${u} of ${i.length}, ${p}`;
   }
   /**
@@ -5641,10 +5724,10 @@ const $s = class $s extends kt {
             ${n.group}
           </div>
         `));
-      const s = o === this._highlightedIndex, i = n.value === this.value;
+      const r = o === this._highlightedIndex, i = n.value === this.value;
       t.push(y`
         <div
-          class="nys-combobox__option ${s ? "nys-combobox__option--focused" : ""} ${i ? "nys-combobox__option--selected" : ""}"
+          class="nys-combobox__option ${r ? "nys-combobox__option--focused" : ""} ${i ? "nys-combobox__option--selected" : ""}"
           role="option"
           id="${this.id}--option-${o}"
           data-index="${o}"
@@ -5778,82 +5861,82 @@ const $s = class $s extends kt {
     `;
   }
 };
-$s.styles = $(Ah), $s.shadowRootOptions = {
+Er.styles = E(Ah), Er.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
-let Y = $s;
+let G = Er;
 le([
   l({ type: String, reflect: !0 })
-], Y.prototype, "id");
+], G.prototype, "id");
 le([
   l({ type: String, reflect: !0 })
-], Y.prototype, "name");
+], G.prototype, "name");
 le([
   l({ type: String })
-], Y.prototype, "label");
+], G.prototype, "label");
 le([
   l({ type: String })
-], Y.prototype, "description");
+], G.prototype, "description");
 le([
   l({ type: String })
-], Y.prototype, "value");
+], G.prototype, "value");
 le([
   l({ type: Boolean, reflect: !0 })
-], Y.prototype, "disabled");
+], G.prototype, "disabled");
 le([
   l({ type: Boolean, reflect: !0 })
-], Y.prototype, "required");
+], G.prototype, "required");
 le([
   l({ type: Boolean, reflect: !0 })
-], Y.prototype, "optional");
+], G.prototype, "optional");
 le([
   l({ type: String })
-], Y.prototype, "tooltip");
+], G.prototype, "tooltip");
 le([
   l({ type: String, reflect: !0 })
-], Y.prototype, "form");
+], G.prototype, "form");
 le([
   l({ type: String, reflect: !0 })
-], Y.prototype, "width");
+], G.prototype, "width");
 le([
   l({ type: Boolean, reflect: !0 })
-], Y.prototype, "inverted");
-le([
-  l({ type: Boolean, reflect: !0 })
-], Y.prototype, "showError");
+], G.prototype, "inverted");
 le([
   l({ type: String })
-], Y.prototype, "errorMessage");
+], G.prototype, "errorMessage");
+le([
+  l({ type: Boolean, reflect: !0, noAccessor: !0 })
+], G.prototype, "showError");
 le([
   C()
-], Y.prototype, "_isOpen");
+], G.prototype, "_isOpen");
 le([
   C()
-], Y.prototype, "_filterText");
+], G.prototype, "_filterText");
 le([
   C()
-], Y.prototype, "_highlightedIndex");
+], G.prototype, "_highlightedIndex");
 le([
   C()
-], Y.prototype, "_options");
+], G.prototype, "_options");
 le([
   C()
-], Y.prototype, "_filteredOptions");
+], G.prototype, "_filteredOptions");
 le([
   C()
-], Y.prototype, "_dropdownAbove");
+], G.prototype, "_dropdownAbove");
 le([
   C()
-], Y.prototype, "_announcement");
+], G.prototype, "_announcement");
 le([
   fo("input")
-], Y.prototype, "_input");
+], G.prototype, "_input");
 le([
   fo(".nys-combobox__listbox")
-], Y.prototype, "_listbox");
-customElements.get("nys-combobox") || customElements.define("nys-combobox", Y);
-const Lh = ':host{--_nys-datepicker-width: fit-content;--_nys-datepicker-width--input: var(--nys-form-width-md, 200px);--_nys-datepicker-gap: var(--nys-space-100, 8px);--_nys-datepicker-height: var(--nys-size-600, 48px);--_nys-datepicker-radius: var(--nys-radius-xl, 12px);--_nys-datepicker-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-datepicker-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-datepicker-space-sm: var(--nys-space-50, 4px);--_nys-datepicker-space-md: var(--nys-space-100, 8px);--_nys-datepicker-space-lg: var(--nys-space-150, 12px);--_nys-datepicker-border-width: var(--nys-border-width-sm, 1px);--_nys-datepicker-border-color: var(--nys-color-neutral-400, #909395);--_nys-datepicker-border-radius: var(--nys-radius-md, 4px);--_nys-datepicker-outline-color--hover: var(--nys-color-neutral-900, #1b1b1b);--_nys-datepicker-outline-color--focus: var(--nys-color-focus, #004dd1);--_nys-datepicker-font-size: var(--nys-font-size-ui-md, 16px);--_nys-datepicker-font-weight: var(--nys-font-weight-regular, 400);--_nys-datepicker-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-datepicker-letterspacing: var(--nys-font-letterspacing-ui-md, .044px);--_nys-datepicker-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-datepicker-text-color: var(--nys-color-text, #1b1b1b);--_nys-datepicker-text-disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-datepicker-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-datepicker-background-color--button--active: var( --nys-color-gray-100, #d0d0ce );--_nys-datepicker-padding--calendar: var(--nys-space-200, 16px);--_nys-datepicker-color--calendar--weekends: var( --nys-color-text-weaker, #797c7f );--_nys-datepicker-gap--calendar-row: var(--nys-space-2-px, 2px);--_nys-datepicker-font-size--date: var(--nys-font-size-ui-sm, 14px);--_nys-datepicker-background-color--date--hover: var( --nys-color-neutral-50, #ededed );--_nys-datepicker-background-color--date--active: var( --nys-color-neutral-100, #d0d0ce );--_nys-datepicker-background-color--date--selected: var( --nys-color-info-weak, #e5effa );--_nys-datepicker-focus-ring--date: var(--nys-color-link, #004dd1);--_nys-datepicker-color--date: var(--nys-color-text, #1b1b1b);--_nys-datepicker-color--date--hover: var(--nys-color-text, #1b1b1b);--_nys-datepicker-color--date--selected: var(--nys-color-info, #004dd1);--_nys-datepicker-color--date--disabled: var( --nys-color-text-disabled, #bec0c1 );--_nys-datepicker-border-color--date--disabled: var( --nys-color-neutral-200, #bec0c1 );--_nys-datepicker-background-color--navigation--hover: var( --nys-color-neutral-10, #f6f6f6 );--_nys-datepicker-background-color--navigation--pressed: var( --nys-color-neutral-50, #ededed );--_nys-datepicker-background-color--navigation--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-datepicker-color--navigation--hover: var( --nys-color-neutral-900, #1b1b1b );--_nys-datepicker-color--navigation--pressed: var( --nys-color-neutral-900, #1b1b1b );--_nys-datepicker-color--navigation--disabled: var( --nys-color-neutral-200, #bec0c1 );--_nys-datepicker-box-shadow-border--navigation: inset 0 0 0 1px var(--nys-color-neutral-900, #1b1b1b)}:host([width=lg]){--_nys-datepicker-width--input: var(--nys-form-width-lg, 384px)}:host([width=full]){--_nys-datepicker-width--input: 100%}:host([showError]){--_nys-datepicker-border-color: var(--nys-color-danger, #b52c2c)}:host([inverted]){--_nys-datepicker-outline-color--focus: var( --nys-color-focus-reverse, #7aa5e7 )}.nys-datepicker--container{position:relative;display:flex;flex-direction:column;gap:var(--_nys-datepicker-space-sm);font-family:var(--_nys-datepicker-font-family);font-size:var(--_nys-datepicker-font-size);font-weight:var(--_nys-datepicker-font-weight);line-height:var(--_nys-datepicker-line-height);width:100%}.nys-datepicker--container .nys-datepicker--input-container{position:relative;width:var(--_nys-datepicker-width--input);display:flex;cursor:pointer}.nys-datepicker--container .nys-datepicker--input-container.disabled #calendar-button{cursor:not-allowed;color:var(--_nys-datepicker-color--date--disabled)}.nys-datepicker--container .nys-datepicker--input-container .nys-datepicker--input{cursor:text;text-align:start;font-family:var(--_nys-datepicker-font-family);font-size:var(--_nys-datepicker-font-size);flex:1;height:24px;outline:transparent solid 1px;border-radius:var(--_nys-datepicker-border-radius);border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-border-color);background-color:var(--_nys-datepicker-background-color);padding:var(--_nys-datepicker-space-md) var(--_nys-datepicker-space-md) var(--_nys-datepicker-space-md) var(--_nys-datepicker-space-lg);color:var(--_nys-datepicker-color)}.nys-datepicker--container .nys-datepicker--input-container .nys-datepicker--input:hover{outline-color:var(--_nys-datepicker-outline-color--hover);border-color:var(--_nys-datepicker-outline-color--hover)}.nys-datepicker--container .nys-datepicker--input-container .nys-datepicker--input:focus{outline-color:var(--_nys-datepicker-outline-color--focus);border-color:var(--_nys-datepicker-outline-color--focus)}.nys-datepicker--container .nys-datepicker--input-container .nys-datepicker--input:disabled{border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--disabled);cursor:not-allowed;color:var(--_nys-datepicker-color--disabled)}.nys-datepicker--container .nys-datepicker--input-container .nys-datepicker--input::-webkit-date-and-time-value{text-align:start}.nys-datepicker--container .nys-datepicker--input-container input[type=date]::-webkit-inner-spin-button,.nys-datepicker--container .nys-datepicker--input-container input[type=date]::-webkit-calendar-picker-indicator{display:none;appearance:none}.nys-datepicker--container .nys-datepicker--input-container #calendar-button{display:flex;align-items:center;justify-content:center;padding:var(--_nys-datepicker-space-sm);border-radius:var(--_nys-datepicker-border-radius);border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-background-color);outline:transparent solid 1px;background-color:var(--_nys-datepicker-background-color);position:absolute;top:50%;right:var(--_nys-datepicker-space-sm);transform:translateY(-50%);cursor:pointer}.nys-datepicker--container .nys-datepicker--input-container #calendar-button:hover{outline-color:var(--_nys-datepicker-background-color--date--hover);border-color:var(--_nys-datepicker-background-color--date--hover);background:var(--_nys-datepicker-background-color--date--hover)}.nys-datepicker--container .nys-datepicker--input-container #calendar-button:active{outline-color:var(--_nys-datepicker-background-color--button--active);border-color:var(--_nys-datepicker-background-color--button--active);background:var(--_nys-datepicker-background-color--button--active)}.nys-datepicker--container .nys-datepicker--input-container #calendar-button:focus:not(:active):not(:disabled){outline-color:var(--_nys-datepicker-outline-color--focus);border-color:var(--_nys-datepicker-outline-color--focus)}.nys-datepicker--container .wc-datepicker--container{display:flex;width:fit-content}.nys-datepicker--container .wc-datepicker--container *{flex:1}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}wc-datepicker{display:none;padding:var(--_nys-datepicker-padding--calendar);border-radius:var(--_nys-datepicker-border-radius);border:var(--_nys-datepicker-border-width) solid var(--nys-color-neutral-100, #d0d0ce);background-color:var(--_nys-datepicker-background-color);box-shadow:0 4px 6px -1px var(--nys-color-black-transparent-100, rgba(27, 27, 27, .1)),0 4px 6px -1px var(--nys-color-black-transparent-50, rgba(27, 27, 27, .01));color:var(--_nys-datepicker-text-color);margin-bottom:3px}wc-datepicker.active{display:flex;flex-direction:column-reverse;position:absolute;z-index:1}wc-datepicker .position-top{box-shadow:0 -4px 6px -1px var(--nys-color-black-transparent-100, rgba(27, 27, 27, .1)),0 -4px 6px -1px var(--nys-color-black-transparent-50, rgba(27, 27, 27, .01))}wc-datepicker *,wc-datepicker *:before,wc-datepicker *:after{margin:0;box-sizing:border-box}.wc-datepicker{display:block;width:min-content;font-family:var(--_nys-datepicker-font-family);font-size:var(--_nys-datepicker-font-size--date);font-weight:400;line-height:var(--_nys-datepicker-line-height);letter-spacing:var(--_nys-datepicker-letterspacing)}.wc-datepicker__header{display:flex;align-items:center;gap:var(--_nys-datepicker-space-sm)}.wc-datepicker__current-month{display:flex;flex-grow:1;gap:var(--_nys-datepicker-space-sm)}.wc-datepicker__month-select,.wc-datepicker__year-select{display:flex;align-items:center;font-size:var(--_nys-datepicker-font-size);font-family:var(--_nys-datepicker-font-family);padding:var(--_nys-datepicker-space-md) var(--_nys-datepicker-space-lg);border:solid var(--_nys-datepicker-border-width) var(--_nys-datepicker-border-color);border-radius:.25rem;color:var(--_nys-datepicker-color);background-color:var(--_nys-datepicker-background-color);line-height:var(--_nys-datepicker-line-height)}.wc-datepicker__month-select:hover:not(:disabled),.wc-datepicker__year-select:hover:not(:disabled){border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--hover);background-color:var(--_nys-datepicker-background-color--navigation--hover);box-shadow:var(--_nys-datepicker-box-shadow-border--navigation)}.wc-datepicker__month-select:active:not(:disabled),.wc-datepicker__month-select[aria-pressed=true],.wc-datepicker__year-select:active:not(:disabled),.wc-datepicker__year-select[aria-pressed=true]{border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--pressed);background-color:var(--_nys-datepicker-background-color--navigation--pressed);box-shadow:var(--_nys-datepicker-box-shadow-border--navigation)}.wc-datepicker__month-select:disabled,.wc-datepicker__month-select[aria-disabled=true],.wc-datepicker__year-select:disabled,.wc-datepicker__year-select[aria-disabled=true]{border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--disabled);background-color:var(--_nys-datepicker-background-color--navigation--disabled);color:var(--_nys-datepicker-color--disabled)}.wc-datepicker .month-wrapper{position:relative;width:135px;display:flex;align-items:center;align-self:stretch}.wc-datepicker .month-wrapper #wc-month-dropdown-icon{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none}.wc-datepicker__month-select{width:100%;max-width:100%;flex-grow:1;cursor:pointer;appearance:none;text-overflow:ellipsis;padding-right:var(--nys-space-400, 32px)}.wc-datepicker__month-select>*{width:91px;height:24px}.wc-datepicker__year-select{border:solid var(--_nys-datepicker-border-width) var(--_nys-datepicker-border-color);border-radius:.25rem;padding-right:var(--_nys-datepicker-space-sm);max-width:5rem}.wc-datepicker__previous-month-button,.wc-datepicker__next-month-button,.wc-datepicker__previous-year-button,.wc-datepicker__next-year-button{display:inline-flex;width:40px;max-width:40px;max-height:42px;padding:var(--_nys-datepicker-space-lg);justify-content:center;align-items:center;border:solid var(--_nys-datepicker-border-width) var(--_nys-datepicker-border-color);border-radius:.25rem;color:var(--_nys-datepicker-color--date);background-color:var(--_nys-datepicker-background-color);cursor:pointer}.wc-datepicker__previous-month-button:hover:not(:disabled),.wc-datepicker__next-month-button:hover:not(:disabled),.wc-datepicker__previous-year-button:hover:not(:disabled),.wc-datepicker__next-year-button:hover:not(:disabled){background-color:var(--_nys-datepicker-background-color--navigation--hover);box-shadow:var(--_nys-datepicker-box-shadow-border--navigation);border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--hover)}.wc-datepicker__previous-month-button:active:not(:disabled),.wc-datepicker__previous-month-button[aria-pressed=true],.wc-datepicker__next-month-button:active:not(:disabled),.wc-datepicker__next-month-button[aria-pressed=true],.wc-datepicker__previous-year-button:active:not(:disabled),.wc-datepicker__previous-year-button[aria-pressed=true],.wc-datepicker__next-year-button:active:not(:disabled),.wc-datepicker__next-year-button[aria-pressed=true]{background-color:var(--_nys-datepicker-background-color--navigation--pressed);box-shadow:var(--_nys-datepicker-box-shadow-border--navigation);border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--pressed)}.wc-datepicker__previous-month-button:disabled,.wc-datepicker__previous-month-button[aria-disabled=true],.wc-datepicker__previous-month-button--disabled,.wc-datepicker__next-month-button:disabled,.wc-datepicker__next-month-button[aria-disabled=true],.wc-datepicker__next-month-button--disabled,.wc-datepicker__previous-year-button:disabled,.wc-datepicker__previous-year-button[aria-disabled=true],.wc-datepicker__previous-year-button--disabled,.wc-datepicker__next-year-button:disabled,.wc-datepicker__next-year-button[aria-disabled=true],.wc-datepicker__next-year-button--disabled{cursor:not-allowed;background-color:var(--_nys-datepicker-background-color--navigation--disabled);border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--disabled);color:var(--_nys-datepicker-color--disabled)}.wc-datepicker__calendar{width:100%;table-layout:fixed;border-collapse:collapse}.wc-datepicker__weekday{padding:var(--_nys-datepicker-padding--calendar) 0 var(--_nys-datepicker-space-sm) 0;min-width:var(--nys-size-500, 40px);font-weight:600;aspect-ratio:1}.wc-datepicker__weekday>span{width:42.3px;height:24px;display:flex;justify-content:center;align-items:center}.wc-datepicker__weekday[aria-label=Saturday],.wc-datepicker__weekday[aria-label=Sunday]{color:var(--_nys-datepicker-color--calendar--weekends)}.wc-datepicker__date{padding:var(--_nys-datepicker-space-md);text-align:center;cursor:pointer;border-radius:var(--nys-radius-lg)}.wc-datepicker__date:focus,.wc-datepicker__date:focus-visible{outline:none}.wc-datepicker__date:focus{box-shadow:inset 0 0 0 2px var(--_nys-datepicker-focus-ring--date)}.wc-datepicker__date:hover:not(.wc-datepicker__date--selected):not(:active){color:var(--_nys-datepicker-color--date--hover);background-color:var(--_nys-datepicker-background-color--date--hover)}.wc-datepicker__date:active{color:var(--_nys-datepicker-color--date--hover);background-color:var(--_nys-datepicker-background-color--date--active)}.wc-datepicker__date>*{display:flex;justify-content:center;align-items:center;aspect-ratio:1;width:24.3px;height:24px}.wc-datepicker__date--today{font-weight:600;color:var(--_nys-datepicker-color--date--selected)}.wc-datepicker__date--today>*{font-style:normal;text-decoration-line:underline}.wc-datepicker__date--selected{text-decoration-line:none;background-color:var(--_nys-datepicker-background-color--date--selected);color:var(--_nys-datepicker-color--date--selected)}.wc-datepicker__date--selected>*{font-weight:600}.wc-datepicker__date--disabled{color:var(--_nys-datepicker-color--date--disabled);cursor:default}.wc-datepicker__date--disabled:not(.wc-datepicker__date--disabled--selected,.wc-datepicker__date--disabled--in-range):hover{background-color:transparent}.wc-datepicker__date.wc-datepicker__date--overflowing{color:var(--_nys-datepicker-text-disabled)}.wc-datepicker__date.wc-datepicker__date--overflowing:hover,.wc-datepicker__date.wc-datepicker__date--overflowing:active{color:var(--_nys-datepicker-color)}.wc-datepicker--button-container{display:flex;padding-top:var(--_nys-datepicker-space-lg);align-items:flex-end;gap:var(--_nys-datepicker-padding--calendar);align-self:stretch}.wc-datepicker tr.wc-datepicker__calendar-row.sc-wc-datepicker{display:flex;align-items:center;gap:var(--_nys-datepicker-gap--calendar-row);align-self:stretch}', xo = {
+], G.prototype, "_listbox");
+customElements.get("nys-combobox") || customElements.define("nys-combobox", G);
+const Lh = ':host{display:block;--_nys-datepicker-width: fit-content;--_nys-datepicker-width--input: var(--nys-form-width-md, 200px);--_nys-datepicker-gap: var(--nys-space-100, 8px);--_nys-datepicker-height: var(--nys-size-600, 48px);--_nys-datepicker-radius: var(--nys-radius-xl, 12px);--_nys-datepicker-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-datepicker-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-datepicker-space-sm: var(--nys-space-50, 4px);--_nys-datepicker-space-md: var(--nys-space-100, 8px);--_nys-datepicker-space-lg: var(--nys-space-150, 12px);--_nys-datepicker-border-width: var(--nys-border-width-sm, 1px);--_nys-datepicker-border-color: var(--nys-color-neutral-400, #909395);--_nys-datepicker-border-radius: var(--nys-radius-md, 4px);--_nys-datepicker-outline-color--hover: var(--nys-color-neutral-900, #1b1b1b);--_nys-datepicker-outline-color--focus: var(--nys-color-focus, #004dd1);--_nys-datepicker-font-size: var(--nys-font-size-ui-md, 16px);--_nys-datepicker-font-weight: var(--nys-font-weight-regular, 400);--_nys-datepicker-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-datepicker-letterspacing: var(--nys-font-letterspacing-ui-md, .044px);--_nys-datepicker-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-datepicker-text-color: var(--nys-color-text, #1b1b1b);--_nys-datepicker-text-disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-datepicker-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-datepicker-background-color--button--active: var( --nys-color-gray-100, #d0d0ce );--_nys-datepicker-padding--calendar: var(--nys-space-200, 16px);--_nys-datepicker-color--calendar--weekends: var( --nys-color-text-weaker, #797c7f );--_nys-datepicker-gap--calendar-row: var(--nys-space-2-px, 2px);--_nys-datepicker-font-size--date: var(--nys-font-size-ui-sm, 14px);--_nys-datepicker-background-color--date--hover: var( --nys-color-neutral-50, #ededed );--_nys-datepicker-background-color--date--active: var( --nys-color-neutral-100, #d0d0ce );--_nys-datepicker-background-color--date--selected: var( --nys-color-info-weak, #e5effa );--_nys-datepicker-focus-ring--date: var(--nys-color-link, #004dd1);--_nys-datepicker-color--date: var(--nys-color-text, #1b1b1b);--_nys-datepicker-color--date--hover: var(--nys-color-text, #1b1b1b);--_nys-datepicker-color--date--selected: var(--nys-color-info, #004dd1);--_nys-datepicker-color--date--disabled: var( --nys-color-text-disabled, #bec0c1 );--_nys-datepicker-border-color--date--disabled: var( --nys-color-neutral-200, #bec0c1 );--_nys-datepicker-background-color--navigation--hover: var( --nys-color-neutral-10, #f6f6f6 );--_nys-datepicker-background-color--navigation--pressed: var( --nys-color-neutral-50, #ededed );--_nys-datepicker-background-color--navigation--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-datepicker-color--navigation--hover: var( --nys-color-neutral-900, #1b1b1b );--_nys-datepicker-color--navigation--pressed: var( --nys-color-neutral-900, #1b1b1b );--_nys-datepicker-color--navigation--disabled: var( --nys-color-neutral-200, #bec0c1 );--_nys-datepicker-box-shadow-border--navigation: inset 0 0 0 1px var(--nys-color-neutral-900, #1b1b1b)}:host([hidden]){display:none}:host([width=lg]){--_nys-datepicker-width--input: var(--nys-form-width-lg, 384px)}:host([width=full]){--_nys-datepicker-width--input: 100%}:host([showError]){--_nys-datepicker-border-color: var(--nys-color-danger, #b52c2c)}:host([inverted]){--_nys-datepicker-outline-color--focus: var( --nys-color-focus-reverse, #7aa5e7 )}.nys-datepicker--container{position:relative;display:flex;flex-direction:column;gap:var(--_nys-datepicker-space-sm);font-family:var(--_nys-datepicker-font-family);font-size:var(--_nys-datepicker-font-size);font-weight:var(--_nys-datepicker-font-weight);line-height:var(--_nys-datepicker-line-height);width:100%}.nys-datepicker--container .nys-datepicker--input-container{position:relative;width:var(--_nys-datepicker-width--input);display:flex;cursor:pointer}.nys-datepicker--container .nys-datepicker--input-container.disabled #calendar-button{cursor:not-allowed;color:var(--_nys-datepicker-color--date--disabled)}.nys-datepicker--container .nys-datepicker--input-container .nys-datepicker--input{cursor:text;text-align:start;font-family:var(--_nys-datepicker-font-family);font-size:var(--_nys-datepicker-font-size);flex:1;height:24px;outline:transparent solid 1px;border-radius:var(--_nys-datepicker-border-radius);border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-border-color);background-color:var(--_nys-datepicker-background-color);padding:var(--_nys-datepicker-space-md) var(--_nys-datepicker-space-md) var(--_nys-datepicker-space-md) var(--_nys-datepicker-space-lg);color:var(--_nys-datepicker-color)}.nys-datepicker--container .nys-datepicker--input-container .nys-datepicker--input:hover{outline-color:var(--_nys-datepicker-outline-color--hover);border-color:var(--_nys-datepicker-outline-color--hover)}.nys-datepicker--container .nys-datepicker--input-container .nys-datepicker--input:focus{outline-color:var(--_nys-datepicker-outline-color--focus);border-color:var(--_nys-datepicker-outline-color--focus)}.nys-datepicker--container .nys-datepicker--input-container .nys-datepicker--input:disabled{border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--disabled);cursor:not-allowed;color:var(--_nys-datepicker-color--disabled)}.nys-datepicker--container .nys-datepicker--input-container .nys-datepicker--input::-webkit-date-and-time-value{text-align:start}.nys-datepicker--container .nys-datepicker--input-container input[type=date]::-webkit-inner-spin-button,.nys-datepicker--container .nys-datepicker--input-container input[type=date]::-webkit-calendar-picker-indicator{display:none;appearance:none}.nys-datepicker--container .nys-datepicker--input-container #calendar-button{display:flex;align-items:center;justify-content:center;padding:var(--_nys-datepicker-space-sm);border-radius:var(--_nys-datepicker-border-radius);border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-background-color);outline:transparent solid 1px;background-color:var(--_nys-datepicker-background-color);position:absolute;top:50%;right:var(--_nys-datepicker-space-sm);transform:translateY(-50%);cursor:pointer}.nys-datepicker--container .nys-datepicker--input-container #calendar-button:hover{outline-color:var(--_nys-datepicker-background-color--date--hover);border-color:var(--_nys-datepicker-background-color--date--hover);background:var(--_nys-datepicker-background-color--date--hover)}.nys-datepicker--container .nys-datepicker--input-container #calendar-button:active{outline-color:var(--_nys-datepicker-background-color--button--active);border-color:var(--_nys-datepicker-background-color--button--active);background:var(--_nys-datepicker-background-color--button--active)}.nys-datepicker--container .nys-datepicker--input-container #calendar-button:focus:not(:active):not(:disabled){outline-color:var(--_nys-datepicker-outline-color--focus);border-color:var(--_nys-datepicker-outline-color--focus)}.nys-datepicker--container .wc-datepicker--container{display:flex;width:fit-content}.nys-datepicker--container .wc-datepicker--container *{flex:1}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}wc-datepicker{display:none;padding:var(--_nys-datepicker-padding--calendar);border-radius:var(--_nys-datepicker-border-radius);border:var(--_nys-datepicker-border-width) solid var(--nys-color-neutral-100, #d0d0ce);background-color:var(--_nys-datepicker-background-color);box-shadow:0 4px 6px -1px var(--nys-color-black-transparent-100, rgba(27, 27, 27, .1)),0 4px 6px -1px var(--nys-color-black-transparent-50, rgba(27, 27, 27, .01));color:var(--_nys-datepicker-text-color);margin-bottom:3px}wc-datepicker.active{display:flex;flex-direction:column-reverse;position:absolute;z-index:1}wc-datepicker .position-top{box-shadow:0 -4px 6px -1px var(--nys-color-black-transparent-100, rgba(27, 27, 27, .1)),0 -4px 6px -1px var(--nys-color-black-transparent-50, rgba(27, 27, 27, .01))}wc-datepicker *,wc-datepicker *:before,wc-datepicker *:after{margin:0;box-sizing:border-box}.wc-datepicker{display:block;width:min-content;font-family:var(--_nys-datepicker-font-family);font-size:var(--_nys-datepicker-font-size--date);font-weight:400;line-height:var(--_nys-datepicker-line-height);letter-spacing:var(--_nys-datepicker-letterspacing)}.wc-datepicker__header{display:flex;align-items:center;gap:var(--_nys-datepicker-space-sm)}.wc-datepicker__current-month{display:flex;flex-grow:1;gap:var(--_nys-datepicker-space-sm)}.wc-datepicker__month-select,.wc-datepicker__year-select{display:flex;align-items:center;font-size:var(--_nys-datepicker-font-size);font-family:var(--_nys-datepicker-font-family);padding:var(--_nys-datepicker-space-md) var(--_nys-datepicker-space-lg);border:solid var(--_nys-datepicker-border-width) var(--_nys-datepicker-border-color);border-radius:.25rem;color:var(--_nys-datepicker-color);background-color:var(--_nys-datepicker-background-color);line-height:var(--_nys-datepicker-line-height)}.wc-datepicker__month-select:hover:not(:disabled),.wc-datepicker__year-select:hover:not(:disabled){border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--hover);background-color:var(--_nys-datepicker-background-color--navigation--hover);box-shadow:var(--_nys-datepicker-box-shadow-border--navigation)}.wc-datepicker__month-select:active:not(:disabled),.wc-datepicker__month-select[aria-pressed=true],.wc-datepicker__year-select:active:not(:disabled),.wc-datepicker__year-select[aria-pressed=true]{border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--pressed);background-color:var(--_nys-datepicker-background-color--navigation--pressed);box-shadow:var(--_nys-datepicker-box-shadow-border--navigation)}.wc-datepicker__month-select:disabled,.wc-datepicker__month-select[aria-disabled=true],.wc-datepicker__year-select:disabled,.wc-datepicker__year-select[aria-disabled=true]{border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--disabled);background-color:var(--_nys-datepicker-background-color--navigation--disabled);color:var(--_nys-datepicker-color--disabled)}.wc-datepicker .month-wrapper{position:relative;width:135px;display:flex;align-items:center;align-self:stretch}.wc-datepicker .month-wrapper #wc-month-dropdown-icon{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none}.wc-datepicker__month-select{width:100%;max-width:100%;flex-grow:1;cursor:pointer;appearance:none;text-overflow:ellipsis;padding-right:var(--nys-space-400, 32px)}.wc-datepicker__month-select>*{width:91px;height:24px}.wc-datepicker__year-select{border:solid var(--_nys-datepicker-border-width) var(--_nys-datepicker-border-color);border-radius:.25rem;padding-right:var(--_nys-datepicker-space-sm);max-width:5rem}.wc-datepicker__previous-month-button,.wc-datepicker__next-month-button,.wc-datepicker__previous-year-button,.wc-datepicker__next-year-button{display:inline-flex;width:40px;max-width:40px;max-height:42px;padding:var(--_nys-datepicker-space-lg);justify-content:center;align-items:center;border:solid var(--_nys-datepicker-border-width) var(--_nys-datepicker-border-color);border-radius:.25rem;color:var(--_nys-datepicker-color--date);background-color:var(--_nys-datepicker-background-color);cursor:pointer}.wc-datepicker__previous-month-button:hover:not(:disabled),.wc-datepicker__next-month-button:hover:not(:disabled),.wc-datepicker__previous-year-button:hover:not(:disabled),.wc-datepicker__next-year-button:hover:not(:disabled){background-color:var(--_nys-datepicker-background-color--navigation--hover);box-shadow:var(--_nys-datepicker-box-shadow-border--navigation);border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--hover)}.wc-datepicker__previous-month-button:active:not(:disabled),.wc-datepicker__previous-month-button[aria-pressed=true],.wc-datepicker__next-month-button:active:not(:disabled),.wc-datepicker__next-month-button[aria-pressed=true],.wc-datepicker__previous-year-button:active:not(:disabled),.wc-datepicker__previous-year-button[aria-pressed=true],.wc-datepicker__next-year-button:active:not(:disabled),.wc-datepicker__next-year-button[aria-pressed=true]{background-color:var(--_nys-datepicker-background-color--navigation--pressed);box-shadow:var(--_nys-datepicker-box-shadow-border--navigation);border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--pressed)}.wc-datepicker__previous-month-button:disabled,.wc-datepicker__previous-month-button[aria-disabled=true],.wc-datepicker__previous-month-button--disabled,.wc-datepicker__next-month-button:disabled,.wc-datepicker__next-month-button[aria-disabled=true],.wc-datepicker__next-month-button--disabled,.wc-datepicker__previous-year-button:disabled,.wc-datepicker__previous-year-button[aria-disabled=true],.wc-datepicker__previous-year-button--disabled,.wc-datepicker__next-year-button:disabled,.wc-datepicker__next-year-button[aria-disabled=true],.wc-datepicker__next-year-button--disabled{cursor:not-allowed;background-color:var(--_nys-datepicker-background-color--navigation--disabled);border:var(--_nys-datepicker-border-width) solid var(--_nys-datepicker-color--navigation--disabled);color:var(--_nys-datepicker-color--disabled)}.wc-datepicker__calendar{width:100%;table-layout:fixed;border-collapse:collapse}.wc-datepicker__weekday{padding:var(--_nys-datepicker-padding--calendar) 0 var(--_nys-datepicker-space-sm) 0;min-width:var(--nys-size-500, 40px);font-weight:600;aspect-ratio:1}.wc-datepicker__weekday>span{width:42.3px;height:24px;display:flex;justify-content:center;align-items:center}.wc-datepicker__weekday[aria-label=Saturday],.wc-datepicker__weekday[aria-label=Sunday]{color:var(--_nys-datepicker-color--calendar--weekends)}.wc-datepicker__date{padding:var(--_nys-datepicker-space-md);text-align:center;cursor:pointer;border-radius:var(--nys-radius-lg)}.wc-datepicker__date:focus,.wc-datepicker__date:focus-visible{outline:none}.wc-datepicker__date:focus{box-shadow:inset 0 0 0 2px var(--_nys-datepicker-focus-ring--date)}.wc-datepicker__date:hover:not(.wc-datepicker__date--selected):not(:active){color:var(--_nys-datepicker-color--date--hover);background-color:var(--_nys-datepicker-background-color--date--hover)}.wc-datepicker__date:active{color:var(--_nys-datepicker-color--date--hover);background-color:var(--_nys-datepicker-background-color--date--active)}.wc-datepicker__date>*{display:flex;justify-content:center;align-items:center;aspect-ratio:1;width:24.3px;height:24px}.wc-datepicker__date--today{font-weight:600;color:var(--_nys-datepicker-color--date--selected)}.wc-datepicker__date--today>*{font-style:normal;text-decoration-line:underline}.wc-datepicker__date--selected{text-decoration-line:none;background-color:var(--_nys-datepicker-background-color--date--selected);color:var(--_nys-datepicker-color--date--selected)}.wc-datepicker__date--selected>*{font-weight:600}.wc-datepicker__date--disabled{color:var(--_nys-datepicker-color--date--disabled);cursor:default}.wc-datepicker__date--disabled:not(.wc-datepicker__date--disabled--selected,.wc-datepicker__date--disabled--in-range):hover{background-color:transparent}.wc-datepicker__date.wc-datepicker__date--overflowing{color:var(--_nys-datepicker-text-disabled)}.wc-datepicker__date.wc-datepicker__date--overflowing:hover,.wc-datepicker__date.wc-datepicker__date--overflowing:active{color:var(--_nys-datepicker-color)}.wc-datepicker--button-container{display:flex;padding-top:var(--_nys-datepicker-space-lg);align-items:flex-end;gap:var(--_nys-datepicker-padding--calendar);align-self:stretch}.wc-datepicker tr.wc-datepicker__calendar-row.sc-wc-datepicker{display:flex;align-items:center;gap:var(--_nys-datepicker-gap--calendar-row);align-self:stretch}', xo = {
   allRenderFn: !1,
   cmpDidLoad: !0,
   cmpDidUnload: !1,
@@ -5937,58 +6020,58 @@ const Lh = ':host{--_nys-datepicker-width: fit-content;--_nys-datepicker-width--
   transformTagName: !1,
   attachStyles: !0
 };
-let wo, zc, Rs, Mc = !1, ps = !1, va = !1, pt = !1, Dl = null, ha = !1;
-const uo = (r, e = "") => () => {
-}, Ll = "http://www.w3.org/1999/xlink", Tl = {}, Th = "http://www.w3.org/2000/svg", zh = "http://www.w3.org/1999/xhtml", Mh = (r) => r != null, _a = (r) => (r = typeof r, r === "object" || r === "function");
-function Ih(r) {
+let wo, zc, Rr, Mc = !1, pr = !1, va = !1, pt = !1, Dl = null, ha = !1;
+const uo = (s, e = "") => () => {
+}, Ll = "http://www.w3.org/1999/xlink", Tl = {}, Th = "http://www.w3.org/2000/svg", zh = "http://www.w3.org/1999/xhtml", Mh = (s) => s != null, _a = (s) => (s = typeof s, s === "object" || s === "function");
+function Ih(s) {
   var e, t, n;
-  return (n = (t = (e = r.head) === null || e === void 0 ? void 0 : e.querySelector('meta[name="csp-nonce"]')) === null || t === void 0 ? void 0 : t.getAttribute("content")) !== null && n !== void 0 ? n : void 0;
+  return (n = (t = (e = s.head) === null || e === void 0 ? void 0 : e.querySelector('meta[name="csp-nonce"]')) === null || t === void 0 ? void 0 : t.getAttribute("content")) !== null && n !== void 0 ? n : void 0;
 }
-const D = (r, e, ...t) => {
-  let n = null, o = null, s = null, i = !1, u = !1;
+const D = (s, e, ...t) => {
+  let n = null, o = null, r = null, i = !1, u = !1;
   const p = [], b = (x) => {
     for (let k = 0; k < x.length; k++)
-      n = x[k], Array.isArray(n) ? b(n) : n != null && typeof n != "boolean" && ((i = typeof r != "function" && !_a(n)) && (n = String(n)), i && u ? p[p.length - 1].$text$ += n : p.push(i ? fs(null, n) : n), u = i);
+      n = x[k], Array.isArray(n) ? b(n) : n != null && typeof n != "boolean" && ((i = typeof s != "function" && !_a(n)) && (n = String(n)), i && u ? p[p.length - 1].$text$ += n : p.push(i ? fr(null, n) : n), u = i);
   };
   if (b(t), e) {
-    e.key && (o = e.key), e.name && (s = e.name);
+    e.key && (o = e.key), e.name && (r = e.name);
     {
       const x = e.className || e.class;
       x && (e.class = typeof x != "object" ? x : Object.keys(x).filter((k) => x[k]).join(" "));
     }
   }
-  if (typeof r == "function")
-    return r(e === null ? {} : e, p, Rh);
-  const g = fs(r, null);
-  return g.$attrs$ = e, p.length > 0 && (g.$children$ = p), g.$key$ = o, g.$name$ = s, g;
-}, fs = (r, e) => {
+  if (typeof s == "function")
+    return s(e === null ? {} : e, p, Rh);
+  const g = fr(s, null);
+  return g.$attrs$ = e, p.length > 0 && (g.$children$ = p), g.$key$ = o, g.$name$ = r, g;
+}, fr = (s, e) => {
   const t = {
     $flags$: 0,
-    $tag$: r,
+    $tag$: s,
     $text$: e,
     $elm$: null,
     $children$: null
   };
   return t.$attrs$ = null, t.$key$ = null, t.$name$ = null, t;
-}, Ic = {}, Oh = (r) => r && r.$tag$ === Ic, Rh = {
-  forEach: (r, e) => r.map(zl).forEach(e),
-  map: (r, e) => r.map(zl).map(e).map(Bh)
-}, zl = (r) => ({
-  vattrs: r.$attrs$,
-  vchildren: r.$children$,
-  vkey: r.$key$,
-  vname: r.$name$,
-  vtag: r.$tag$,
-  vtext: r.$text$
-}), Bh = (r) => {
-  if (typeof r.vtag == "function") {
-    const t = Object.assign({}, r.vattrs);
-    return r.vkey && (t.key = r.vkey), r.vname && (t.name = r.vname), D(r.vtag, t, ...r.vchildren || []);
+}, Ic = {}, Oh = (s) => s && s.$tag$ === Ic, Rh = {
+  forEach: (s, e) => s.map(zl).forEach(e),
+  map: (s, e) => s.map(zl).map(e).map(Bh)
+}, zl = (s) => ({
+  vattrs: s.$attrs$,
+  vchildren: s.$children$,
+  vkey: s.$key$,
+  vname: s.$name$,
+  vtag: s.$tag$,
+  vtext: s.$text$
+}), Bh = (s) => {
+  if (typeof s.vtag == "function") {
+    const t = Object.assign({}, s.vattrs);
+    return s.vkey && (t.key = s.vkey), s.vname && (t.name = s.vname), D(s.vtag, t, ...s.vchildren || []);
   }
-  const e = fs(r.vtag, r.vtext);
-  return e.$attrs$ = r.vattrs, e.$children$ = r.vchildren, e.$key$ = r.vkey, e.$name$ = r.vname, e;
-}, Ph = (r) => hy.map((e) => e(r)).find((e) => !!e), Fh = (r, e) => r != null && !_a(r) ? e & 4 ? r === "false" ? !1 : r === "" || !!r : e & 2 ? parseFloat(r) : e & 1 ? String(r) : r : r, Nh = (r) => r, Ml = (r, e, t) => {
-  const n = Nh(r);
+  const e = fr(s.vtag, s.vtext);
+  return e.$attrs$ = s.vattrs, e.$children$ = s.vchildren, e.$key$ = s.vkey, e.$name$ = s.vname, e;
+}, Ph = (s) => hy.map((e) => e(s)).find((e) => !!e), Fh = (s, e) => s != null && !_a(s) ? e & 4 ? s === "false" ? !1 : s === "" || !!s : e & 2 ? parseFloat(s) : e & 1 ? String(s) : s : s, Nh = (s) => s, Ml = (s, e, t) => {
+  const n = Nh(s);
   return {
     emit: (o) => qh(n, e, {
       bubbles: !0,
@@ -5997,74 +6080,74 @@ const D = (r, e, ...t) => {
       detail: o
     })
   };
-}, qh = (r, e, t) => {
+}, qh = (s, e, t) => {
   const n = je.ce(e, t);
-  return r.dispatchEvent(n), n;
-}, Il = /* @__PURE__ */ new WeakMap(), Vh = (r, e, t) => {
-  let n = vs.get(r);
-  by && t ? (n = n || new CSSStyleSheet(), typeof n == "string" ? n = e : n.replaceSync(e)) : n = e, vs.set(r, n);
-}, Hh = (r, e, t, n) => {
+  return s.dispatchEvent(n), n;
+}, Il = /* @__PURE__ */ new WeakMap(), Vh = (s, e, t) => {
+  let n = vr.get(s);
+  by && t ? (n = n || new CSSStyleSheet(), typeof n == "string" ? n = e : n.replaceSync(e)) : n = e, vr.set(s, n);
+}, Hh = (s, e, t, n) => {
   var o;
-  let s = Oc(e, t);
-  const i = vs.get(s);
-  if (r = r.nodeType === 11 ? r : Ot, i)
+  let r = Oc(e, t);
+  const i = vr.get(r);
+  if (s = s.nodeType === 11 ? s : Bt, i)
     if (typeof i == "string") {
-      r = r.head || r;
-      let u = Il.get(r), p;
-      if (u || Il.set(r, u = /* @__PURE__ */ new Set()), !u.has(s)) {
+      s = s.head || s;
+      let u = Il.get(s), p;
+      if (u || Il.set(s, u = /* @__PURE__ */ new Set()), !u.has(r)) {
         {
-          p = Ot.createElement("style"), p.innerHTML = i;
-          const b = (o = je.$nonce$) !== null && o !== void 0 ? o : Ih(Ot);
-          b != null && p.setAttribute("nonce", b), r.insertBefore(p, r.querySelector("link"));
+          p = Bt.createElement("style"), p.innerHTML = i;
+          const b = (o = je.$nonce$) !== null && o !== void 0 ? o : Ih(Bt);
+          b != null && p.setAttribute("nonce", b), s.insertBefore(p, s.querySelector("link"));
         }
-        u && u.add(s);
+        u && u.add(r);
       }
-    } else r.adoptedStyleSheets.includes(i) || (r.adoptedStyleSheets = [...r.adoptedStyleSheets, i]);
-  return s;
-}, Uh = (r) => {
-  const e = r.$cmpMeta$, t = r.$hostElement$, n = e.$flags$, o = uo("attachStyles", e.$tagName$), s = Hh(t.shadowRoot ? t.shadowRoot : t.getRootNode(), e, r.$modeName$);
-  n & 10 && (t["s-sc"] = s, t.classList.add(s + "-h"), n & 2 && t.classList.add(s + "-s")), o();
-}, Oc = (r, e) => "sc-" + (e && r.$flags$ & 32 ? r.$tagName$ + "-" + e : r.$tagName$), Ol = (r, e, t, n, o, s) => {
+    } else s.adoptedStyleSheets.includes(i) || (s.adoptedStyleSheets = [...s.adoptedStyleSheets, i]);
+  return r;
+}, Uh = (s) => {
+  const e = s.$cmpMeta$, t = s.$hostElement$, n = e.$flags$, o = uo("attachStyles", e.$tagName$), r = Hh(t.shadowRoot ? t.shadowRoot : t.getRootNode(), e, s.$modeName$);
+  n & 10 && (t["s-sc"] = r, t.classList.add(r + "-h"), n & 2 && t.classList.add(r + "-s")), o();
+}, Oc = (s, e) => "sc-" + (e && s.$flags$ & 32 ? s.$tagName$ + "-" + e : s.$tagName$), Ol = (s, e, t, n, o, r) => {
   if (t !== n) {
-    let i = Fl(r, e), u = e.toLowerCase();
+    let i = Fl(s, e), u = e.toLowerCase();
     if (e === "class") {
-      const p = r.classList, b = Rl(t), g = Rl(n);
+      const p = s.classList, b = Rl(t), g = Rl(n);
       p.remove(...b.filter((x) => x && !g.includes(x))), p.add(...g.filter((x) => x && !b.includes(x)));
     } else if (e === "style") {
       for (const p in t)
-        (!n || n[p] == null) && (p.includes("-") ? r.style.removeProperty(p) : r.style[p] = "");
+        (!n || n[p] == null) && (p.includes("-") ? s.style.removeProperty(p) : s.style[p] = "");
       for (const p in n)
-        (!t || n[p] !== t[p]) && (p.includes("-") ? r.style.setProperty(p, n[p]) : r.style[p] = n[p]);
+        (!t || n[p] !== t[p]) && (p.includes("-") ? s.style.setProperty(p, n[p]) : s.style[p] = n[p]);
     } else if (e !== "key")
       if (e === "ref")
-        n && n(r);
-      else if (!r.__lookupSetter__(e) && e[0] === "o" && e[1] === "n")
-        e[2] === "-" ? e = e.slice(3) : Fl(Ps, u) ? e = u.slice(2) : e = u[2] + e.slice(3), t && je.rel(r, e, t, !1), n && je.ael(r, e, n, !1);
+        n && n(s);
+      else if (!s.__lookupSetter__(e) && e[0] === "o" && e[1] === "n")
+        e[2] === "-" ? e = e.slice(3) : Fl(Pr, u) ? e = u.slice(2) : e = u[2] + e.slice(3), t && je.rel(s, e, t, !1), n && je.ael(s, e, n, !1);
       else {
         const p = _a(n);
         if ((i || p && n !== null) && !o)
           try {
-            if (r.tagName.includes("-"))
-              r[e] = n;
+            if (s.tagName.includes("-"))
+              s[e] = n;
             else {
               const g = n ?? "";
-              e === "list" ? i = !1 : (t == null || r[e] != g) && (r[e] = g);
+              e === "list" ? i = !1 : (t == null || s[e] != g) && (s[e] = g);
             }
           } catch {
           }
         let b = !1;
-        u !== (u = u.replace(/^xlink\:?/, "")) && (e = u, b = !0), n == null || n === !1 ? (n !== !1 || r.getAttribute(e) === "") && (b ? r.removeAttributeNS(Ll, e) : r.removeAttribute(e)) : (!i || s & 4 || o) && !p && (n = n === !0 ? "" : n, b ? r.setAttributeNS(Ll, e, n) : r.setAttribute(e, n));
+        u !== (u = u.replace(/^xlink\:?/, "")) && (e = u, b = !0), n == null || n === !1 ? (n !== !1 || s.getAttribute(e) === "") && (b ? s.removeAttributeNS(Ll, e) : s.removeAttribute(e)) : (!i || r & 4 || o) && !p && (n = n === !0 ? "" : n, b ? s.setAttributeNS(Ll, e, n) : s.setAttribute(e, n));
       }
   }
-}, jh = /\s/, Rl = (r) => r ? r.split(jh) : [], Rc = (r, e, t, n) => {
-  const o = e.$elm$.nodeType === 11 && e.$elm$.host ? e.$elm$.host : e.$elm$, s = r && r.$attrs$ || Tl, i = e.$attrs$ || Tl;
-  for (n in s)
-    n in i || Ol(o, n, s[n], void 0, t, e.$flags$);
+}, jh = /\s/, Rl = (s) => s ? s.split(jh) : [], Rc = (s, e, t, n) => {
+  const o = e.$elm$.nodeType === 11 && e.$elm$.host ? e.$elm$.host : e.$elm$, r = s && s.$attrs$ || Tl, i = e.$attrs$ || Tl;
+  for (n in r)
+    n in i || Ol(o, n, r[n], void 0, t, e.$flags$);
   for (n in i)
-    Ol(o, n, s[n], i[n], t, e.$flags$);
-}, bs = (r, e, t, n) => {
+    Ol(o, n, r[n], i[n], t, e.$flags$);
+}, br = (s, e, t, n) => {
   const o = e.$children$[t];
-  let s = 0, i, u, p;
+  let r = 0, i, u, p;
   if (Mc || (va = !0, o.$tag$ === "slot" && (wo && n.classList.add(wo + "-s"), o.$flags$ |= o.$children$ ? (
     // slot element has fallback content
     2
@@ -6072,111 +6155,111 @@ const D = (r, e, ...t) => {
     // slot element does not have fallback content
     1
   ))), o.$text$ !== null)
-    i = o.$elm$ = Ot.createTextNode(o.$text$);
+    i = o.$elm$ = Bt.createTextNode(o.$text$);
   else if (o.$flags$ & 1)
-    i = o.$elm$ = Ot.createTextNode("");
+    i = o.$elm$ = Bt.createTextNode("");
   else {
-    if (pt || (pt = o.$tag$ === "svg"), i = o.$elm$ = Ot.createElementNS(pt ? Th : zh, o.$flags$ & 2 ? "slot-fb" : o.$tag$), pt && o.$tag$ === "foreignObject" && (pt = !1), Rc(null, o, pt), Mh(wo) && i["s-si"] !== wo && i.classList.add(i["s-si"] = wo), o.$children$)
-      for (s = 0; s < o.$children$.length; ++s)
-        u = bs(r, o, s, i), u && i.appendChild(u);
+    if (pt || (pt = o.$tag$ === "svg"), i = o.$elm$ = Bt.createElementNS(pt ? Th : zh, o.$flags$ & 2 ? "slot-fb" : o.$tag$), pt && o.$tag$ === "foreignObject" && (pt = !1), Rc(null, o, pt), Mh(wo) && i["s-si"] !== wo && i.classList.add(i["s-si"] = wo), o.$children$)
+      for (r = 0; r < o.$children$.length; ++r)
+        u = br(s, o, r, i), u && i.appendChild(u);
     o.$tag$ === "svg" ? pt = !1 : i.tagName === "foreignObject" && (pt = !0);
   }
-  return i["s-hn"] = Rs, o.$flags$ & 3 && (i["s-sr"] = !0, i["s-cr"] = zc, i["s-sn"] = o.$name$ || "", p = r && r.$children$ && r.$children$[t], p && p.$tag$ === o.$tag$ && r.$elm$ && Br(r.$elm$, !1)), i;
-}, Br = (r, e) => {
+  return i["s-hn"] = Rr, o.$flags$ & 3 && (i["s-sr"] = !0, i["s-cr"] = zc, i["s-sn"] = o.$name$ || "", p = s && s.$children$ && s.$children$[t], p && p.$tag$ === o.$tag$ && s.$elm$ && Bs(s.$elm$, !1)), i;
+}, Bs = (s, e) => {
   je.$flags$ |= 1;
-  const t = r.childNodes;
+  const t = s.childNodes;
   for (let n = t.length - 1; n >= 0; n--) {
     const o = t[n];
-    o["s-hn"] !== Rs && o["s-ol"] && (Fc(o).insertBefore(o, ga(o)), o["s-ol"].remove(), o["s-ol"] = void 0, va = !0), e && Br(o, e);
+    o["s-hn"] !== Rr && o["s-ol"] && (Fc(o).insertBefore(o, ga(o)), o["s-ol"].remove(), o["s-ol"] = void 0, va = !0), e && Bs(o, e);
   }
   je.$flags$ &= -2;
-}, Bc = (r, e, t, n, o, s) => {
-  let i = r["s-cr"] && r["s-cr"].parentNode || r, u;
-  for (i.shadowRoot && i.tagName === Rs && (i = i.shadowRoot); o <= s; ++o)
-    n[o] && (u = bs(null, t, o, r), u && (n[o].$elm$ = u, i.insertBefore(u, ga(e))));
-}, Pc = (r, e, t, n, o) => {
+}, Bc = (s, e, t, n, o, r) => {
+  let i = s["s-cr"] && s["s-cr"].parentNode || s, u;
+  for (i.shadowRoot && i.tagName === Rr && (i = i.shadowRoot); o <= r; ++o)
+    n[o] && (u = br(null, t, o, s), u && (n[o].$elm$ = u, i.insertBefore(u, ga(e))));
+}, Pc = (s, e, t, n, o) => {
   for (; e <= t; ++e)
-    (n = r[e]) && (o = n.$elm$, Vc(n), ps = !0, o["s-ol"] ? o["s-ol"].remove() : Br(o, !0), o.remove());
-}, Wh = (r, e, t, n) => {
-  let o = 0, s = 0, i = 0, u = 0, p = e.length - 1, b = e[0], g = e[p], x = n.length - 1, k = n[0], T = n[x], me, Fe;
-  for (; o <= p && s <= x; )
+    (n = s[e]) && (o = n.$elm$, Vc(n), pr = !0, o["s-ol"] ? o["s-ol"].remove() : Bs(o, !0), o.remove());
+}, Wh = (s, e, t, n) => {
+  let o = 0, r = 0, i = 0, u = 0, p = e.length - 1, b = e[0], g = e[p], x = n.length - 1, k = n[0], T = n[x], me, Fe;
+  for (; o <= p && r <= x; )
     if (b == null)
       b = e[++o];
     else if (g == null)
       g = e[--p];
     else if (k == null)
-      k = n[++s];
+      k = n[++r];
     else if (T == null)
       T = n[--x];
-    else if (ts(b, k))
-      ko(b, k), b = e[++o], k = n[++s];
-    else if (ts(g, T))
+    else if (tr(b, k))
+      ko(b, k), b = e[++o], k = n[++r];
+    else if (tr(g, T))
       ko(g, T), g = e[--p], T = n[--x];
-    else if (ts(b, T))
-      (b.$tag$ === "slot" || T.$tag$ === "slot") && Br(b.$elm$.parentNode, !1), ko(b, T), r.insertBefore(b.$elm$, g.$elm$.nextSibling), b = e[++o], T = n[--x];
-    else if (ts(g, k))
-      (b.$tag$ === "slot" || T.$tag$ === "slot") && Br(g.$elm$.parentNode, !1), ko(g, k), r.insertBefore(g.$elm$, b.$elm$), g = e[--p], k = n[++s];
+    else if (tr(b, T))
+      (b.$tag$ === "slot" || T.$tag$ === "slot") && Bs(b.$elm$.parentNode, !1), ko(b, T), s.insertBefore(b.$elm$, g.$elm$.nextSibling), b = e[++o], T = n[--x];
+    else if (tr(g, k))
+      (b.$tag$ === "slot" || T.$tag$ === "slot") && Bs(g.$elm$.parentNode, !1), ko(g, k), s.insertBefore(g.$elm$, b.$elm$), g = e[--p], k = n[++r];
     else {
       for (i = -1, u = o; u <= p; ++u)
         if (e[u] && e[u].$key$ !== null && e[u].$key$ === k.$key$) {
           i = u;
           break;
         }
-      i >= 0 ? (Fe = e[i], Fe.$tag$ !== k.$tag$ ? me = bs(e && e[s], t, i, r) : (ko(Fe, k), e[i] = void 0, me = Fe.$elm$), k = n[++s]) : (me = bs(e && e[s], t, s, r), k = n[++s]), me && Fc(b.$elm$).insertBefore(me, ga(b.$elm$));
+      i >= 0 ? (Fe = e[i], Fe.$tag$ !== k.$tag$ ? me = br(e && e[r], t, i, s) : (ko(Fe, k), e[i] = void 0, me = Fe.$elm$), k = n[++r]) : (me = br(e && e[r], t, r, s), k = n[++r]), me && Fc(b.$elm$).insertBefore(me, ga(b.$elm$));
     }
-  o > p ? Bc(r, n[x + 1] == null ? null : n[x + 1].$elm$, t, n, s, x) : s > x && Pc(e, o, p);
-}, ts = (r, e) => r.$tag$ === e.$tag$ ? r.$tag$ === "slot" ? r.$name$ === e.$name$ : r.$key$ === e.$key$ : !1, ga = (r) => r && r["s-ol"] || r, Fc = (r) => (r["s-ol"] ? r["s-ol"] : r).parentNode, ko = (r, e) => {
-  const t = e.$elm$ = r.$elm$, n = r.$children$, o = e.$children$, s = e.$tag$, i = e.$text$;
+  o > p ? Bc(s, n[x + 1] == null ? null : n[x + 1].$elm$, t, n, r, x) : r > x && Pc(e, o, p);
+}, tr = (s, e) => s.$tag$ === e.$tag$ ? s.$tag$ === "slot" ? s.$name$ === e.$name$ : s.$key$ === e.$key$ : !1, ga = (s) => s && s["s-ol"] || s, Fc = (s) => (s["s-ol"] ? s["s-ol"] : s).parentNode, ko = (s, e) => {
+  const t = e.$elm$ = s.$elm$, n = s.$children$, o = e.$children$, r = e.$tag$, i = e.$text$;
   let u;
-  i === null ? (pt = s === "svg" ? !0 : s === "foreignObject" ? !1 : pt, s === "slot" || Rc(r, e, pt), n !== null && o !== null ? Wh(t, n, e, o) : o !== null ? (r.$text$ !== null && (t.textContent = ""), Bc(t, null, e, o, 0, o.length - 1)) : n !== null && Pc(n, 0, n.length - 1), pt && s === "svg" && (pt = !1)) : (u = t["s-cr"]) ? u.parentNode.textContent = i : r.$text$ !== i && (t.data = i);
-}, Nc = (r) => {
-  const e = r.childNodes;
-  let t, n, o, s, i, u;
+  i === null ? (pt = r === "svg" ? !0 : r === "foreignObject" ? !1 : pt, r === "slot" || Rc(s, e, pt), n !== null && o !== null ? Wh(t, n, e, o) : o !== null ? (s.$text$ !== null && (t.textContent = ""), Bc(t, null, e, o, 0, o.length - 1)) : n !== null && Pc(n, 0, n.length - 1), pt && r === "svg" && (pt = !1)) : (u = t["s-cr"]) ? u.parentNode.textContent = i : s.$text$ !== i && (t.data = i);
+}, Nc = (s) => {
+  const e = s.childNodes;
+  let t, n, o, r, i, u;
   for (n = 0, o = e.length; n < o; n++)
     if (t = e[n], t.nodeType === 1) {
       if (t["s-sr"]) {
-        for (i = t["s-sn"], t.hidden = !1, s = 0; s < o; s++)
-          if (u = e[s].nodeType, e[s]["s-hn"] !== t["s-hn"] || i !== "") {
-            if (u === 1 && i === e[s].getAttribute("slot")) {
+        for (i = t["s-sn"], t.hidden = !1, r = 0; r < o; r++)
+          if (u = e[r].nodeType, e[r]["s-hn"] !== t["s-hn"] || i !== "") {
+            if (u === 1 && i === e[r].getAttribute("slot")) {
               t.hidden = !0;
               break;
             }
-          } else if (u === 1 || u === 3 && e[s].textContent.trim() !== "") {
+          } else if (u === 1 || u === 3 && e[r].textContent.trim() !== "") {
             t.hidden = !0;
             break;
           }
       }
       Nc(t);
     }
-}, It = [], qc = (r) => {
-  let e, t, n, o, s, i, u = 0;
-  const p = r.childNodes, b = p.length;
+}, Rt = [], qc = (s) => {
+  let e, t, n, o, r, i, u = 0;
+  const p = s.childNodes, b = p.length;
   for (; u < b; u++) {
     if (e = p[u], e["s-sr"] && (t = e["s-cr"]) && t.parentNode)
       for (n = t.parentNode.childNodes, o = e["s-sn"], i = n.length - 1; i >= 0; i--)
-        t = n[i], !t["s-cn"] && !t["s-nr"] && t["s-hn"] !== e["s-hn"] && (Bl(t, o) ? (s = It.find((g) => g.$nodeToRelocate$ === t), ps = !0, t["s-sn"] = t["s-sn"] || o, s ? s.$slotRefNode$ = e : It.push({
+        t = n[i], !t["s-cn"] && !t["s-nr"] && t["s-hn"] !== e["s-hn"] && (Bl(t, o) ? (r = Rt.find((g) => g.$nodeToRelocate$ === t), pr = !0, t["s-sn"] = t["s-sn"] || o, r ? r.$slotRefNode$ = e : Rt.push({
           $slotRefNode$: e,
           $nodeToRelocate$: t
-        }), t["s-sr"] && It.map((g) => {
-          Bl(g.$nodeToRelocate$, t["s-sn"]) && (s = It.find((x) => x.$nodeToRelocate$ === t), s && !g.$slotRefNode$ && (g.$slotRefNode$ = s.$slotRefNode$));
-        })) : It.some((g) => g.$nodeToRelocate$ === t) || It.push({
+        }), t["s-sr"] && Rt.map((g) => {
+          Bl(g.$nodeToRelocate$, t["s-sn"]) && (r = Rt.find((x) => x.$nodeToRelocate$ === t), r && !g.$slotRefNode$ && (g.$slotRefNode$ = r.$slotRefNode$));
+        })) : Rt.some((g) => g.$nodeToRelocate$ === t) || Rt.push({
           $nodeToRelocate$: t
         }));
     e.nodeType === 1 && qc(e);
   }
-}, Bl = (r, e) => r.nodeType === 1 ? r.getAttribute("slot") === null && e === "" || r.getAttribute("slot") === e : r["s-sn"] === e ? !0 : e === "", Vc = (r) => {
-  r.$attrs$ && r.$attrs$.ref && r.$attrs$.ref(null), r.$children$ && r.$children$.map(Vc);
-}, Yh = (r, e) => {
-  const t = r.$hostElement$, n = r.$cmpMeta$, o = r.$vnode$ || fs(null, null), s = Oh(e) ? e : D(null, null, e);
-  Rs = t.tagName, n.$attrsToReflect$ && (s.$attrs$ = s.$attrs$ || {}, n.$attrsToReflect$.map(([i, u]) => s.$attrs$[u] = t[i])), s.$tag$ = null, s.$flags$ |= 4, r.$vnode$ = s, s.$elm$ = o.$elm$ = t.shadowRoot || t, wo = t["s-sc"], zc = t["s-cr"], Mc = (n.$flags$ & 1) !== 0, ps = !1, ko(o, s);
+}, Bl = (s, e) => s.nodeType === 1 ? s.getAttribute("slot") === null && e === "" || s.getAttribute("slot") === e : s["s-sn"] === e ? !0 : e === "", Vc = (s) => {
+  s.$attrs$ && s.$attrs$.ref && s.$attrs$.ref(null), s.$children$ && s.$children$.map(Vc);
+}, Yh = (s, e) => {
+  const t = s.$hostElement$, n = s.$cmpMeta$, o = s.$vnode$ || fr(null, null), r = Oh(e) ? e : D(null, null, e);
+  Rr = t.tagName, n.$attrsToReflect$ && (r.$attrs$ = r.$attrs$ || {}, n.$attrsToReflect$.map(([i, u]) => r.$attrs$[u] = t[i])), r.$tag$ = null, r.$flags$ |= 4, s.$vnode$ = r, r.$elm$ = o.$elm$ = t.shadowRoot || t, wo = t["s-sc"], zc = t["s-cr"], Mc = (n.$flags$ & 1) !== 0, pr = !1, ko(o, r);
   {
     if (je.$flags$ |= 1, va) {
-      qc(s.$elm$);
+      qc(r.$elm$);
       let i, u, p, b, g, x, k = 0;
-      for (; k < It.length; k++)
-        i = It[k], u = i.$nodeToRelocate$, u["s-ol"] || (p = Ot.createTextNode(""), p["s-nr"] = u, u.parentNode.insertBefore(u["s-ol"] = p, u));
-      for (k = 0; k < It.length; k++)
-        if (i = It[k], u = i.$nodeToRelocate$, i.$slotRefNode$) {
+      for (; k < Rt.length; k++)
+        i = Rt[k], u = i.$nodeToRelocate$, u["s-ol"] || (p = Bt.createTextNode(""), p["s-nr"] = u, u.parentNode.insertBefore(u["s-ol"] = p, u));
+      for (k = 0; k < Rt.length; k++)
+        if (i = Rt[k], u = i.$nodeToRelocate$, i.$slotRefNode$) {
           for (b = i.$slotRefNode$.parentNode, g = i.$slotRefNode$.nextSibling, p = u["s-ol"]; p = p.previousSibling; )
             if (x = p["s-nr"], x && x["s-sn"] === u["s-sn"] && b === x.parentNode && (x = x.nextSibling, !x || !x["s-nr"])) {
               g = x;
@@ -6186,37 +6269,37 @@ const D = (r, e, ...t) => {
         } else
           u.nodeType === 1 && (u.hidden = !0);
     }
-    ps && Nc(s.$elm$), je.$flags$ &= -2, It.length = 0;
+    pr && Nc(r.$elm$), je.$flags$ &= -2, Rt.length = 0;
   }
-}, Gh = (r, e) => {
-}, Hc = (r, e) => (r.$flags$ |= 16, Gh(r, r.$ancestorComponent$), gy(() => Kh(r, e))), Kh = (r, e) => {
-  const t = r.$hostElement$, n = uo("scheduleUpdate", r.$cmpMeta$.$tagName$), o = t;
-  let s;
-  return e ? s = Eo(o, "componentWillLoad") : s = Eo(o, "componentWillUpdate"), s = Pl(s, () => Eo(o, "componentWillRender")), n(), Pl(s, () => Zh(r, o, e));
-}, Zh = async (r, e, t) => {
-  const n = r.$hostElement$, o = uo("update", r.$cmpMeta$.$tagName$);
-  n["s-rc"], t && Uh(r);
-  const s = uo("render", r.$cmpMeta$.$tagName$);
-  Qh(r, e, n), s(), o(), Xh(r);
-}, Qh = (r, e, t) => {
+}, Gh = (s, e) => {
+}, Hc = (s, e) => (s.$flags$ |= 16, Gh(s, s.$ancestorComponent$), gy(() => Kh(s, e))), Kh = (s, e) => {
+  const t = s.$hostElement$, n = uo("scheduleUpdate", s.$cmpMeta$.$tagName$), o = t;
+  let r;
+  return e ? r = $o(o, "componentWillLoad") : r = $o(o, "componentWillUpdate"), r = Pl(r, () => $o(o, "componentWillRender")), n(), Pl(r, () => Zh(s, o, e));
+}, Zh = async (s, e, t) => {
+  const n = s.$hostElement$, o = uo("update", s.$cmpMeta$.$tagName$);
+  n["s-rc"], t && Uh(s);
+  const r = uo("render", s.$cmpMeta$.$tagName$);
+  Qh(s, e, n), r(), o(), Xh(s);
+}, Qh = (s, e, t) => {
   try {
-    Dl = e, e = e.render && e.render(), r.$flags$ &= -17, r.$flags$ |= 2, (xo.hasRenderFn || xo.reflect) && (xo.vdomRender || xo.reflect) && (xo.hydrateServerSide || Yh(r, e));
+    Dl = e, e = e.render && e.render(), s.$flags$ &= -17, s.$flags$ |= 2, (xo.hasRenderFn || xo.reflect) && (xo.vdomRender || xo.reflect) && (xo.hydrateServerSide || Yh(s, e));
   } catch (u) {
-    jr(u, r.$hostElement$);
+    js(u, s.$hostElement$);
   }
   return Dl = null, null;
-}, Xh = (r) => {
-  const e = r.$cmpMeta$.$tagName$, t = r.$hostElement$, n = uo("postUpdate", e), o = t;
-  r.$ancestorComponent$, Eo(o, "componentDidRender"), r.$flags$ & 64 ? (Eo(o, "componentDidUpdate"), n()) : (r.$flags$ |= 64, Eo(o, "componentDidLoad"), n());
-}, Eo = (r, e, t) => {
-  if (r && r[e])
+}, Xh = (s) => {
+  const e = s.$cmpMeta$.$tagName$, t = s.$hostElement$, n = uo("postUpdate", e), o = t;
+  s.$ancestorComponent$, $o(o, "componentDidRender"), s.$flags$ & 64 ? ($o(o, "componentDidUpdate"), n()) : (s.$flags$ |= 64, $o(o, "componentDidLoad"), n());
+}, $o = (s, e, t) => {
+  if (s && s[e])
     try {
-      return r[e](t);
+      return s[e](t);
     } catch (n) {
-      jr(n);
+      js(n);
     }
-}, Pl = (r, e) => r && r.then ? r.then(e) : e(), Jh = (r, e) => Bs(r).$instanceValues$.get(e), ey = (r, e, t, n) => {
-  const o = Bs(r), s = r, i = o.$instanceValues$.get(e), u = o.$flags$, p = s;
+}, Pl = (s, e) => s && s.then ? s.then(e) : e(), Jh = (s, e) => Br(s).$instanceValues$.get(e), ey = (s, e, t, n) => {
+  const o = Br(s), r = s, i = o.$instanceValues$.get(e), u = o.$flags$, p = r;
   t = Fh(t, n.$members$[e][0]);
   const b = Number.isNaN(i) && Number.isNaN(t);
   if (t !== i && !b) {
@@ -6228,7 +6311,7 @@ const D = (r, e, ...t) => {
           try {
             p[k](t, i, e);
           } catch (T) {
-            jr(T, s);
+            js(T, r);
           }
         });
       }
@@ -6239,86 +6322,86 @@ const D = (r, e, ...t) => {
       }
     }
   }
-}, ty = (r, e, t) => {
+}, ty = (s, e, t) => {
   if (e.$members$) {
-    r.watchers && (e.$watchers$ = r.watchers);
-    const n = Object.entries(e.$members$), o = r.prototype;
-    n.map(([s, [i]]) => {
-      (i & 31 || i & 32) && Object.defineProperty(o, s, {
+    s.watchers && (e.$watchers$ = s.watchers);
+    const n = Object.entries(e.$members$), o = s.prototype;
+    n.map(([r, [i]]) => {
+      (i & 31 || i & 32) && Object.defineProperty(o, r, {
         get() {
-          return Jh(this, s);
+          return Jh(this, r);
         },
         set(u) {
-          ey(this, s, u, e);
+          ey(this, r, u, e);
         },
         configurable: !0,
         enumerable: !0
       });
     });
     {
-      const s = /* @__PURE__ */ new Map();
+      const r = /* @__PURE__ */ new Map();
       o.attributeChangedCallback = function(i, u, p) {
         je.jmp(() => {
-          const b = s.get(i);
+          const b = r.get(i);
           if (this.hasOwnProperty(b))
             p = this[b], delete this[b];
           else if (o.hasOwnProperty(b) && typeof this[b] == "number" && this[b] == p)
             return;
           this[b] = p === null && typeof this[b] == "boolean" ? !1 : p;
         });
-      }, r.observedAttributes = n.filter(
+      }, s.observedAttributes = n.filter(
         ([i, u]) => u[0] & 15
         /* MEMBER_FLAGS.HasAttribute */
       ).map(([i, u]) => {
         const p = u[1] || i;
-        return s.set(p, i), u[0] & 512 && e.$attrsToReflect$.push([i, p]), p;
+        return r.set(p, i), u[0] & 512 && e.$attrsToReflect$.push([i, p]), p;
       });
     }
   }
-  return r;
-}, ny = async (r, e, t, n, o) => {
-  if ((e.$flags$ & 32) === 0 && (o = r.constructor, e.$flags$ |= 32, customElements.whenDefined(t.$tagName$).then(() => e.$flags$ |= 128), o.style)) {
+  return s;
+}, ny = async (s, e, t, n, o) => {
+  if ((e.$flags$ & 32) === 0 && (o = s.constructor, e.$flags$ |= 32, customElements.whenDefined(t.$tagName$).then(() => e.$flags$ |= 128), o.style)) {
     let i = o.style;
-    typeof i != "string" && (i = i[e.$modeName$ = Ph(r)]);
+    typeof i != "string" && (i = i[e.$modeName$ = Ph(s)]);
     const u = Oc(t, e.$modeName$);
-    if (!vs.has(u)) {
+    if (!vr.has(u)) {
       const p = uo("registerStyles", t.$tagName$);
       Vh(u, i, !!(t.$flags$ & 1)), p();
     }
   }
   e.$ancestorComponent$, Hc(e, !0);
-}, oy = (r) => {
-}, ry = (r) => {
+}, oy = (s) => {
+}, sy = (s) => {
   if ((je.$flags$ & 1) === 0) {
-    const e = Bs(r), t = e.$cmpMeta$, n = uo("connectedCallback", t.$tagName$);
-    e.$flags$ & 1 ? (Uc(r, e, t.$listeners$), oy(e.$lazyInstance$)) : (e.$flags$ |= 1, t.$flags$ & 12 && sy(r), t.$members$ && Object.entries(t.$members$).map(([o, [s]]) => {
-      if (s & 31 && r.hasOwnProperty(o)) {
-        const i = r[o];
-        delete r[o], r[o] = i;
+    const e = Br(s), t = e.$cmpMeta$, n = uo("connectedCallback", t.$tagName$);
+    e.$flags$ & 1 ? (Uc(s, e, t.$listeners$), oy(e.$lazyInstance$)) : (e.$flags$ |= 1, t.$flags$ & 12 && ry(s), t.$members$ && Object.entries(t.$members$).map(([o, [r]]) => {
+      if (r & 31 && s.hasOwnProperty(o)) {
+        const i = s[o];
+        delete s[o], s[o] = i;
       }
-    }), ny(r, e, t)), n();
+    }), ny(s, e, t)), n();
   }
-}, sy = (r) => {
-  const e = r["s-cr"] = Ot.createComment("");
-  e["s-cn"] = !0, r.insertBefore(e, r.firstChild);
-}, iy = (r) => {
+}, ry = (s) => {
+  const e = s["s-cr"] = Bt.createComment("");
+  e["s-cn"] = !0, s.insertBefore(e, s.firstChild);
+}, iy = (s) => {
   if ((je.$flags$ & 1) === 0) {
-    const e = Bs(r);
+    const e = Br(s);
     e.$rmListeners$ && (e.$rmListeners$.map((t) => t()), e.$rmListeners$ = void 0);
   }
-}, ay = (r, e) => {
+}, ay = (s, e) => {
   const t = {
     $flags$: e[0],
     $tagName$: e[1]
   };
-  t.$members$ = e[2], t.$listeners$ = e[3], t.$watchers$ = r.$watchers$, t.$attrsToReflect$ = [];
-  const n = r.prototype.connectedCallback, o = r.prototype.disconnectedCallback;
-  return Object.assign(r.prototype, {
+  t.$members$ = e[2], t.$listeners$ = e[3], t.$watchers$ = s.$watchers$, t.$attrsToReflect$ = [];
+  const n = s.prototype.connectedCallback, o = s.prototype.disconnectedCallback;
+  return Object.assign(s.prototype, {
     __registerHost() {
       uy(this, t);
     },
     connectedCallback() {
-      ry(this), n && n.call(this);
+      sy(this), n && n.call(this);
     },
     disconnectedCallback() {
       iy(this), o && o.call(this);
@@ -6329,143 +6412,143 @@ const D = (r, e, ...t) => {
         delegatesFocus: !!(t.$flags$ & 16)
       });
     }
-  }), r.is = t.$tagName$, ty(r, t);
-}, Uc = (r, e, t, n) => {
-  t && t.map(([o, s, i]) => {
-    const u = cy(r, o), p = ly(e, i), b = dy(o);
-    je.ael(u, s, p, b), (e.$rmListeners$ = e.$rmListeners$ || []).push(() => je.rel(u, s, p, b));
+  }), s.is = t.$tagName$, ty(s, t);
+}, Uc = (s, e, t, n) => {
+  t && t.map(([o, r, i]) => {
+    const u = cy(s, o), p = ly(e, i), b = dy(o);
+    je.ael(u, r, p, b), (e.$rmListeners$ = e.$rmListeners$ || []).push(() => je.rel(u, r, p, b));
   });
-}, ly = (r, e) => (t) => {
+}, ly = (s, e) => (t) => {
   try {
-    xo.lazyLoad || r.$hostElement$[e](t);
+    xo.lazyLoad || s.$hostElement$[e](t);
   } catch (n) {
-    jr(n);
+    js(n);
   }
-}, cy = (r, e) => e & 4 ? Ot : e & 8 ? Ps : e & 16 ? Ot.body : r, dy = (r) => py ? {
-  passive: (r & 1) !== 0,
-  capture: (r & 2) !== 0
-} : (r & 2) !== 0, jc = /* @__PURE__ */ new WeakMap(), Bs = (r) => jc.get(r), uy = (r, e) => {
+}, cy = (s, e) => e & 4 ? Bt : e & 8 ? Pr : e & 16 ? Bt.body : s, dy = (s) => py ? {
+  passive: (s & 1) !== 0,
+  capture: (s & 2) !== 0
+} : (s & 2) !== 0, jc = /* @__PURE__ */ new WeakMap(), Br = (s) => jc.get(s), uy = (s, e) => {
   const t = {
     $flags$: 0,
-    $hostElement$: r,
+    $hostElement$: s,
     $cmpMeta$: e,
     $instanceValues$: /* @__PURE__ */ new Map()
   };
-  return Uc(r, t, e.$listeners$), jc.set(r, t);
-}, Fl = (r, e) => e in r, jr = (r, e) => (0, console.error)(r, e), vs = /* @__PURE__ */ new Map(), hy = [], Ps = typeof window < "u" ? window : {}, Ot = Ps.document || { head: {} }, yy = Ps.HTMLElement || class {
+  return Uc(s, t, e.$listeners$), jc.set(s, t);
+}, Fl = (s, e) => e in s, js = (s, e) => (0, console.error)(s, e), vr = /* @__PURE__ */ new Map(), hy = [], Pr = typeof window < "u" ? window : {}, Bt = Pr.document || { head: {} }, yy = Pr.HTMLElement || class {
 }, je = {
   $flags$: 0,
   $resourcesUrl$: "",
-  jmp: (r) => r(),
-  raf: (r) => requestAnimationFrame(r),
-  ael: (r, e, t, n) => r.addEventListener(e, t, n),
-  rel: (r, e, t, n) => r.removeEventListener(e, t, n),
-  ce: (r, e) => new CustomEvent(r, e)
+  jmp: (s) => s(),
+  raf: (s) => requestAnimationFrame(s),
+  ael: (s, e, t, n) => s.addEventListener(e, t, n),
+  rel: (s, e, t, n) => s.removeEventListener(e, t, n),
+  ce: (s, e) => new CustomEvent(s, e)
 }, py = /* @__PURE__ */ (() => {
-  let r = !1;
+  let s = !1;
   try {
-    Ot.addEventListener("e", null, Object.defineProperty({}, "passive", {
+    Bt.addEventListener("e", null, Object.defineProperty({}, "passive", {
       get() {
-        r = !0;
+        s = !0;
       }
     }));
   } catch {
   }
-  return r;
-})(), fy = (r) => Promise.resolve(r), by = /* @__PURE__ */ (() => {
+  return s;
+})(), fy = (s) => Promise.resolve(s), by = /* @__PURE__ */ (() => {
   try {
     return new CSSStyleSheet(), typeof new CSSStyleSheet().replaceSync == "function";
   } catch {
   }
   return !1;
-})(), Nl = [], Wc = [], vy = (r, e) => (t) => {
-  r.push(t), ha || (ha = !0, e && je.$flags$ & 4 ? _y(ya) : je.raf(ya));
-}, ql = (r) => {
-  for (let e = 0; e < r.length; e++)
+})(), Nl = [], Wc = [], vy = (s, e) => (t) => {
+  s.push(t), ha || (ha = !0, e && je.$flags$ & 4 ? _y(ya) : je.raf(ya));
+}, ql = (s) => {
+  for (let e = 0; e < s.length; e++)
     try {
-      r[e](performance.now());
+      s[e](performance.now());
     } catch (t) {
-      jr(t);
+      js(t);
     }
-  r.length = 0;
+  s.length = 0;
 }, ya = () => {
   ql(Nl), ql(Wc), (ha = Nl.length > 0) && je.raf(ya);
-}, _y = (r) => fy().then(r), gy = /* @__PURE__ */ vy(Wc, !0);
-function Tr(r, e) {
-  const t = new Date(r);
+}, _y = (s) => fy().then(s), gy = /* @__PURE__ */ vy(Wc, !0);
+function Ts(s, e) {
+  const t = new Date(s);
   return t.setDate(t.getDate() + e), t;
 }
-function Yc(r, e) {
-  let t = r.getDay() - e;
-  return t < 0 && (t = 7 + t), Ir(r, t);
+function Yc(s, e) {
+  let t = s.getDay() - e;
+  return t < 0 && (t = 7 + t), Is(s, t);
 }
-function my(r, e) {
-  const t = Yc(r, e);
-  return Tr(t, 6);
+function my(s, e) {
+  const t = Yc(s, e);
+  return Ts(t, 6);
 }
-function xy(r, e, t) {
-  const n = [], o = zr(r), s = o.getDay() === 0 ? 7 : o.getDay(), i = Co(r), u = i.getDay() === 0 ? 7 : i.getDay(), p = t === 1 ? 7 : t - 1, b = [], g = [];
+function xy(s, e, t) {
+  const n = [], o = zs(s), r = o.getDay() === 0 ? 7 : o.getDay(), i = Co(s), u = i.getDay() === 0 ? 7 : i.getDay(), p = t === 1 ? 7 : t - 1, b = [], g = [];
   {
-    let T = (7 - t + s) % 7, me = _s(o);
+    let T = (7 - t + r) % 7, me = _r(o);
     for (; T > 0; )
-      b.push(me), me = _s(me), T -= 1;
+      b.push(me), me = _r(me), T -= 1;
     b.reverse();
-    let $t = (7 - u + p) % 7, Se = Mr(i);
-    for (; $t > 0; )
-      g.push(Se), Se = Mr(Se), $t -= 1;
+    let St = (7 - u + p) % 7, Se = Ms(i);
+    for (; St > 0; )
+      g.push(Se), Se = Ms(Se), St -= 1;
   }
   let x = o;
-  for (; x.getMonth() === r.getMonth(); )
-    n.push(x), x = Mr(x);
+  for (; x.getMonth() === s.getMonth(); )
+    n.push(x), x = Ms(x);
   return [...b, ...n, ...g];
 }
-function zr(r) {
-  return Me(/* @__PURE__ */ new Date(`${String(Kc(r)).padStart(4, "0")}-${String(Gc(r)).padStart(2, "0")}-01`));
+function zs(s) {
+  return Ie(/* @__PURE__ */ new Date(`${String(Kc(s)).padStart(4, "0")}-${String(Gc(s)).padStart(2, "0")}-01`));
 }
-function gt(r) {
-  if (r instanceof Date)
-    return `${r.getFullYear()}-${String(r.getMonth() + 1).padStart(2, "0")}-${String(r.getDate()).padStart(2, "0")}`;
+function mt(s) {
+  if (s instanceof Date)
+    return `${s.getFullYear()}-${String(s.getMonth() + 1).padStart(2, "0")}-${String(s.getDate()).padStart(2, "0")}`;
 }
-function Co(r) {
-  const e = zr(r);
+function Co(s) {
+  const e = zs(s);
   return e.setMonth(e.getMonth() + 1), e.setDate(e.getDate() - 1), e;
 }
-function Gc(r) {
-  return r.getMonth() + 1;
+function Gc(s) {
+  return s.getMonth() + 1;
 }
-function wy(r) {
+function wy(s) {
   return new Array(12).fill(void 0).map((e, t) => {
-    const n = Me(/* @__PURE__ */ new Date(`2006-${String(t + 1).padStart(2, "0")}-01`));
-    return Intl.DateTimeFormat(r, {
+    const n = Ie(/* @__PURE__ */ new Date(`2006-${String(t + 1).padStart(2, "0")}-01`));
+    return Intl.DateTimeFormat(s, {
       month: "long"
     }).format(n);
   });
 }
-function Mr(r) {
-  return Tr(r, 1);
+function Ms(s) {
+  return Ts(s, 1);
 }
-function Gi(r) {
-  const e = new Date(r);
+function Gi(s) {
+  const e = new Date(s);
   return e.setDate(1), e.setMonth(e.getMonth() + 1), e;
 }
-function Vl(r) {
-  const e = new Date(r);
+function Vl(s) {
+  const e = new Date(s);
   return e.setFullYear(e.getFullYear() + 1), e;
 }
-function _s(r) {
-  return Ir(r, 1);
+function _r(s) {
+  return Is(s, 1);
 }
-function Ki(r) {
-  const e = new Date(r);
+function Ki(s) {
+  const e = new Date(s);
   return e.setDate(1), e.setMonth(e.getMonth() - 1), e;
 }
-function Hl(r) {
-  const e = new Date(r);
+function Hl(s) {
+  const e = new Date(s);
   return e.setFullYear(e.getFullYear() - 1), e;
 }
-function ky(r, e) {
-  return new Array(7).fill(void 0).map((t, n) => (r + n) % 7 + 1).map((t) => {
-    const n = Me(/* @__PURE__ */ new Date(`2006-01-0${t}`));
+function ky(s, e) {
+  return new Array(7).fill(void 0).map((t, n) => (s + n) % 7 + 1).map((t) => {
+    const n = Ie(/* @__PURE__ */ new Date(`2006-01-0${t}`));
     return [
       Intl.DateTimeFormat(e, {
         weekday: "short"
@@ -6476,27 +6559,27 @@ function ky(r, e) {
     ];
   });
 }
-function Kc(r) {
-  return r.getFullYear();
+function Kc(s) {
+  return s.getFullYear();
 }
-function Ul(r, e) {
-  if (!r || !e || !e.from || !e.to)
+function Ul(s, e) {
+  if (!s || !e || !e.from || !e.to)
     return !1;
   const t = e.from < e.to ? e.from : e.to, n = e.from < e.to ? e.to : e.from;
-  return r >= t && r <= n;
+  return s >= t && s <= n;
 }
-function un(r, e) {
-  return !r || !e ? !1 : r.getFullYear() === e.getFullYear() && r.getMonth() === e.getMonth() && r.getDate() === e.getDate();
+function un(s, e) {
+  return !s || !e ? !1 : s.getFullYear() === e.getFullYear() && s.getMonth() === e.getMonth() && s.getDate() === e.getDate();
 }
-function Me(r) {
-  const e = new Date(r);
+function Ie(s) {
+  const e = new Date(s);
   return e.setMinutes(e.getMinutes() + e.getTimezoneOffset()), e;
 }
-function Ir(r, e) {
-  const t = new Date(r);
+function Is(s, e) {
+  const t = new Date(s);
   return t.setDate(t.getDate() - e), t;
 }
-const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;width:1px;height:1px;white-space:nowrap;clip:rect(0 0 0 0);clip-path:inset(50%)}", $y = {
+const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;width:1px;height:1px;white-space:nowrap;clip:rect(0 0 0 0);clip-path:inset(50%)}", Ey = {
   clearButton: "Clear value",
   dateDeselected: "deselected",
   dateSelected: "selected",
@@ -6509,48 +6592,48 @@ const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;
   previousYearButton: "Previous year",
   todayButton: "Show today",
   yearSelect: "Select year"
-}, Ey = /* @__PURE__ */ ay(class extends yy {
+}, $y = /* @__PURE__ */ ay(class extends yy {
   constructor() {
-    super(), this.__registerHost(), this.selectDate = Ml(this, "selectDate"), this.changeMonth = Ml(this, "changeMonth"), this.disabled = !1, this.disableDate = () => !1, this.elementClassName = "wc-datepicker", this.firstDayOfWeek = 0, this.goToRangeStartOnSelect = !0, this.labels = $y, this.locale = navigator?.language || "en-US", this.maxSearchDays = 365, this.navigateWeeks = !1, this.showClearButton = !1, this.showMonthStepper = !0, this.showTodayButton = !1, this.showYearStepper = !1, this.startDate = gt(/* @__PURE__ */ new Date()), this.pendingClick = !1, this.init = () => {
-      this.currentDate = this.startDate ? Me(new Date(this.startDate)) : /* @__PURE__ */ new Date(), this.updateWeekdays(), this.handleMinDate(), this.handleMaxDate();
-    }, this.getAvailableDate = (r, e) => {
+    super(), this.__registerHost(), this.selectDate = Ml(this, "selectDate"), this.changeMonth = Ml(this, "changeMonth"), this.disabled = !1, this.disableDate = () => !1, this.elementClassName = "wc-datepicker", this.firstDayOfWeek = 0, this.goToRangeStartOnSelect = !0, this.labels = Ey, this.locale = navigator?.language || "en-US", this.maxSearchDays = 365, this.navigateWeeks = !1, this.showClearButton = !1, this.showMonthStepper = !0, this.showTodayButton = !1, this.showYearStepper = !1, this.startDate = mt(/* @__PURE__ */ new Date()), this.pendingClick = !1, this.init = () => {
+      this.currentDate = this.startDate ? Ie(new Date(this.startDate)) : /* @__PURE__ */ new Date(), this.updateWeekdays(), this.handleMinDate(), this.handleMaxDate();
+    }, this.getAvailableDate = (s, e) => {
       let t, n = !1;
       switch (e) {
         case "previousDay":
-          t = _s(r);
+          t = _r(s);
           break;
         case "nextDay":
-          t = Mr(r);
+          t = Ms(s);
           break;
         case "previousSameWeekDay":
-          t = Ir(r, 7);
+          t = Is(s, 7);
           break;
         case "nextSameWeekDay":
-          t = Tr(r, 7);
+          t = Ts(s, 7);
           break;
         case "firstOfWeek":
-          t = Yc(r, this.firstDayOfWeek);
+          t = Yc(s, this.firstDayOfWeek);
           break;
         case "lastOfWeek":
-          t = my(r, this.firstDayOfWeek);
+          t = my(s, this.firstDayOfWeek);
           break;
         case "firstOfMonth":
-          t = zr(r);
+          t = zs(s);
           break;
         case "lastOfMonth":
-          t = Co(r);
+          t = Co(s);
           break;
         case "previousMonth":
-          t = Ki(r);
+          t = Ki(s);
           break;
         case "nextMonth":
-          t = Gi(r);
+          t = Gi(s);
           break;
         case "previousYear":
-          t = Hl(r);
+          t = Hl(s);
           break;
         case "nextYear":
-          t = Vl(r);
+          t = Vl(s);
           break;
       }
       for (; this.disableDate(t) && !n; ) {
@@ -6558,7 +6641,7 @@ const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;
           case "previousDay":
           case "lastOfWeek":
           case "lastOfMonth":
-            t = _s(t);
+            t = _r(t);
             break;
           case "nextDay":
           case "firstOfWeek":
@@ -6567,13 +6650,13 @@ const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;
           case "nextMonth":
           case "previousYear":
           case "nextYear":
-            t = Mr(t);
+            t = Ms(t);
             break;
           case "previousSameWeekDay":
-            t = Ir(t, 7);
+            t = Is(t, 7);
             break;
           case "nextSameWeekDay":
-            t = Tr(t, 7);
+            t = Ts(t, 7);
             break;
         }
         switch (e) {
@@ -6581,23 +6664,23 @@ const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;
           case "lastOfMonth":
           case "previousYear":
           case "nextYear":
-            n = t.getMonth() !== r.getMonth();
+            n = t.getMonth() !== s.getMonth();
             break;
           case "previousMonth":
-            n = t.getMonth() !== r.getMonth() - 1;
+            n = t.getMonth() !== s.getMonth() - 1;
             break;
           case "nextMonth":
-            n = t.getMonth() !== r.getMonth() + 1;
+            n = t.getMonth() !== s.getMonth() + 1;
             break;
           default:
             n = !Ul(t, {
-              from: Ir(r, this.maxSearchDays),
-              to: Tr(r, this.maxSearchDays)
+              from: Is(s, this.maxSearchDays),
+              to: Ts(s, this.maxSearchDays)
             });
             break;
         }
       }
-      return n ? r : t;
+      return n ? s : t;
     }, this.nextMonth = () => {
       this.updateCurrentDate(Gi(this.currentDate));
     }, this.nextYear = () => {
@@ -6610,43 +6693,43 @@ const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;
       this.updateCurrentDate(/* @__PURE__ */ new Date());
     }, this.clear = () => {
       this.value = void 0, this.lastToggle = void 0, this.selectDate.emit(void 0);
-    }, this.onClick = (r) => {
+    }, this.onClick = (s) => {
       if (this.disabled)
         return;
       this.pendingClick = !1;
-      const e = r.target.closest("[data-date]");
+      const e = s.target.closest("[data-date]");
       if (!e)
         return;
-      const t = Me(new Date(e.dataset.date));
+      const t = Ie(new Date(e.dataset.date));
       this.isDateDisabled(t) || (this.updateCurrentDate(t), this.onSelectDate(t));
-    }, this.onMonthSelect = (r) => {
-      const e = +r.target.value - 1, t = this.currentDate.getDate(), n = new Date(this.currentDate.getFullYear(), e, 1), o = Co(n).getDate(), s = Math.min(t, o), i = new Date(this.currentDate.getFullYear(), e, s);
+    }, this.onMonthSelect = (s) => {
+      const e = +s.target.value - 1, t = this.currentDate.getDate(), n = new Date(this.currentDate.getFullYear(), e, 1), o = Co(n).getDate(), r = Math.min(t, o), i = new Date(this.currentDate.getFullYear(), e, r);
       this.updateCurrentDate(this.clampDateToRange(i));
-    }, this.onYearSelect = (r) => {
-      let e = +r.target.value;
-      const t = r.target;
+    }, this.onYearSelect = (s) => {
+      let e = +s.target.value;
+      const t = s.target;
       isNaN(e) ? (e = (/* @__PURE__ */ new Date()).getFullYear(), t.value = String(e)) : e < 0 ? (e = 0, t.value = String(e)) : e > 9999 && (e = 9999, t.value = String(e));
-      const n = this.getMinDate(), o = this.getMaxDate(), s = n?.getFullYear(), i = o?.getFullYear(), b = Math.max(s ?? 0, Math.min(i ?? 9999, e));
+      const n = this.getMinDate(), o = this.getMaxDate(), r = n?.getFullYear(), i = o?.getFullYear(), b = Math.max(r ?? 0, Math.min(i ?? 9999, e));
       b !== e && (t.value = String(b)), e = b;
       const g = this.currentDate.getDate(), x = this.currentDate.getMonth(), k = /* @__PURE__ */ new Date();
       k.setFullYear(e, x, 1);
       const T = Co(k).getDate(), me = Math.min(g, T), Fe = /* @__PURE__ */ new Date();
       Fe.setFullYear(e, x, me), this.updateCurrentDate(this.clampDateToRange(Fe));
-    }, this.onKeyDown = (r) => {
-      this.disabled || (r.code === "ArrowLeft" ? (r.preventDefault(), this.updateCurrentDate(this.getAvailableDate(this.currentDate, "previousDay"), !0)) : r.code === "ArrowRight" ? (r.preventDefault(), this.updateCurrentDate(this.getAvailableDate(this.currentDate, "nextDay"), !0)) : r.code === "ArrowUp" ? (r.preventDefault(), this.updateCurrentDate(this.getAvailableDate(this.currentDate, "previousSameWeekDay"), !0)) : r.code === "ArrowDown" ? (r.preventDefault(), this.updateCurrentDate(this.getAvailableDate(this.currentDate, "nextSameWeekDay"), !0)) : r.code === "PageUp" ? (r.preventDefault(), r.shiftKey ? this.updateCurrentDate(this.getAvailableDate(this.currentDate, "previousYear"), !0) : this.updateCurrentDate(this.getAvailableDate(this.currentDate, "previousMonth"), !0)) : r.code === "PageDown" ? (r.preventDefault(), r.shiftKey ? this.updateCurrentDate(this.getAvailableDate(this.currentDate, "nextYear"), !0) : this.updateCurrentDate(this.getAvailableDate(this.currentDate, "nextMonth"), !0)) : r.code === "Home" ? (r.preventDefault(), this.updateCurrentDate(this.getAvailableDate(this.currentDate, this.navigateWeeks ? "firstOfWeek" : "firstOfMonth"), !0)) : r.code === "End" ? (r.preventDefault(), this.updateCurrentDate(this.getAvailableDate(this.currentDate, this.navigateWeeks ? "lastOfWeek" : "lastOfMonth"), !0)) : (r.code === "Space" || r.code === "Enter") && (r.preventDefault(), this.isDateDisabled(this.currentDate) || this.onSelectDate(this.currentDate)));
-    }, this.onMouseEnter = (r) => {
+    }, this.onKeyDown = (s) => {
+      this.disabled || (s.code === "ArrowLeft" ? (s.preventDefault(), this.updateCurrentDate(this.getAvailableDate(this.currentDate, "previousDay"), !0)) : s.code === "ArrowRight" ? (s.preventDefault(), this.updateCurrentDate(this.getAvailableDate(this.currentDate, "nextDay"), !0)) : s.code === "ArrowUp" ? (s.preventDefault(), this.updateCurrentDate(this.getAvailableDate(this.currentDate, "previousSameWeekDay"), !0)) : s.code === "ArrowDown" ? (s.preventDefault(), this.updateCurrentDate(this.getAvailableDate(this.currentDate, "nextSameWeekDay"), !0)) : s.code === "PageUp" ? (s.preventDefault(), s.shiftKey ? this.updateCurrentDate(this.getAvailableDate(this.currentDate, "previousYear"), !0) : this.updateCurrentDate(this.getAvailableDate(this.currentDate, "previousMonth"), !0)) : s.code === "PageDown" ? (s.preventDefault(), s.shiftKey ? this.updateCurrentDate(this.getAvailableDate(this.currentDate, "nextYear"), !0) : this.updateCurrentDate(this.getAvailableDate(this.currentDate, "nextMonth"), !0)) : s.code === "Home" ? (s.preventDefault(), this.updateCurrentDate(this.getAvailableDate(this.currentDate, this.navigateWeeks ? "firstOfWeek" : "firstOfMonth"), !0)) : s.code === "End" ? (s.preventDefault(), this.updateCurrentDate(this.getAvailableDate(this.currentDate, this.navigateWeeks ? "lastOfWeek" : "lastOfMonth"), !0)) : (s.code === "Space" || s.code === "Enter") && (s.preventDefault(), this.isDateDisabled(this.currentDate) || this.onSelectDate(this.currentDate)));
+    }, this.onMouseEnter = (s) => {
       if (this.disabled)
         return;
-      const e = Me(new Date(r.target.closest("td").dataset.date));
+      const e = Ie(new Date(s.target.closest("td").dataset.date));
       this.hoveredDate = e;
     }, this.onMouseLeave = () => {
       this.hoveredDate = void 0;
     }, this.onMouseDown = () => {
       this.pendingClick = !0;
-    }, this.onFocus = (r) => {
+    }, this.onFocus = (s) => {
       if (this.pendingClick)
         return;
-      const e = Me(new Date(r.target.dataset.date));
+      const e = Ie(new Date(s.target.dataset.date));
       un(e, this.currentDate) || this.updateCurrentDate(e);
     };
   }
@@ -6666,16 +6749,16 @@ const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;
     this.value = void 0, this.lastToggle = void 0, this.selectDate.emit(void 0);
   }
   watchStartDate() {
-    this.currentDate = this.startDate ? Me(new Date(this.startDate)) : /* @__PURE__ */ new Date();
+    this.currentDate = this.startDate ? Ie(new Date(this.startDate)) : /* @__PURE__ */ new Date();
   }
   watchValue() {
     this.value && (Array.isArray(this.value) && this.value.length === 0 || (Array.isArray(this.value) ? this.currentDate = this.mode === "multiple" ? this.value[this.value.length - 1] : this.value.length > 1 && !this.goToRangeStartOnSelect ? this.value[1] : this.value[0] : this.value instanceof Date && (this.currentDate = this.value)));
   }
   handleMinDate() {
-    this.minDate && this.currentDate < Me(new Date(this.minDate)) && (this.currentDate = Me(new Date(this.minDate)));
+    this.minDate && this.currentDate < Ie(new Date(this.minDate)) && (this.currentDate = Ie(new Date(this.minDate)));
   }
   handleMaxDate() {
-    this.maxDate && this.currentDate > Me(new Date(this.maxDate)) && (this.currentDate = Me(new Date(this.maxDate)));
+    this.maxDate && this.currentDate > Ie(new Date(this.maxDate)) && (this.currentDate = Ie(new Date(this.maxDate)));
   }
   componentDidRender() {
     this.moveFocusAfterMonthChanged && (this.focusDate(this.currentDate), this.moveFocusAfterMonthChanged = !1);
@@ -6683,13 +6766,13 @@ const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;
   updateWeekdays() {
     this.weekdays = ky(this.firstDayOfWeek === 0 ? 7 : this.firstDayOfWeek, this.locale);
   }
-  getClassName(r) {
-    return r ? `${this.elementClassName}__${r}` : this.elementClassName;
+  getClassName(s) {
+    return s ? `${this.elementClassName}__${s}` : this.elementClassName;
   }
   getCalendarRows() {
-    const r = xy(this.currentDate, !0, this.firstDayOfWeek === 0 ? 7 : this.firstDayOfWeek), e = [];
-    for (let t = 0; t < r.length; t += 7) {
-      const n = r.slice(t, t + 7);
+    const s = xy(this.currentDate, !0, this.firstDayOfWeek === 0 ? 7 : this.firstDayOfWeek), e = [];
+    for (let t = 0; t < s.length; t += 7) {
+      const n = s.slice(t, t + 7);
       e.push(n);
     }
     return e;
@@ -6697,7 +6780,7 @@ const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;
   getTitle() {
     if (this.value) {
       if (this.mode === "range" && Array.isArray(this.value)) {
-        const r = Intl.DateTimeFormat(this.locale, {
+        const s = Intl.DateTimeFormat(this.locale, {
           day: "numeric",
           month: "long",
           year: "numeric"
@@ -6706,7 +6789,7 @@ const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;
           month: "long",
           year: "numeric"
         }).format(this.value[1]) : void 0;
-        return e ? `${r} - ${e}` : r;
+        return e ? `${s} - ${e}` : s;
       } else if (this.mode === "single" && this.value instanceof Date)
         return Intl.DateTimeFormat(this.locale, {
           day: "numeric",
@@ -6725,9 +6808,9 @@ const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;
         }).format(this.lastToggle.date), t = this.lastToggle.action === "selected" ? this.labels.dateSelected : this.labels.dateDeselected, n = Array.isArray(this.value) ? this.value.length : 0, o = this.labels.datesSelected.replace(/\{count\}/g, String(n));
         return `${e} ${t}. ${o}`;
       }
-      const r = Array.isArray(this.value) ? this.value.length : 0;
-      if (r > 0)
-        return this.labels.datesSelected.replace(/\{count\}/g, String(r));
+      const s = Array.isArray(this.value) ? this.value.length : 0;
+      if (s > 0)
+        return this.labels.datesSelected.replace(/\{count\}/g, String(s));
     } else
       return this.getTitle();
   }
@@ -6737,108 +6820,108 @@ const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;
       year: "numeric"
     }).format(this.currentDate);
   }
-  focusDate(r) {
+  focusDate(s) {
     var e;
-    (e = this.el.querySelector(`[data-date="${gt(r)}"]`)) === null || e === void 0 || e.focus();
+    (e = this.el.querySelector(`[data-date="${mt(s)}"]`)) === null || e === void 0 || e.focus();
   }
-  updateCurrentDate(r, e) {
-    const t = r.getMonth(), n = r.getFullYear();
+  updateCurrentDate(s, e) {
+    const t = s.getMonth(), n = s.getFullYear();
     if (n > 9999 || n < 0)
       return;
     (t !== this.currentDate.getMonth() || n !== this.currentDate.getFullYear()) && (this.changeMonth.emit({
-      month: Gc(r),
-      year: Kc(r),
-      day: r.getDate()
-    }), e && (this.moveFocusAfterMonthChanged = !0)), this.currentDate = r, e && this.focusDate(this.currentDate);
+      month: Gc(s),
+      year: Kc(s),
+      day: s.getDate()
+    }), e && (this.moveFocusAfterMonthChanged = !0)), this.currentDate = s, e && this.focusDate(this.currentDate);
   }
-  onSelectDate(r) {
+  onSelectDate(s) {
     var e;
-    if (!this.isDateDisabled(r))
+    if (!this.isDateDisabled(s))
       if (this.mode === "range") {
-        const t = Array.isArray(this.value) ? this.value : [], n = t[0] === void 0 || t.length === 2 ? [r] : [t[0], r];
+        const t = Array.isArray(this.value) ? this.value : [], n = t[0] === void 0 || t.length === 2 ? [s] : [t[0], s];
         n.length === 2 && n[0] > n[1] && n.reverse();
-        const o = n[1] === void 0 ? [gt(n[0])] : [gt(n[0]), gt(n[1])];
+        const o = n[1] === void 0 ? [mt(n[0])] : [mt(n[0]), mt(n[1])];
         this.value = n, this.selectDate.emit(o);
       } else if (this.mode === "multiple") {
-        const t = gt(r), n = Array.isArray(this.value) ? [...this.value] : [], o = n.findIndex((s) => gt(s) === t);
-        o >= 0 ? (n.splice(o, 1), this.lastToggle = { action: "deselected", date: r }) : (n.push(r), this.lastToggle = { action: "selected", date: r }), n.sort((s, i) => s.getTime() - i.getTime()), this.value = n, this.selectDate.emit(n.map((s) => gt(s)));
+        const t = mt(s), n = Array.isArray(this.value) ? [...this.value] : [], o = n.findIndex((r) => mt(r) === t);
+        o >= 0 ? (n.splice(o, 1), this.lastToggle = { action: "deselected", date: s }) : (n.push(s), this.lastToggle = { action: "selected", date: s }), n.sort((r, i) => r.getTime() - i.getTime()), this.value = n, this.selectDate.emit(n.map((r) => mt(r)));
       } else {
-        if (this.value instanceof Date && ((e = this.value) === null || e === void 0 ? void 0 : e.getTime()) === r.getTime())
+        if (this.value instanceof Date && ((e = this.value) === null || e === void 0 ? void 0 : e.getTime()) === s.getTime())
           return;
-        this.value = r, this.selectDate.emit(gt(r));
+        this.value = s, this.selectDate.emit(mt(s));
       }
   }
   get isPreviousMonthDisabled() {
     if (!this.minDate)
       return !1;
-    const r = Ki(this.currentDate), e = Me(new Date(this.minDate));
-    return Co(r) < e;
+    const s = Ki(this.currentDate), e = Ie(new Date(this.minDate));
+    return Co(s) < e;
   }
   get isNextMonthDisabled() {
     if (!this.maxDate)
       return !1;
-    const r = Gi(this.currentDate), e = Me(new Date(this.maxDate));
-    return zr(r) > e;
+    const s = Gi(this.currentDate), e = Ie(new Date(this.maxDate));
+    return zs(s) > e;
   }
   getMinDate() {
     if (this.minDate)
-      return Me(new Date(this.minDate));
+      return Ie(new Date(this.minDate));
   }
   getMaxDate() {
     if (this.maxDate)
-      return Me(new Date(this.maxDate));
+      return Ie(new Date(this.maxDate));
   }
-  isMonthOutOfRange(r, e) {
-    const t = new Date(r, e, 1), n = zr(t), o = Co(t), s = this.getMinDate(), i = this.getMaxDate();
-    return !!(s && o < s || i && n > i);
+  isMonthOutOfRange(s, e) {
+    const t = new Date(s, e, 1), n = zs(t), o = Co(t), r = this.getMinDate(), i = this.getMaxDate();
+    return !!(r && o < r || i && n > i);
   }
-  clampDateToRange(r) {
+  clampDateToRange(s) {
     const e = this.getMinDate(), t = this.getMaxDate();
-    return e && r < e ? e : t && r > t ? t : r;
+    return e && s < e ? e : t && s > t ? t : s;
   }
   get mode() {
     return this.selectionMode !== void 0 ? this.selectionMode : this.range ? "range" : "single";
   }
-  isDateDisabled(r) {
-    if (this.disableDate(r))
+  isDateDisabled(s) {
+    if (this.disableDate(s))
       return !0;
-    const e = this.minDate && r < Me(new Date(this.minDate)), t = this.maxDate && r > Me(new Date(this.maxDate));
+    const e = this.minDate && s < Ie(new Date(this.minDate)), t = this.maxDate && s > Ie(new Date(this.maxDate));
     return !!(e || t);
   }
   render() {
-    var r, e, t, n;
-    const o = this.showTodayButton || this.showClearButton, s = this.mode === "multiple" && Array.isArray(this.value) ? new Set(this.value.map((i) => gt(i))) : null;
+    var s, e, t, n;
+    const o = this.showTodayButton || this.showClearButton, r = this.mode === "multiple" && Array.isArray(this.value) ? new Set(this.value.map((i) => mt(i))) : null;
     return D(Ic, null, D("div", { "aria-disabled": String(this.disabled), "aria-label": this.labels.picker, class: {
       [this.getClassName()]: !0,
       [`${this.getClassName()}--disabled`]: this.disabled
     }, role: "group" }, D("div", { class: this.getClassName("header") }, D("span", { "aria-atomic": "true", "aria-live": "polite", class: "visually-hidden" }, this.getLiveRegionText()), this.showYearStepper && D("button", { "aria-label": this.labels.previousYearButton, class: this.getClassName("previous-year-button"), disabled: this.disabled, innerHTML: this.previousYearButtonContent || void 0, onClick: this.previousYear, type: "button" }, D("slot", { name: "button-year-prev" }, D("svg", { fill: "none", height: "24", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", stroke: "currentColor", viewBox: "0 0 24 24", width: "24" }, D("polyline", { points: "11 17 6 12 11 7" }), D("polyline", { points: "18 17 13 12 18 7" })))), this.showMonthStepper && D("button", { "aria-label": this.labels.previousMonthButton, class: {
       [this.getClassName("previous-month-button")]: !0,
       [this.getClassName("next-month-button--disabled")]: this.isPreviousMonthDisabled
-    }, disabled: this.disabled || this.isPreviousMonthDisabled, innerHTML: this.previousMonthButtonContent || void 0, onClick: this.previousMonth, type: "button" }, D("slot", { name: "button-month-prev" }, D("svg", { fill: "none", height: "24", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", stroke: "currentColor", viewBox: "0 0 24 24", width: "24" }, D("polyline", { points: "15 18 9 12 15 6" })))), D("span", { class: this.getClassName("current-month") }, D("select", { title: this.labels.monthSelect, "aria-label": this.labels.monthSelect, class: this.getClassName("month-select"), disabled: this.disabled, onChange: this.onMonthSelect }, wy(this.locale).map((i, u) => D("option", { key: i, disabled: this.isMonthOutOfRange(this.currentDate.getFullYear(), u), selected: this.currentDate.getMonth() === u, value: u + 1 }, i))), D("input", { title: this.labels.yearSelect, "aria-label": this.labels.yearSelect, class: this.getClassName("year-select"), disabled: this.disabled, max: (e = (r = this.getMaxDate()) === null || r === void 0 ? void 0 : r.getFullYear()) !== null && e !== void 0 ? e : 9999, maxLength: 4, min: (n = (t = this.getMinDate()) === null || t === void 0 ? void 0 : t.getFullYear()) !== null && n !== void 0 ? n : 1, onChange: this.onYearSelect, type: "number", value: this.currentDate.getFullYear() })), this.showMonthStepper && D("button", { "aria-label": this.labels.nextMonthButton, class: {
+    }, disabled: this.disabled || this.isPreviousMonthDisabled, innerHTML: this.previousMonthButtonContent || void 0, onClick: this.previousMonth, type: "button" }, D("slot", { name: "button-month-prev" }, D("svg", { fill: "none", height: "24", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", stroke: "currentColor", viewBox: "0 0 24 24", width: "24" }, D("polyline", { points: "15 18 9 12 15 6" })))), D("span", { class: this.getClassName("current-month") }, D("select", { title: this.labels.monthSelect, "aria-label": this.labels.monthSelect, class: this.getClassName("month-select"), disabled: this.disabled, onChange: this.onMonthSelect }, wy(this.locale).map((i, u) => D("option", { key: i, disabled: this.isMonthOutOfRange(this.currentDate.getFullYear(), u), selected: this.currentDate.getMonth() === u, value: u + 1 }, i))), D("input", { title: this.labels.yearSelect, "aria-label": this.labels.yearSelect, class: this.getClassName("year-select"), disabled: this.disabled, max: (e = (s = this.getMaxDate()) === null || s === void 0 ? void 0 : s.getFullYear()) !== null && e !== void 0 ? e : 9999, maxLength: 4, min: (n = (t = this.getMinDate()) === null || t === void 0 ? void 0 : t.getFullYear()) !== null && n !== void 0 ? n : 1, onChange: this.onYearSelect, type: "number", value: this.currentDate.getFullYear() })), this.showMonthStepper && D("button", { "aria-label": this.labels.nextMonthButton, class: {
       [this.getClassName("next-month-button")]: !0,
       [this.getClassName("next-month-button--disabled")]: this.isNextMonthDisabled
     }, disabled: this.disabled || this.isNextMonthDisabled, innerHTML: this.nextMonthButtonContent || void 0, onClick: this.nextMonth, type: "button" }, D("slot", { name: "button-month-next" }, D("svg", { fill: "none", height: "24", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", stroke: "currentColor", viewBox: "0 0 24 24", width: "24" }, D("polyline", { points: "9 18 15 12 9 6" })))), this.showYearStepper && D("button", { "aria-label": this.labels.nextYearButton, class: this.getClassName("next-year-button"), disabled: this.disabled, innerHTML: this.nextYearButtonContent || void 0, onClick: this.nextYear, type: "button" }, D("slot", { name: "button-year-next" }, D("svg", { fill: "none", height: "24", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", stroke: "currentColor", viewBox: "0 0 24 24", width: "24" }, D("polyline", { points: "13 17 18 12 13 7" }), D("polyline", { points: "6 17 11 12 6 7" }))))), D("div", { class: this.getClassName("body") }, D("table", { class: this.getClassName("calendar"), onKeyDown: this.onKeyDown, role: "grid", "aria-label": this.getGridTitle(), "aria-multiselectable": this.mode === "range" || this.mode === "multiple" ? "true" : "false" }, D("thead", { class: this.getClassName("calendar-header") }, D("tr", { class: this.getClassName("weekday-row") }, this.weekdays.map((i) => D("th", { "aria-label": i[1], abbr: i[1], class: this.getClassName("weekday"), key: i[0], scope: "col" }, D("span", null, i[0]))))), D("tbody", null, this.getCalendarRows().map((i) => {
       const u = `row-${i[0].getMonth()}-${i[0].getDate()}`;
       return D("tr", { class: this.getClassName("calendar-row"), key: u }, i.map((p) => {
         var b, g, x, k, T;
-        const me = un(p, this.currentDate), Fe = p.getMonth() !== this.currentDate.getMonth(), $t = s ? s.has(gt(p)) : Array.isArray(this.value) ? this.mode === "range" && (un(p, this.value[0]) || un(p, this.value[1])) : un(p, this.value), Se = this.mode === "range" ? Ul(p, {
+        const me = un(p, this.currentDate), Fe = p.getMonth() !== this.currentDate.getMonth(), St = r ? r.has(mt(p)) : Array.isArray(this.value) ? this.mode === "range" && (un(p, this.value[0]) || un(p, this.value[1])) : un(p, this.value), Se = this.mode === "range" ? Ul(p, {
           from: (b = this.value) === null || b === void 0 ? void 0 : b[0],
           to: ((g = this.value) === null || g === void 0 ? void 0 : g[1]) || this.hoveredDate || this.currentDate
         }) : !1, ce = this.mode === "range" && (!((x = this.value) === null || x === void 0) && x[0]) ? [
           (k = this.value) === null || k === void 0 ? void 0 : k[0],
           ((T = this.value) === null || T === void 0 ? void 0 : T[1]) || this.hoveredDate
-        ].sort((Fn, Et) => Fn - Et) : [], Kt = this.mode === "range" && un(ce[0], p), Zt = this.mode === "range" && un(ce[1], p), Ke = un(p, /* @__PURE__ */ new Date()), Ne = this.isDateDisabled(p), Pn = `cell-${p.getMonth()}-${p.getDate()}`, O = {
+        ].sort((Fn, At) => Fn - At) : [], Kt = this.mode === "range" && un(ce[0], p), Zt = this.mode === "range" && un(ce[1], p), Ze = un(p, /* @__PURE__ */ new Date()), Ne = this.isDateDisabled(p), Pn = `cell-${p.getMonth()}-${p.getDate()}`, O = {
           [this.getClassName("date")]: !0,
           [this.getClassName("date--current")]: me,
           [this.getClassName("date--disabled")]: Ne,
           [this.getClassName("date--overflowing")]: Fe,
-          [this.getClassName("date--today")]: Ke,
-          [this.getClassName("date--selected")]: $t,
+          [this.getClassName("date--today")]: Ze,
+          [this.getClassName("date--selected")]: St,
           [this.getClassName("date--in-range")]: Se,
           [this.getClassName("date--start")]: Kt,
           [this.getClassName("date--end")]: Zt
-        }, he = $t ? "strong" : Ke ? "em" : "span";
-        return D("td", { "aria-disabled": String(Ne), "aria-selected": $t ? "true" : void 0, "aria-current": Ke ? "date" : $t ? "true" : void 0, class: O, "data-date": gt(p), key: Pn, onClick: this.onClick, onMouseDown: this.onMouseDown, onMouseEnter: this.onMouseEnter, onMouseLeave: this.onMouseLeave, onFocus: this.onFocus, role: "gridcell", tabIndex: un(p, this.currentDate) && !this.disabled ? 0 : -1 }, D(he, { "aria-hidden": "true" }, p.getDate()), D("span", { class: "visually-hidden" }, Intl.DateTimeFormat(this.locale, {
+        }, he = St ? "strong" : Ze ? "em" : "span";
+        return D("td", { "aria-disabled": String(Ne), "aria-selected": St ? "true" : void 0, "aria-current": Ze ? "date" : St ? "true" : void 0, class: O, "data-date": mt(p), key: Pn, onClick: this.onClick, onMouseDown: this.onMouseDown, onMouseEnter: this.onMouseEnter, onMouseLeave: this.onMouseLeave, onFocus: this.onFocus, role: "gridcell", tabIndex: un(p, this.currentDate) && !this.disabled ? 0 : -1 }, D(he, { "aria-hidden": "true" }, p.getDate()), D("span", { class: "visually-hidden" }, Intl.DateTimeFormat(this.locale, {
           day: "numeric",
           month: "long",
           year: "numeric"
@@ -6892,17 +6975,17 @@ const Cy = ".visually-hidden.sc-wc-datepicker{position:absolute;overflow:hidden;
   hoveredDate: [32],
   lastToggle: [32],
   weekdays: [32]
-}]), Sy = Ey;
-var Ay = Object.defineProperty, ge = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+}]), Sy = $y;
+var Ay = Object.defineProperty, ge = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Ay(e, t, o), o;
 };
 customElements.get("wc-datepicker") || customElements.define("wc-datepicker", Sy);
 var lo;
-const se = (lo = class extends kt {
+const re = (lo = class extends Ct {
   constructor() {
-    super(...arguments), this.id = "", this.name = "", this.width = "full", this.hideTodayButton = !1, this.hideClearButton = !1, this.disabled = !1, this.required = !1, this.optional = !1, this.showError = !1, this.errorMessage = "", this.form = null, this.tooltip = "", this.type = "date", this.label = "", this.description = "", this.startDate = "", this.minDate = "", this.maxDate = "", this.inverted = !1, this.value = void 0, this.datepickerIsOpen = !1, this.DATEPICKER_GAP = 4, this._hasUserInteracted = !1, this._dirtySinceCommit = !1, this._onKeydownEsc = (e) => {
+    super(...arguments), this.id = "", this.name = "", this.width = "full", this.hideTodayButton = !1, this.hideClearButton = !1, this.disabled = !1, this.required = !1, this.optional = !1, this.form = null, this.tooltip = "", this.type = "date", this.label = "", this.description = "", this.startDate = "", this.minDate = "", this.maxDate = "", this.inverted = !1, this.errorMessage = "", this.value = void 0, this.datepickerIsOpen = !1, this.DATEPICKER_GAP = 4, this._hasUserInteracted = !1, this._dirtySinceCommit = !1, this._onKeydownEsc = (e) => {
       e.key !== "Escape" || e.code !== "Escape" || this.datepickerIsOpen && (e.preventDefault(), e.stopPropagation(), this._closeCalendar(), this._focusInput());
     }, this._handleScrollReposition = () => {
       this.datepickerIsOpen && this._positionDatepicker();
@@ -6970,8 +7053,8 @@ const se = (lo = class extends kt {
     this.value = t, this.setFormValue(n);
     const o = this.shadowRoot?.querySelector("input");
     o && (o.value = n);
-    const s = this.shadowRoot?.querySelector("wc-datepicker");
-    s && (s.value = t), this._manageRequire();
+    const r = this.shadowRoot?.querySelector("wc-datepicker");
+    r && (r.value = t), this._manageRequire();
   }
   // Called to internally set the initial internalElement required flag.
   _manageRequire() {
@@ -7009,11 +7092,11 @@ const se = (lo = class extends kt {
   // Sets custom validity message
   _setValidityMessage(e = "") {
     const t = this.shadowRoot?.querySelector("input");
-    t && (!e && this.showError && this.errorMessage?.trim() || (this.showError = !!e, this.internalValidationMessage = e, e ? this.setValidityFromState(
+    t && (this.internalValidationMessage = e, e ? (this.setComponentError(!0), this.setValidityFromState(
       { customError: !0 },
       this.resolvedErrorMessage(),
       t
-    ) : this.clearValidity()));
+    )) : (this.setComponentError(!1), this.clearValidity()));
   }
   // Handles native 'invalid' events
   _handleInvalid(e) {
@@ -7025,6 +7108,11 @@ const se = (lo = class extends kt {
         (i) => typeof i.checkValidity == "function" && !i.checkValidity()
       ) === this && t.focus() : t.focus();
     }
+  }
+  formResetCallback() {
+    this.value = void 0, this.setFormValue("");
+    const e = this.shadowRoot?.querySelector("input");
+    e && (e.value = ""), this._dirtySinceCommit = !1, this.showError = !1, this.internalValidationMessage = "", this.clearValidity(), this.requestUpdate();
   }
   /**
    * Functions
@@ -7085,10 +7173,10 @@ const se = (lo = class extends kt {
       String(t.getDate()).padStart(2, "0")
     ].join("-"), o = this.shadowRoot?.querySelector("wc-datepicker");
     if (!o) return;
-    const s = o.querySelector(
+    const r = o.querySelector(
       `td[data-date="${n}"]`
     );
-    s && (e || s.focus());
+    r && (e || r.focus());
   }
   _isOutOfRange(e) {
     if (this.minDate) {
@@ -7157,10 +7245,10 @@ const se = (lo = class extends kt {
     const e = (t) => {
       const n = t.composedPath(), o = this.shadowRoot?.querySelector(
         ".nys-datepicker--input-container"
-      ), s = this.shadowRoot?.querySelector(
+      ), r = this.shadowRoot?.querySelector(
         ".wc-datepicker--container"
       ), i = this.shadowRoot?.querySelector("wc-datepicker");
-      o && n.includes(o) || s && n.includes(s) || i && n.includes(i) || i?.classList.remove("active");
+      o && n.includes(o) || r && n.includes(r) || i && n.includes(i) || i?.classList.remove("active");
     };
     document.addEventListener("click", e);
   }
@@ -7197,8 +7285,8 @@ const se = (lo = class extends kt {
       if (!n) return;
       const o = n.getAttribute("data-date");
       if (!o) return;
-      const s = this._parseLocalDate(o);
-      this._isOutOfRange(s) || this._closeCalendar();
+      const r = this._parseLocalDate(o);
+      this._isOutOfRange(r) || this._closeCalendar();
     }));
   }
   _handleTodayClick() {
@@ -7237,10 +7325,10 @@ const se = (lo = class extends kt {
       ".nys-datepicker--input"
     );
     o && !o.disabled && n.push(o);
-    const s = this.shadowRoot?.querySelector(
+    const r = this.shadowRoot?.querySelector(
       "#calendar-button"
     );
-    s && !s.disabled && n.push(s);
+    r && !r.disabled && n.push(r);
     const i = this.shadowRoot?.querySelector(
       ".wc-datepicker--container"
     );
@@ -7403,85 +7491,85 @@ const se = (lo = class extends kt {
         errorMessage=${this.resolvedErrorMessage()}
       ></nys-errormessage>`;
   }
-}, lo.styles = $(Lh), lo.shadowRootOptions = {
+}, lo.styles = E(Lh), lo.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 }, lo);
 ge([
   l({ type: String, reflect: !0 })
-], se.prototype, "id");
+], re.prototype, "id");
 ge([
   l({ type: String, reflect: !0 })
-], se.prototype, "name");
+], re.prototype, "name");
 ge([
   l({ type: String, reflect: !0 })
-], se.prototype, "width");
+], re.prototype, "width");
 ge([
   l({ type: Boolean })
-], se.prototype, "hideTodayButton");
+], re.prototype, "hideTodayButton");
 ge([
   l({ type: Boolean })
-], se.prototype, "hideClearButton");
+], re.prototype, "hideClearButton");
 ge([
   l({ type: Boolean, reflect: !0 })
-], se.prototype, "disabled");
+], re.prototype, "disabled");
 ge([
   l({ type: Boolean, reflect: !0 })
-], se.prototype, "required");
+], re.prototype, "required");
 ge([
   l({ type: Boolean, reflect: !0 })
-], se.prototype, "optional");
-ge([
-  l({ type: Boolean, reflect: !0 })
-], se.prototype, "showError");
-ge([
-  l({ type: String })
-], se.prototype, "errorMessage");
+], re.prototype, "optional");
 ge([
   l({ type: String, reflect: !0 })
-], se.prototype, "form");
+], re.prototype, "form");
 ge([
   l({ type: String })
-], se.prototype, "tooltip");
+], re.prototype, "tooltip");
 ge([
   l({ type: String })
-], se.prototype, "type");
+], re.prototype, "type");
 ge([
   l({ type: String })
-], se.prototype, "label");
+], re.prototype, "label");
 ge([
   l({ type: String })
-], se.prototype, "description");
+], re.prototype, "description");
 ge([
   l({ type: String })
-], se.prototype, "startDate");
+], re.prototype, "startDate");
 ge([
   l({ type: String })
-], se.prototype, "minDate");
+], re.prototype, "minDate");
 ge([
   l({ type: String })
-], se.prototype, "maxDate");
+], re.prototype, "maxDate");
 ge([
   l({ type: Boolean, reflect: !0 })
-], se.prototype, "inverted");
+], re.prototype, "inverted");
+ge([
+  l({ type: String })
+], re.prototype, "errorMessage");
+ge([
+  l({ type: Boolean, reflect: !0, noAccessor: !0 })
+], re.prototype, "showError");
 ge([
   l({
     type: Object,
     converter: {
-      fromAttribute: (r) => r ? se.prototype._parseLocalDate(r) : void 0,
-      toAttribute: (r) => r ? typeof r == "string" ? r : r.toISOString().split("T")[0] : ""
+      fromAttribute: (s) => s ? re.prototype._parseLocalDate(s) : void 0,
+      toAttribute: (s) => s ? typeof s == "string" ? s : s.toISOString().split("T")[0] : ""
     }
   })
-], se.prototype, "value");
+], re.prototype, "value");
 ge([
   C()
-], se.prototype, "datepickerIsOpen");
-let Dy = se;
+], re.prototype, "datepickerIsOpen");
+let Dy = re;
 customElements.get("nys-datepicker") || customElements.define("nys-datepicker", Dy);
-const Ly = ":host{--_nys-divider-size: var(--nys-size-1px, 1px);--_nys-divider-color: var(--nys-color-neutral-500, #797c7f);--_nys-divider-width: 100%}:host([inverted]){--_nys-divider-color: var(--nys-color-ink-reverse, #ffffff)}:host([subtle]){--_nys-divider-color: var(--nys-color-neutral-100, #e4e5e6)}.nys-divider{width:var(--_nys-divider-width);height:var(--_nys-divider-size);background-color:var(--_nys-divider-color);flex:1 0 0;margin:0;border:none}";
-var Ty = Object.defineProperty, Zc = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const Ly = ":host{display:block;--_nys-divider-size: var(--nys-size-1px, 1px);--_nys-divider-color: var(--nys-color-neutral-500, #797c7f);--_nys-divider-width: 100%}:host([hidden]){display:none}:host([inverted]){--_nys-divider-color: var(--nys-color-ink-reverse, #ffffff)}:host([subtle]){--_nys-divider-color: var(--nys-color-neutral-100, #e4e5e6)}.nys-divider{width:var(--_nys-divider-width);height:var(--_nys-divider-size);background-color:var(--_nys-divider-color);flex:1 0 0;margin:0;border:none}";
+var Ty = Object.defineProperty, Zc = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Ty(e, t, o), o;
 };
 const za = class za extends Cd {
@@ -7507,22 +7595,22 @@ const za = class za extends Cd {
     />`;
   }
 };
-za.styles = $(Ly);
-let Pr = za;
+za.styles = E(Ly);
+let Ps = za;
 Zc([
   l({ type: Boolean, reflect: !0 })
-], Pr.prototype, "inverted");
+], Ps.prototype, "inverted");
 Zc([
   l({ type: Boolean, reflect: !0 })
-], Pr.prototype, "subtle");
-customElements.get("nys-divider") || customElements.define("nys-divider", Pr);
-const Qc = ':host{--_nys-dropdownmenu-width: 180px;--_nys-dropdownmenu-height: 100%;--_nys-dropdownmenu-radius: var(--nys-radius-md, 4px);--_nys-dropdownmenu-border-width: var(--nys-border-width-sm, 1px);--_nys-dropdownmenu-border-color: var(--nys-color-neutral-100, #d0d0ce);--_nys-dropdownmenu-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-dropdownmenu-boxshadow-color-100: var( --nys-color-black-transparent-100, rgba(27, 27, 27, .1) );--_nys-dropdownmenu-boxshadow-color-50: var( --nys-color-black-transparent-50, rgba(27, 27, 27, .01) );--_nys-dropdownmenu-gap: var(--nys-space-2px, 2px);--_nys-dropdownmenu-padding: var(--nys-space-100, 8px);--_nys-dropdownmenu-font-size: var(--nys-font-size-ui-md, 16px);--_nys-dropdownmenu-font-weight: var(font-weight: 400);--_nys-dropdownmenu-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-dropdownmenu-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-dropdownmenuitem-color: var(--nys-color-text, #1b1b1b);--_nys-dropdownmenuitem-gap: var(--nys-space-100, 8px);--_nys-dropdownmenuitem-padding: var(--nys-space-200, 16px) var(--nys-space-100, 8px);--_nys-dropdownmenuitem-border-radius: var(--nys-radius-md, 4px);--_nys-dropdownmenuitem-background-color: var(--nys-color-white, #ffffff);--_nys-dropdownmenuitem-background-color--hover: var( --nys-color-neutral-10, #f6f6f6 );--_nys-dropdownmenuitem-background-color--active: var( --nys-color-neutral-50, #ededed );--_nys-dropdownmenuitem-color--disabled: var( --nys-color-text-disabled, #bec0c1 );--_nys-dropdownmenuitem-outline-width: var(--nys-border-width-md, 2px);--_nys-dropdownmenuitem-outline-color: var(--nys-color-focus, #004dd1)}.nys-dropdownmenu{position:fixed;top:0;left:0;z-index:1776}.nys-dropdownmenu.active ul{display:flex}.nys-dropdownmenu ul{display:none;align-items:flex-start;flex-direction:column;gap:var(--_nys-dropdownmenu-gap);width:var(--_nys-dropdownmenu-width);height:var(--_nys-dropdownmenu-height);border-radius:var(--_nys-dropdownmenu-radius);border:var(--_nys-dropdownmenu-border-width) solid var(--_nys-dropdownmenu-border-color);background-color:var(--_nys-dropdownmenu-background-color);box-shadow:0 4px 6px -1px var(--_nys-dropdownmenu-boxshadow-color-100),0 4px 6px -1px var(--_nys-dropdownmenu-boxshadow-color-50);padding:var(--_nys-dropdownmenu-padding);font-family:var(--_nys-dropdownmenu-font-family);font-size:var(--_nys-dropdownmenu-font-size);font-weight:var(--_nys-dropdownmenu-font-weight);line-height:var(--_nys-dropdownmenu-line-height);overflow:hidden;margin:0}.nys-dropdownmenuitem{list-style:none;width:var(--_nys-dropdownmenu-width);padding:0;margin:0}.nys-dropdownmenuitem a,.nys-dropdownmenuitem button{display:flex;gap:var(--_nys-dropdownmenuitem-gap);padding:var(--_nys-dropdownmenuitem-padding);border-radius:var(--_nys-dropdownmenuitem-border-radius);background-color:var(--_nys-dropdownmenuitem-background-color);width:100%;box-sizing:border-box;text-decoration:none;text-wrap:wrap;color:var(--_nys-dropdownmenuitem-color);transition:.05s ease-in-out all;border:none;font-family:var(--_nys-dropdownmenu-font-family);font-size:var(--_nys-dropdownmenu-font-size);font-weight:var(--_nys-dropdownmenu-font-weight);line-height:var(--_nys-dropdownmenu-line-height);cursor:pointer}.nys-dropdownmenuitem a nys-icon,.nys-dropdownmenuitem button nys-icon{margin-top:2.5px}.nys-dropdownmenuitem a:hover:not(.disabled):not([aria-disabled=true]),.nys-dropdownmenuitem button:hover:not(.disabled):not([aria-disabled=true]){background-color:var(--_nys-dropdownmenuitem-background-color--hover)}.nys-dropdownmenuitem a:active:not(.disabled):not([aria-disabled=true]),.nys-dropdownmenuitem button:active:not(.disabled):not([aria-disabled=true]){background-color:var(--_nys-dropdownmenuitem-background-color--active)}.nys-dropdownmenuitem a:focus-visible:not(.disabled):not([aria-disabled=true]):not([focus-ring-false]),.nys-dropdownmenuitem button:focus-visible:not(.disabled):not([aria-disabled=true]):not([focus-ring-false]){position:relative;outline:var(--_nys-dropdownmenuitem-outline-width) solid var(--_nys-dropdownmenuitem-outline-color)}.nys-dropdownmenuitem a.disabled,.nys-dropdownmenuitem a[aria-disabled=true],.nys-dropdownmenuitem button.disabled,.nys-dropdownmenuitem button[aria-disabled=true]{color:var(--_nys-dropdownmenuitem-color--disabled);pointer-events:none;cursor:default}';
-var zy = Object.defineProperty, Io = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+], Ps.prototype, "subtle");
+customElements.get("nys-divider") || customElements.define("nys-divider", Ps);
+const Qc = ':host{--_nys-dropdownmenu-width: 180px;--_nys-dropdownmenu-height: 100%;--_nys-dropdownmenu-radius: var(--nys-radius-md, 4px);--_nys-dropdownmenu-border-width: var(--nys-border-width-sm, 1px);--_nys-dropdownmenu-border-color: var(--nys-color-neutral-100, #d0d0ce);--_nys-dropdownmenu-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-dropdownmenu-boxshadow-color-100: var( --nys-color-black-transparent-100, rgba(27, 27, 27, .1) );--_nys-dropdownmenu-boxshadow-color-50: var( --nys-color-black-transparent-50, rgba(27, 27, 27, .01) );--_nys-dropdownmenu-gap: var(--nys-space-2px, 2px);--_nys-dropdownmenu-padding: var(--nys-space-100, 8px);--_nys-dropdownmenu-font-size: var(--nys-font-size-ui-md, 16px);--_nys-dropdownmenu-font-weight: var(font-weight: 400);--_nys-dropdownmenu-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-dropdownmenu-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-dropdownmenuitem-color: var(--nys-color-text, #1b1b1b);--_nys-dropdownmenuitem-gap: var(--nys-space-100, 8px);--_nys-dropdownmenuitem-padding: var(--nys-space-200, 16px) var(--nys-space-100, 8px);--_nys-dropdownmenuitem-border-radius: var(--nys-radius-md, 4px);--_nys-dropdownmenuitem-background-color: var(--nys-color-white, #ffffff);--_nys-dropdownmenuitem-background-color--hover: var( --nys-color-neutral-10, #f6f6f6 );--_nys-dropdownmenuitem-background-color--active: var( --nys-color-neutral-50, #ededed );--_nys-dropdownmenuitem-color--disabled: var( --nys-color-text-disabled, #bec0c1 );--_nys-dropdownmenuitem-outline-width: var(--nys-border-width-md, 2px);--_nys-dropdownmenuitem-outline-color: var(--nys-color-focus, #004dd1)}:host(nys-dropdownmenuitem){display:block}:host(nys-dropdownmenuitem[hidden]){display:none}.nys-dropdownmenu{position:fixed;top:0;left:0;z-index:1776}.nys-dropdownmenu.active ul{display:flex}.nys-dropdownmenu ul{display:none;align-items:flex-start;flex-direction:column;gap:var(--_nys-dropdownmenu-gap);width:var(--_nys-dropdownmenu-width);height:var(--_nys-dropdownmenu-height);border-radius:var(--_nys-dropdownmenu-radius);border:var(--_nys-dropdownmenu-border-width) solid var(--_nys-dropdownmenu-border-color);background-color:var(--_nys-dropdownmenu-background-color);box-shadow:0 4px 6px -1px var(--_nys-dropdownmenu-boxshadow-color-100),0 4px 6px -1px var(--_nys-dropdownmenu-boxshadow-color-50);padding:var(--_nys-dropdownmenu-padding);font-family:var(--_nys-dropdownmenu-font-family);font-size:var(--_nys-dropdownmenu-font-size);font-weight:var(--_nys-dropdownmenu-font-weight);line-height:var(--_nys-dropdownmenu-line-height);overflow:hidden;margin:0}.nys-dropdownmenuitem{list-style:none;width:var(--_nys-dropdownmenu-width);padding:0;margin:0}.nys-dropdownmenuitem a,.nys-dropdownmenuitem button{display:flex;gap:var(--_nys-dropdownmenuitem-gap);padding:var(--_nys-dropdownmenuitem-padding);border-radius:var(--_nys-dropdownmenuitem-border-radius);background-color:var(--_nys-dropdownmenuitem-background-color);width:100%;box-sizing:border-box;text-decoration:none;text-wrap:wrap;color:var(--_nys-dropdownmenuitem-color);transition:.05s ease-in-out all;border:none;font-family:var(--_nys-dropdownmenu-font-family);font-size:var(--_nys-dropdownmenu-font-size);font-weight:var(--_nys-dropdownmenu-font-weight);line-height:var(--_nys-dropdownmenu-line-height);cursor:pointer}.nys-dropdownmenuitem a nys-icon,.nys-dropdownmenuitem button nys-icon{margin-top:2.5px}.nys-dropdownmenuitem a:hover:not(.disabled):not([aria-disabled=true]),.nys-dropdownmenuitem button:hover:not(.disabled):not([aria-disabled=true]){background-color:var(--_nys-dropdownmenuitem-background-color--hover)}.nys-dropdownmenuitem a:active:not(.disabled):not([aria-disabled=true]),.nys-dropdownmenuitem button:active:not(.disabled):not([aria-disabled=true]){background-color:var(--_nys-dropdownmenuitem-background-color--active)}.nys-dropdownmenuitem a:focus-visible:not(.disabled):not([aria-disabled=true]):not([focus-ring-false]),.nys-dropdownmenuitem button:focus-visible:not(.disabled):not([aria-disabled=true]):not([focus-ring-false]){position:relative;outline:var(--_nys-dropdownmenuitem-outline-width) solid var(--_nys-dropdownmenuitem-outline-color)}.nys-dropdownmenuitem a.disabled,.nys-dropdownmenuitem a[aria-disabled=true],.nys-dropdownmenuitem button.disabled,.nys-dropdownmenuitem button[aria-disabled=true]{color:var(--_nys-dropdownmenuitem-color--disabled);pointer-events:none;cursor:default}';
+var zy = Object.defineProperty, Io = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && zy(e, t, o), o;
 };
-const Es = class Es extends I {
+const $r = class $r extends I {
   constructor() {
     super(...arguments), this.label = "", this.href = "", this.disabled = !1, this.target = "_self", this.prefixIcon = "", this.suffixIcon = "";
   }
@@ -7590,11 +7678,11 @@ const Es = class Es extends I {
     </li>`;
   }
 };
-Es.styles = $(Qc), Es.shadowRootOptions = {
+$r.styles = E(Qc), $r.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
-let fn = Es;
+let fn = $r;
 Io([
   l({ type: String })
 ], fn.prototype, "label");
@@ -7614,9 +7702,9 @@ Io([
   l({ type: String })
 ], fn.prototype, "suffixIcon");
 customElements.get("nys-dropdownmenuitem") || customElements.define("nys-dropdownmenuitem", fn);
-var My = Object.defineProperty, Fs = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+var My = Object.defineProperty, Fr = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && My(e, t, o), o;
 };
 const Ma = class Ma extends I {
@@ -7655,8 +7743,8 @@ const Ma = class Ma extends I {
         case "ArrowUp":
         case "ArrowLeft":
           e.preventDefault();
-          const s = n > 0 ? n - 1 : t.length - 1;
-          this._lastFocusedIndex = s, t[s].focus();
+          const r = n > 0 ? n - 1 : t.length - 1;
+          this._lastFocusedIndex = r, t[r].focus();
           break;
         case "Tab":
           n >= t.length - 1 && !e.shiftKey && this._closeDropdown();
@@ -7700,8 +7788,8 @@ const Ma = class Ma extends I {
     let t = document.getElementById(e);
     if (t) return t;
     const n = (o) => {
-      for (const s of Array.from(o.querySelectorAll("*"))) {
-        const i = s.shadowRoot;
+      for (const r of Array.from(o.querySelectorAll("*"))) {
+        const i = r.shadowRoot;
         if (i) {
           const u = i.getElementById(e);
           if (u) return u;
@@ -7794,7 +7882,7 @@ const Ma = class Ma extends I {
     };
   }
   _checkPositionFits(e, t, n) {
-    const o = n.width, s = n.height, [i, u] = e.split("-"), p = i === "bottom" ? t.bottom >= s + this.GAP : t.top >= s + this.GAP, b = u === "start" ? t.end >= o : t.start >= o;
+    const o = n.width, r = n.height, [i, u] = e.split("-"), p = i === "bottom" ? t.bottom >= r + this.GAP : t.top >= r + this.GAP, b = u === "start" ? t.end >= o : t.start >= o;
     return p && b;
   }
   /**
@@ -7805,12 +7893,12 @@ const Ma = class Ma extends I {
    * @param menuRect
    */
   _findBestAlternative(e, t, n) {
-    const [o, s] = e.split("-"), i = [
-      `${o === "bottom" ? "top" : "bottom"}-${s}`,
+    const [o, r] = e.split("-"), i = [
+      `${o === "bottom" ? "top" : "bottom"}-${r}`,
       // Flip vertical
-      `${o}-${s === "start" ? "end" : "start"}`,
+      `${o}-${r === "start" ? "end" : "start"}`,
       // Flip horizontal
-      `${o === "bottom" ? "top" : "bottom"}-${s === "start" ? "end" : "start"}`
+      `${o === "bottom" ? "top" : "bottom"}-${r === "start" ? "end" : "start"}`
       // Flip both
     ];
     for (const u of i)
@@ -7831,9 +7919,9 @@ const Ma = class Ma extends I {
   _calculateCoordinates(e) {
     if (!this._trigger || !this._menuElement)
       return { top: 0, left: 0 };
-    const t = this._trigger.getBoundingClientRect(), n = this._menuElement.getBoundingClientRect(), [o, s] = e.split("-");
+    const t = this._trigger.getBoundingClientRect(), n = this._menuElement.getBoundingClientRect(), [o, r] = e.split("-");
     let i = 0, u = 0;
-    return o === "bottom" ? i = t.bottom + this.GAP : i = t.top - n.height - this.GAP, s === "start" ? u = t.left : u = t.right - n.width, { top: i, left: u };
+    return o === "bottom" ? i = t.bottom + this.GAP : i = t.top - n.height - this.GAP, r === "start" ? u = t.left : u = t.right - n.width, { top: i, left: u };
   }
   _applyPosition(e) {
     this._menuElement && (this._menuElement.style.top = `${e.top}px`, this._menuElement.style.left = `${e.left}px`);
@@ -7844,7 +7932,7 @@ const Ma = class Ma extends I {
    */
   _handleMenuClick() {
     this.addEventListener("nys-click", (e) => {
-      const t = this._getMenuItems(), n = e.detail?.id, o = t.findIndex((s) => s.id === n);
+      const t = this._getMenuItems(), n = e.detail?.id, o = t.findIndex((r) => r.id === n);
       o !== -1 && (this._lastFocusedIndex = o), this._closeDropdown();
     });
   }
@@ -7860,25 +7948,25 @@ const Ma = class Ma extends I {
     </div>`;
   }
 };
-Ma.styles = $(Qc);
+Ma.styles = E(Qc);
 let ho = Ma;
-Fs([
+Fr([
   l({ type: String, reflect: !0 })
 ], ho.prototype, "for");
-Fs([
+Fr([
   l({ type: Boolean })
 ], ho.prototype, "showDropdown");
-Fs([
+Fr([
   l({ type: String })
 ], ho.prototype, "label");
-Fs([
+Fr([
   l({ type: String, reflect: !0 })
 ], ho.prototype, "position");
 customElements.get("nys-dropdownmenu") || customElements.define("nys-dropdownmenu", ho);
-const Iy = ':host{--_nys-errormessage-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-errormessage-font-weight: var(--nys-font-weight-regular, 400);--_nys-errormessage-font-size: var(--nys-font-size-ui-md, 16px);--_nys-errormessage-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-errormessage-letter-spacing: var( --nys-font-letterspacing-ui-md, .044px );--_nys-errormessage-color: var(--nys-color-danger, #b52c2c);--_nys-errormessage-gap: var(--nys-space-100, 8px);--_nys-errormessage-padding--divider: var(--nys-space-50, 4px);--_nys-errormessage-width--divider: var(--nys-border-width-sm, 1px);--_nys-errormessage-margin-top: 0}.nys-errormessage{display:flex;align-items:center;gap:var(--_nys-errormessage-gap);font-family:var(--_nys-errormessage-font-family);font-weight:var(--_nys-errormessage-font-weight);font-size:var(--_nys-errormessage-font-size);line-height:var(--_nys-errormessage-line-height);letter-spacing:var(--_nys-errormessage-letter-spacing);color:var(--_nys-errormessage-color);margin-top:var(--_nys-errormessage-margin-top)}.nys-errormessage[showDivider]{padding-top:var(--_nys-errormessage-padding--divider);margin-top:var(--_nys-errormessage-padding--divider);border-top:var(--_nys-errormessage-width--divider) solid var(--_nys-errormessage-color)}nys-icon{margin-top:-2px}';
-var Oy = Object.defineProperty, Ns = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const Iy = ':host{display:block;--_nys-errormessage-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-errormessage-font-weight: var(--nys-font-weight-regular, 400);--_nys-errormessage-font-size: var(--nys-font-size-ui-md, 16px);--_nys-errormessage-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-errormessage-letter-spacing: var( --nys-font-letterspacing-ui-md, .044px );--_nys-errormessage-color: var(--nys-color-danger, #b52c2c);--_nys-errormessage-gap: var(--nys-space-100, 8px);--_nys-errormessage-padding--divider: var(--nys-space-50, 4px);--_nys-errormessage-width--divider: var(--nys-border-width-sm, 1px);--_nys-errormessage-margin-top: 0}:host([hidden]){display:none}.nys-errormessage{display:flex;align-items:center;gap:var(--_nys-errormessage-gap);font-family:var(--_nys-errormessage-font-family);font-weight:var(--_nys-errormessage-font-weight);font-size:var(--_nys-errormessage-font-size);line-height:var(--_nys-errormessage-line-height);letter-spacing:var(--_nys-errormessage-letter-spacing);color:var(--_nys-errormessage-color);margin-top:var(--_nys-errormessage-margin-top)}.nys-errormessage[showDivider]{padding-top:var(--_nys-errormessage-padding--divider);margin-top:var(--_nys-errormessage-padding--divider);border-top:var(--_nys-errormessage-width--divider) solid var(--_nys-errormessage-color)}nys-icon{margin-top:-2px}';
+var Oy = Object.defineProperty, Nr = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Oy(e, t, o), o;
 };
 let Ry = 0;
@@ -7907,36 +7995,36 @@ const Ia = class Ia extends P {
     </div>`;
   }
 };
-Ia.styles = $(Iy);
+Ia.styles = E(Iy);
 let yo = Ia;
-Ns([
+Nr([
   l({ type: String, reflect: !0 })
 ], yo.prototype, "id");
-Ns([
+Nr([
   l({ type: Boolean })
 ], yo.prototype, "showError");
-Ns([
+Nr([
   l({ type: String })
 ], yo.prototype, "errorMessage");
-Ns([
+Nr([
   l({ type: Boolean, reflect: !0 })
 ], yo.prototype, "showDivider");
 customElements.get("nys-errormessage") || customElements.define("nys-errormessage", yo);
-async function By(r, e) {
+async function By(s, e) {
   if (!e || e.trim() === "") return !0;
-  const t = e.toLowerCase().split(",").map((s) => s.trim()), n = r.name.toLowerCase(), o = n.includes(".") ? n.split(".").pop() : "";
-  for (const s of t)
-    if (s.startsWith(".") && s.slice(1) === o || s.endsWith("/*") && r.type.startsWith(s.slice(0, -1)) || r.type === s)
+  const t = e.toLowerCase().split(",").map((r) => r.trim()), n = s.name.toLowerCase(), o = n.includes(".") ? n.split(".").pop() : "";
+  for (const r of t)
+    if (r.startsWith(".") && r.slice(1) === o || r.endsWith("/*") && s.type.startsWith(r.slice(0, -1)) || s.type === r)
       return !0;
   return !1;
 }
-const Py = ':host{--_nys-fileitem-border-radius: var(--nys-radius-md, 4px);--_nys-fileitem-padding: var(--nys-space-100, 8px) var(--nys-space-200, 16px);--_nys-fileitem-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-fileitem-border-color: var(--nys-color-neutral-100, #d0d0ce);--_nys-fileitem-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-fileitem-font-size: var(--nys-font-size-ui-md, 16px);--_nys-fileitem-font-weight: var(--nys-font-weight-regular, 400);--_nys-fileitem-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-fileitem-letter-spacing: var(--nys-font-letterspacing-ui-md, .044px);--_nys-fileitem-background-color--progress: var( --nys-color-neutral-50, #ededed );--_nys-fileitem-background-color--progress--fill: var( --nys-color-info, #004dd1 )}.file-item{position:relative;border-radius:var(--_nys-fileitem-border-radius);border-width:var(--nys-border-width-sm, 1px);border-style:solid;border-color:var(--_nys-fileitem-border-color);background-color:var(--_nys-fileitem-background-color)}.file-item.error{--_nys-fileitem-border-color: var(--nys-color-danger, #b52c2c)}.file-item__main{display:flex;place-items:center center;gap:var(--_nys-fileinput-gap);padding:var(--_nys-fileitem-padding);height:56px;box-sizing:border-box}.file-item__info{display:flex;flex-direction:column;flex:1;min-width:0;font-family:var(--_nys-fileitem-font-family);font-size:var(--_nys-fileitem-font-size);font-style:normal;font-weight:var(--_nys-fileitem-font-weight);line-height:var(--_nys-fileitem-line-height);letter-spacing:var(--_nys-fileitem-letter-spacing)}.file-item__info-name{display:flex;max-width:100%;overflow:hidden;white-space:nowrap;align-items:center}.file-item__info-name-start{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:1;min-width:0}.file-item p{margin:0}.file-item__error{color:var(--nys-color-danger, #b52c2c);text-overflow:ellipsis;font-weight:700}progress{position:absolute;bottom:0;display:flex;width:100%;height:6px;border-radius:var(--nys-radius-round, 1776px);background:var(--_nys-fileitem-background-color--progress--fill);overflow:hidden;appearance:none}progress::-moz-progress-bar{background-color:var(--_nys-fileitem-background-color--progress)}progress::-webkit-progress-value{background-color:var(--_nys-fileitem-background-color--progress--fill)}progress::-webkit-progress-bar{background-color:var(--_nys-fileitem-background-color--progress)}.file-icon[name=progress_activity]{animation:spin 1s linear infinite}.file-icon[name=error]{color:var(--nys-color-danger, #b52c2c)}@keyframes spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}';
-var Fy = Object.defineProperty, Wr = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const Py = ':host{display:block;--_nys-fileitem-border-radius: var(--nys-radius-md, 4px);--_nys-fileitem-padding: var(--nys-space-100, 8px) var(--nys-space-200, 16px);--_nys-fileitem-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-fileitem-border-color: var(--nys-color-neutral-100, #d0d0ce);--_nys-fileitem-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-fileitem-font-size: var(--nys-font-size-ui-md, 16px);--_nys-fileitem-font-weight: var(--nys-font-weight-regular, 400);--_nys-fileitem-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-fileitem-letter-spacing: var(--nys-font-letterspacing-ui-md, .044px);--_nys-fileitem-background-color--progress: var( --nys-color-neutral-50, #ededed );--_nys-fileitem-background-color--progress--fill: var( --nys-color-info, #004dd1 )}:host([hidden]){display:none}.file-item{position:relative;border-radius:var(--_nys-fileitem-border-radius);border-width:var(--nys-border-width-sm, 1px);border-style:solid;border-color:var(--_nys-fileitem-border-color);background-color:var(--_nys-fileitem-background-color)}.file-item.error{--_nys-fileitem-border-color: var(--nys-color-danger, #b52c2c)}.file-item__main{display:flex;place-items:center center;gap:var(--_nys-fileinput-gap);padding:var(--_nys-fileitem-padding);height:56px;box-sizing:border-box}.file-item__info{display:flex;flex-direction:column;flex:1;min-width:0;font-family:var(--_nys-fileitem-font-family);font-size:var(--_nys-fileitem-font-size);font-style:normal;font-weight:var(--_nys-fileitem-font-weight);line-height:var(--_nys-fileitem-line-height);letter-spacing:var(--_nys-fileitem-letter-spacing)}.file-item__info-name{display:flex;max-width:100%;overflow:hidden;white-space:nowrap;align-items:center}.file-item__info-name-start{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:1;min-width:0}.file-item p{margin:0}.file-item__error{color:var(--nys-color-danger, #b52c2c);text-overflow:ellipsis;font-weight:700}progress{position:absolute;bottom:0;display:flex;width:100%;height:6px;border-radius:var(--nys-radius-round, 1776px);background:var(--_nys-fileitem-background-color--progress--fill);overflow:hidden;appearance:none}progress::-moz-progress-bar{background-color:var(--_nys-fileitem-background-color--progress)}progress::-webkit-progress-value{background-color:var(--_nys-fileitem-background-color--progress--fill)}progress::-webkit-progress-bar{background-color:var(--_nys-fileitem-background-color--progress)}.file-icon[name=progress_activity]{animation:spin 1s linear infinite}.file-icon[name=error]{color:var(--nys-color-danger, #b52c2c)}@keyframes spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}';
+var Fy = Object.defineProperty, Ws = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Fy(e, t, o), o;
 };
-const Ss = class Ss extends I {
+const Sr = class Sr extends I {
   constructor() {
     super(...arguments), this.filename = "", this.status = "pending", this.progress = 0, this.errorMessage = "", this.fieldLabel = "";
   }
@@ -7971,8 +8059,8 @@ const Ss = class Ss extends I {
     J(this, "nys-file-remove", e), J(this, "nys-fileRemove", e);
   }
   splitFilename(e) {
-    const t = e.lastIndexOf("."), n = t !== -1 ? e.slice(t) : "", o = t !== -1 ? e.slice(0, t) : e, s = o.slice(0, o.length - 3), i = o.slice(-3);
-    return { startPart: s, endPart: i, extension: n };
+    const t = e.lastIndexOf("."), n = t !== -1 ? e.slice(t) : "", o = t !== -1 ? e.slice(0, t) : e, r = o.slice(0, o.length - 3), i = o.slice(-3);
+    return { startPart: r, endPart: i, extension: n };
   }
   render() {
     const { startPart: e, endPart: t, extension: n } = this.splitFilename(this.filename);
@@ -8031,36 +8119,36 @@ const Ss = class Ss extends I {
     `;
   }
 };
-Ss.styles = $(Py), Ss.shadowRootOptions = {
+Sr.styles = E(Py), Sr.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
-let Dn = Ss;
-Wr([
+let Dn = Sr;
+Ws([
   l({ type: String })
 ], Dn.prototype, "filename");
-Wr([
+Ws([
   l({ type: String })
 ], Dn.prototype, "status");
-Wr([
+Ws([
   l({ type: Number })
 ], Dn.prototype, "progress");
-Wr([
+Ws([
   l({ type: String })
 ], Dn.prototype, "errorMessage");
-Wr([
+Ws([
   l({ type: String })
 ], Dn.prototype, "fieldLabel");
 customElements.get("nys-fileitem") || customElements.define("nys-fileitem", Dn);
-const Ny = ':host{--_nys-fileinput-gap: var(--nys-space-100, 8px);--_nys-fileinput-font-size: var(--nys-font-size-ui-md, 16px);--_nys-fileinput-font-weight: var(--nys-font-weight-semibold, 600);--_nys-fileinput-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-fileinput-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-fileinput-background-color--dropzone: var( --nys-color-ink-reverse, #ffffff );--_nys-fileinput-background-color--dropzone--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-fileinput-background-color--dropzone--active: var( --nys-color-theme-faint, #f7fafd );--_nys-fileinput-border-radius--dropzone: var( --nys-radius-lg, var(--nys-space-100, 8px) );--_nys-fileinput-border-style: dashed;--_nys-fileinput-border-color: var(--nys-color-neutral-200, #bec0c1);--_nys-fileinput-border-width: var(--nys-border-width-sm, 1px)}.nys-fileinput{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--_nys-fileinput-gap);font-family:var(--_nys-fileinput-font-family);font-size:var(--_nys-fileinput-font-size);font-weight:var(--_nys-fileinput-font-weight);line-height:var(--_nys-fileinput-line-height)}:host([width=lg]) .nys-fileinput{max-width:var(--nys-form-width-lg, 384px)}ul{list-style-type:none;padding:0;margin:0;width:100%;display:flex;flex-direction:column;gap:var(--_nys-fileinput-gap)}.nys-fileinput__dropzone{display:flex;padding:var(--nys-space-400, 32px) var(--nys-space-200, 16px);justify-content:center;align-items:center;gap:12px;align-self:stretch;border-radius:var(--_nys-fileinput-border-radius--dropzone);outline:var(--_nys-fileinput-border-width) var(--_nys-fileinput-border-style) var(--_nys-fileinput-border-color);background-color:var(--_nys-fileinput-background-color--dropzone);transition:all 60ms ease-in-out}.nys-fileinput__dropzone:hover{cursor:pointer;--_nys-fileinput-border-width: var(--nys-border-width-md, 2px);--_nys-fileinput-border-color: var(--nys-color-neutral-700, #4a4d4f)}.nys-fileinput__dropzone.drag-active{--_nys-fileinput-border-width: var(--nys-border-width-md, 2px);--_nys-fileinput-border-color: var(--nys-color-theme, #154973);--_nys-fileinput-border-style: solid}.nys-fileinput__dropzone.error{--_nys-fileinput-border-color: var(--nys-color-danger, #b52c2c)}.nys-fileinput__dropzone.error:hover{--_nys-fileinput-border-width: var(--nys-border-width-md, 2px);--_nys-fileinput-border-color: var(--nys-color-emergency, #721c1c)}.nys-fileinput__dropzone.disabled{cursor:not-allowed;--_nys-fileinput-border-color: var(--nys-color-neutral-300, #a7a9ab);--_nys-fileinput-border-width: var(--nys-border-width-sm, 1px);background-color:var(--_nys-fileinput-background-color--dropzone--disabled);color:var(--_nys-fileinput-color--dropzone--disabled)}progress{display:flex;width:100%;height:6px;border-radius:var(--nys-radius-round, 1776px);background-color:var(--_nys-fileinput-progress-background);overflow:hidden;appearance:none;border:none}progress::-moz-progress-bar{background-color:var(--_nys-fileinput-progress-background)}progress::-webkit-progress-value{background-color:var(--_nys-fileinput-progress-background)}progress::-webkit-progress-bar{background-color:var(--_nys-fileinput-progress-background)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}';
-var qy = Object.defineProperty, Vy = Object.getOwnPropertyDescriptor, Oe = (r, e, t, n) => {
-  for (var o = n > 1 ? void 0 : n ? Vy(e, t) : e, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = (n ? i(e, t, o) : i(o)) || o);
+const Ny = ':host{display:block;--_nys-fileinput-gap: var(--nys-space-100, 8px);--_nys-fileinput-font-size: var(--nys-font-size-ui-md, 16px);--_nys-fileinput-font-weight: var(--nys-font-weight-semibold, 600);--_nys-fileinput-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-fileinput-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-fileinput-background-color--dropzone: var( --nys-color-ink-reverse, #ffffff );--_nys-fileinput-background-color--dropzone--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-fileinput-background-color--dropzone--active: var( --nys-color-theme-faint, #f7fafd );--_nys-fileinput-border-radius--dropzone: var( --nys-radius-lg, var(--nys-space-100, 8px) );--_nys-fileinput-border-style: dashed;--_nys-fileinput-border-color: var(--nys-color-neutral-200, #bec0c1);--_nys-fileinput-border-width: var(--nys-border-width-sm, 1px)}:host([hidden]){display:none}.nys-fileinput{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--_nys-fileinput-gap);font-family:var(--_nys-fileinput-font-family);font-size:var(--_nys-fileinput-font-size);font-weight:var(--_nys-fileinput-font-weight);line-height:var(--_nys-fileinput-line-height)}:host([width=lg]) .nys-fileinput{max-width:var(--nys-form-width-lg, 384px)}ul{list-style-type:none;padding:0;margin:0;width:100%;display:flex;flex-direction:column;gap:var(--_nys-fileinput-gap)}.nys-fileinput__dropzone{display:flex;padding:var(--nys-space-400, 32px) var(--nys-space-200, 16px);justify-content:center;align-items:center;gap:12px;align-self:stretch;border-radius:var(--_nys-fileinput-border-radius--dropzone);outline:var(--_nys-fileinput-border-width) var(--_nys-fileinput-border-style) var(--_nys-fileinput-border-color);background-color:var(--_nys-fileinput-background-color--dropzone);transition:all 60ms ease-in-out}.nys-fileinput__dropzone:hover{cursor:pointer;--_nys-fileinput-border-width: var(--nys-border-width-md, 2px);--_nys-fileinput-border-color: var(--nys-color-neutral-700, #4a4d4f)}.nys-fileinput__dropzone.drag-active{--_nys-fileinput-border-width: var(--nys-border-width-md, 2px);--_nys-fileinput-border-color: var(--nys-color-theme, #154973);--_nys-fileinput-border-style: solid}.nys-fileinput__dropzone.error{--_nys-fileinput-border-color: var(--nys-color-danger, #b52c2c)}.nys-fileinput__dropzone.error:hover{--_nys-fileinput-border-width: var(--nys-border-width-md, 2px);--_nys-fileinput-border-color: var(--nys-color-emergency, #721c1c)}.nys-fileinput__dropzone.disabled{cursor:not-allowed;--_nys-fileinput-border-color: var(--nys-color-neutral-300, #a7a9ab);--_nys-fileinput-border-width: var(--nys-border-width-sm, 1px);background-color:var(--_nys-fileinput-background-color--dropzone--disabled);color:var(--_nys-fileinput-color--dropzone--disabled)}progress{display:flex;width:100%;height:6px;border-radius:var(--nys-radius-round, 1776px);background-color:var(--_nys-fileinput-progress-background);overflow:hidden;appearance:none;border:none}progress::-moz-progress-bar{background-color:var(--_nys-fileinput-progress-background)}progress::-webkit-progress-value{background-color:var(--_nys-fileinput-progress-background)}progress::-webkit-progress-bar{background-color:var(--_nys-fileinput-progress-background)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}';
+var qy = Object.defineProperty, Vy = Object.getOwnPropertyDescriptor, Oe = (s, e, t, n) => {
+  for (var o = n > 1 ? void 0 : n ? Vy(e, t) : e, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = (n ? i(e, t, o) : i(o)) || o);
   return n && o && qy(e, t, o), o;
 };
-const As = class As extends kt {
+const Ar = class Ar extends Ct {
   constructor() {
-    super(...arguments), this.id = "", this.name = "", this.label = "", this.description = "", this.multiple = !1, this.form = null, this.tooltip = "", this.accept = "", this.disabled = !1, this.required = !1, this.optional = !1, this.showError = !1, this.errorMessage = "", this.dropzone = !1, this.width = "full", this.inverted = !1, this._selectedFiles = [], this._dragActive = !1;
+    super(...arguments), this.id = "", this.name = "", this.label = "", this.description = "", this.multiple = !1, this.form = null, this.tooltip = "", this.accept = "", this.disabled = !1, this.required = !1, this.optional = !1, this.dropzone = !1, this.width = "full", this.inverted = !1, this.errorMessage = "", this._selectedFiles = [], this._dragActive = !1;
   }
   get files() {
     return this._selectedFiles.map((e) => e.file);
@@ -8155,17 +8243,17 @@ const As = class As extends kt {
       "nys-errormessage"
     ) : null, o = this.dropzone && !this._dragActive ? this.renderRoot?.querySelector(
       ".nys-fileinput__dropzone-hint"
-    ) : null, s = this._selectedFiles.length > 0 ? this.renderRoot?.querySelector(
+    ) : null, r = this._selectedFiles.length > 0 ? this.renderRoot?.querySelector(
       ".nys-fileinput__selection"
     ) : null;
-    t.setAttribute("aria-invalid", n ? "true" : "false"), Rr(t, "describedby", [
+    t.setAttribute("aria-invalid", n ? "true" : "false"), Rs(t, "describedby", [
       o,
-      s,
+      r,
       n
     ]);
     const i = this.resolvedErrorMessage(), u = [
       o?.textContent?.trim() || void 0,
-      s?.textContent?.trim() || void 0,
+      r?.textContent?.trim() || void 0,
       n && i ? i : void 0
     ].filter((b) => !!b);
     u.length ? t.setAttribute("aria-description", u.join(" ")) : t.removeAttribute("aria-description");
@@ -8204,7 +8292,7 @@ const As = class As extends kt {
   }
   _setValidityMessage(e = "", t = e !== "") {
     const n = this.shadowRoot?.querySelector("input");
-    n && (this.internalValidationMessage = e, this.showError = t, e ? this.setValidityFromState(
+    n && (this.internalValidationMessage = e, this.setComponentError(t), e ? this.setValidityFromState(
       { customError: !0 },
       this.resolvedErrorMessage(),
       n
@@ -8267,8 +8355,8 @@ const As = class As extends kt {
       const n = new FileReader();
       n.onprogress = (o) => {
         if (o.lengthComputable) {
-          const s = Math.round(o.loaded * 100 / o.total);
-          e.progress = s, this.requestUpdate();
+          const r = Math.round(o.loaded * 100 / o.total);
+          e.progress = r, this.requestUpdate();
         }
       }, n.onload = () => {
         e.progress = 100, e.status = "done", this.requestUpdate();
@@ -8334,8 +8422,8 @@ const As = class As extends kt {
    */
   // Access the selected files & add new files to the internal list via the hidden <input type="file">
   async _handleFileChange(e) {
-    const n = e.target.files, o = n ? Array.from(n) : [], s = await this._addFiles(o);
-    this.requestUpdate(), s.length && this._dispatchChangeEvent(s), this._handlePostFileSelectionFocus();
+    const n = e.target.files, o = n ? Array.from(n) : [], r = await this._addFiles(o);
+    this.requestUpdate(), r.length && this._dispatchChangeEvent(r), this._handlePostFileSelectionFocus();
   }
   _handleFileRemove(e) {
     const t = e.detail.filename, n = this._selectedFiles.find(
@@ -8363,8 +8451,8 @@ const As = class As extends kt {
     e.preventDefault(), this._dragActive = !1, this.requestUpdate();
     const t = e.dataTransfer?.files;
     if (!t) return;
-    const n = Array.from(t), o = this.multiple ? n : [n[0]], s = await this._addFiles(o);
-    this.requestUpdate(), s.length && this._dispatchChangeEvent(s);
+    const n = Array.from(t), o = this.multiple ? n : [n[0]], r = await this._addFiles(o);
+    this.requestUpdate(), r.length && this._dispatchChangeEvent(r);
   }
   async _addFiles(e) {
     return (await Promise.all(
@@ -8453,14 +8541,14 @@ const As = class As extends kt {
           ></nys-button>`}
       ${this._selectedFiles.length > 0 ? y`<span class="nys-fileinput__selection sr-only">
             ${this._selectionSummary}
-          </span>` : X}
+          </span>` : W}
       ${this.showError ? y`
             <nys-errormessage
               id=${this.id + "--error"}
               ?showError=${this.showError}
               errorMessage=${this.resolvedErrorMessage()}
             ></nys-errormessage>
-          ` : X}
+          ` : W}
       ${this._selectedFiles.length > 0 ? y`
             <ul>
               ${this._selectedFiles.map(
@@ -8475,15 +8563,15 @@ const As = class As extends kt {
                   </li>`
     )}
             </ul>
-          ` : X}
+          ` : W}
     </div>`;
   }
 };
-As.styles = $(Ny), As.shadowRootOptions = {
+Ar.styles = E(Ny), Ar.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
-let _e = As;
+let _e = Ar;
 Oe([
   l({ type: String, reflect: !0 })
 ], _e.prototype, "id", 2);
@@ -8518,12 +8606,6 @@ Oe([
   l({ type: Boolean, reflect: !0 })
 ], _e.prototype, "optional", 2);
 Oe([
-  l({ type: Boolean, reflect: !0 })
-], _e.prototype, "showError", 2);
-Oe([
-  l({ type: String })
-], _e.prototype, "errorMessage", 2);
-Oe([
   l({ type: Boolean })
 ], _e.prototype, "dropzone", 2);
 Oe([
@@ -8532,6 +8614,12 @@ Oe([
 Oe([
   l({ type: Boolean, reflect: !0 })
 ], _e.prototype, "inverted", 2);
+Oe([
+  l({ type: String })
+], _e.prototype, "errorMessage", 2);
+Oe([
+  l({ type: Boolean, reflect: !0, noAccessor: !0 })
+], _e.prototype, "showError", 2);
 Oe([
   l({ attribute: !1 })
 ], _e.prototype, "files", 1);
@@ -8555,17 +8643,17 @@ const Hy = `<svg xmlns="http://www.w3.org/2000/svg" width="91" height="55" viewB
   <path d="M51.7107 54.9999C51.577 54.9999 51.4335 54.974 51.2939 54.8965C51.085 54.7803 50.9395 54.5876 50.8858 54.3551C50.8233 54.0868 50.8936 53.7868 51.082 53.5116L51.1426 53.4202C51.2041 53.3268 51.2685 53.2354 51.3407 53.1519C51.4218 53.0595 51.5047 52.995 51.5741 52.9493C51.5243 52.6691 51.5418 52.4267 51.5682 52.2061C51.5877 52.0233 51.6346 51.8683 51.6726 51.7451C51.6892 51.6925 51.7058 51.6388 51.7185 51.5812C51.8201 51.145 51.8855 50.7397 51.9206 50.3453C51.9528 49.9916 51.947 49.9846 51.8864 49.9061C51.7 49.6707 51.3847 49.5018 51.0498 49.3229C50.8878 49.2365 50.7286 49.1491 50.5754 49.0557C49.607 48.4536 48.6376 47.8505 47.6701 47.2465L47.3294 47.0339C47.2513 46.9862 47.1147 46.9156 46.9516 46.8282C45.8817 46.2659 45.172 45.8526 45.0539 45.2595C45.0363 45.173 44.9465 44.9644 44.884 44.864C44.8411 44.8611 44.7307 44.8521 44.6546 44.8471C44.3032 44.8183 43.7711 44.7726 43.3484 44.3196C43.2635 44.2272 43.1786 44.1408 43.1005 44.0583C42.5098 43.4443 42.0003 42.9148 41.9329 41.5993C41.9241 41.4275 41.9251 41.2506 41.928 41.0728C41.9339 40.5283 41.927 40.1836 41.7103 39.962C41.6078 39.8567 41.435 39.7862 41.2349 39.7037C40.9889 39.6034 40.7097 39.4881 40.45 39.2686C40.37 39.2 40.2792 39.1007 40.1776 38.9854C40.0712 38.8602 39.9082 38.6724 39.7969 38.6337C38.974 38.3436 37.986 38.3178 36.96 38.3178L3.07245 38.2909C2.85964 38.2909 2.66927 38.3138 2.48477 38.3347C2.07378 38.3823 1.60812 38.437 1.2313 38.0962C0.866192 37.7664 0.815429 37.2607 0.814452 36.8076L0.8125 34.3993C0.8125 34.2722 0.847644 34.147 0.913051 34.0387C1.22544 33.529 1.83265 33.2558 2.3686 33.0144C2.56872 32.924 2.77666 32.8316 2.88795 32.7571C3.17593 32.5623 3.43561 32.302 3.7109 32.0248C3.91688 31.8182 4.13068 31.6046 4.36887 31.4059C4.69786 31.1317 5.07078 30.931 5.43296 30.7372C5.74535 30.5703 6.03821 30.4124 6.24127 30.2395C6.38575 30.1173 6.49216 29.9146 6.61906 29.6792C6.75476 29.4238 6.90998 29.1337 7.15208 28.8804C7.41273 28.6081 7.7427 28.4194 8.03263 28.2535C8.69744 27.871 8.68182 27.8322 8.57736 27.5769C8.52855 27.4577 8.48072 27.3553 8.43972 27.2639C8.24447 26.8357 8.07754 26.4681 8.19078 25.7051C8.2025 25.6306 8.21616 25.5521 8.22983 25.4706C8.25619 25.3325 8.30305 25.0772 8.27571 25.0037C8.27571 25.0037 8.26204 24.9927 8.23471 24.9778C8.21128 24.9659 8.12928 24.9669 8.06875 24.9679C7.87448 24.9659 7.51914 24.9768 7.2497 24.6689C6.98124 24.3629 6.99686 23.9555 7.03982 23.6356C7.08179 23.3127 7.06032 23.1051 7.03982 22.9223C6.95684 22.1453 7.21358 21.7817 8.10097 21.424C10.7524 20.351 12.901 19.9884 14.8613 20.2805C14.9775 20.2974 15.1356 20.2656 15.3182 20.2269C15.5944 20.1702 15.9351 20.1017 16.312 20.1752L18.3952 20.5766C19.2475 20.7415 19.6653 20.9054 20.3047 21.4995C20.6327 21.8046 20.7655 21.7718 21.3327 21.5661C21.6168 21.4638 21.9399 21.3485 22.3323 21.2949C22.9727 21.2084 23.5731 21.2661 24.153 21.3227C24.4136 21.3475 24.6762 21.3734 24.9408 21.3843C25.2356 21.3952 25.6085 21.2561 25.9717 21.121C26.1318 21.0614 26.2889 21.0028 26.4412 20.9541C26.78 20.8468 27.0973 20.7991 27.4038 20.7514C27.5551 20.7266 27.7064 20.7037 27.8607 20.6729C27.8714 20.6531 27.8821 20.6332 27.8939 20.6113C27.9417 20.5249 27.9944 20.4345 28.0598 20.3411C28.3419 19.9497 28.7471 19.7003 29.0722 19.4966L29.2078 19.4122C29.5564 19.1916 29.8629 18.9879 30.105 18.7386C30.5423 18.2796 31.1232 18.3114 31.5108 18.3312C31.6455 18.3392 31.8495 18.3481 31.91 18.3223C32.1678 18.207 31.9413 17.3993 31.8065 16.9165C31.7119 16.5777 31.6299 16.2846 31.6133 16.0183C31.5664 15.2642 31.9764 14.7317 32.3064 14.3045C32.5651 13.9687 32.7213 13.7481 32.7164 13.5355C32.7164 13.4948 32.7027 13.4382 32.6851 13.3845C32.4587 13.4948 32.0955 13.6369 31.6796 13.4421C31.0129 13.1302 30.6468 12.0264 30.8508 11.3985C31.0197 10.8779 31.54 10.5421 31.9198 10.2957L32.0565 10.2053C32.3806 9.98471 32.7242 9.79792 33.0542 9.6181C33.5159 9.36873 33.9513 9.13227 34.2949 8.82726C34.4404 8.69711 34.5761 8.56994 34.7089 8.44376C35.0076 8.1626 35.3161 7.8715 35.6792 7.61319C35.7056 7.5188 35.728 7.34096 35.7437 7.22571C35.7729 7.00714 35.8022 6.78062 35.8803 6.5849C36.2513 5.64304 37.1592 4.90884 37.9597 4.25908C38.2252 4.04448 38.4771 3.84081 38.6743 3.65602C38.7992 3.53878 38.9222 3.42055 39.0452 3.30332C39.6388 2.73701 40.2509 2.15084 40.9967 1.68289C41.601 1.30536 42.3898 0.833439 43.1249 0.552274C44.0972 0.1807 44.5579 0.208518 45.4766 0.262168L45.6474 0.27111C47.3607 0.371455 49.1384 0.32476 50.8575 0.281045C51.7205 0.258194 52.5796 0.235343 53.4347 0.230376C53.6651 0.230376 54.0156 0.185667 54.3836 0.138972C55.6078 -0.0140291 56.994 -0.188888 57.7818 0.503592C58.1118 0.792705 58.2924 1.19806 58.3031 1.67594C58.311 2.05248 58.1567 2.33464 58.0435 2.54129C58.0064 2.60686 57.9527 2.7082 57.9458 2.74297C57.9488 2.73205 57.9849 2.78768 58.0103 2.82742C58.1362 3.01718 58.3686 3.37088 58.2748 3.89843C58.2397 4.10111 58.1811 4.3167 58.1216 4.53528C58.0464 4.81147 57.9693 5.09761 57.9624 5.31419C57.9498 5.69073 57.6335 5.99376 57.2703 5.97289C56.9013 5.95998 56.6104 5.64603 56.6231 5.26849C56.6367 4.89195 56.7392 4.50944 56.831 4.17264C56.8788 3.9948 56.9276 3.82094 56.9569 3.65502C56.9481 3.65502 56.9218 3.62323 56.8993 3.58746C56.791 3.42254 56.6065 3.14535 56.6065 2.73701C56.6065 2.36345 56.7607 2.08328 56.873 1.87862C56.9072 1.81702 56.9589 1.72462 56.9657 1.69084C56.9608 1.58354 56.9267 1.55274 56.9072 1.53685C56.5694 1.23979 55.2544 1.40372 54.5496 1.49313C54.1386 1.5438 53.752 1.59348 53.4435 1.59547C52.5971 1.60043 51.7439 1.62229 50.8907 1.64315C49.1442 1.68886 47.3382 1.73654 45.5722 1.63421L45.3985 1.62328C44.5345 1.57162 44.3022 1.55871 43.5964 1.82894C42.9618 2.07235 42.2101 2.5244 41.7006 2.84431C41.0699 3.23973 40.533 3.75338 39.9648 4.29683C39.8379 4.41804 39.712 4.53925 39.5831 4.65947C39.3479 4.87804 39.0794 5.09661 38.7953 5.32611C38.1237 5.87056 37.3642 6.48555 37.1231 7.09457C37.1065 7.14425 37.085 7.30221 37.0713 7.40753C37.0147 7.84666 36.9424 8.3931 36.5041 8.69016C36.1927 8.90277 35.9145 9.16704 35.6187 9.44523C35.4771 9.57935 35.3317 9.71546 35.1774 9.85257C34.7186 10.2629 34.1924 10.548 33.6838 10.8222C33.3675 10.9931 33.0698 11.1541 32.8033 11.3369C32.7554 11.3707 32.6978 11.4064 32.6373 11.4462C32.5114 11.5276 32.2332 11.7065 32.1346 11.8217C32.1424 11.8992 32.1726 12.0115 32.2117 12.1009C32.3757 12.0214 32.6041 11.924 32.8804 11.9459C33.6633 12.0135 34.0401 12.8937 34.0558 13.4988C34.0743 14.2191 33.677 14.7337 33.3587 15.145C33.0971 15.4868 32.9351 15.7074 32.9487 15.9319C32.9565 16.0511 33.0288 16.3114 33.0932 16.5419C33.3314 17.3933 33.7746 18.978 32.4479 19.5701C32.0965 19.7281 31.7314 19.7082 31.4375 19.6933C31.3126 19.6864 31.1046 19.6764 31.047 19.7023C30.7171 20.051 30.3227 20.3113 29.9166 20.5706L29.7692 20.663C29.5212 20.816 29.2654 20.976 29.1405 21.1488C29.1083 21.1935 29.0819 21.2412 29.0585 21.2859C28.9345 21.5085 28.7256 21.884 28.174 21.9993C27.9827 22.04 27.7943 22.0708 27.6059 22.0996C27.3364 22.1414 27.0807 22.1811 26.8386 22.2566C26.7087 22.2993 26.5711 22.35 26.4334 22.4017C25.9697 22.5745 25.4435 22.7732 24.8871 22.7474C24.5981 22.7355 24.3131 22.7087 24.027 22.6808C23.4989 22.6282 22.9981 22.5805 22.511 22.6481C22.2572 22.6828 22.0258 22.7653 21.7817 22.8537C21.1716 23.0733 20.3369 23.3733 19.4046 22.508C18.9927 22.1265 18.8267 22.049 18.1473 21.9178L16.065 21.5164C15.942 21.4936 15.775 21.5264 15.5818 21.5651C15.3289 21.6168 15.0136 21.6784 14.6719 21.6297C12.9508 21.3724 11.0218 21.7112 8.59689 22.6928C8.49829 22.7325 8.42703 22.7643 8.37431 22.7891C8.39579 22.9779 8.42312 23.2491 8.39091 23.6217C8.53343 23.6416 8.69353 23.6843 8.86047 23.7737C9.81228 24.2834 9.63461 25.256 9.5487 25.724C9.53601 25.7876 9.52528 25.8511 9.51551 25.9127C9.4628 26.2694 9.49501 26.3429 9.65511 26.6917C9.70392 26.798 9.75664 26.9162 9.81326 27.0543C10.3941 28.4681 9.28415 29.1039 8.68865 29.4447C8.46705 29.5719 8.23764 29.701 8.11268 29.8331C7.99944 29.9524 7.89987 30.1372 7.79541 30.3329C7.62945 30.6448 7.44104 30.9975 7.10522 31.2847C6.79088 31.5529 6.41894 31.7536 6.05871 31.9454C5.74144 32.1153 5.44077 32.2762 5.21623 32.464C5.02782 32.6219 4.84527 32.8048 4.65295 32.9985C4.34252 33.3085 4.02524 33.6294 3.62499 33.8976C3.41901 34.0347 3.17203 34.147 2.9104 34.2652C2.69661 34.3606 2.33443 34.5225 2.14992 34.6626L2.15383 36.8096C2.15383 36.8881 2.15578 36.9527 2.15871 37.0023C2.21533 36.9974 2.27586 36.9904 2.32662 36.9835C2.5287 36.9606 2.77959 36.9308 3.06952 36.9308L36.9581 36.9566C38.0573 36.9566 39.2141 36.9884 40.2304 37.3471C40.6755 37.5021 40.9801 37.8538 41.1812 38.0853C41.2281 38.1399 41.2681 38.1896 41.3052 38.2234C41.4018 38.3048 41.5551 38.3674 41.7328 38.441C42.0129 38.5562 42.3615 38.7003 42.6572 39.0043C43.2811 39.6411 43.2713 40.4469 43.2645 41.0927C43.2606 41.2417 43.2606 41.3897 43.2664 41.5328C43.3084 42.3326 43.5261 42.5581 44.0532 43.1055C44.1372 43.1929 44.2251 43.2853 44.3188 43.3847C44.3842 43.4542 44.5287 43.4701 44.761 43.491C45.0412 43.5138 45.3897 43.5417 45.6953 43.7751C46.0291 44.0275 46.2546 44.5888 46.3376 44.8809C46.5455 45.0846 47.2777 45.4711 47.5647 45.6211C47.7639 45.7264 47.9298 45.8158 48.0265 45.8754L48.3672 46.088C49.3346 46.6891 50.3011 47.2922 51.2705 47.8943C51.3993 47.9727 51.533 48.0463 51.6707 48.1188C52.0924 48.3443 52.5698 48.6006 52.9291 49.0567C53.3215 49.5544 53.2942 50.0045 53.259 50.4029C53.3156 50.2936 53.3781 50.1893 53.4513 50.0879C53.5841 49.8982 53.7393 49.7541 53.877 49.626C54.0136 49.4998 54.1073 49.4104 54.1396 49.3388C54.1132 49.2772 54.0527 49.1739 54.0117 49.1034C53.8487 48.8232 53.6271 48.4387 53.7315 47.9857C53.7725 47.8108 53.8789 47.6588 54.0283 47.5634C54.0849 47.5276 54.205 47.4591 54.3631 47.3717C54.5818 47.2495 55.1373 46.9405 55.475 46.71C54.9723 45.5913 55.1392 44.2163 55.2886 42.9843C55.3345 42.6038 55.3784 42.2451 55.3989 41.9222C55.4204 41.5467 55.7337 41.2606 56.1076 41.2834C56.4776 41.3063 56.7588 41.6301 56.7353 42.0057C56.7148 42.3693 56.667 42.7498 56.6182 43.1522C56.4776 44.3166 56.3165 45.637 56.833 46.3911C56.954 46.5669 56.994 46.7895 56.9452 47.0021C56.8417 47.4502 56.3898 47.7879 55.1958 48.4606C55.352 48.7308 55.5395 49.0904 55.4731 49.5167C55.4623 49.5812 55.4487 49.6428 55.4321 49.7015C55.766 49.5793 56.1154 49.464 56.4845 49.3577C57.8775 48.9543 59.3409 48.7745 61.225 48.7745C62.0587 48.7745 62.8006 48.5053 63.5874 48.2211C64.2103 47.9946 64.8546 47.7621 65.576 47.6508C66.1852 47.5555 66.5005 47.7562 66.7728 47.9688C66.8636 48.0403 66.93 48.09 67.0442 48.1357C67.3625 48.2619 67.7325 48.2211 68.1601 48.1754C68.5925 48.1277 69.0836 48.0731 69.5844 48.2042C69.8821 48.2837 70.09 48.5579 70.0861 48.8709C70.0744 50.0571 68.5076 50.5459 67.7549 50.7814L67.0384 51.0099C66.4985 51.1848 65.9567 51.3586 65.41 51.5176C65.1631 51.5881 64.918 51.6587 64.672 51.7223C64.3889 51.7948 64.099 51.9597 63.7944 52.1316C63.481 52.3094 63.1579 52.4922 62.786 52.6174C62.1426 52.83 61.4837 52.9413 60.6471 52.9761C60.4069 52.987 60.1746 53.0943 59.9295 53.2056C59.5674 53.3735 59.1154 53.5801 58.6107 53.4132C58.3949 53.3864 57.5534 53.6775 57.1502 53.8196C56.832 53.9289 56.5577 54.0242 56.3419 54.0759C55.598 54.2528 54.8415 54.3918 54.1103 54.527L53.5968 54.6223C53.1516 54.7058 52.7035 54.7922 52.2613 54.8926L52.2076 54.9085C52.0797 54.9482 51.9021 55.0038 51.7078 55.0038L51.7107 54.9999ZM53.0735 51.6746C53.0569 51.7471 53.0403 51.8196 53.0237 51.8941C53.0032 51.9806 52.9788 52.064 52.9544 52.1455C52.9281 52.2359 52.9066 52.3055 52.8988 52.3651C52.8793 52.5379 52.8773 52.6313 52.8978 52.7247C52.9495 52.9791 52.9388 53.1907 52.8949 53.3645C53.0482 53.3347 53.2024 53.3049 53.3566 53.2751L53.875 53.1808C54.5896 53.0486 55.3296 52.9125 56.0412 52.7436C56.1906 52.7078 56.4483 52.6194 56.7217 52.525C57.7721 52.1604 58.4994 51.9359 59.0295 52.1127C59.0646 52.1058 59.2559 52.0173 59.3828 51.9597C59.7001 51.8137 60.0945 51.6328 60.5924 51.611C61.3021 51.5812 61.8498 51.4908 62.372 51.3169C62.622 51.2345 62.8748 51.0914 63.1442 50.9374C63.5123 50.7298 63.892 50.5142 64.3469 50.3969C64.5793 50.3373 64.8136 50.2707 65.0459 50.2042C65.5789 50.0482 66.11 49.8773 66.6362 49.7064L67.1253 49.5514C66.9388 49.5246 66.7504 49.4779 66.56 49.4014C66.2672 49.2862 66.0836 49.1411 65.9616 49.0457C65.9313 49.0229 65.906 48.999 65.8757 48.9812C65.8737 48.9851 65.8405 48.9851 65.7781 48.9941C65.1845 49.0855 64.6281 49.2862 64.0394 49.4998C63.1794 49.8107 62.293 50.1326 61.2279 50.1326C59.4717 50.1326 58.1235 50.2966 56.8535 50.6642C55.7142 50.992 54.7868 51.3984 54.0166 51.9031C53.7901 52.0521 53.5001 52.0481 53.2776 51.8951C53.1917 51.8365 53.1214 51.76 53.0735 51.6716V51.6746Z" fill="white"/>
   <path d="M67.6348 51.8019C67.6348 51.8019 67.6173 51.782 67.6173 51.7303C67.6173 51.6787 67.6348 51.6588 67.6348 51.6588H68.5564C68.5564 51.6588 68.5749 51.6806 68.5749 51.7303C68.5749 51.78 68.5564 51.8019 68.5564 51.8019H68.1932V52.9205C68.1932 52.9205 68.1659 52.9404 68.0976 52.9404C68.0292 52.9404 67.998 52.9205 67.998 52.9205V51.8019H67.6348Z" fill="white"/>
   <path d="M69.4282 52.8659C69.4135 52.8748 69.3891 52.8858 69.3471 52.8858C69.3178 52.8858 69.2837 52.8798 69.27 52.8659L68.9889 52.1476C68.9723 52.1088 68.9459 52.0323 68.944 52.0214C68.944 52.0264 68.9371 52.1277 68.9332 52.1565L68.8815 52.9205C68.8815 52.9205 68.8561 52.9404 68.7858 52.9404C68.7155 52.9404 68.6862 52.9205 68.6862 52.9205L68.7839 51.6787C68.7839 51.6787 68.8112 51.6588 68.8776 51.6588C68.9518 51.6588 68.9781 51.6787 68.9781 51.6787L69.3042 52.5162L69.3471 52.6533C69.3481 52.6473 69.3774 52.5559 69.392 52.5162L69.7181 51.6787C69.7181 51.6787 69.7464 51.6588 69.8206 51.6588C69.886 51.6588 69.9124 51.6787 69.9124 51.6787L70.01 52.9205C70.01 52.9205 69.9807 52.9404 69.9104 52.9404C69.8401 52.9404 69.8167 52.9205 69.8167 52.9205L69.763 52.1546L69.7523 52.0194C69.7523 52.0194 69.722 52.1148 69.7093 52.1456L69.4282 52.8659Z" fill="white"/>
-</svg>`, Uy = ':host{--_nys-globalheader-color: var( --nys-color-text-reverse, var(--nys-color-white, #ffffff) );--_nys-globalheader-link-color: var( --nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff) );--_nys-globalheader-background-color: var( --nys-color-theme, var(--nys-color-state-blue-700, #154973) );--_nys-globalheader-gap: var(--nys-space-150, 12px);--_nys-globalheader-padding--gutter: var(--nys-space-250, 20px) var(--nys-space-250, 20px) var(--nys-space-200, 16px);--_nys-globalheader-font-family--menu: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-globalheader-line-height: normal;--_nys-globalheader-letter-spacing: normal;--_nys-globalheader-font-weight: var(--nys-font-weight-semibold, 600);--_nys-globalheader-max-width--content: var( --nys-max-width--content, var(--nys-globalheader-max-width--content, 1280px) );--_nys-globalheader-gap--text: var(--nys-space-100, 8px);--_nys-globalheader-font-size--heading: var( --nys-font-size-agency-xl, var(--nys-font-size-2xl, 22px) );--_nys-globalheader-font-size--subheading: var( --nys-font-size-agency-md, var(--nys-font-size-md, 16px) );--_nys-globalheader-font-family--headings: var( --nys-font-family-agency, "D Sari", Arial, sans-serif );--_nys-globalheader-line-height--menu: var(--nys-font-lineheight-ui-md, 24px);--_nys-globalheader-letter-spacing--menu: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) );--_nys-globalheader-text-decoration-thickness--menu: var(--nys-size-2px, 2px);--_nys-globalheader-link-padding: var(--nys-space-300, 24px) var(--nys-space-200, 16px);--_nys-globalheader-font-size--menu-btn: var(--nys-font-size-ui-xs, 12px);--_nys-globalheader-line-height--menu-btn: var( --nys-font-lineheight-ui-xs, 20px );--_nys-globalheader-letter-spacing--menu-btn: var( --nys-font-letterspacing-ui-xs, .057px );--_nys-globalheader-border-color--menu: var(--nys-color-theme-mid, #457aa5);--_nys-globalheader-background-color--menu--hover: var( --nys-color-theme-strong, #0e324f );--_nys-globalheader-background-color--menu--active: var( --nys-color-theme-stronger, #081b2b )}a{color:var(--_nys-globalheader-color);text-decoration:none;font-family:var(--_nys-globalheader-font-family--menu);font-style:normal;font-weight:400;line-height:var(--_nys-globalheader-line-height--menu);letter-spacing:var(--_nys-globalheader-letter-spacing--menu)}::slotted([slot=user-actions]){display:flex;align-items:center;margin-inline-start:auto;--_nys-button-outline-color: var( --nys-color-ink-reverse, var(--nys-color-white, #ffffff) )}.nys-globalheader{position:relative;display:flex;padding:var(--_nys-globalheader-padding--gutter);background-color:var(--_nys-globalheader-background-color);color:var(--_nys-globalheader-color);width:100%;min-height:76px;box-sizing:border-box}a#nys-globalheader__logolink{outline-offset:var(--nys-space-2px, 2px);outline-color:var(--nys-color-ink-reverse, #ffffff);margin:auto 0}.nys-globalheader__logo svg{vertical-align:top;width:auto}.nys-globalheader__main-container{display:flex;margin:auto;gap:var(--_nys-globalheader-gap);max-width:var(--_nys-globalheader-max-width--content);width:100%}@media(min-width:1024px){.nys-globalheader__main-container{align-items:center}}.nys-globalheader__name-container{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--_nys-globalheader-gap--text)}.nys-globalheader__name{margin:0;color:var(--_nys-globalheader-color);font-family:var(--_nys-globalheader-font-family--headings);font-size:var(--_nys-globalheader-font-size--heading);font-style:normal;font-weight:var(--_nys-globalheader-font-weight);line-height:var(--_nys-globalheader-line-height);letter-spacing:var(--_nys-globalheader-letter-spacing);overflow-wrap:break-word}.nys-globalheader__agencyName{font-size:var(--_nys-globalheader-font-size--subheading)}.nys-globalheader__agencyName.main{font-size:var(--_nys-globalheader-font-size--heading)}.nys-globalheader__name-container-link{display:flex;flex-direction:column;justify-content:center}.nys-globalheader__button-container{display:flex;justify-content:center;align-items:center}.nys-globalheader__mobile-menu-button{flex-direction:column;gap:3px;width:50px;height:50px;background-color:var(--_nys-globalheader-background-color);border:none;cursor:pointer;display:flex;justify-content:center;align-items:center;padding:0;color:var(--_nys-globalheader-color)}.nys-globalheader__mobile-menu-button-text{font-size:var(--_nys-globalheader-font-size--menu-btn);line-height:var(--_nys-globalheader-line-height--menu-btn);letter-spacing:var(--_nys-globalheader-letter-spacing--menu-btn)}@media(min-width:768px){:host{--_nys-globalheader-padding--gutter: var(--nys-space-250, 20px) var(--nys-size-400, 32px) var(--nys-size-200, 16px)}}@media(min-width:1024px){.nys-globalheader__button-container{display:none}:host{--_nys-globalheader-gap: var(--nys-space-500, 40px);--_nys-globalheader-padding--gutter: var(--nys-space-50, 4px) var(--nys-size-400, 32px) 0}}@media(min-width:1280px){:host{--_nys-globalheader-padding--gutter: var(--nys-space-50, 4px) var(--nys-space-800, 64px) 0}}', jy = '@charset "UTF-8";nys-globalheader:not(#_)>ul{list-style-type:none;padding:0;margin:0}nys-globalheader:not(#_)>ul li{display:block;margin:0;padding:0;box-sizing:border-box}nys-globalheader:not(#_)>ul a{color:var(--_nys-globalheader-color);text-decoration:none;font-family:var(--_nys-globalheader-font-family--menu);font-style:normal;font-weight:400;line-height:var(--_nys-globalheader-line-height--menu);letter-spacing:var(--_nys-globalheader-letter-spacing--menu)}nys-globalheader:not(#_)>ul a:visited{color:var(--_nys-globalheader-color)}nys-globalheader:not(#_)>ul a:hover,nys-globalheader:not(#_)>ul a:focus-visible{color:var(--_nys-globalheader-color);text-decoration:underline;text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:7%;text-underline-offset:auto;text-underline-position:from-font}nys-globalheader:not(#_)>ul a:focus{color:var(--_nys-globalheader-color)}nys-globalheader:not(#_)>ul a:active{color:var(--_nys-globalheader-color);text-decoration-thickness:var(--_nys-globalheader-text-decoration-thickness--menu)}nys-globalheader:not(#_)>ul li.active a{color:var(--_nys-globalheader-color);font-weight:700}nys-globalheader:not(#_)>ul li.active a:hover{text-decoration:none}@media not (min-width:1024px){nys-globalheader:not(#_)>ul{display:none}nys-globalheader:not(#_)[mobile-menu-open]>ul{display:flex;flex-direction:column;position:absolute;z-index:10;top:100%;left:0;width:fit-content;background-color:var(--_nys-globalheader-background-color)}nys-globalheader:not(#_)[mobile-menu-open]>ul li:first-child a{border-top:1px solid var(--_nys-globalheader-color)}nys-globalheader:not(#_)[mobile-menu-open]>ul li a{display:flex;padding:24px;align-items:center;gap:8px;align-self:stretch;border-bottom:1px solid var(--_nys-globalheader-border-color--menu);background-color:var(--_nys-globalheader-background-color)}nys-globalheader:not(#_)[mobile-menu-open]>ul li a:hover,nys-globalheader:not(#_)[mobile-menu-open]>ul li a:focus-visible{color:var(--_nys-globalheader-color);background-color:var(--_nys-globalheader-background-color--menu--hover)}nys-globalheader:not(#_)[mobile-menu-open]>ul li a:active{color:var(--_nys-globalheader-color);background-color:var(--_nys-globalheader-background-color--menu--active)}nys-globalheader:not(#_)[mobile-menu-open]>ul li.active a{border-left:8px solid var(--nys-color-theme-weak, #cddde9);border-bottom:1px solid var(--_nys-globalheader-border-color--menu)}}@media(min-width:1024px){nys-globalheader:not(#_)>ul{display:flex;flex-flow:row wrap;align-items:center}nys-globalheader:not(#_)>ul li{display:flex;align-items:center;padding:var(--_nys-globalheader-link-padding)}nys-globalheader:not(#_)>ul li.active{border-bottom:8px solid var(--nys-color-theme-weak, #cddde9)}nys-globalheader:not(#_)>ul li.active a{margin-bottom:calc(-1 * var(--nys-space-100, 8px))}}';
-var Wy = Object.defineProperty, go = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+</svg>`, Uy = ':host{display:block;--_nys-globalheader-color: var( --nys-color-text-reverse, var(--nys-color-white, #ffffff) );--_nys-globalheader-link-color: var( --nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff) );--_nys-globalheader-background-color: var( --nys-color-theme, var(--nys-color-state-blue-700, #154973) );--_nys-globalheader-gap: var(--nys-space-150, 12px);--_nys-globalheader-padding--gutter: var(--nys-space-250, 20px) var(--nys-space-250, 20px) var(--nys-space-200, 16px);--_nys-globalheader-font-family--menu: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-globalheader-line-height: normal;--_nys-globalheader-letter-spacing: normal;--_nys-globalheader-font-weight: var(--nys-font-weight-semibold, 600);--_nys-globalheader-max-width--content: var( --nys-max-width--content, var(--nys-globalheader-max-width--content, 1280px) );--_nys-globalheader-gap--text: var(--nys-space-100, 8px);--_nys-globalheader-font-size--heading: var( --nys-font-size-agency-xl, var(--nys-font-size-2xl, 22px) );--_nys-globalheader-font-size--subheading: var( --nys-font-size-agency-md, var(--nys-font-size-md, 16px) );--_nys-globalheader-font-family--headings: var( --nys-font-family-agency, "D Sari", Arial, sans-serif );--_nys-globalheader-line-height--menu: var(--nys-font-lineheight-ui-md, 24px);--_nys-globalheader-letter-spacing--menu: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) );--_nys-globalheader-text-decoration-thickness--menu: var(--nys-size-2px, 2px);--_nys-globalheader-link-padding: var(--nys-space-300, 24px) var(--nys-space-200, 16px);--_nys-globalheader-font-size--menu-btn: var(--nys-font-size-ui-xs, 12px);--_nys-globalheader-line-height--menu-btn: var( --nys-font-lineheight-ui-xs, 20px );--_nys-globalheader-letter-spacing--menu-btn: var( --nys-font-letterspacing-ui-xs, .057px );--_nys-globalheader-border-color--menu: var(--nys-color-theme-mid, #457aa5);--_nys-globalheader-background-color--menu--hover: var( --nys-color-theme-strong, #0e324f );--_nys-globalheader-background-color--menu--active: var( --nys-color-theme-stronger, #081b2b )}:host([hidden]){display:none}a{color:var(--_nys-globalheader-color);text-decoration:none;font-family:var(--_nys-globalheader-font-family--menu);font-style:normal;font-weight:400;line-height:var(--_nys-globalheader-line-height--menu);letter-spacing:var(--_nys-globalheader-letter-spacing--menu)}::slotted([slot=user-actions]){display:flex;align-items:center;margin-inline-start:auto;--_nys-button-outline-color: var( --nys-color-ink-reverse, var(--nys-color-white, #ffffff) )}.nys-globalheader{position:relative;display:flex;padding:var(--_nys-globalheader-padding--gutter);background-color:var(--_nys-globalheader-background-color);color:var(--_nys-globalheader-color);width:100%;min-height:76px;box-sizing:border-box}a#nys-globalheader__logolink{outline-offset:var(--nys-space-2px, 2px);outline-color:var(--nys-color-ink-reverse, #ffffff);margin:auto 0}.nys-globalheader__logo svg{vertical-align:top;width:auto}.nys-globalheader__main-container{display:flex;margin:auto;gap:var(--_nys-globalheader-gap);max-width:var(--_nys-globalheader-max-width--content);width:100%}@media(min-width:1024px){.nys-globalheader__main-container{align-items:center}}.nys-globalheader__name-container{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--_nys-globalheader-gap--text)}.nys-globalheader__name{margin:0;color:var(--_nys-globalheader-color);font-family:var(--_nys-globalheader-font-family--headings);font-size:var(--_nys-globalheader-font-size--heading);font-style:normal;font-weight:var(--_nys-globalheader-font-weight);line-height:var(--_nys-globalheader-line-height);letter-spacing:var(--_nys-globalheader-letter-spacing);overflow-wrap:break-word}.nys-globalheader__agencyName{font-size:var(--_nys-globalheader-font-size--subheading)}.nys-globalheader__agencyName.main{font-size:var(--_nys-globalheader-font-size--heading)}.nys-globalheader__name-container-link{display:flex;flex-direction:column;justify-content:center}.nys-globalheader__button-container{display:flex;justify-content:center;align-items:center}.nys-globalheader__mobile-menu-button{flex-direction:column;gap:3px;width:50px;height:50px;background-color:var(--_nys-globalheader-background-color);border:none;cursor:pointer;display:flex;justify-content:center;align-items:center;padding:0;color:var(--_nys-globalheader-color)}.nys-globalheader__mobile-menu-button-text{font-size:var(--_nys-globalheader-font-size--menu-btn);line-height:var(--_nys-globalheader-line-height--menu-btn);letter-spacing:var(--_nys-globalheader-letter-spacing--menu-btn)}@media(min-width:768px){:host{--_nys-globalheader-padding--gutter: var(--nys-space-250, 20px) var(--nys-size-400, 32px) var(--nys-size-200, 16px)}}@media(min-width:1024px){.nys-globalheader__button-container{display:none}:host{--_nys-globalheader-gap: var(--nys-space-500, 40px);--_nys-globalheader-padding--gutter: var(--nys-space-50, 4px) var(--nys-size-400, 32px) 0}}@media(min-width:1280px){:host{--_nys-globalheader-padding--gutter: var(--nys-space-50, 4px) var(--nys-space-800, 64px) 0}}', jy = '@charset "UTF-8";nys-globalheader:not(#_)>ul{list-style-type:none;padding:0;margin:0}nys-globalheader:not(#_)>ul li{display:block;margin:0;padding:0;box-sizing:border-box}nys-globalheader:not(#_)>ul a{color:var(--_nys-globalheader-color);text-decoration:none;font-family:var(--_nys-globalheader-font-family--menu);font-style:normal;font-weight:400;line-height:var(--_nys-globalheader-line-height--menu);letter-spacing:var(--_nys-globalheader-letter-spacing--menu)}nys-globalheader:not(#_)>ul a:visited{color:var(--_nys-globalheader-color)}nys-globalheader:not(#_)>ul a:hover,nys-globalheader:not(#_)>ul a:focus-visible{color:var(--_nys-globalheader-color);text-decoration:underline;text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:7%;text-underline-offset:auto;text-underline-position:from-font}nys-globalheader:not(#_)>ul a:focus{color:var(--_nys-globalheader-color)}nys-globalheader:not(#_)>ul a:active{color:var(--_nys-globalheader-color);text-decoration-thickness:var(--_nys-globalheader-text-decoration-thickness--menu)}nys-globalheader:not(#_)>ul li.active a{color:var(--_nys-globalheader-color);font-weight:700}nys-globalheader:not(#_)>ul li.active a:hover{text-decoration:none}@media not (min-width:1024px){nys-globalheader:not(#_)>ul{display:none}nys-globalheader:not(#_)[mobile-menu-open]>ul{display:flex;flex-direction:column;position:absolute;z-index:10;top:100%;left:0;width:fit-content;background-color:var(--_nys-globalheader-background-color)}nys-globalheader:not(#_)[mobile-menu-open]>ul li:first-child a{border-top:1px solid var(--_nys-globalheader-color)}nys-globalheader:not(#_)[mobile-menu-open]>ul li a{display:flex;padding:24px;align-items:center;gap:8px;align-self:stretch;border-bottom:1px solid var(--_nys-globalheader-border-color--menu);background-color:var(--_nys-globalheader-background-color)}nys-globalheader:not(#_)[mobile-menu-open]>ul li a:hover,nys-globalheader:not(#_)[mobile-menu-open]>ul li a:focus-visible{color:var(--_nys-globalheader-color);background-color:var(--_nys-globalheader-background-color--menu--hover)}nys-globalheader:not(#_)[mobile-menu-open]>ul li a:active{color:var(--_nys-globalheader-color);background-color:var(--_nys-globalheader-background-color--menu--active)}nys-globalheader:not(#_)[mobile-menu-open]>ul li.active a{border-left:8px solid var(--nys-color-theme-weak, #cddde9);border-bottom:1px solid var(--_nys-globalheader-border-color--menu)}}@media(min-width:1024px){nys-globalheader:not(#_)>ul{display:flex;flex-flow:row wrap;align-items:center}nys-globalheader:not(#_)>ul li{display:flex;align-items:center;padding:var(--_nys-globalheader-link-padding)}nys-globalheader:not(#_)>ul li.active{border-bottom:8px solid var(--nys-color-theme-weak, #cddde9)}nys-globalheader:not(#_)>ul li.active a{margin-bottom:calc(-1 * var(--nys-space-100, 8px))}}';
+var Wy = Object.defineProperty, go = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Wy(e, t, o), o;
 };
-let ns = null;
+let nr = null;
 function Yy() {
-  ns || typeof document > "u" || (ns = new CSSStyleSheet(), ns.replaceSync(jy), document.adoptedStyleSheets = [...document.adoptedStyleSheets, ns]);
+  nr || typeof document > "u" || (nr = new CSSStyleSheet(), nr.replaceSync(jy), document.adoptedStyleSheets = [...document.adoptedStyleSheets, nr]);
 }
-const Gy = "[aria-current]:not([aria-current='false'])", jl = (r) => r.matches(Gy), Ky = [
+const Gy = "[aria-current]:not([aria-current='false'])", jl = (s) => s.matches(Gy), Ky = [
   "a[href]",
   "area[href]",
   "button:not([disabled])",
@@ -8573,7 +8661,7 @@ const Gy = "[aria-current]:not([aria-current='false'])", jl = (r) => r.matches(G
   "select:not([disabled])",
   "textarea:not([disabled])",
   '[tabindex]:not([tabindex^="-"])'
-].join(", "), Zy = ".nys-globalheader__mobile-menu-button", Qy = "(min-width: 1024px)", Xy = "Site", Jy = (r) => r.getClientRects().length > 0, Oa = class Oa extends I {
+].join(", "), Zy = ".nys-globalheader__mobile-menu-button", Qy = "(min-width: 1024px)", Xy = "Site", Jy = (s) => s.getClientRects().length > 0, Oa = class Oa extends I {
   constructor() {
     super(...arguments), this.appName = "", this.agencyName = "", this.homepageLink = "", this.nysLogo = !1, this.landmarkLabel = "", this._isMobileMenuOpen = !1, this._hasLinkContent = !1, this._authorSetsCurrent = !1, this._desktopMedia = window.matchMedia(Qy), this._boundClickOutside = (e) => {
       if (!this._isMobileMenuOpen) return;
@@ -8583,8 +8671,8 @@ const Gy = "[aria-current]:not([aria-current='false'])", jl = (r) => r.matches(G
       const t = e.target.closest("a");
       if (!t) return;
       this._getAssignedLinks().forEach((o) => {
-        const s = o === t;
-        o.closest("li")?.classList.toggle("active", s), s ? o.setAttribute("aria-current", "page") : o.removeAttribute("aria-current");
+        const r = o === t;
+        o.closest("li")?.classList.toggle("active", r), r ? o.setAttribute("aria-current", "page") : o.removeAttribute("aria-current");
       });
     }, this._boundBreakpointChange = (e) => {
       e.matches && this._setMobileMenuOpen(!1);
@@ -8639,11 +8727,11 @@ const Gy = "[aria-current]:not([aria-current='false'])", jl = (r) => r.matches(G
       length: 0
     };
     e.forEach((o) => {
-      const s = this._normalizePath(o.getAttribute("href"));
-      s && (s === "/" && t === "/" ? n = { a: o, length: 1 } : t.startsWith(s) && s.length > n.length && (n = { a: o, length: s.length }));
+      const r = this._normalizePath(o.getAttribute("href"));
+      r && (r === "/" && t === "/" ? n = { a: o, length: 1 } : t.startsWith(r) && r.length > n.length && (n = { a: o, length: r.length }));
     }), e.forEach((o) => {
-      const s = o === n.a;
-      o.closest("li")?.classList.toggle("active", s), s ? o.setAttribute("aria-current", "page") : o.removeAttribute("aria-current");
+      const r = o === n.a;
+      o.closest("li")?.classList.toggle("active", r), r ? o.setAttribute("aria-current", "page") : o.removeAttribute("aria-current");
     });
   }
   // Gets called when the slot content changes and directly appends the slotted elements into the shadow DOM
@@ -8703,12 +8791,12 @@ const Gy = "[aria-current]:not([aria-current='false'])", jl = (r) => r.matches(G
   _trapMobileMenuFocus(e) {
     const t = this._focusableMenuElements();
     if (t.length === 0) return;
-    const n = t[0], o = t[t.length - 1], s = this._activeMenuElement(t);
-    if (!s) {
+    const n = t[0], o = t[t.length - 1], r = this._activeMenuElement(t);
+    if (!r) {
       e.preventDefault(), (e.shiftKey ? o : n).focus();
       return;
     }
-    e.shiftKey && s === n ? (e.preventDefault(), o.focus()) : !e.shiftKey && s === o && (e.preventDefault(), n.focus());
+    e.shiftKey && r === n ? (e.preventDefault(), o.focus()) : !e.shiftKey && r === o && (e.preventDefault(), n.focus());
   }
   _renderBrandMark() {
     return this.nysLogo ? y`${this._getNysLogo()}` : "";
@@ -8753,13 +8841,13 @@ const Gy = "[aria-current]:not([aria-current='false'])", jl = (r) => r.matches(G
             class="nys-globalheader__appName nys-globalheader__name"
           >
             ${this.appName}
-          </div>` : X}
+          </div>` : W}
       ${t ? y`<div
             id="${this.id}-agencyname"
             class="nys-globalheader__agencyName nys-globalheader__name ${e ? "" : "main"}"
           >
             ${this.agencyName}
-          </div>` : X}
+          </div>` : W}
     </div>`;
   }
   render() {
@@ -8808,52 +8896,52 @@ const Gy = "[aria-current]:not([aria-current='false'])", jl = (r) => r.matches(G
     `;
   }
 };
-Oa.styles = $(Uy);
-let jt = Oa;
+Oa.styles = E(Uy);
+let Wt = Oa;
 go([
   l({ type: String })
-], jt.prototype, "appName");
+], Wt.prototype, "appName");
 go([
   l({ type: String })
-], jt.prototype, "agencyName");
+], Wt.prototype, "agencyName");
 go([
   l({ type: String })
-], jt.prototype, "homepageLink");
+], Wt.prototype, "homepageLink");
 go([
   l({ type: Boolean })
-], jt.prototype, "nysLogo");
+], Wt.prototype, "nysLogo");
 go([
   l({ type: String })
-], jt.prototype, "landmarkLabel");
+], Wt.prototype, "landmarkLabel");
 go([
   C()
-], jt.prototype, "_isMobileMenuOpen");
+], Wt.prototype, "_isMobileMenuOpen");
 go([
   C()
-], jt.prototype, "_hasLinkContent");
-customElements.get("nys-globalheader") || customElements.define("nys-globalheader", jt);
+], Wt.prototype, "_hasLinkContent");
+customElements.get("nys-globalheader") || customElements.define("nys-globalheader", Wt);
 /*!
    * █▄  █  █   █  █▀▀▀█  █▀▀▄  █▀▀▀█
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Divider Component v1.24.2
+   * Divider Component v1.25.0
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.2
+  * New York State Design System v1.25.0
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
 */
 let ep = 0;
-function tp(r) {
-  return `${r}-${Date.now()}-${ep++}`;
+function tp(s) {
+  return `${s}-${Date.now()}-${ep++}`;
 }
-const np = (r) => {
-  class e extends r {
+const np = (s) => {
+  class e extends s {
     get idPrefix() {
       return this.localName || "nys-element";
     }
@@ -8865,8 +8953,8 @@ const np = (r) => {
     }
   }
   return e;
-}, op = (r) => {
-  class e extends np(r) {
+}, op = (s) => {
+  class e extends np(s) {
     constructor() {
       super(...arguments), this.__internals = null;
     }
@@ -8884,12 +8972,12 @@ const np = (r) => {
       return null;
     }
     setHostAria(n, o) {
-      const s = this.internals;
-      if (s && n in s) {
-        s[n] = o;
+      const r = this.internals;
+      if (r && n in r) {
+        r[n] = o;
         return;
       }
-      const i = rp(n);
+      const i = sp(n);
       o === null ? this.removeAttribute(i) : this.setAttribute(i, o);
     }
     reflectDefaultSemantics() {
@@ -8902,18 +8990,18 @@ const np = (r) => {
   }
   return e;
 };
-function rp(r) {
-  if (r === "role") return "role";
-  const e = r.replace(/^aria/, "");
+function sp(s) {
+  if (s === "role") return "role";
+  const e = s.replace(/^aria/, "");
   return "aria-" + e.charAt(0).toLowerCase() + e.slice(1);
 }
-const sp = /* @__PURE__ */ op(P), ip = ":host{--_nys-divider-size: var(--nys-size-1px, 1px);--_nys-divider-color: var(--nys-color-neutral-500, #797c7f);--_nys-divider-width: 100%}:host([inverted]){--_nys-divider-color: var(--nys-color-ink-reverse, #ffffff)}:host([subtle]){--_nys-divider-color: var(--nys-color-neutral-100, #e4e5e6)}.nys-divider{width:var(--_nys-divider-width);height:var(--_nys-divider-size);background-color:var(--_nys-divider-color);flex:1 0 0;margin:0;border:none}";
-var ap = Object.defineProperty, Xc = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const rp = /* @__PURE__ */ op(P), ip = ":host{display:block;--_nys-divider-size: var(--nys-size-1px, 1px);--_nys-divider-color: var(--nys-color-neutral-500, #797c7f);--_nys-divider-width: 100%}:host([hidden]){display:none}:host([inverted]){--_nys-divider-color: var(--nys-color-ink-reverse, #ffffff)}:host([subtle]){--_nys-divider-color: var(--nys-color-neutral-100, #e4e5e6)}.nys-divider{width:var(--_nys-divider-width);height:var(--_nys-divider-size);background-color:var(--_nys-divider-color);flex:1 0 0;margin:0;border:none}";
+var ap = Object.defineProperty, Xc = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && ap(e, t, o), o;
 };
-const Jc = class extends sp {
+const Jc = class extends rp {
   constructor() {
     super(...arguments), this.inverted = !1, this.subtle = !1;
   }
@@ -8936,7 +9024,7 @@ const Jc = class extends sp {
     />`;
   }
 };
-Jc.styles = $(ip);
+Jc.styles = E(ip);
 let ma = Jc;
 Xc([
   l({ type: Boolean, reflect: !0 })
@@ -8945,16 +9033,16 @@ Xc([
   l({ type: Boolean, reflect: !0 })
 ], ma.prototype, "subtle");
 customElements.get("nys-divider") || customElements.define("nys-divider", ma);
-const lp = ':host{--_nys-globalfooter-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-globalfooter-background-color: var( --nys-color-theme-weaker, var(--nys-color-state-blue-50, #eff6fb) );--_nys-globalfooter-gap: var(--nys-space-300, 24px);--_nys-globalfooter-gap--heading-container: var(--nys-space-150, 12px);--_nys-globalfooter-padding--y: var(--nys-space-400, 32px);--_nys-globalfooter-padding--gutter: var(--nys-gutter-sm, 20px);--_nys-globalfooter-font-size--agency: var( --nys-font-size-agency-xl, var(--nys-font-size-2xl, 22px) );--_nys-globalfooter-font-size--link: var( --nys-font-size-body-md, var(--nys-font-size-md, 16px) );--_nys-globalfooter-line-height--agency: normal;--_nys-globalfooter-font-weight--regular: var(--nys-font-weight-regular, 400);--_nys-globalfooter-font-weight--semibold: var( --nys-font-weight-semibold, 600 );--_nys-globalfooter-max-width--content: var( --nys-max-width--content, var(--nys-globalfooter-max-width--content, 1280px) );--_nys-globalfooter-font-family--agency: var( --nys-font-family-agency, "D Sari", Arial, sans-serif );--_nys-globalfooter-column-gap: var(--nys-space-400, 32px);--_nys-globalfooter-row-gap: var(--nys-space-400, 32px);--_nys-globalfooter-line-height--link: var(--nys-font-lineheight-ui-md, 24px);--_nys-globalfooter-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) );--_nys-globalfooter-font-family--link: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-globalfooter-text-decoration-thickness: var(--nys-size-2px, 2px);--_nys-globalfooter-background--divider: var(--nys-color-theme, #154973);--_nys-globalfooter-margin--divider: var(--nys-space-50, 4px)}.nys-globalfooter{display:flex;padding:var(--_nys-globalfooter-padding--y) var(--_nys-globalfooter-padding--gutter);background-color:var(--_nys-globalfooter-background-color);color:var(--_nys-globalfooter-color);width:100%;box-sizing:border-box}.nys-globalfooter .nys-globalfooter__main-container{display:flex;flex-direction:column;margin:auto;gap:var(--_nys-globalfooter-gap);width:100%;max-width:var(--_nys-globalfooter-max-width--content)}.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container{display:flex;flex-direction:column;gap:var(--_nys-globalfooter-gap--heading-container)}.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container a{color:inherit;text-decoration:none;cursor:pointer}.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container a:hover .nys-globalfooter__name,.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container a:focus .nys-globalfooter__name{text-decoration:underline}.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container a:focus-visible{outline:var(--nys-size-2px, 2px) solid var(--_nys-globalfooter-background--divider);outline-offset:var(--nys-space-50, 4px)}.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container .nys-globalfooter__name{text-align:start;margin:0;color:var(--_nys-globalfooter-color);font-family:var(--_nys-globalfooter-font-family--agency);font-size:var(--_nys-globalfooter-font-size--agency);font-style:normal;font-weight:var(--_nys-globalfooter-font-weight--semibold);line-height:var(--_nys-globalfooter-line-height--agency);letter-spacing:normal}.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container .nys-globalfooter__subheading{margin:0}.nys-globalfooter__content{width:100%}@media(min-width:768px){.nys-globalfooter__content ul{flex-direction:row}.nys-globalfooter__content ul li:has(span~ul){flex:1 0 205px}:host{--_nys-globalfooter-padding--gutter: var(--nys-gutter-lg, 32px);--_nys-globalfooter-row-gap: var(--nys-space-600, 48px)}}@media(min-width:1280px){:host{--_nys-globalfooter-padding--gutter: var(--nys-gutter-xl, 64px)}}', cp = "nys-globalfooter:not(#_) ul{list-style-type:none;padding:0;margin:0;display:flex;flex-flow:column wrap;gap:var(--_nys-globalfooter-row-gap) var(--_nys-globalfooter-column-gap)}nys-globalfooter:not(#_) li{margin:0;padding:0}nys-globalfooter:not(#_) a,nys-globalfooter:not(#_) span{color:var(--_nys-globalfooter-color);text-decoration:none;font-family:var(--_nys-globalfooter-font-family--link);font-size:var(--_nys-globalfooter-font-size--link);font-style:normal;font-weight:var(--_nys-globalfooter-font-weight--semibold);line-height:var(--_nys-globalfooter-line-height--link);letter-spacing:var(--_nys-globalfooter-letter-spacing)}nys-globalfooter:not(#_) ul li>span+ul li a{font-weight:var(--_nys-globalfooter-font-weight--regular)}nys-globalfooter:not(#_) a:visited{color:var(--_nys-globalfooter-color)}nys-globalfooter:not(#_) a:hover{color:var(--_nys-globalfooter-color);text-decoration:underline}nys-globalfooter:not(#_) a:focus,nys-globalfooter:not(#_) a:focus-visible{color:var(--_nys-globalfooter-color);text-decoration:none}nys-globalfooter:not(#_) a:active{text-decoration:underline;color:var(--_nys-globalfooter-color);text-decoration-thickness:var(--_nys-globalfooter-text-decoration-thickness)}nys-globalfooter:not(#_) ul li:has(span~ul){flex:1;display:flex;flex-direction:column}nys-globalfooter:not(#_) ul:has(li>span~ul){--_nys-globalfooter-column-gap: var(--nys-space-500, 40px)}nys-globalfooter:not(#_) ul li>span~ul{display:flex;flex-direction:column;gap:var(--nys-space-200, 16px)}nys-globalfooter:not(#_) .divider{margin-top:var(--_nys-globalfooter-margin--divider);margin-bottom:var(--nys-space-300, 24px)}@media(min-width:768px){nys-globalfooter:not(#_) ul{flex-direction:row}nys-globalfooter:not(#_) ul li:has(span~ul){flex:1 0 205px}}";
-var dp = Object.defineProperty, Oo = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const lp = ':host{display:block;--_nys-globalfooter-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-globalfooter-background-color: var( --nys-color-theme-weaker, var(--nys-color-state-blue-50, #eff6fb) );--_nys-globalfooter-gap: var(--nys-space-300, 24px);--_nys-globalfooter-gap--heading-container: var(--nys-space-150, 12px);--_nys-globalfooter-padding--y: var(--nys-space-400, 32px);--_nys-globalfooter-padding--gutter: var(--nys-gutter-sm, 20px);--_nys-globalfooter-font-size--agency: var( --nys-font-size-agency-xl, var(--nys-font-size-2xl, 22px) );--_nys-globalfooter-font-size--link: var( --nys-font-size-body-md, var(--nys-font-size-md, 16px) );--_nys-globalfooter-line-height--agency: normal;--_nys-globalfooter-font-weight--regular: var(--nys-font-weight-regular, 400);--_nys-globalfooter-font-weight--semibold: var( --nys-font-weight-semibold, 600 );--_nys-globalfooter-max-width--content: var( --nys-max-width--content, var(--nys-globalfooter-max-width--content, 1280px) );--_nys-globalfooter-font-family--agency: var( --nys-font-family-agency, "D Sari", Arial, sans-serif );--_nys-globalfooter-column-gap: var(--nys-space-400, 32px);--_nys-globalfooter-row-gap: var(--nys-space-400, 32px);--_nys-globalfooter-line-height--link: var(--nys-font-lineheight-ui-md, 24px);--_nys-globalfooter-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) );--_nys-globalfooter-font-family--link: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-globalfooter-text-decoration-thickness: var(--nys-size-2px, 2px);--_nys-globalfooter-background--divider: var(--nys-color-theme, #154973);--_nys-globalfooter-margin--divider: var(--nys-space-50, 4px)}:host([hidden]){display:none}.nys-globalfooter{display:flex;padding:var(--_nys-globalfooter-padding--y) var(--_nys-globalfooter-padding--gutter);background-color:var(--_nys-globalfooter-background-color);color:var(--_nys-globalfooter-color);width:100%;box-sizing:border-box}.nys-globalfooter .nys-globalfooter__main-container{display:flex;flex-direction:column;margin:auto;gap:var(--_nys-globalfooter-gap);width:100%;max-width:var(--_nys-globalfooter-max-width--content)}.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container{display:flex;flex-direction:column;gap:var(--_nys-globalfooter-gap--heading-container)}.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container a{color:inherit;text-decoration:none;cursor:pointer}.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container a:hover .nys-globalfooter__name,.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container a:focus .nys-globalfooter__name{text-decoration:underline}.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container a:focus-visible{outline:var(--nys-size-2px, 2px) solid var(--_nys-globalfooter-background--divider);outline-offset:var(--nys-space-50, 4px)}.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container .nys-globalfooter__name{text-align:start;margin:0;color:var(--_nys-globalfooter-color);font-family:var(--_nys-globalfooter-font-family--agency);font-size:var(--_nys-globalfooter-font-size--agency);font-style:normal;font-weight:var(--_nys-globalfooter-font-weight--semibold);line-height:var(--_nys-globalfooter-line-height--agency);letter-spacing:normal}.nys-globalfooter .nys-globalfooter__main-container .nys-globalfooter__heading-container .nys-globalfooter__subheading{margin:0}.nys-globalfooter__content{width:100%}@media(min-width:768px){.nys-globalfooter__content ul{flex-direction:row}.nys-globalfooter__content ul li:has(span~ul){flex:1 0 205px}:host{--_nys-globalfooter-padding--gutter: var(--nys-gutter-lg, 32px);--_nys-globalfooter-row-gap: var(--nys-space-600, 48px)}}@media(min-width:1280px){:host{--_nys-globalfooter-padding--gutter: var(--nys-gutter-xl, 64px)}}', cp = "nys-globalfooter:not(#_) ul{list-style-type:none;padding:0;margin:0;display:flex;flex-flow:column wrap;gap:var(--_nys-globalfooter-row-gap) var(--_nys-globalfooter-column-gap)}nys-globalfooter:not(#_) li{margin:0;padding:0}nys-globalfooter:not(#_) a,nys-globalfooter:not(#_) span{color:var(--_nys-globalfooter-color);text-decoration:none;font-family:var(--_nys-globalfooter-font-family--link);font-size:var(--_nys-globalfooter-font-size--link);font-style:normal;font-weight:var(--_nys-globalfooter-font-weight--semibold);line-height:var(--_nys-globalfooter-line-height--link);letter-spacing:var(--_nys-globalfooter-letter-spacing)}nys-globalfooter:not(#_) ul li>span+ul li a{font-weight:var(--_nys-globalfooter-font-weight--regular)}nys-globalfooter:not(#_) a:visited{color:var(--_nys-globalfooter-color)}nys-globalfooter:not(#_) a:hover{color:var(--_nys-globalfooter-color);text-decoration:underline}nys-globalfooter:not(#_) a:focus,nys-globalfooter:not(#_) a:focus-visible{color:var(--_nys-globalfooter-color);text-decoration:none}nys-globalfooter:not(#_) a:active{text-decoration:underline;color:var(--_nys-globalfooter-color);text-decoration-thickness:var(--_nys-globalfooter-text-decoration-thickness)}nys-globalfooter:not(#_) ul li:has(span~ul){flex:1;display:flex;flex-direction:column}nys-globalfooter:not(#_) ul:has(li>span~ul){--_nys-globalfooter-column-gap: var(--nys-space-500, 40px)}nys-globalfooter:not(#_) ul li>span~ul{display:flex;flex-direction:column;gap:var(--nys-space-200, 16px)}nys-globalfooter:not(#_) .divider{margin-top:var(--_nys-globalfooter-margin--divider);margin-bottom:var(--nys-space-300, 24px)}@media(min-width:768px){nys-globalfooter:not(#_) ul{flex-direction:row}nys-globalfooter:not(#_) ul li:has(span~ul){flex:1 0 205px}}";
+var dp = Object.defineProperty, Oo = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && dp(e, t, o), o;
 };
 const up = "Site";
-let os = null;
+let or = null;
 function hp() {
-  os || typeof document > "u" || (os = new CSSStyleSheet(), os.replaceSync(cp), document.adoptedStyleSheets = [...document.adoptedStyleSheets, os]);
+  or || typeof document > "u" || (or = new CSSStyleSheet(), or.replaceSync(cp), document.adoptedStyleSheets = [...document.adoptedStyleSheets, or]);
 }
 const Ra = class Ra extends I {
   constructor() {
@@ -8979,15 +9067,15 @@ const Ra = class Ra extends I {
   async _handleSlotChange() {
     const e = this.shadowRoot?.querySelector("slot");
     if (!e) return;
-    const t = e?.assignedNodes({ flatten: !0 }).filter((s) => s.nodeType === Node.ELEMENT_NODE);
+    const t = e?.assignedNodes({ flatten: !0 }).filter((r) => r.nodeType === Node.ELEMENT_NODE);
     await Promise.resolve(), this.slotHasContent = t.length > 0;
     const n = this.shadowRoot?.querySelector(
       ".nys-globalfooter__content"
     ), o = t?.some(
-      (s) => s.tagName === "H4"
+      (r) => r.tagName === "H4"
     );
-    this.classList.toggle("columns", o), this.classList.toggle("small", !o), n?.classList.toggle("columns", o), n?.classList.toggle("small", !o), t.forEach((s) => {
-      (s.tagName === "SPAN" ? [s] : Array.from(s.querySelectorAll("span"))).forEach((u) => {
+    this.classList.toggle("columns", o), this.classList.toggle("small", !o), n?.classList.toggle("columns", o), n?.classList.toggle("small", !o), t.forEach((r) => {
+      (r.tagName === "SPAN" ? [r] : Array.from(r.querySelectorAll("span"))).forEach((u) => {
         if (u.nextElementSibling?.tagName !== "NYS-DIVIDER") {
           const p = document.createElement("nys-divider");
           p.classList.add("divider"), u.insertAdjacentElement("afterend", p);
@@ -9039,7 +9127,7 @@ const Ra = class Ra extends I {
             ${this.homepageLink?.trim() ? y`<a href=${this.homepageLink?.trim()}>${e}</a>` : e}
             ${this.agencySubheading ? y`<p class="nys-globalfooter__subheading">
                   ${this.agencySubheading}
-                </p>` : X}
+                </p>` : W}
           </div>
           ${this.slotHasContent ? y`<div class="nys-globalfooter__content">
                 <slot @slotchange="${this._handleSlotChange}"></slot>
@@ -9049,7 +9137,7 @@ const Ra = class Ra extends I {
     `;
   }
 };
-Ra.styles = $(lp);
+Ra.styles = E(lp);
 let bn = Ra;
 Oo([
   l({ type: String, reflect: !0 })
@@ -9070,54 +9158,54 @@ Oo([
   C()
 ], bn.prototype, "slotHasContent");
 customElements.get("nys-globalfooter") || customElements.define("nys-globalfooter", bn);
-const Fr = globalThis.__nysIconRegistry ??= /* @__PURE__ */ new Map(), So = globalThis.__nysIconWatchers ??= /* @__PURE__ */ new Map();
+const Fs = globalThis.__nysIconRegistry ??= /* @__PURE__ */ new Map(), So = globalThis.__nysIconWatchers ??= /* @__PURE__ */ new Map();
 let Zi = null, Wl = null;
 async function yp() {
-  return Zi || (Wl ??= import("./nys-icon.library-CycISlv7.js").then(
-    (r) => Zi = r.default
+  return Zi || (Wl ??= import("./nys-icon.library-z9T60opZ.js").then(
+    (s) => Zi = s.default
   ), Wl);
 }
 function pp() {
-  if (globalThis.__nysIconDefaultRegistered || Fr.has("default")) {
+  if (globalThis.__nysIconDefaultRegistered || Fs.has("default")) {
     globalThis.__nysIconDefaultRegistered = !0;
     return;
   }
-  globalThis.__nysIconDefaultRegistered = !0, Fr.set("default", {
-    resolver: async (r) => {
-      if (!r) return;
-      const t = (await yp())[r];
+  globalThis.__nysIconDefaultRegistered = !0, Fs.set("default", {
+    resolver: async (s) => {
+      if (!s) return;
+      const t = (await yp())[s];
       return t ? { type: "svg", content: t } : void 0;
     }
   });
 }
-function uv(r, e) {
-  Fr.set(r, e), So.get(r)?.forEach((t) => t.redraw());
+function uv(s, e) {
+  Fs.set(s, e), So.get(s)?.forEach((t) => t.redraw());
 }
-function hv(r) {
-  Fr.delete(r), So.get(r)?.forEach((e) => e.redraw());
+function hv(s) {
+  Fs.delete(s), So.get(s)?.forEach((e) => e.redraw());
 }
-function fp(r) {
-  return pp(), Fr.get(r);
+function fp(s) {
+  return pp(), Fs.get(s);
 }
-function Yl(r, e) {
-  So.has(r) || So.set(r, /* @__PURE__ */ new Set()), So.get(r).add(e);
+function Yl(s, e) {
+  So.has(s) || So.set(s, /* @__PURE__ */ new Set()), So.get(s).add(e);
 }
-function Gl(r, e) {
-  So.get(r)?.delete(e);
+function Gl(s, e) {
+  So.get(s)?.delete(e);
 }
 /*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE */
-function Kl(r, e) {
-  (e == null || e > r.length) && (e = r.length);
-  for (var t = 0, n = Array(e); t < e; t++) n[t] = r[t];
+function Kl(s, e) {
+  (e == null || e > s.length) && (e = s.length);
+  for (var t = 0, n = Array(e); t < e; t++) n[t] = s[t];
   return n;
 }
-function bp(r, e) {
-  var t = r == null ? null : typeof Symbol < "u" && r[Symbol.iterator] || r["@@iterator"];
-  if (Array.isArray(r) && (t == null || t === (typeof Symbol < "u" && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+function bp(s, e) {
+  var t = s == null ? null : typeof Symbol < "u" && s[Symbol.iterator] || s["@@iterator"];
+  if (Array.isArray(s) && (t == null || t === (typeof Symbol < "u" && [][Symbol.iterator]) || t === []["@@iterator"])) return s;
   if (t != null) {
-    var n, o, s, i, u = [], p = !0, b = !1;
+    var n, o, r, i, u = [], p = !0, b = !1;
     try {
-      if (s = (t = t.call(r)).next, e !== 0) for (; !(p = (n = s.call(t)).done) && (u.push(n.value), u.length !== e); p = !0) ;
+      if (r = (t = t.call(s)).next, e !== 0) for (; !(p = (n = r.call(t)).done) && (u.push(n.value), u.length !== e); p = !0) ;
     } catch (g) {
       b = !0, o = g;
     } finally {
@@ -9135,134 +9223,134 @@ function vp() {
 In order to be iterable, non-array objects must have a [Symbol.iterator]() method.`);
 }
 /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */
-function _p(r, e) {
-  return bp(r, e) || gp(r, e) || vp();
+function _p(s, e) {
+  return bp(s, e) || gp(s, e) || vp();
 }
-function gp(r, e) {
-  if (r) {
-    if (typeof r == "string") return Kl(r, e);
-    var t = {}.toString.call(r).slice(8, -1);
-    return t === "Object" && r.constructor && (t = r.constructor.name), t === "Map" || t === "Set" ? Array.from(r) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? Kl(r, e) : void 0;
+function gp(s, e) {
+  if (s) {
+    if (typeof s == "string") return Kl(s, e);
+    var t = {}.toString.call(s).slice(8, -1);
+    return t === "Object" && s.constructor && (t = s.constructor.name), t === "Map" || t === "Set" ? Array.from(s) : t === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? Kl(s, e) : void 0;
   }
 }
 const ed = Object.entries, mp = Object.keys, Zl = Object.setPrototypeOf, xp = Object.isFrozen, td = Object.getPrototypeOf, nd = Object.getOwnPropertyDescriptor;
-let ke = Object.freeze, ie = Object.seal, En = Object.create, od = typeof Reflect < "u" && Reflect, gs = od.apply, pa = od.construct;
+let ke = Object.freeze, ie = Object.seal, $n = Object.create, od = typeof Reflect < "u" && Reflect, gr = od.apply, pa = od.construct;
 ke || (ke = function(e) {
   return e;
 });
 ie || (ie = function(e) {
   return e;
 });
-gs || (gs = function(e, t) {
-  for (var n = arguments.length, o = new Array(n > 2 ? n - 2 : 0), s = 2; s < n; s++) o[s - 2] = arguments[s];
+gr || (gr = function(e, t) {
+  for (var n = arguments.length, o = new Array(n > 2 ? n - 2 : 0), r = 2; r < n; r++) o[r - 2] = arguments[r];
   return e.apply(t, o);
 });
 pa || (pa = function(e) {
   for (var t = arguments.length, n = new Array(t > 1 ? t - 1 : 0), o = 1; o < t; o++) n[o - 1] = arguments[o];
   return new e(...n);
 });
-const nt = G(Array.prototype.forEach), wp = G(Array.prototype.lastIndexOf), Ql = G(Array.prototype.pop), Cr = G(Array.prototype.push), Xl = G(Array.prototype.slice), kp = G(Array.prototype.splice), Ao = Array.isArray, Qi = xa(Set), Xi = G(Set.prototype.add), $r = G(Set.prototype.has), Cp = G(Set.prototype.delete), $p = xa(Map), Jl = G(Map.prototype.get), ec = G(Map.prototype.set), yn = G(String.prototype.toLowerCase), Ji = G(String.prototype.toString), Ep = G(String.prototype.match), Er = G(String.prototype.replace), ea = G(String.prototype.indexOf), Sp = G(String.prototype.trim), Ap = G(Number.prototype.toString), Dp = G(Boolean.prototype.toString), tc = typeof BigInt > "u" ? null : G(BigInt.prototype.toString), nc = typeof Symbol > "u" ? null : G(Symbol.prototype.toString), He = G(Object.prototype.hasOwnProperty), Sr = G(Object.prototype.toString), Lp = RegExp.prototype.test, ve = function(e, t) {
-  return e instanceof RegExp && (e.lastIndex = 0), gs(Lp, e, [t]);
-}, Vt = xa(TypeError);
-function G(r) {
+const ot = K(Array.prototype.forEach), wp = K(Array.prototype.lastIndexOf), Ql = K(Array.prototype.pop), Cs = K(Array.prototype.push), Xl = K(Array.prototype.slice), kp = K(Array.prototype.splice), Ao = Array.isArray, Qi = xa(Set), Xi = K(Set.prototype.add), Es = K(Set.prototype.has), Cp = K(Set.prototype.delete), Ep = xa(Map), Jl = K(Map.prototype.get), ec = K(Map.prototype.set), yn = K(String.prototype.toLowerCase), Ji = K(String.prototype.toString), $p = K(String.prototype.match), $s = K(String.prototype.replace), ea = K(String.prototype.indexOf), Sp = K(String.prototype.trim), Ap = K(Number.prototype.toString), Dp = K(Boolean.prototype.toString), tc = typeof BigInt > "u" ? null : K(BigInt.prototype.toString), nc = typeof Symbol > "u" ? null : K(Symbol.prototype.toString), He = K(Object.prototype.hasOwnProperty), Ss = K(Object.prototype.toString), Lp = RegExp.prototype.test, ve = function(e, t) {
+  return e instanceof RegExp && (e.lastIndex = 0), gr(Lp, e, [t]);
+}, Ht = xa(TypeError);
+function K(s) {
   return function(e) {
     for (var t = arguments.length, n = new Array(t > 1 ? t - 1 : 0), o = 1; o < t; o++) n[o - 1] = arguments[o];
-    return gs(r, e, n);
+    return gr(s, e, n);
   };
 }
-function xa(r) {
+function xa(s) {
   return function() {
     for (var e = arguments.length, t = new Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-    return pa(r, t);
+    return pa(s, t);
   };
 }
-function B(r, e) {
+function B(s, e) {
   let t = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : yn;
-  if (Zl && Zl(r, null), !Ao(e)) return r;
+  if (Zl && Zl(s, null), !Ao(e)) return s;
   let n = e.length;
   for (; n--; ) {
     let o = e[n];
     if (typeof o == "string") {
-      const s = t(o);
-      s !== o && (xp(e) || (e[n] = s), o = s);
+      const r = t(o);
+      r !== o && (xp(e) || (e[n] = r), o = r);
     }
-    r[o] = !0;
+    s[o] = !0;
   }
-  return r;
+  return s;
 }
-function Tp(r) {
-  for (let e = 0; e < r.length; e++) He(r, e) || (r[e] = null);
-  return r;
+function Tp(s) {
+  for (let e = 0; e < s.length; e++) He(s, e) || (s[e] = null);
+  return s;
 }
-function ms(r) {
-  const e = En(null);
-  for (const n of ed(r)) {
+function mr(s) {
+  const e = $n(null);
+  for (const n of ed(s)) {
     var t = _p(n, 2);
-    const o = t[0], s = t[1];
-    He(r, o) && (Ao(s) ? e[o] = Tp(s) : s && typeof s == "object" && s.constructor === Object ? e[o] = ms(s) : e[o] = s);
+    const o = t[0], r = t[1];
+    He(s, o) && (Ao(r) ? e[o] = Tp(r) : r && typeof r == "object" && r.constructor === Object ? e[o] = mr(r) : e[o] = r);
   }
   return e;
 }
-function Lr(r) {
-  const e = En(null), t = mp(r);
+function Ls(s) {
+  const e = $n(null), t = mp(s);
   let n = t.length;
-  for (; n--; ) e[t[n]] = r[t[n]];
+  for (; n--; ) e[t[n]] = s[t[n]];
   return e;
 }
-function zp(r) {
-  switch (typeof r) {
+function zp(s) {
+  switch (typeof s) {
     case "string":
-      return r;
+      return s;
     case "number":
-      return Ap(r);
+      return Ap(s);
     case "boolean":
-      return Dp(r);
+      return Dp(s);
     case "bigint":
-      return tc ? tc(r) : "0";
+      return tc ? tc(s) : "0";
     case "symbol":
-      return nc ? nc(r) : "Symbol()";
+      return nc ? nc(s) : "Symbol()";
     case "undefined":
-      return Sr(r);
+      return Ss(s);
     case "function":
     case "object": {
-      if (r === null) return Sr(r);
-      const e = r, t = xt(e, "toString");
+      if (s === null) return Ss(s);
+      const e = s, t = wt(e, "toString");
       if (typeof t == "function") {
         const n = t(e);
-        return typeof n == "string" ? n : Sr(n);
+        return typeof n == "string" ? n : Ss(n);
       }
-      return Sr(r);
+      return Ss(s);
     }
     default:
-      return Sr(r);
+      return Ss(s);
   }
 }
-function xt(r, e) {
-  for (; r !== null; ) {
-    const n = nd(r, e);
+function wt(s, e) {
+  for (; s !== null; ) {
+    const n = nd(s, e);
     if (n) {
-      if (n.get) return G(n.get);
-      if (typeof n.value == "function") return G(n.value);
+      if (n.get) return K(n.get);
+      if (typeof n.value == "function") return K(n.value);
     }
-    r = td(r);
+    s = td(s);
   }
   function t() {
     return null;
   }
   return t;
 }
-function Mp(r, e) {
-  for (; r !== null; ) {
-    const t = nd(r, e);
-    if (t) return t.get ? G(t.get) : null;
-    r = td(r);
+function Mp(s, e) {
+  for (; s !== null; ) {
+    const t = nd(s, e);
+    if (t) return t.get ? K(t.get) : null;
+    s = td(s);
   }
   return null;
 }
-function Ip(r) {
-  if (!r) return !1;
+function Ip(s) {
+  if (!s) return !1;
   try {
-    return ve(r, ""), !0;
+    return ve(s, ""), !0;
   } catch {
     return !1;
   }
@@ -9527,7 +9615,7 @@ const oc = ke([
   "annotation-xml",
   "mprescripts",
   "none"
-]), rc = ke(["#text"]), sc = ke([
+]), sc = ke(["#text"]), rc = ke([
   "accept",
   "action",
   "align",
@@ -9646,7 +9734,7 @@ const oc = ke([
   "width",
   "wrap",
   "xmlns"
-]), ra = ke([
+]), sa = ke([
   "accent-height",
   "accumulate",
   "additive",
@@ -9894,13 +9982,13 @@ const oc = ke([
   "voffset",
   "width",
   "xmlns"
-]), rs = ke([
+]), sr = ke([
   "xlink:href",
   "xml:id",
   "xlink:title",
   "xml:space",
   "xmlns:xlink"
-]), Bp = ie(/{{[\w\W]*|^[\w\W]*}}/g), Pp = ie(/<%[\w\W]*|^[\w\W]*%>/g), Fp = ie(/\${[\w\W]*/g), ac = ie(/{{|}}|\${|<%|%>/), Np = ie(/[^\t\n\f\r ]/), lc = ie(/\u0000/g), qp = ie(/^data-[\-\w.\u00B7-\uFFFF]+$/), Vp = ie(/^aria-[\-\w]+$/), cc = ie(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i), Hp = ie(/^(?:\w+script|data):/i), Up = ie(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g), jp = ie(/^html$/i), Wp = ie(/^[a-z][.\w]*(-[.\w]+)+$/i), sa = ie(/<[/\w!]/g), Yp = ie(/<[/\w]/g), Gp = ie(/<[/\w]|^-?>|--!?>|<!-$/g), Kp = ie(/<\/no(script|embed|frames)/i), dc = ie(/\/>/i), Zp = ie(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i), Qp = ie(/^[\r\n\t ]+/), j = {
+]), Bp = ie(/{{[\w\W]*|^[\w\W]*}}/g), Pp = ie(/<%[\w\W]*|^[\w\W]*%>/g), Fp = ie(/\${[\w\W]*/g), ac = ie(/{{|}}|\${|<%|%>/), Np = ie(/[^\t\n\f\r ]/), lc = ie(/\u0000/g), qp = ie(/^data-[\-\w.\u00B7-\uFFFF]+$/), Vp = ie(/^aria-[\-\w]+$/), cc = ie(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i), Hp = ie(/^(?:\w+script|data):/i), Up = ie(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g), jp = ie(/^html$/i), Wp = ie(/^[a-z][.\w]*(-[.\w]+)+$/i), ra = ie(/<[/\w!]/g), Yp = ie(/<[/\w]/g), Gp = ie(/<[/\w]|^-?>|--!?>|<!-$/g), Kp = ie(/<\/no(script|embed|frames)/i), dc = ie(/\/>/i), Zp = ie(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i), Qp = ie(/^[\r\n\t ]+/), j = {
   element: 1,
   text: 3,
   processingInstruction: 7,
@@ -9942,9 +10030,9 @@ const oc = ke([
   let n = null;
   const o = "data-tt-policy-suffix";
   t && t.hasAttribute(o) && (n = t.getAttribute(o));
-  const s = "dompurify" + (n ? "#" + n : "");
+  const r = "dompurify" + (n ? "#" + n : "");
   try {
-    return e.createPolicy(s, {
+    return e.createPolicy(r, {
       createHTML(i) {
         return i;
       },
@@ -9953,7 +10041,7 @@ const oc = ke([
       }
     });
   } catch {
-    return console.warn("TrustedTypes policy " + s + " could not be created."), null;
+    return console.warn("TrustedTypes policy " + r + " could not be created."), null;
   }
 }, uc = function() {
   return {
@@ -9968,72 +10056,72 @@ const oc = ke([
     uponSanitizeShadowNode: []
   };
 }, Cn = function(e, t, n, o) {
-  return He(e, t) && Ao(e[t]) ? B(o.base ? Lr(o.base) : {}, e[t], o.transform) : n;
+  return He(e, t) && Ao(e[t]) ? B(o.base ? Ls(o.base) : {}, e[t], o.transform) : n;
 }, ia = function(e, t, n) {
   const o = He(e, t) ? e[t] : void 0;
-  return o && typeof o == "object" ? ms(o) : n;
+  return o && typeof o == "object" ? mr(o) : n;
 };
-function rd() {
-  let r = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : tf();
-  const e = (c) => rd(c);
-  if (e.version = "3.5.1", e.removed = [], !r || !r.document || r.document.nodeType !== j.document || !r.Element)
+function sd() {
+  let s = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : tf();
+  const e = (c) => sd(c);
+  if (e.version = "3.5.1", e.removed = [], !s || !s.document || s.document.nodeType !== j.document || !s.Element)
     return e.isSupported = !1, e;
-  let t = r.document;
-  const n = t, o = n.currentScript, s = r.HTMLTemplateElement, i = r.Node, u = r.Element, p = r.NodeFilter, b = r.DOMParser, g = r.MutationObserver, x = r.trustedTypes, k = u.prototype, T = xt(k, "remove"), me = xt(k, "removeChild"), Fe = xt(k, "removeAttributeNode"), $t = xt(k, "nextSibling"), Se = xt(k, "childNodes"), ce = xt(k, "parentNode"), Kt = xt(k, "shadowRoot"), Zt = xt(k, "attributes"), Ke = i && i.prototype ? xt(i.prototype, "nodeType") : null, Ne = i && i.prototype ? xt(i.prototype, "nodeName") : null, Pn = i && i.prototype ? xt(i.prototype, "ownerDocument") : null, O = function(a) {
-    return Ke ? Ke(a) : a.nodeType;
+  let t = s.document;
+  const n = t, o = n.currentScript, r = s.HTMLTemplateElement, i = s.Node, u = s.Element, p = s.NodeFilter, b = s.DOMParser, g = s.MutationObserver, x = s.trustedTypes, k = u.prototype, T = wt(k, "remove"), me = wt(k, "removeChild"), Fe = wt(k, "removeAttributeNode"), St = wt(k, "nextSibling"), Se = wt(k, "childNodes"), ce = wt(k, "parentNode"), Kt = wt(k, "shadowRoot"), Zt = wt(k, "attributes"), Ze = i && i.prototype ? wt(i.prototype, "nodeType") : null, Ne = i && i.prototype ? wt(i.prototype, "nodeName") : null, Pn = i && i.prototype ? wt(i.prototype, "ownerDocument") : null, O = function(a) {
+    return Ze ? Ze(a) : a.nodeType;
   }, he = function(a) {
     return Ne ? Ne(a) : a.nodeName;
-  }, Fn = Mp(k, "namespaceURI"), Et = function(a) {
+  }, Fn = Mp(k, "namespaceURI"), At = function(a) {
     return Fn ? Fn(a) : a.namespaceURI;
-  }, Us = function(a) {
+  }, Ur = function(a) {
     return O(a) === j.element ? Zt(a) : null;
   };
-  if (typeof s == "function") {
+  if (typeof r == "function") {
     const c = t.createElement("template");
     c.content && c.content.ownerDocument && (t = c.content.ownerDocument);
   }
-  let q, Ze = "", Nn, qo = !1, St = 0;
+  let q, Qe = "", Nn, qo = !1, Dt = 0;
   const Vo = function() {
-    if (St > 0) throw Vt('A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the "DOMPurify and Trusted Types" section of the README.');
-  }, At = function(a) {
-    Vo(), St++;
+    if (Dt > 0) throw Ht('A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the "DOMPurify and Trusted Types" section of the README.');
+  }, Lt = function(a) {
+    Vo(), Dt++;
     try {
       return q.createHTML(a);
     } finally {
-      St--;
+      Dt--;
     }
   }, Ho = function(a) {
-    return q && Yn ? At(a) : a;
-  }, js = function(a) {
-    Vo(), St++;
+    return q && Yn ? Lt(a) : a;
+  }, jr = function(a) {
+    Vo(), Dt++;
     try {
       return q.createScriptURL(a);
     } finally {
-      St--;
+      Dt--;
     }
-  }, Ws = function() {
+  }, Wr = function() {
     return qo || (Nn = nf(x, o), qo = !0), Nn;
-  }, Qt = t, qn = Qt.implementation, Ys = Qt.createNodeIterator, Gs = Qt.createDocumentFragment, Ks = Qt.getElementsByTagName, Zs = n.importNode;
+  }, Qt = t, qn = Qt.implementation, Yr = Qt.createNodeIterator, Gr = Qt.createDocumentFragment, Kr = Qt.getElementsByTagName, Zr = n.importNode;
   let L = uc();
   e.isSupported = typeof ed == "function" && typeof ce == "function" && qn && qn.createHTMLDocument !== void 0;
-  const Qs = Bp, Xs = Pp, Js = Fp, ei = qp, ti = Vp, ni = Hp, oi = Up, ri = Wp;
-  let Uo = cc, E = null;
+  const Qr = Bp, Xr = Pp, Jr = Fp, ei = qp, ti = Vp, ni = Hp, oi = Up, si = Wp;
+  let Uo = cc, $ = null;
   const Vn = B({}, [
     ...oc,
     ...ta,
     ...na,
     ...oa,
-    ...rc
+    ...sc
   ]);
   let S = null;
   const Hn = B({}, [
-    ...sc,
-    ...ra,
+    ...rc,
+    ...sa,
     ...ic,
-    ...rs
+    ...sr
   ]);
-  let ye = null, Dt = null, jo = null;
-  const Re = Object.seal(En(null, {
+  let ye = null, Tt = null, jo = null;
+  const Re = Object.seal($n(null, {
     tagCheck: {
       writable: !0,
       configurable: !1,
@@ -10047,9 +10135,9 @@ function rd() {
       value: null
     }
   }));
-  let Wo = !0, Un = !0, Yo = !1, jn = !0, Ae = !1, Qe = !0, Xe = !1, Xt = !1, Jt = null, en = null, Wn = !1, lt = !1, tn = !1, Yn = !1, Go = !0, Ko = !1;
+  let Wo = !0, Un = !0, Yo = !1, jn = !0, Ae = !1, Xe = !0, Je = !1, Xt = !1, Jt = null, en = null, Wn = !1, lt = !1, tn = !1, Yn = !1, Go = !0, Ko = !1;
   const Zo = "user-content-";
-  let Gn = !0, Kn = !1, De = null, Je = null, ct = !1, et = null;
+  let Gn = !0, Kn = !1, De = null, et = null, ct = !1, tt = null;
   const Qo = B({}, [
     "annotation-xml",
     "audio",
@@ -10087,8 +10175,8 @@ function rd() {
     "image",
     "track"
   ]);
-  let er = null;
-  const tr = B({}, [
+  let es = null;
+  const ts = B({}, [
     "alt",
     "class",
     "for",
@@ -10104,8 +10192,8 @@ function rd() {
     "style",
     "xmlns"
   ]), nn = "http://www.w3.org/1998/Math/MathML", on = "http://www.w3.org/2000/svg", ne = "http://www.w3.org/1999/xhtml";
-  let dt = ne, Zn = !1, nr = null;
-  const si = B({}, [
+  let dt = ne, Zn = !1, ns = null;
+  const ri = B({}, [
     nn,
     on,
     ne
@@ -10119,7 +10207,7 @@ function rd() {
   let Qn = null;
   const ai = ke(B({}, ["annotation-xml"]));
   let Xn = null;
-  const li = ke(En(null)), ci = B({}, [
+  const li = ke($n(null)), ci = B({}, [
     "title",
     "style",
     "font",
@@ -10128,57 +10216,57 @@ function rd() {
   ]);
   let ut = null;
   const di = ["application/xhtml+xml", "text/html"], ui = "text/html";
-  let A = null, Lt = null, rn = null;
-  const hi = t.createElement("form"), or = function(a) {
+  let A = null, zt = null, sn = null;
+  const hi = t.createElement("form"), os = function(a) {
     return a instanceof RegExp || a instanceof Function;
-  }, sn = function() {
+  }, rn = function() {
     let a = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-    (!a || typeof a != "object") && (a = {}), a = ms(a), ut = di.indexOf(a.PARSER_MEDIA_TYPE) === -1 ? ui : a.PARSER_MEDIA_TYPE, A = ut === "application/xhtml+xml" ? Ji : yn, E = Cn(a, "ALLOWED_TAGS", Vn, { transform: A }), S = Cn(a, "ALLOWED_ATTR", Hn, { transform: A }), nr = Cn(a, "ALLOWED_NAMESPACES", si, { transform: Ji }), er = Cn(a, "ADD_URI_SAFE_ATTR", tr, {
+    (!a || typeof a != "object") && (a = {}), a = mr(a), ut = di.indexOf(a.PARSER_MEDIA_TYPE) === -1 ? ui : a.PARSER_MEDIA_TYPE, A = ut === "application/xhtml+xml" ? Ji : yn, $ = Cn(a, "ALLOWED_TAGS", Vn, { transform: A }), S = Cn(a, "ALLOWED_ATTR", Hn, { transform: A }), ns = Cn(a, "ALLOWED_NAMESPACES", ri, { transform: Ji }), es = Cn(a, "ADD_URI_SAFE_ATTR", ts, {
       transform: A,
-      base: tr
+      base: ts
     }), Xo = Cn(a, "ADD_DATA_URI_TAGS", Jo, {
       transform: A,
       base: Jo
-    }), et = Cn(a, "FORBID_CONTENTS", Qo, { transform: A }), Dt = Cn(a, "FORBID_TAGS", En(null), { transform: A }), jo = Cn(a, "FORBID_ATTR", En(null), { transform: A }), ct = He(a, "USE_PROFILES") ? a.USE_PROFILES && typeof a.USE_PROFILES == "object" ? ms(a.USE_PROFILES) : a.USE_PROFILES : !1, Wo = a.ALLOW_ARIA_ATTR !== !1, Un = a.ALLOW_DATA_ATTR !== !1, Yo = a.ALLOW_UNKNOWN_PROTOCOLS || !1, jn = a.ALLOW_SELF_CLOSE_IN_ATTR !== !1, Ae = a.SAFE_FOR_TEMPLATES || !1, Qe = a.SAFE_FOR_XML !== !1, Xe = a.WHOLE_DOCUMENT || !1, lt = a.RETURN_DOM || !1, tn = a.RETURN_DOM_FRAGMENT || !1, Yn = a.RETURN_TRUSTED_TYPE || !1, Wn = a.FORCE_BODY || !1, Go = a.SANITIZE_DOM !== !1, Ko = a.SANITIZE_NAMED_PROPS || !1, Gn = a.KEEP_CONTENT !== !1, Kn = a.IN_PLACE || !1, Uo = Ip(a.ALLOWED_URI_REGEXP) ? a.ALLOWED_URI_REGEXP : cc, dt = typeof a.NAMESPACE == "string" ? a.NAMESPACE : ne, Qn = ia(a, "MATHML_TEXT_INTEGRATION_POINTS", ii), Xn = ia(a, "HTML_INTEGRATION_POINTS", ai);
+    }), tt = Cn(a, "FORBID_CONTENTS", Qo, { transform: A }), Tt = Cn(a, "FORBID_TAGS", $n(null), { transform: A }), jo = Cn(a, "FORBID_ATTR", $n(null), { transform: A }), ct = He(a, "USE_PROFILES") ? a.USE_PROFILES && typeof a.USE_PROFILES == "object" ? mr(a.USE_PROFILES) : a.USE_PROFILES : !1, Wo = a.ALLOW_ARIA_ATTR !== !1, Un = a.ALLOW_DATA_ATTR !== !1, Yo = a.ALLOW_UNKNOWN_PROTOCOLS || !1, jn = a.ALLOW_SELF_CLOSE_IN_ATTR !== !1, Ae = a.SAFE_FOR_TEMPLATES || !1, Xe = a.SAFE_FOR_XML !== !1, Je = a.WHOLE_DOCUMENT || !1, lt = a.RETURN_DOM || !1, tn = a.RETURN_DOM_FRAGMENT || !1, Yn = a.RETURN_TRUSTED_TYPE || !1, Wn = a.FORCE_BODY || !1, Go = a.SANITIZE_DOM !== !1, Ko = a.SANITIZE_NAMED_PROPS || !1, Gn = a.KEEP_CONTENT !== !1, Kn = a.IN_PLACE || !1, Uo = Ip(a.ALLOWED_URI_REGEXP) ? a.ALLOWED_URI_REGEXP : cc, dt = typeof a.NAMESPACE == "string" ? a.NAMESPACE : ne, Qn = ia(a, "MATHML_TEXT_INTEGRATION_POINTS", ii), Xn = ia(a, "HTML_INTEGRATION_POINTS", ai);
     const d = ia(a, "CUSTOM_ELEMENT_HANDLING", li);
-    if (ye = En(null), He(d, "tagNameCheck") && or(d.tagNameCheck) && (ye.tagNameCheck = d.tagNameCheck), He(d, "attributeNameCheck") && or(d.attributeNameCheck) && (ye.attributeNameCheck = d.attributeNameCheck), He(d, "allowCustomizedBuiltInElements") && typeof d.allowCustomizedBuiltInElements == "boolean" && (ye.allowCustomizedBuiltInElements = d.allowCustomizedBuiltInElements), ie(ye), Ae && (Un = !1), tn && (lt = !0), ct && ((He(a, "ALLOWED_TAGS") || He(a, "ALLOWED_ATTR")) && typeof console < "u" && typeof console.warn == "function" && console.warn("DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together."), E = B({}, rc), S = En(null), ct.html === !0 && (B(E, oc), B(S, sc)), ct.svg === !0 && (B(E, ta), B(S, ra), B(S, rs)), ct.svgFilters === !0 && (B(E, na), B(S, ra), B(S, rs)), ct.mathMl === !0 && (B(E, oa), B(S, ic), B(S, rs))), Re.tagCheck = null, Re.attributeCheck = null, He(a, "ADD_TAGS") && (typeof a.ADD_TAGS == "function" ? Re.tagCheck = a.ADD_TAGS : Ao(a.ADD_TAGS) && (E === Vn && (E = Lr(E)), B(E, a.ADD_TAGS, A))), He(a, "ADD_ATTR") && (typeof a.ADD_ATTR == "function" ? Re.attributeCheck = a.ADD_ATTR : Ao(a.ADD_ATTR) && (S === Hn && (S = Lr(S)), B(S, a.ADD_ATTR, A))), He(a, "ADD_FORBID_CONTENTS") && Ao(a.ADD_FORBID_CONTENTS) && (et === Qo && (et = Lr(et)), B(et, a.ADD_FORBID_CONTENTS, A)), Gn && (E["#text"] = !0), Xe && B(E, [
+    if (ye = $n(null), He(d, "tagNameCheck") && os(d.tagNameCheck) && (ye.tagNameCheck = d.tagNameCheck), He(d, "attributeNameCheck") && os(d.attributeNameCheck) && (ye.attributeNameCheck = d.attributeNameCheck), He(d, "allowCustomizedBuiltInElements") && typeof d.allowCustomizedBuiltInElements == "boolean" && (ye.allowCustomizedBuiltInElements = d.allowCustomizedBuiltInElements), ie(ye), Ae && (Un = !1), tn && (lt = !0), ct && ((He(a, "ALLOWED_TAGS") || He(a, "ALLOWED_ATTR")) && typeof console < "u" && typeof console.warn == "function" && console.warn("DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together."), $ = B({}, sc), S = $n(null), ct.html === !0 && (B($, oc), B(S, rc)), ct.svg === !0 && (B($, ta), B(S, sa), B(S, sr)), ct.svgFilters === !0 && (B($, na), B(S, sa), B(S, sr)), ct.mathMl === !0 && (B($, oa), B(S, ic), B(S, sr))), Re.tagCheck = null, Re.attributeCheck = null, He(a, "ADD_TAGS") && (typeof a.ADD_TAGS == "function" ? Re.tagCheck = a.ADD_TAGS : Ao(a.ADD_TAGS) && ($ === Vn && ($ = Ls($)), B($, a.ADD_TAGS, A))), He(a, "ADD_ATTR") && (typeof a.ADD_ATTR == "function" ? Re.attributeCheck = a.ADD_ATTR : Ao(a.ADD_ATTR) && (S === Hn && (S = Ls(S)), B(S, a.ADD_ATTR, A))), He(a, "ADD_FORBID_CONTENTS") && Ao(a.ADD_FORBID_CONTENTS) && (tt === Qo && (tt = Ls(tt)), B(tt, a.ADD_FORBID_CONTENTS, A)), Gn && ($["#text"] = !0), Je && B($, [
       "html",
       "head",
       "body"
-    ]), E.table && (E.tbody = !0, delete Dt.tbody), a.TRUSTED_TYPES_POLICY) {
-      if (typeof a.TRUSTED_TYPES_POLICY.createHTML != "function") throw Vt('TRUSTED_TYPES_POLICY configuration option must provide a "createHTML" hook.');
-      if (typeof a.TRUSTED_TYPES_POLICY.createScriptURL != "function") throw Vt('TRUSTED_TYPES_POLICY configuration option must provide a "createScriptURL" hook.');
+    ]), $.table && ($.tbody = !0, delete Tt.tbody), a.TRUSTED_TYPES_POLICY) {
+      if (typeof a.TRUSTED_TYPES_POLICY.createHTML != "function") throw Ht('TRUSTED_TYPES_POLICY configuration option must provide a "createHTML" hook.');
+      if (typeof a.TRUSTED_TYPES_POLICY.createScriptURL != "function") throw Ht('TRUSTED_TYPES_POLICY configuration option must provide a "createScriptURL" hook.');
       const h = q;
       q = a.TRUSTED_TYPES_POLICY;
       try {
-        Ze = At("");
+        Qe = Lt("");
       } catch (f) {
         throw q = h, f;
       }
-    } else a.TRUSTED_TYPES_POLICY === null ? (q = void 0, Ze = "") : (q === void 0 && (q = Ws()), q && typeof Ze == "string" && (Ze = At("")));
-    Lt = ke(a);
-  }, rr = B({}, [
+    } else a.TRUSTED_TYPES_POLICY === null ? (q = void 0, Qe = "") : (q === void 0 && (q = Wr()), q && typeof Qe == "string" && (Qe = Lt("")));
+    zt = ke(a);
+  }, ss = B({}, [
     ...ta,
     ...na,
     ...Op
-  ]), sr = B({}, [...oa, ...Rp]), yi = function(a, d, h) {
-    return d === ne ? a === "svg" : d === nn ? a === "svg" && (h === "annotation-xml" || Qn[h]) : !!rr[a];
+  ]), rs = B({}, [...oa, ...Rp]), yi = function(a, d, h) {
+    return d === ne ? a === "svg" : d === nn ? a === "svg" && (h === "annotation-xml" || Qn[h]) : !!ss[a];
   }, pi = function(a, d, h) {
-    return d === ne ? a === "math" : d === on ? a === "math" && Xn[h] : !!sr[a];
+    return d === ne ? a === "math" : d === on ? a === "math" && Xn[h] : !!rs[a];
   }, fi = function(a, d, h) {
-    return d === on && !Xn[h] || d === nn && !Qn[h] ? !1 : !sr[a] && (ci[a] || !rr[a]);
+    return d === on && !Xn[h] || d === nn && !Qn[h] ? !1 : !rs[a] && (ci[a] || !ss[a]);
   }, bi = function(a) {
-    const d = Et(a), h = yn(he(a)), f = ce(a);
+    const d = At(a), h = yn(he(a)), f = ce(a);
     let v = dt, m = "template";
-    return f && O(f) === j.element && (v = Et(f), m = yn(he(f))), nr[d] ? d === on ? yi(h, v, m) : d === nn ? pi(h, v, m) : d === ne ? fi(h, v, m) : ut === "application/xhtml+xml" : !1;
+    return f && O(f) === j.element && (v = At(f), m = yn(he(f))), ns[d] ? d === on ? yi(h, v, m) : d === nn ? pi(h, v, m) : d === ne ? fi(h, v, m) : ut === "application/xhtml+xml" : !1;
   }, qe = function(a) {
-    Cr(e.removed, { element: a }), cr(a);
+    Cs(e.removed, { element: a }), cs(a);
     try {
       ce(a).removeChild(a);
     } catch {
-      if (T(a), !ce(a)) throw Vt("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");
+      if (T(a), !ce(a)) throw Ht("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");
     }
-  }, ir = function(a, d, h) {
+  }, is = function(a, d, h) {
     try {
       Fe(a, d);
     } catch {
@@ -10188,9 +10276,9 @@ function rd() {
       }
     }
   }, vi = function(a) {
-    Tt(a);
+    Mt(a);
     const d = Se(a);
-    d && nt(Xl(d), (h) => {
+    d && ot(Xl(d), (h) => {
       try {
         me(a, h);
       } catch {
@@ -10202,10 +10290,10 @@ function rd() {
     } catch {
       h = null;
     }
-    if (Cr(e.removed, {
+    if (Cs(e.removed, {
       attribute: h || null,
       from: d
-    }), h) ir(d, h, a);
+    }), h) is(d, h, a);
     else try {
       d.removeAttribute(a);
     } catch {
@@ -10224,7 +10312,7 @@ function rd() {
     if (h)
       for (let f = h.length - 1; f >= 0; --f) {
         const v = h[f], m = v && v.name;
-        typeof m == "string" && !(d && S[A(m)]) && ir(a, v, m);
+        typeof m == "string" && !(d && S[A(m)]) && is(a, v, m);
       }
   }, eo = function(a, d) {
     let h = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : !1;
@@ -10239,7 +10327,7 @@ function rd() {
       const m = Se(v);
       if (m) for (let w = m.length - 1; w >= 0; --w) f.push(m[w]);
     }
-  }, Tt = function(a) {
+  }, Mt = function(a) {
     eo(a, (d) => {
       O(d) === j.element && Jn(d, !0);
     });
@@ -10250,64 +10338,64 @@ function rd() {
     }, !0), d;
   }, _i = function(a) {
     let d = null;
-    return g && nt(a, (h) => {
+    return g && ot(a, (h) => {
       O(h) === j.element && A(he(h)) === "selectedcontent" && (d = d || new g(() => {
       }), d.observe(h, { childList: !0 }));
     }), d;
   }, gi = function(a) {
-    nt(a.takeRecords(), (d) => {
-      nt(d.addedNodes, Tt), nt(d.removedNodes, Tt);
+    ot(a.takeRecords(), (d) => {
+      ot(d.addedNodes, Mt), ot(d.removedNodes, Mt);
     }), a.disconnect();
   }, mi = function(a, d) {
     const h = Qi();
-    nt(to(a), (f) => {
+    ot(to(a), (f) => {
       O(f) === j.element && Xi(h, f);
-    }), nt(d, (f) => {
-      O(f) === j.element && !$r(h, f) && Jn(f, !0);
+    }), ot(d, (f) => {
+      O(f) === j.element && !Es(h, f) && Jn(f, !0);
     });
-  }, ar = function(a, d) {
+  }, as = function(a, d) {
     let h = !1;
-    return nt(e.removed, (f) => {
-      f.element && (h = h || f.element === a, Tt(f.element));
+    return ot(e.removed, (f) => {
+      f.element && (h = h || f.element === a, Mt(f.element));
     }), mi(a, d), h;
   }, no = function(a, d) {
-    vi(a), ar(a, d);
-  }, lr = 8, xi = function(a, d) {
+    vi(a), as(a, d);
+  }, ls = 8, xi = function(a, d) {
     const h = De;
     let f = null;
-    const v = () => (f || (f = Qi(), nt(d, (m) => {
+    const v = () => (f || (f = Qi(), ot(d, (m) => {
       Xi(f, m);
     })), f);
     for (let m = 0; ; m++) {
       const w = to(a), z = [a];
       let xe = !1;
-      if (nt(w, (fe) => {
-        O(fe) === j.documentFragment ? Cr(z, fe) : !xe && !$r(h, fe) && (xe = $r(v(), fe));
+      if (ot(w, (fe) => {
+        O(fe) === j.documentFragment ? Cs(z, fe) : !xe && !Es(h, fe) && (xe = Es(v(), fe));
       }), !xe) return;
-      if (m >= lr) throw Vt("the tree kept changing during in-place sanitization; refusing to return it");
-      nt(z, (fe, ze) => {
-        wi(fe, ze > 0, a, v());
+      if (m >= ls) throw Ht("the tree kept changing during in-place sanitization; refusing to return it");
+      ot(z, (fe, Me) => {
+        wi(fe, Me > 0, a, v());
       });
     }
   }, wi = function(a, d, h, f) {
     const v = an(a);
     let m;
     for (; m = v.nextNode(); )
-      !$r(f, m) || $r(De, m) || (d && pe(L.uponSanitizeShadowNode, m, null), so(m, h));
+      !Es(f, m) || Es(De, m) || (d && pe(L.uponSanitizeShadowNode, m, null), ro(m, h));
   }, ki = function(a) {
     if (!De) return;
     Xi(De, a);
-    const d = Jl(Je, a);
+    const d = Jl(et, a);
     if (d !== void 0) {
-      if (d >= lr) throw Vt("the tree kept changing during in-place sanitization; refusing to return it");
-      ec(Je, a, d + 1);
+      if (d >= ls) throw Ht("the tree kept changing during in-place sanitization; refusing to return it");
+      ec(et, a, d + 1);
     }
-  }, cr = function(a) {
-    De && (Cp(De, a), Jl(Je, a) === void 0 && ec(Je, a, 0));
-  }, dr = function(a, d) {
-    return Qe ? a === "patchsrc" ? !0 : a === "for" && d !== "label" && d !== "output" : !1;
+  }, cs = function(a) {
+    De && (Cp(De, a), Jl(et, a) === void 0 && ec(et, a, 0));
+  }, ds = function(a, d) {
+    return Xe ? a === "patchsrc" ? !0 : a === "for" && d !== "label" && d !== "output" : !1;
   }, Ci = function(a) {
-    Qe && eo(a, (d) => {
+    Xe && eo(a, (d) => {
       const h = O(d);
       if (h === j.processingInstruction || h === j.comment && ve(Yp, d.data)) {
         try {
@@ -10319,21 +10407,21 @@ function rd() {
       if (h === j.element) {
         const f = d, v = A(he(d));
         try {
-          f.hasAttribute && f.hasAttribute("patchsrc") && f.removeAttribute("patchsrc"), f.hasAttribute && f.hasAttribute("for") && dr("for", v) && f.removeAttribute("for");
+          f.hasAttribute && f.hasAttribute("patchsrc") && f.removeAttribute("patchsrc"), f.hasAttribute && f.hasAttribute("for") && ds("for", v) && f.removeAttribute("for");
         } catch {
         }
       }
       return !0;
     });
-  }, ur = function(a) {
+  }, us = function(a) {
     let d = null, h = null;
     if (Wn) a = "<remove></remove>" + a;
     else {
-      const m = Ep(a, Qp);
+      const m = $p(a, Qp);
       h = m && m[0];
     }
     ut === "application/xhtml+xml" && dt === ne && (a = '<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>' + a + "</body></html>");
-    const f = q ? At(a) : a;
+    const f = q ? Lt(a) : a;
     if (dt === ne) try {
       d = new b().parseFromString(f, ut);
     } catch {
@@ -10341,26 +10429,26 @@ function rd() {
     if (!d || !d.documentElement) {
       d = qn.createDocument(dt, "template", null);
       try {
-        d.documentElement.innerHTML = Zn ? Ze : f;
+        d.documentElement.innerHTML = Zn ? Qe : f;
       } catch {
       }
     }
     const v = d.body || d.documentElement;
-    return a && h && v.insertBefore(t.createTextNode(h), v.childNodes[0] || null), dt === ne ? Ks.call(d, Xe ? "html" : "body")[0] : Xe ? d.documentElement : v;
+    return a && h && v.insertBefore(t.createTextNode(h), v.childNodes[0] || null), dt === ne ? Kr.call(d, Je ? "html" : "body")[0] : Je ? d.documentElement : v;
   }, an = function(a) {
     let d = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : !1;
     const h = Pn ? Pn(a) : a.ownerDocument;
-    return Ys.call(h || a, a, (d ? 0 : p.SHOW_ELEMENT) | p.SHOW_COMMENT | p.SHOW_TEXT | p.SHOW_PROCESSING_INSTRUCTION | p.SHOW_CDATA_SECTION, null);
+    return Yr.call(h || a, a, (d ? 0 : p.SHOW_ELEMENT) | p.SHOW_COMMENT | p.SHOW_TEXT | p.SHOW_PROCESSING_INSTRUCTION | p.SHOW_CDATA_SECTION, null);
   }, ln = function(a) {
-    return a = Er(a, Qs, " "), a = Er(a, Xs, " "), a = Er(a, Js, " "), a;
+    return a = $s(a, Qr, " "), a = $s(a, Xr, " "), a = $s(a, Jr, " "), a;
   }, oo = function(a) {
     var d;
-    ro(a);
+    so(a);
     const h = (d = a.querySelectorAll) === null || d === void 0 ? void 0 : d.call(a, "template");
-    h && nt(h, (f) => {
+    h && ot(h, (f) => {
       yt(f.content) && oo(f.content);
     });
-  }, $i = "table,tbody,thead,tfoot,tr,colgroup", Ei = B({}, [
+  }, Ei = "table,tbody,thead,tfoot,tr,colgroup", $i = B({}, [
     "caption",
     "colgroup",
     "col",
@@ -10376,11 +10464,11 @@ function rd() {
   ]), Si = function(a) {
     var d;
     if (ut === "application/xhtml+xml") return;
-    const h = (d = a.querySelectorAll) === null || d === void 0 ? void 0 : d.call(a, $i);
-    !h || h.length === 0 || nt(h, (f) => {
-      nt(Xl(Se(f)), (v) => {
+    const h = (d = a.querySelectorAll) === null || d === void 0 ? void 0 : d.call(a, Ei);
+    !h || h.length === 0 || ot(h, (f) => {
+      ot(Xl(Se(f)), (v) => {
         const m = O(v);
-        if (!(m === j.text ? ve(Np, v.data) : m === j.element && !Ei[yn(he(v))])) return;
+        if (!(m === j.text ? ve(Np, v.data) : m === j.element && !$i[yn(he(v))])) return;
         let w = f;
         for (; w && yn(he(w)) !== "table"; ) w = w === a ? null : ce(w);
         const z = w && w !== a ? ce(w) : null;
@@ -10390,13 +10478,13 @@ function rd() {
         }
       });
     });
-  }, ro = function(a) {
+  }, so = function(a) {
     Si(a), a.normalize();
     const d = an(a, !0);
     let h = null, f = d.nextNode();
     for (; f; ) {
       let v = f.data;
-      if (ve(lc, v) && (v = Er(v, lc, ""), f.data = v), ve(ac, v) && (v = ln(v), f.data = v), v && O(f) === j.text) {
+      if (ve(lc, v) && (v = $s(v, lc, ""), f.data = v), ve(ac, v) && (v = ln(v), f.data = v), v && O(f) === j.text) {
         if (h) {
           const m = h.data, w = m[m.length - 1] + v[0];
           ve(ac, w) && (h.data = ln(m + v[0]));
@@ -10407,30 +10495,30 @@ function rd() {
     }
   }, cn = function(a) {
     const d = Ne ? Ne(a) : null;
-    return typeof d != "string" || A(d) !== "form" ? !1 : typeof a.nodeName != "string" || typeof a.textContent != "string" || typeof a.removeChild != "function" || a.attributes !== Zt(a) || typeof a.removeAttribute != "function" || typeof a.removeAttributeNode != "function" || typeof a.getAttributeNode != "function" || typeof a.setAttribute != "function" || typeof a.namespaceURI != "string" || typeof a.insertBefore != "function" || typeof a.hasChildNodes != "function" || a.nodeType !== Ke(a) || a.childNodes !== Se(a);
-  }, hr = function(a) {
-    if (!Ke || typeof a != "object" || a === null) return null;
+    return typeof d != "string" || A(d) !== "form" ? !1 : typeof a.nodeName != "string" || typeof a.textContent != "string" || typeof a.removeChild != "function" || a.attributes !== Zt(a) || typeof a.removeAttribute != "function" || typeof a.removeAttributeNode != "function" || typeof a.getAttributeNode != "function" || typeof a.setAttribute != "function" || typeof a.namespaceURI != "string" || typeof a.insertBefore != "function" || typeof a.hasChildNodes != "function" || a.nodeType !== Ze(a) || a.childNodes !== Se(a);
+  }, hs = function(a) {
+    if (!Ze || typeof a != "object" || a === null) return null;
     try {
-      const d = Ke(a);
+      const d = Ze(a);
       return typeof d == "number" ? d : null;
     } catch {
       return null;
     }
   }, yt = function(a) {
-    return hr(a) === j.documentFragment;
-  }, zt = function(a) {
-    return hr(a) !== null;
+    return hs(a) === j.documentFragment;
+  }, It = function(a) {
+    return hs(a) !== null;
   };
   function pe(c, a, d) {
-    c.length !== 0 && nt(c, (h) => {
-      h.call(e, a, d, Lt);
+    c.length !== 0 && ot(c, (h) => {
+      h.call(e, a, d, zt);
     });
   }
   const Ai = function(a, d) {
     const h = !!ef[d], f = !!Xp[d];
-    return !h && !f && !Jp[d] || Et(a) !== ne ? !1 : h ? a.hasChildNodes() : zt(a.firstElementChild) ? !0 : f && typeof a.textContent == "string" && ve(sa, a.textContent);
+    return !h && !f && !Jp[d] || At(a) !== ne ? !1 : h ? a.hasChildNodes() : It(a.firstElementChild) ? !0 : f && typeof a.textContent == "string" && ve(ra, a.textContent);
   }, Di = function(a, d, h, f) {
-    return !!(Qe && h === j.element && !(d === "body" && ce(a) === f) && a.hasChildNodes() && !zt(a.firstElementChild) && ve(sa, a.textContent) && ve(sa, a.innerHTML) || Qe && h === j.element && Ai(a, d) || h === j.processingInstruction || Qe && h === j.comment && ve(Gp, a.data));
+    return !!(Xe && h === j.element && !(d === "body" && ce(a) === f) && a.hasChildNodes() && !It(a.firstElementChild) && ve(ra, a.textContent) && ve(ra, a.innerHTML) || Xe && h === j.element && Ai(a, d) || h === j.processingInstruction || Xe && h === j.comment && ve(Gp, a.data));
   }, dn = function(a, d) {
     if (a instanceof RegExp) return ve(a, d);
     if (a instanceof Function) {
@@ -10439,45 +10527,45 @@ function rd() {
     }
     return !1;
   }, Li = function(a, d, h) {
-    if (!Dt[d] && fr(d) && dn(ye.tagNameCheck, d)) return !1;
-    if (Gn && !et[d] && !et[yn(d)]) {
+    if (!Tt[d] && fs(d) && dn(ye.tagNameCheck, d)) return !1;
+    if (Gn && !tt[d] && !tt[yn(d)]) {
       const f = ce(a), v = Se(a);
       if (v && f && a !== h) {
         const m = v.length;
-        for (let w = m - 1; w >= 0; --w) f.insertBefore(v[w], $t(a));
+        for (let w = m - 1; w >= 0; --w) f.insertBefore(v[w], St(a));
       }
     }
     return qe(a), !0;
-  }, yr = function(a, d, h, f) {
-    return a.length === 0 ? d : d === h || d === f ? Lr(d) : d;
-  }, Mt = function(a, d) {
-    return a === d || ce(a) !== null ? !1 : (Kn && Tt(a), cr(a), !0);
+  }, ys = function(a, d, h, f) {
+    return a.length === 0 ? d : d === h || d === f ? Ls(d) : d;
+  }, Ot = function(a, d) {
+    return a === d || ce(a) !== null ? !1 : (Kn && Mt(a), cs(a), !0);
   }, Ti = function(a, d) {
-    if (ki(a), pe(L.beforeSanitizeElements, a, null), Mt(a, d)) return !0;
+    if (ki(a), pe(L.beforeSanitizeElements, a, null), Ot(a, d)) return !0;
     if (cn(a))
       return qe(a), !0;
     const h = A(he(a)), f = O(a);
-    if (E = yr(L.uponSanitizeElement, E, Vn, Jt), pe(L.uponSanitizeElement, a, {
+    if ($ = ys(L.uponSanitizeElement, $, Vn, Jt), pe(L.uponSanitizeElement, a, {
       tagName: h,
-      allowedTags: E
-    }), Mt(a, d)) return !0;
+      allowedTags: $
+    }), Ot(a, d)) return !0;
     if (Di(a, h, f, d))
       return qe(a), !0;
-    if ((Dt[h] || !(Re.tagCheck instanceof Function && Re.tagCheck(h)) && !E[h]) && Li(a, h, d)) return !0;
+    if ((Tt[h] || !(Re.tagCheck instanceof Function && Re.tagCheck(h)) && !$[h]) && Li(a, h, d)) return !0;
     if (f === j.element && !bi(a) || (h === "noscript" || h === "noembed" || h === "noframes") && ve(Kp, a.innerHTML))
       return qe(a), !0;
     if (Ae && f === j.text) {
       const v = a.textContent, m = ln(v);
-      v !== m && (Cr(e.removed, { element: a.cloneNode() }), a.textContent = m);
+      v !== m && (Cs(e.removed, { element: a.cloneNode() }), a.textContent = m);
     }
-    return pe(L.afterSanitizeElements, a, null), Mt(a, d);
-  }, pr = function(a, d, h) {
-    if (jo[d] || dr(d, a) || Go && (d === "id" || d === "name") && (h in t || h in hi)) return !1;
+    return pe(L.afterSanitizeElements, a, null), Ot(a, d);
+  }, ps = function(a, d, h) {
+    if (jo[d] || ds(d, a) || Go && (d === "id" || d === "name") && (h in t || h in hi)) return !1;
     const f = S[d] || Re.attributeCheck instanceof Function && Re.attributeCheck(d, a);
     if (Un && ve(ei, d) || Wo && ve(ti, d)) return !0;
-    if (!f) return fr(a) && dn(ye.tagNameCheck, a) && dn(ye.attributeNameCheck, d, a) || d === "is" && ye.allowCustomizedBuiltInElements && dn(ye.tagNameCheck, h);
-    if (er[d]) return !0;
-    const v = Er(h, oi, "");
+    if (!f) return fs(a) && dn(ye.tagNameCheck, a) && dn(ye.attributeNameCheck, d, a) || d === "is" && ye.allowCustomizedBuiltInElements && dn(ye.tagNameCheck, h);
+    if (es[d]) return !0;
+    const v = $s(h, oi, "");
     return ve(Uo, v) || (d === "src" || d === "xlink:href" || d === "href") && a !== "script" && ea(h, "data:") === 0 && Xo[a] || Yo && !ve(ni, v) ? !0 : !h;
   }, zi = B({}, [
     "annotation-xml",
@@ -10488,14 +10576,14 @@ function rd() {
     "font-face-src",
     "font-face-uri",
     "missing-glyph"
-  ]), fr = function(a) {
-    return !zi[yn(a)] && ve(ri, a);
+  ]), fs = function(a) {
+    return !zi[yn(a)] && ve(si, a);
   }, Mi = function(a, d, h, f) {
     if (q && typeof x == "object" && typeof x.getAttributeType == "function" && !h) switch (x.getAttributeType(a, d)) {
       case "TrustedHTML":
-        return At(f);
+        return Lt(f);
       case "TrustedScriptURL":
-        return js(f);
+        return jr(f);
     }
     return f;
   }, Ii = function(a, d, h, f) {
@@ -10504,13 +10592,13 @@ function rd() {
     } catch {
       return ht(d, a), !1;
     }
-  }, br = function(a, d) {
-    return Qe && ve(Zp, d) ? !0 : yn(a) === "attributename" && ea(d, "href") !== -1;
+  }, bs = function(a, d) {
+    return Xe && ve(Zp, d) ? !0 : yn(a) === "attributename" && ea(d, "href") !== -1;
   }, Oi = function(a, d) {
-    if (pe(L.beforeSanitizeAttributes, a, null), Mt(a, d)) return;
-    const h = Us(a);
+    if (pe(L.beforeSanitizeAttributes, a, null), Ot(a, d)) return;
+    const h = Ur(a);
     if (!h || cn(a)) return;
-    S = yr(L.uponSanitizeAttribute, S, Hn, en);
+    S = ys(L.uponSanitizeAttribute, S, Hn, en);
     const f = {
       attrName: "",
       attrValue: "",
@@ -10523,9 +10611,9 @@ function rd() {
     for (; v--; ) {
       const w = h[v];
       if (!w) continue;
-      const z = w.name, xe = w.namespaceURI, fe = w.value, ze = A(z), H = fe;
+      const z = w.name, xe = w.namespaceURI, fe = w.value, Me = A(z), H = fe;
       let M = z === "value" ? H : Sp(H), de = !1;
-      if (f.attrName = ze, f.attrValue = M, f.keepAttr = !0, f.forceKeepAttr = void 0, pe(L.uponSanitizeAttribute, a, f), M = f.attrValue, Ko && (ze === "id" || ze === "name") && ea(M, Zo) !== 0 && (ht(z, a, w), M = Zo + M, de = !0), br(z, M)) {
+      if (f.attrName = Me, f.attrValue = M, f.keepAttr = !0, f.forceKeepAttr = void 0, pe(L.uponSanitizeAttribute, a, f), M = f.attrValue, Ko && (Me === "id" || Me === "name") && ea(M, Zo) !== 0 && (ht(z, a, w), M = Zo + M, de = !0), bs(z, M)) {
         ht(z, a, w);
         continue;
       }
@@ -10538,25 +10626,25 @@ function rd() {
           ht(z, a, w);
           continue;
         }
-        if (Ae && (M = ln(M)), !pr(m, ze, M)) {
+        if (Ae && (M = ln(M)), !ps(m, Me, M)) {
           ht(z, a, w);
           continue;
         }
-        M = Mi(m, ze, xe, M), M !== H && Ii(a, z, xe, M) && de && Ql(e.removed);
+        M = Mi(m, Me, xe, M), M !== H && Ii(a, z, xe, M) && de && Ql(e.removed);
       }
     }
-    pe(L.afterSanitizeAttributes, a, null), Mt(a, d);
-  }, so = function(a, d) {
+    pe(L.afterSanitizeAttributes, a, null), Ot(a, d);
+  }, ro = function(a, d) {
     Ti(a, d), Oi(a, d), yt(a.content) && io(a.content);
   }, io = function(a) {
     let d = null;
     const h = an(a);
     for (pe(L.beforeSanitizeShadowDOM, a, null); d = h.nextNode(); )
-      if (pe(L.uponSanitizeShadowNode, d, null), so(d, a), O(d) === j.element) {
+      if (pe(L.uponSanitizeShadowNode, d, null), ro(d, a), O(d) === j.element) {
         const f = Kt(d);
         yt(f) && (ao(f), io(f));
       }
-    Ae && ro(a), pe(L.afterSanitizeShadowDOM, a, null);
+    Ae && so(a), pe(L.afterSanitizeShadowDOM, a, null);
   }, ao = function(a) {
     const d = [{
       node: a,
@@ -10596,82 +10684,82 @@ function rd() {
     }
   }, Ri = function(a) {
     let d = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, h = null, f = null, v = null, m = null;
-    if (Zn = !a, Zn && (a = "<!-->"), typeof a != "string" && !zt(a) && (a = zp(a), typeof a != "string"))
-      throw Vt("dirty is not a string, aborting");
+    if (Zn = !a, Zn && (a = "<!-->"), typeof a != "string" && !It(a) && (a = zp(a), typeof a != "string"))
+      throw Ht("dirty is not a string, aborting");
     if (!e.isSupported) return a;
-    Xt ? (E = Jt, S = en) : sn(d), rn = Lt, e.removed = [];
-    const w = Kn && typeof a != "string" && zt(a);
+    Xt ? ($ = Jt, S = en) : rn(d), sn = zt, e.removed = [];
+    const w = Kn && typeof a != "string" && It(a);
     let z = [];
-    const xe = De, fe = Je;
+    const xe = De, fe = et;
     if (w) {
       Ci(a), z = to(a);
       const de = he(a);
       if (typeof de == "string") {
-        const vr = A(de);
-        if (!E[vr] || Dt[vr])
-          throw no(a, z), Vt("root node is forbidden and cannot be sanitized in-place");
+        const vs = A(de);
+        if (!$[vs] || Tt[vs])
+          throw no(a, z), Ht("root node is forbidden and cannot be sanitized in-place");
       }
       if (cn(a))
-        throw no(a, z), Vt("root node is clobbered and cannot be sanitized in-place");
-      De = Qi(), Je = $p();
-    } else if (zt(a)) {
-      h = ur("<!---->");
+        throw no(a, z), Ht("root node is clobbered and cannot be sanitized in-place");
+      De = Qi(), et = Ep();
+    } else if (It(a)) {
+      h = us("<!---->");
       const de = h.ownerDocument;
       f = de.importNode(a, !0);
-      const vr = f.nodeType === j.element && Et(f) === ne;
-      vr && de.body && f.nodeName === "BODY" ? (de.documentElement.replaceChild(f, de.body), h = f) : vr && f.nodeName === "HTML" ? (de.replaceChild(f, de.documentElement), h = f) : h.appendChild(f), ao(h);
+      const vs = f.nodeType === j.element && At(f) === ne;
+      vs && de.body && f.nodeName === "BODY" ? (de.documentElement.replaceChild(f, de.body), h = f) : vs && f.nodeName === "HTML" ? (de.replaceChild(f, de.documentElement), h = f) : h.appendChild(f), ao(h);
     } else {
-      if (!lt && !Ae && !Xe && a.indexOf("<") === -1) return Ho(a);
-      if (h = ur(a), !h) return lt ? null : Yn ? Ze : "";
+      if (!lt && !Ae && !Je && a.indexOf("<") === -1) return Ho(a);
+      if (h = us(a), !h) return lt ? null : Yn ? Qe : "";
     }
     h && Wn && qe(h.firstChild);
-    const ze = w ? a : h;
+    const Me = w ? a : h;
     let H = null;
     try {
       w && (H = _i(z), ao(a));
-      const de = an(ze);
-      for (; v = de.nextNode(); ) so(v, ze);
+      const de = an(Me);
+      for (; v = de.nextNode(); ) ro(v, Me);
       w && xi(a, z);
     } catch (de) {
       throw w && no(a, z), de;
     } finally {
-      H && gi(H), De = xe, Je = fe;
+      H && gi(H), De = xe, et = fe;
     }
     if (w) {
-      if (ar(a, z)) throw Vt("a node selected for removal could not be safely returned; refusing to sanitize in place");
+      if (as(a, z)) throw Ht("a node selected for removal could not be safely returned; refusing to sanitize in place");
       return Ae && oo(a), a;
     }
     if (lt) {
       if (Ae && oo(h), tn)
-        for (m = Gs.call(h.ownerDocument); h.firstChild; ) m.appendChild(h.firstChild);
+        for (m = Gr.call(h.ownerDocument); h.firstChild; ) m.appendChild(h.firstChild);
       else m = h;
-      return (S.shadowroot || S.shadowrootmode) && (m = Zs.call(n, m, !0)), m;
+      return (S.shadowroot || S.shadowrootmode) && (m = Zr.call(n, m, !0)), m;
     }
-    Ae && ro(h);
-    let M = Xe ? h.outerHTML : h.innerHTML;
-    return Xe && E["!doctype"] && h.ownerDocument && h.ownerDocument.doctype && h.ownerDocument.doctype.name && ve(jp, h.ownerDocument.doctype.name) && (M = "<!DOCTYPE " + h.ownerDocument.doctype.name + `>
+    Ae && so(h);
+    let M = Je ? h.outerHTML : h.innerHTML;
+    return Je && $["!doctype"] && h.ownerDocument && h.ownerDocument.doctype && h.ownerDocument.doctype.name && ve(jp, h.ownerDocument.doctype.name) && (M = "<!DOCTYPE " + h.ownerDocument.doctype.name + `>
 ` + M), Ho(M);
   };
   return e.sanitize = function(c) {
     let a = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
-    const d = rn, h = E, f = S, v = e.removed;
-    rn = null;
+    const d = sn, h = $, f = S, v = e.removed;
+    sn = null;
     try {
       return Ri(c, a);
     } finally {
-      rn = d, d && (Xt || sn(d), E = h, S = f, e.removed = v);
+      sn = d, d && (Xt || rn(d), $ = h, S = f, e.removed = v);
     }
   }, e.setConfig = function() {
     let c = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-    sn(c), Xt = !0, Jt = E, en = S;
+    rn(c), Xt = !0, Jt = $, en = S;
   }, e.clearConfig = function() {
-    Lt = null, Xt = !1, Jt = null, en = null, q = Nn, Ze = "";
+    zt = null, Xt = !1, Jt = null, en = null, q = Nn, Qe = "";
   }, e.isValidAttribute = function(c, a, d) {
-    Lt || sn({});
+    zt || rn({});
     const h = A(c), f = A(a);
-    return typeof d == "string" && (br(a, d) || !jn && ve(dc, d)) ? !1 : pr(h, f, d);
+    return typeof d == "string" && (bs(a, d) || !jn && ve(dc, d)) ? !1 : ps(h, f, d);
   }, e.addHook = function(c, a) {
-    typeof a == "function" && He(L, c) && Cr(L[c], a);
+    typeof a == "function" && He(L, c) && Cs(L[c], a);
   }, e.removeHook = function(c, a) {
     if (He(L, c)) {
       if (a !== void 0) {
@@ -10686,39 +10774,39 @@ function rd() {
     L = uc();
   }, e;
 }
-var of = rd();
-const Or = /* @__PURE__ */ new Map(), fa = /* @__PURE__ */ new Map();
-function sd(r, e) {
-  const t = of.sanitize(r, {
+var of = sd();
+const Os = /* @__PURE__ */ new Map(), fa = /* @__PURE__ */ new Map();
+function rd(s, e) {
+  const t = of.sanitize(s, {
     USE_PROFILES: { svg: !0, svgFilters: !0 },
     FORBID_TAGS: ["script", "use"],
     // <use> can SSRF to external hrefs
     FORBID_ATTR: ["onload", "onerror", "onbegin", "href", "xlink:href"]
-  }), s = new DOMParser().parseFromString(t, "image/svg+xml").documentElement;
-  if (!(s instanceof SVGElement))
+  }), r = new DOMParser().parseFromString(t, "image/svg+xml").documentElement;
+  if (!(r instanceof SVGElement))
     throw new Error(`Invalid SVG from ${e}`);
-  return s;
+  return r;
 }
-async function rf(r) {
-  const e = await fetch(r);
+async function sf(s) {
+  const e = await fetch(s);
   if (!e.ok)
     throw new Error(`Failed to load icon: ${e.status}`);
-  return sd(await e.text(), r);
+  return rd(await e.text(), s);
 }
-async function hc(r) {
-  return Or.has(r) || Or.set(r, rf(r)), (await Or.get(r)).cloneNode(!0);
+async function hc(s) {
+  return Os.has(s) || Os.set(s, sf(s)), (await Os.get(s)).cloneNode(!0);
 }
-function sf(r) {
-  let e = fa.get(r);
-  return e || (e = sd(r, "inline SVG source"), fa.set(r, e)), e.cloneNode(!0);
+function rf(s) {
+  let e = fa.get(s);
+  return e || (e = rd(s, "inline SVG source"), fa.set(s, e)), e.cloneNode(!0);
 }
-function yv(r) {
-  r ? Or.delete(r) : (Or.clear(), fa.clear());
+function yv(s) {
+  s ? Os.delete(s) : (Os.clear(), fa.clear());
 }
-const af = ":host{display:inline-block;width:fit-content;height:fit-content;--_nys-icon-size: var( --nys-icon-size, .7em );box-sizing:content-box!important;vertical-align:middle}@supports (font-size: 1cap){:host{--_nys-icon-size: var(--nys-icon-size, 1cap)}}.nys-icon--svg{width:var(--_nys-icon-size, 1em);height:var(--_nys-icon-size, 1em);display:block;white-space:nowrap}.nys-icon--xs{width:calc(var(--_nys-icon-size) * .75);height:calc(var(--_nys-icon-size) * .75)}.nys-icon--sm{width:calc(var(--_nys-icon-size) * .875);height:calc(var(--_nys-icon-size) * .875)}.nys-icon--md{width:var(--_nys-icon-size);height:var(--_nys-icon-size)}.nys-icon--lg{width:calc(var(--_nys-icon-size) * 1.125);height:calc(var(--_nys-icon-size) * 1.125)}.nys-icon--xl{width:calc(var(--_nys-icon-size) * 1.25);height:calc(var(--_nys-icon-size) * 1.25)}.nys-icon--2xl{width:calc(var(--_nys-icon-size) * 1.5);height:calc(var(--_nys-icon-size) * 1.5)}.nys-icon--3xl{width:calc(var(--_nys-icon-size) * 1.875);height:calc(var(--_nys-icon-size) * 1.875)}.nys-icon--4xl{width:calc(var(--_nys-icon-size) * 2.25);height:calc(var(--_nys-icon-size) * 2.25)}.nys-icon--5xl{width:calc(var(--_nys-icon-size) * 3);height:calc(var(--_nys-icon-size) * 3)}.nys-icon--12{width:.75rem;height:.75rem}.nys-icon--14{width:.875rem;height:.875rem}.nys-icon--16{width:1rem;height:1rem}.nys-icon--18{width:1.125rem;height:1.125rem}.nys-icon--20{width:1.25rem;height:1.25rem}.nys-icon--24{width:1.5rem;height:1.5rem}.nys-icon--32{width:2rem;height:2rem}.nys-icon--40{width:2.5rem;height:2.5rem}.nys-icon--50{width:3.125rem;height:3.125rem}.nys-icon--flip-horizontal{transform:scaleX(-1)}.nys-icon--flip-vertical{transform:scaleY(-1)}.nys-icon--flip-both{transform:scale(-1)}";
-var lf = Object.defineProperty, On = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const af = ":host{display:inline-block;width:fit-content;height:fit-content;--_nys-icon-size: var( --nys-icon-size, .7em );box-sizing:content-box!important;vertical-align:middle}@supports (font-size: 1cap){:host{--_nys-icon-size: var(--nys-icon-size, 1cap)}}.nys-icon--svg{width:var(--_nys-icon-size, 1em);height:var(--_nys-icon-size, 1em);display:block;white-space:nowrap}.nys-icon--xs{width:calc(var(--_nys-icon-size) * .75);height:calc(var(--_nys-icon-size) * .75)}.nys-icon--sm{width:calc(var(--_nys-icon-size) * .875);height:calc(var(--_nys-icon-size) * .875)}.nys-icon--md{width:var(--_nys-icon-size);height:var(--_nys-icon-size)}.nys-icon--lg{width:calc(var(--_nys-icon-size) * 1.125);height:calc(var(--_nys-icon-size) * 1.125)}.nys-icon--xl{width:calc(var(--_nys-icon-size) * 1.25);height:calc(var(--_nys-icon-size) * 1.25)}.nys-icon--2xl{width:calc(var(--_nys-icon-size) * 1.5);height:calc(var(--_nys-icon-size) * 1.5)}.nys-icon--3xl{width:calc(var(--_nys-icon-size) * 1.875);height:calc(var(--_nys-icon-size) * 1.875)}.nys-icon--4xl{width:calc(var(--_nys-icon-size) * 2.25);height:calc(var(--_nys-icon-size) * 2.25)}.nys-icon--5xl{width:calc(var(--_nys-icon-size) * 3);height:calc(var(--_nys-icon-size) * 3)}.nys-icon--12{width:.75rem;height:.75rem}.nys-icon--14{width:.875rem;height:.875rem}.nys-icon--16{width:1rem;height:1rem}.nys-icon--18{width:1.125rem;height:1.125rem}.nys-icon--20{width:1.25rem;height:1.25rem}.nys-icon--24{width:1.5rem;height:1.5rem}.nys-icon--32{width:2rem;height:2rem}.nys-icon--40{width:2.5rem;height:2.5rem}.nys-icon--50{width:3.125rem;height:3.125rem}.nys-icon--flip-horizontal{transform:scaleX(-1)}.nys-icon--flip-vertical{transform:scaleY(-1)}.nys-icon--flip-both{transform:scale(-1)}:host([hidden]){display:none}";
+var lf = Object.defineProperty, On = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && lf(e, t, o), o;
 }, Sn;
 const xn = (Sn = class extends I {
@@ -10781,7 +10869,7 @@ const xn = (Sn = class extends I {
           this._svg = null;
           return;
         }
-        const o = typeof n == "string" ? await hc(n) : n.type === "url" ? await hc(n.href) : sf(n.content);
+        const o = typeof n == "string" ? await hc(n) : n.type === "url" ? await hc(n.href) : rf(n.content);
         if (e !== this._loadSeq) return;
         t.mutator?.(o), this._applyAttributes(o), this._svg = o;
       } catch {
@@ -10810,7 +10898,7 @@ const xn = (Sn = class extends I {
   render() {
     return this._svg ? y`${this._svg}` : null;
   }
-}, Sn.styles = $(af), Sn._validName = /^[a-zA-Z0-9_-]+$/, Sn);
+}, Sn.styles = E(af), Sn._validName = /^[a-zA-Z0-9_-]+$/, Sn);
 On([
   l({ type: String, reflect: !0 })
 ], xn.prototype, "name");
@@ -10837,10 +10925,10 @@ On([
 ], xn.prototype, "_svg");
 let cf = xn;
 customElements.get("nys-icon") || customElements.define("nys-icon", cf);
-const df = '@charset "UTF-8";:host{--_nys-iconlistitem-gap: var(--nys-space-150, 12px);--_nys-iconlistitem-align-items: center;--_nys-iconlistitem-font-family: var( --nys-font-family-ui, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif );--_nys-iconlistitem-font-size: var(--nys-font-size-ui-lg, 18px);--_nys-iconlistitem-font-style: normal;--_nys-iconlistitem-font-weight: 600;--_nys-iconlistitem-line-height: var( --nys-font-lineheight-ui-lg, 28px );--_nys-iconlistitem-letter-spacing: var( --nys-font-letterspacing-ui-lg, .028px );--_nys-iconlistitem-color: var(--nys-color-text, #1b1b1b);--_nys-iconlistitem-color--divider: var(--nys-color-neutral-100, #d0d0ce);--_nys-iconlistitem-width--divider: var(--nys-size-1px, 1px);--_nys-iconlistitem-spacing--divider: var(--nys-space-150, 12px);--_nys-iconlistitem-padding--icon: var(--nys-space-50, 4px);display:block}:host([data-has-secondary]){--_nys-iconlistitem-align-items: flex-start}:host([inverted]){--_nys-iconlistitem-color: var(--nys-color-text-reverse, #ffffff);--_nys-iconlistitem-color--divider: var(--nys-color-text-reverse, #ffffff)}.nys-iconlistitem{display:flex;gap:var(--_nys-iconlistitem-gap);align-items:var(--_nys-iconlistitem-align-items);padding-bottom:var(--_nys-iconlistitem-spacing--divider)}:host([divider]) .nys-iconlistitem{padding-bottom:var(--_nys-iconlistitem-spacing--divider);margin-bottom:var(--_nys-iconlistitem-spacing--divider);border-bottom:var(--_nys-iconlistitem-width--divider) solid var(--_nys-iconlistitem-color--divider)}.nys-iconlistitem__icon{padding:var(--_nys-iconlistitem-padding--icon);color:var(--_nys-iconlistitem-color)}.nys-iconlistitem__label{display:flex;flex-direction:column;font-family:var(--_nys-iconlistitem-font-family);font-size:var(--_nys-iconlistitem-font-size);font-style:var(--_nys-iconlistitem-font-style);font-weight:var(--_nys-iconlistitem-font-weight);line-height:var(--_nys-iconlistitem-line-height);letter-spacing:var(--_nys-iconlistitem-letter-spacing);color:var(--_nys-iconlistitem-color)}';
-var uf = Object.defineProperty, wa = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const df = '@charset "UTF-8";:host{--_nys-iconlistitem-gap: var(--nys-space-150, 12px);--_nys-iconlistitem-align-items: center;--_nys-iconlistitem-font-family: var( --nys-font-family-ui, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif );--_nys-iconlistitem-font-size: var(--nys-font-size-ui-lg, 18px);--_nys-iconlistitem-font-style: normal;--_nys-iconlistitem-font-weight: 600;--_nys-iconlistitem-line-height: var( --nys-font-lineheight-ui-lg, 28px );--_nys-iconlistitem-letter-spacing: var( --nys-font-letterspacing-ui-lg, .028px );--_nys-iconlistitem-color: var(--nys-color-text, #1b1b1b);--_nys-iconlistitem-color--divider: var(--nys-color-neutral-100, #d0d0ce);--_nys-iconlistitem-width--divider: var(--nys-size-1px, 1px);--_nys-iconlistitem-spacing--divider: var(--nys-space-150, 12px);--_nys-iconlistitem-padding--icon: var(--nys-space-50, 4px);display:block}:host([data-has-secondary]){--_nys-iconlistitem-align-items: flex-start}:host([inverted]){--_nys-iconlistitem-color: var(--nys-color-text-reverse, #ffffff);--_nys-iconlistitem-color--divider: var(--nys-color-text-reverse, #ffffff)}.nys-iconlistitem{display:flex;gap:var(--_nys-iconlistitem-gap);align-items:var(--_nys-iconlistitem-align-items);padding-bottom:var(--_nys-iconlistitem-spacing--divider)}:host([divider]) .nys-iconlistitem{padding-bottom:var(--_nys-iconlistitem-spacing--divider);margin-bottom:var(--_nys-iconlistitem-spacing--divider);border-bottom:var(--_nys-iconlistitem-width--divider) solid var(--_nys-iconlistitem-color--divider)}.nys-iconlistitem__icon{padding:var(--_nys-iconlistitem-padding--icon);color:var(--_nys-iconlistitem-color)}.nys-iconlistitem__label{display:flex;flex-direction:column;font-family:var(--_nys-iconlistitem-font-family);font-size:var(--_nys-iconlistitem-font-size);font-style:var(--_nys-iconlistitem-font-style);font-weight:var(--_nys-iconlistitem-font-weight);line-height:var(--_nys-iconlistitem-line-height);letter-spacing:var(--_nys-iconlistitem-letter-spacing);color:var(--_nys-iconlistitem-color)}:host([hidden]){display:none}';
+var uf = Object.defineProperty, wa = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && uf(e, t, o), o;
 };
 const Ba = class Ba extends I {
@@ -10861,7 +10949,7 @@ const Ba = class Ba extends I {
               name=${this.icon}
               size="20"
               class="nys-iconlistitem__icon"
-            ></nys-icon>` : X}
+            ></nys-icon>` : W}
         <div class="nys-iconlistitem__label">
           <slot></slot>
           <slot
@@ -10873,7 +10961,7 @@ const Ba = class Ba extends I {
     `;
   }
 };
-Ba.styles = $(df);
+Ba.styles = E(df);
 let Do = Ba;
 wa([
   l({ type: String })
@@ -10885,22 +10973,22 @@ wa([
   l({ type: Boolean, reflect: !0 })
 ], Do.prototype, "inverted");
 customElements.get("nys-iconlistitem") || customElements.define("nys-iconlistitem", Do);
-const hf = "nys-iconlist{--_nys-iconlist-width: 100%;display:block;width:var(--_nys-iconlist-width)}nys-iconlist>:not(nys-iconlistitem){display:none}";
-var yf = Object.defineProperty, ka = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const hf = "nys-iconlist{--_nys-iconlist-width: 100%;display:block;width:var(--_nys-iconlist-width)}nys-iconlist>:not(nys-iconlistitem){display:none}nys-iconlist[hidden]{display:none}";
+var yf = Object.defineProperty, ka = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && yf(e, t, o), o;
 };
-let ss = null;
+let rr = null;
 function pf() {
-  ss || typeof document > "u" || (ss = new CSSStyleSheet(), ss.replaceSync(hf), document.adoptedStyleSheets = [...document.adoptedStyleSheets, ss]);
+  rr || typeof document > "u" || (rr = new CSSStyleSheet(), rr.replaceSync(hf), document.adoptedStyleSheets = [...document.adoptedStyleSheets, rr]);
 }
 function ff() {
-  return new Promise((r) => {
-    typeof requestIdleCallback == "function" ? requestIdleCallback(() => r(), { timeout: 300 }) : typeof requestAnimationFrame == "function" ? requestAnimationFrame(() => requestAnimationFrame(() => r())) : r();
+  return new Promise((s) => {
+    typeof requestIdleCallback == "function" ? requestIdleCallback(() => s(), { timeout: 300 }) : typeof requestAnimationFrame == "function" ? requestAnimationFrame(() => requestAnimationFrame(() => s())) : s();
   });
 }
-class qs extends I {
+class qr extends I {
   constructor() {
     super(...arguments), this.id = "", this.divider = !1, this.inverted = !1, this._childObserver = new MutationObserver(() => {
       this._syncDividers(), this._syncInverted();
@@ -10950,18 +11038,18 @@ class qs extends I {
 }
 ka([
   l({ type: String, reflect: !0 })
-], qs.prototype, "id");
+], qr.prototype, "id");
 ka([
   l({ type: Boolean, reflect: !0 })
-], qs.prototype, "divider");
+], qr.prototype, "divider");
 ka([
   l({ type: Boolean, reflect: !0 })
-], qs.prototype, "inverted");
-customElements.get("nys-iconlist") || customElements.define("nys-iconlist", qs);
-const bf = ':host{--_nys-label-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-label-font-weight: var(--nys-font-weight-semibold, 600);--_nys-label-font-size: var(--nys-font-size-ui-md, 16px);--_nys-label-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-label-letter-spacing: var(--nys-font-letterspacing-ui-md, .044px);--_nys-label-color: var(--nys-color-text, #1b1b1b);--_nys-label-cursor: normal;--_nys-description-font-weight: var(--nys-font-weight-regular, 400);--_nys-description-font-style: normal;--_nys-description-font-color: var(--nys-color-text-weak, #4a4d4f);--_nys-required-font-color: var(--nys-color-danger, #b52c2c);--_nys-optional-font-weight: var(--nys-font-weight-regular, 400);--_nys-optional-font-color: var(--nys-color-text-weak, #4a4d4f);--_nys-label-gap: var(--nys-space-4px, 4px)}p{margin:0}.nys-label{display:flex;flex-direction:column;align-items:flex-start;font-family:var(--_nys-label-font-family);font-size:var(--_nys-label-font-size);line-height:var(--_nys-label-line-height);letter-spacing:var(--_nys-label-letter-spacing)}.nys-label *{cursor:var(--_nys-label-cursor)}.nys-label__label{display:flex;gap:var(--_nys-label-gap);text-align:start;font-weight:var(--_nys-label-font-weight);color:var(--_nys-label-color)}.nys-label__description{text-align:start;font-weight:var(--_nys-description-font-weight);font-style:var(--_nys-description-font-style);color:var(--_nys-description-font-color)}.nys-label__required{display:contents;font-weight:var(--_nys-label-font-weight);color:var(--_nys-required-font-color)}.nys-label__optional{display:contents;font-weight:var(--_nys-optional-font-weight);color:var(--_nys-optional-font-color)}.nys-label__tooltip-wrapper{display:flex;gap:2px;align-items:center}.nys-label.invert .nys-label__label,.nys-label.invert .nys-label__description,.nys-label.invert .nys-label__optional{color:var(--nys-color-text-reverse, #ffffff)}.nys-label.invert .nys-label__tooltip-icon{color:var(--nys-color-ink-reverse, #ffffff)}';
-var vf = Object.defineProperty, Ro = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+], qr.prototype, "inverted");
+customElements.get("nys-iconlist") || customElements.define("nys-iconlist", qr);
+const bf = ':host{display:block;--_nys-label-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-label-font-weight: var(--nys-font-weight-semibold, 600);--_nys-label-font-size: var(--nys-font-size-ui-md, 16px);--_nys-label-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-label-letter-spacing: var(--nys-font-letterspacing-ui-md, .044px);--_nys-label-color: var(--nys-color-text, #1b1b1b);--_nys-label-cursor: normal;--_nys-description-font-weight: var(--nys-font-weight-regular, 400);--_nys-description-font-style: normal;--_nys-description-font-color: var(--nys-color-text-weak, #4a4d4f);--_nys-required-font-color: var(--nys-color-danger, #b52c2c);--_nys-optional-font-weight: var(--nys-font-weight-regular, 400);--_nys-optional-font-color: var(--nys-color-text-weak, #4a4d4f);--_nys-label-gap: var(--nys-space-4px, 4px)}:host([hidden]){display:none}p{margin:0}.nys-label{display:flex;flex-direction:column;align-items:flex-start;font-family:var(--_nys-label-font-family);font-size:var(--_nys-label-font-size);line-height:var(--_nys-label-line-height);letter-spacing:var(--_nys-label-letter-spacing)}.nys-label *{cursor:var(--_nys-label-cursor)}.nys-label__label{display:flex;gap:var(--_nys-label-gap);text-align:start;font-weight:var(--_nys-label-font-weight);color:var(--_nys-label-color)}.nys-label__description{text-align:start;font-weight:var(--_nys-description-font-weight);font-style:var(--_nys-description-font-style);color:var(--_nys-description-font-color)}.nys-label__required{display:contents;font-weight:var(--_nys-label-font-weight);color:var(--_nys-required-font-color)}.nys-label__optional{display:contents;font-weight:var(--_nys-optional-font-weight);color:var(--_nys-optional-font-color)}.nys-label__tooltip-wrapper{display:flex;gap:2px;align-items:center}.nys-label.invert .nys-label__label,.nys-label.invert .nys-label__description,.nys-label.invert .nys-label__optional{color:var(--nys-color-text-reverse, #ffffff)}.nys-label.invert .nys-label__tooltip-icon{color:var(--nys-color-ink-reverse, #ffffff)}';
+var vf = Object.defineProperty, Ro = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && vf(e, t, o), o;
 };
 let _f = 0;
@@ -11027,7 +11115,7 @@ const Pa = class Pa extends P {
     `;
   }
 };
-Pa.styles = $(bf);
+Pa.styles = E(bf);
 let vn = Pa;
 Ro([
   l({ type: String, reflect: !0 })
@@ -11048,10 +11136,10 @@ Ro([
   l({ type: String })
 ], vn.prototype, "tooltip");
 customElements.get("nys-label") || customElements.define("nys-label", vn);
-const gf = ':host{--_nys-modal-width: 439px;--_nys-modal-min-width: 320px;--_nys-modal-border-radius: var(--nys-radius-lg, 8px);--_nys-modal-border-color: var(--nys-color-neutral-200, #bec0c1);--_nys-modal-border-width: 1px;--_nys-modal-background-color: var(--nys-color-surface, #ffffff);--_nys-modal-margin: var(--nys-space-250, 20px);--_nys-modal-padding: var(--nys-space-300, 24px);--_nys-modal-gap: var(--nys-space-200, 16px);--_nys-modal-background-color--overlay: var( --nys-color-black-transparent-700, rgba(27, 27, 27, .7) );--_nys-modal-gap--header: var(--nys-space-100, 8px);--_nys-modal-gap--footer: var(--nys-space-250, 20px);--_nys-modal-font-size: var( --nys-font-size-body-md, var(--nys-font-size-md, 16px) );--_nys-modal-font-size--subheader: var( --nys-font-size-body-lg, var(--nys-font-size-lg, 18px) );--_nys-modal-font-weight--header: var(--nys-font-weight-bold, 700);--_nys-modal-font-weight--subheader: var(--nys-font-weight-semibold, 600);--_nys-modal-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-modal-line-height--subheader: var(--nys-font-lineheight-body-lg, 28px);--_nys-modal-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}*{box-sizing:border-box}::slotted(*){max-width:100%;box-sizing:border-box}.nys-modal_body ::slotted(p){margin:0}.nys-modal_body ::slotted(:not(:first-child)){margin-top:var(--nys-space-200, 16px)}h2,p{flex:1;margin:0}.nys-modal-dialog{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:transparent;color:inherit;overflow:visible}.nys-modal-dialog::backdrop{background:transparent}.nys-modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;z-index:1000;background:var(--_nys-modal-background-color--overlay)}.nys-modal{display:flex;flex-direction:column;max-height:calc(100vh - 2 * var(--_nys-modal-margin));margin:var(--_nys-modal-margin);padding:var(--_nys-modal-padding);gap:var(--_nys-modal-gap);width:var(--_nys-modal-width);border-radius:var(--_nys-modal-border-radius);border:var(--_nys-modal-border-width) solid var(--_nys-modal-border-color);font-family:var(--_nys-modal-font-family);font-size:var(--_nys-modal-font-size);line-height:var(--_nys-modal-line-height);background:var(--_nys-modal-background-color);position:relative;z-index:10000}.nys-modal_header{display:flex;flex-direction:column;align-items:flex-start;gap:var(--_nys-modal-gap--header)}.nys-modal_header p{font-size:var(--_nys-modal-font-size--subheader);font-weight:var(--_nys-modal-font-weight--subheader);line-height:var(--_nys-modal-line-height--subheader)}.nys-modal_header-inner{display:flex;align-items:center;justify-content:space-between;width:100%;font-weight:var(--_nys-modal-font-weight--header)}.nys-modal_body{display:flex;flex-direction:column;align-items:flex-start;min-height:0}.nys-modal_body-inner{overflow:auto;width:100%;max-height:100%}.nys-modal_body.hidden{display:none}.nys-modal_footer ::slotted(*){display:flex;flex-direction:column-reverse;justify-content:center;gap:var(--_nys-modal-gap--footer);align-self:stretch}.nys-modal_footer.hidden ::slotted(*){display:none}@media(min-width:480px){.nys-modal_footer ::slotted(*){flex-direction:row;justify-content:flex-end;align-items:center}.nys-modal{--_nys-modal-width: 439px}}@media(min-width:768px){.nys-modal{--_nys-modal-width: 600px}}@media(min-width:1024px){.nys-modal{--_nys-modal-width: 752px}}@media(min-width:1280px){.nys-modal{--_nys-modal-width: 840px}}';
-var mf = Object.defineProperty, Rn = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const gf = ':host{display:block;--_nys-modal-width: 439px;--_nys-modal-min-width: 320px;--_nys-modal-border-radius: var(--nys-radius-lg, 8px);--_nys-modal-border-color: var(--nys-color-neutral-200, #bec0c1);--_nys-modal-border-width: 1px;--_nys-modal-background-color: var(--nys-color-surface, #ffffff);--_nys-modal-margin: var(--nys-space-250, 20px);--_nys-modal-padding: var(--nys-space-300, 24px);--_nys-modal-gap: var(--nys-space-200, 16px);--_nys-modal-background-color--overlay: var( --nys-color-black-transparent-700, rgba(27, 27, 27, .7) );--_nys-modal-gap--header: var(--nys-space-100, 8px);--_nys-modal-gap--footer: var(--nys-space-250, 20px);--_nys-modal-font-size: var( --nys-font-size-body-md, var(--nys-font-size-md, 16px) );--_nys-modal-font-size--subheader: var( --nys-font-size-body-lg, var(--nys-font-size-lg, 18px) );--_nys-modal-font-weight--header: var(--nys-font-weight-bold, 700);--_nys-modal-font-weight--subheader: var(--nys-font-weight-semibold, 600);--_nys-modal-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-modal-line-height--subheader: var(--nys-font-lineheight-body-lg, 28px);--_nys-modal-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}:host([hidden]){display:none}*{box-sizing:border-box}::slotted(*){max-width:100%;box-sizing:border-box}.nys-modal_body ::slotted(p){margin:0}.nys-modal_body ::slotted(:not(:first-child)){margin-top:var(--nys-space-200, 16px)}h2,p{flex:1;margin:0}.nys-modal-dialog{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:transparent;color:inherit;overflow:visible}.nys-modal-dialog::backdrop{background:transparent}.nys-modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;z-index:1000;background:var(--_nys-modal-background-color--overlay)}.nys-modal{display:flex;flex-direction:column;max-height:calc(100vh - 2 * var(--_nys-modal-margin));margin:var(--_nys-modal-margin);padding:var(--_nys-modal-padding);gap:var(--_nys-modal-gap);width:var(--_nys-modal-width);border-radius:var(--_nys-modal-border-radius);border:var(--_nys-modal-border-width) solid var(--_nys-modal-border-color);font-family:var(--_nys-modal-font-family);font-size:var(--_nys-modal-font-size);line-height:var(--_nys-modal-line-height);background:var(--_nys-modal-background-color);position:relative;z-index:10000}.nys-modal_header{display:flex;flex-direction:column;align-items:flex-start;gap:var(--_nys-modal-gap--header)}.nys-modal_header p{font-size:var(--_nys-modal-font-size--subheader);font-weight:var(--_nys-modal-font-weight--subheader);line-height:var(--_nys-modal-line-height--subheader)}.nys-modal_header-inner{display:flex;align-items:center;justify-content:space-between;width:100%;font-weight:var(--_nys-modal-font-weight--header)}.nys-modal_body{display:flex;flex-direction:column;align-items:flex-start;min-height:0}.nys-modal_body-inner{overflow:auto;width:100%;max-height:100%}.nys-modal_body.hidden{display:none}.nys-modal_footer ::slotted(*){display:flex;flex-direction:column-reverse;justify-content:center;gap:var(--_nys-modal-gap--footer);align-self:stretch}.nys-modal_footer.hidden ::slotted(*){display:none}@media(min-width:480px){.nys-modal_footer ::slotted(*){flex-direction:row;justify-content:flex-end;align-items:center}.nys-modal{--_nys-modal-width: 439px}}@media(min-width:768px){.nys-modal{--_nys-modal-width: 600px}}@media(min-width:1024px){.nys-modal{--_nys-modal-width: 752px}}@media(min-width:1280px){.nys-modal{--_nys-modal-width: 840px}}';
+var mf = Object.defineProperty, Rn = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && mf(e, t, o), o;
 };
 const Fa = class Fa extends I {
@@ -11081,8 +11169,8 @@ const Fa = class Fa extends I {
       if (this.open && (e.key === "Escape" && !this.mandatory && (e.preventDefault(), this._closeModal()), e.key === "Tab")) {
         const t = this.shadowRoot?.querySelector(".nys-modal");
         if (!t) return;
-        const n = 'a[href], area[href], button:not([disabled]), details, iframe, object, input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [contentEditable="true"], [tabindex]:not([tabindex^="-"])', o = [], s = t.querySelector("nys-button");
-        s && o.push(s);
+        const n = 'a[href], area[href], button:not([disabled]), details, iframe, object, input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [contentEditable="true"], [tabindex]:not([tabindex^="-"])', o = [], r = t.querySelector("nys-button");
+        r && o.push(r);
         const i = Array.from(t.querySelectorAll("slot"));
         for (const u of i) {
           const p = u.assignedElements({ flatten: !0 });
@@ -11232,37 +11320,37 @@ const Fa = class Fa extends I {
         </dialog>` : "";
   }
 };
-Fa.styles = $(gf);
-let Rt = Fa;
+Fa.styles = E(gf);
+let Pt = Fa;
 Rn([
   l({ type: String, reflect: !0 })
-], Rt.prototype, "id");
+], Pt.prototype, "id");
 Rn([
   l({ type: String })
-], Rt.prototype, "heading");
+], Pt.prototype, "heading");
 Rn([
   l({ type: String })
-], Rt.prototype, "ariaLabel");
+], Pt.prototype, "ariaLabel");
 Rn([
   l({ type: String })
-], Rt.prototype, "subheading");
+], Pt.prototype, "subheading");
 Rn([
   l({ type: Boolean, reflect: !0 })
-], Rt.prototype, "open");
+], Pt.prototype, "open");
 Rn([
   l({ type: Boolean, reflect: !0 })
-], Rt.prototype, "mandatory");
+], Pt.prototype, "mandatory");
 Rn([
   C()
-], Rt.prototype, "hasBodySlots");
+], Pt.prototype, "hasBodySlots");
 Rn([
   C()
-], Rt.prototype, "hasActionSlots");
-customElements.get("nys-modal") || customElements.define("nys-modal", Rt);
-const xf = ':host{--_nys-onthispage-gap: var(--nys-space-150, 12px);--_nys-onthispage-border-radius: var(--nys-radius-round, 1776px);--_nys-onthispage-border-radius--item: var(--nys-radius-sm, 2px);--_nys-onthispage-padding-block--item: var(--nys-space-100, 8px);--_nys-onthispage-padding-inline-start--item: var(--nys-space-200, 16px);--_nys-onthispage-padding-inline-end--item: var(--nys-space-4px, 4px);--_nys-onthispage-border-width--item: var(--nys-size-50, 4px);--_nys-onthispage-border-color--item: var(--nys-color-neutral-50, #ededed);--_nys-onthispage-border-color--item--hover: var( --nys-color-neutral-50, #ededed );--_nys-onthispage-border-color--item--pressed: var( --nys-color-neutral-100, #d0d0ce );--_nys-onthispage-border-color--item--active: var(--nys-color-theme, #154973);--_nys-onthispage-background-color--item--hover: var( --nys-color-neutral-10, #f6f6f6 );--_nys-onthispage-background-color--item--pressed: var( --nys-color-neutral-50, #ededed );--_nys-onthispage-color--item: var(--nys-color-text-weak, #4a4d4f);--_nys-onthispage-color--item--hover: var(--nys-color-text, #1b1b1b);--_nys-onthispage-color--item--pressed: var(--nys-color-text, #1b1b1b);--_nys-onthispage-color--item-target: var(--nys-color-theme, #154973);--_nys-onthispage-color--item-target--hover: var( --nys-color-theme-strong, #0e324f );--_nys-onthispage-color--item-target--pressed: var( --nys-color-theme-stronger, #081b2b );--_nys-onthispage-outline-color--focus: var(--nys-color-focus, #004dd1);--_nys-onthispage-outline-width--focus: var(--nys-border-width-md, 2px);--_nys-onthispage-outline-offset--focus: var(--nys-space-25, 2px);--_nys-onthispage-font-size--header: var(--nys-font-size-ui-md, 16px);--_nys-onthispage-font-weight--header: var(--nys-font-weight-bold, 700);--_nys-onthispage-font-weight: var(--nys-font-weight-regular, 400);--_nys-onthispage-font-weight--active: var(--nys-font-weight-semibold, 600);--_nys-onthispage-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-onthispage-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}@media(min-width:480px){:host(:not([disablesticky])){position:sticky;top:var(--_nys-onthispage-offset, 80px)}}.nys-onthispage{flex-direction:column;width:var(--_nys-onthispage-width);height:var(--_nys-onthispage-height);border-radius:var(--_nys-onthispage-border-radius);padding:var(--_nys-onthispage-padding);display:flex;align-items:flex-start;justify-content:center;gap:var(--_nys-onthispage-gap);font-family:var(--_nys-onthispage-font-family);font-size:var(--_nys-onthispage-font-size);font-weight:var(--_nys-onthispage-font-weight);line-height:var(--_nys-onthispage-line-height)}.nys-onthispage .nys-onthispage__heading{margin:0;font-weight:var(--_nys-onthispage-font-weight--header);font-size:var(--_nys-onthispage-font-size)}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list{position:relative;margin:0;padding:0;list-style-type:none}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list:before{content:"";width:var(--_nys-onthispage-border-width--item);background-color:var(--_nys-onthispage-border-color--item);border-radius:var(--_nys-onthispage-border-radius);top:0;bottom:0;inset-inline-start:0;position:absolute}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link{display:block;padding-block:var(--_nys-onthispage-padding-block--item);padding-inline:var(--_nys-onthispage-padding-inline-start--item) var(--_nys-onthispage-padding-inline-end--item);text-decoration:none;color:var(--_nys-onthispage-color--item);border-radius:var(--_nys-onthispage-border-radius--item);position:relative}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link:hover:before{content:"";width:var(--_nys-onthispage-border-width--item);background-color:var(--_nys-onthispage-border-color--item--hover);border-radius:var(--_nys-onthispage-border-radius);top:0;bottom:0;inset-inline-start:0;position:absolute}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link:hover{background-color:var(--_nys-onthispage-background-color--item--hover);color:var(--_nys-onthispage-color--item--hover);text-decoration-line:underline;text-decoration-thickness:8%;text-underline-position:from-font}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link:active:before{content:"";width:var(--_nys-onthispage-border-width--item);background-color:var(--_nys-onthispage-border-color--item--pressed);border-radius:var(--_nys-onthispage-border-radius);top:0;bottom:0;inset-inline-start:0;position:absolute}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link:active{background-color:var(--_nys-onthispage-background-color--item--pressed);color:var(--_nys-onthispage-color--item--pressed)}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link:focus-visible{outline:solid var(--_nys-onthispage-outline-width--focus) var(--_nys-onthispage-outline-color--focus);outline-offset:var(--_nys-onthispage-outline-offset--focus)}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link.active:before{content:"";width:var(--_nys-onthispage-border-width--item);background-color:var(--_nys-onthispage-border-color--item--active);border-radius:var(--_nys-onthispage-border-radius);top:0;bottom:0;inset-inline-start:0;position:absolute}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link.active{color:var(--_nys-onthispage-color--item-target);font-weight:var(--_nys-onthispage-font-weight--active)}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link.active:hover{color:var(--_nys-onthispage-color--item-target--hover);--_nys-onthispage-border-color--item--active: var( --nys-color-theme-strong, #0e324f );text-decoration-line:none}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link.active:active{color:var(--_nys-onthispage-color--item-target--pressed);--_nys-onthispage-border-color--item--active: var( --nys-color-theme-stronger, #081b2b )}';
-var wf = Object.defineProperty, Gt = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+], Pt.prototype, "hasActionSlots");
+customElements.get("nys-modal") || customElements.define("nys-modal", Pt);
+const xf = ':host{display:block;--_nys-onthispage-gap: var(--nys-space-150, 12px);--_nys-onthispage-border-radius: var(--nys-radius-round, 1776px);--_nys-onthispage-border-radius--item: var(--nys-radius-sm, 2px);--_nys-onthispage-padding-block--item: var(--nys-space-100, 8px);--_nys-onthispage-padding-inline-start--item: var(--nys-space-200, 16px);--_nys-onthispage-padding-inline-end--item: var(--nys-space-4px, 4px);--_nys-onthispage-border-width--item: var(--nys-size-50, 4px);--_nys-onthispage-border-color--item: var(--nys-color-neutral-50, #ededed);--_nys-onthispage-border-color--item--hover: var( --nys-color-neutral-50, #ededed );--_nys-onthispage-border-color--item--pressed: var( --nys-color-neutral-100, #d0d0ce );--_nys-onthispage-border-color--item--active: var(--nys-color-theme, #154973);--_nys-onthispage-background-color--item--hover: var( --nys-color-neutral-10, #f6f6f6 );--_nys-onthispage-background-color--item--pressed: var( --nys-color-neutral-50, #ededed );--_nys-onthispage-color--item: var(--nys-color-text-weak, #4a4d4f);--_nys-onthispage-color--item--hover: var(--nys-color-text, #1b1b1b);--_nys-onthispage-color--item--pressed: var(--nys-color-text, #1b1b1b);--_nys-onthispage-color--item-target: var(--nys-color-theme, #154973);--_nys-onthispage-color--item-target--hover: var( --nys-color-theme-strong, #0e324f );--_nys-onthispage-color--item-target--pressed: var( --nys-color-theme-stronger, #081b2b );--_nys-onthispage-outline-color--focus: var(--nys-color-focus, #004dd1);--_nys-onthispage-outline-width--focus: var(--nys-border-width-md, 2px);--_nys-onthispage-outline-offset--focus: var(--nys-space-25, 2px);--_nys-onthispage-font-size--header: var(--nys-font-size-ui-md, 16px);--_nys-onthispage-font-weight--header: var(--nys-font-weight-bold, 700);--_nys-onthispage-font-weight: var(--nys-font-weight-regular, 400);--_nys-onthispage-font-weight--active: var(--nys-font-weight-semibold, 600);--_nys-onthispage-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-onthispage-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}:host([hidden]){display:none}@media(min-width:480px){:host(:not([disablesticky])){position:sticky;top:var(--_nys-onthispage-offset, 80px)}}.nys-onthispage{flex-direction:column;width:var(--_nys-onthispage-width);height:var(--_nys-onthispage-height);border-radius:var(--_nys-onthispage-border-radius);padding:var(--_nys-onthispage-padding);display:flex;align-items:flex-start;justify-content:center;gap:var(--_nys-onthispage-gap);font-family:var(--_nys-onthispage-font-family);font-size:var(--_nys-onthispage-font-size);font-weight:var(--_nys-onthispage-font-weight);line-height:var(--_nys-onthispage-line-height)}.nys-onthispage .nys-onthispage__heading{margin:0;font-weight:var(--_nys-onthispage-font-weight--header);font-size:var(--_nys-onthispage-font-size)}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list{position:relative;margin:0;padding:0;list-style-type:none}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list:before{content:"";width:var(--_nys-onthispage-border-width--item);background-color:var(--_nys-onthispage-border-color--item);border-radius:var(--_nys-onthispage-border-radius);top:0;bottom:0;inset-inline-start:0;position:absolute}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link{display:block;padding-block:var(--_nys-onthispage-padding-block--item);padding-inline:var(--_nys-onthispage-padding-inline-start--item) var(--_nys-onthispage-padding-inline-end--item);text-decoration:none;color:var(--_nys-onthispage-color--item);border-radius:var(--_nys-onthispage-border-radius--item);position:relative}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link:hover:before{content:"";width:var(--_nys-onthispage-border-width--item);background-color:var(--_nys-onthispage-border-color--item--hover);border-radius:var(--_nys-onthispage-border-radius);top:0;bottom:0;inset-inline-start:0;position:absolute}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link:hover{background-color:var(--_nys-onthispage-background-color--item--hover);color:var(--_nys-onthispage-color--item--hover);text-decoration-line:underline;text-decoration-thickness:8%;text-underline-position:from-font}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link:active:before{content:"";width:var(--_nys-onthispage-border-width--item);background-color:var(--_nys-onthispage-border-color--item--pressed);border-radius:var(--_nys-onthispage-border-radius);top:0;bottom:0;inset-inline-start:0;position:absolute}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link:active{background-color:var(--_nys-onthispage-background-color--item--pressed);color:var(--_nys-onthispage-color--item--pressed)}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link:focus-visible{outline:solid var(--_nys-onthispage-outline-width--focus) var(--_nys-onthispage-outline-color--focus);outline-offset:var(--_nys-onthispage-outline-offset--focus)}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link.active:before{content:"";width:var(--_nys-onthispage-border-width--item);background-color:var(--_nys-onthispage-border-color--item--active);border-radius:var(--_nys-onthispage-border-radius);top:0;bottom:0;inset-inline-start:0;position:absolute}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link.active{color:var(--_nys-onthispage-color--item-target);font-weight:var(--_nys-onthispage-font-weight--active)}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link.active:hover{color:var(--_nys-onthispage-color--item-target--hover);--_nys-onthispage-border-color--item--active: var( --nys-color-theme-strong, #0e324f );text-decoration-line:none}.nys-onthispage .nys-onthispage__nav .nys-onthispage__list .nys-onthispage__item .nys-onthispage__link.active:active{color:var(--_nys-onthispage-color--item-target--pressed);--_nys-onthispage-border-color--item--active: var( --nys-color-theme-stronger, #081b2b )}';
+var wf = Object.defineProperty, Gt = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && wf(e, t, o), o;
 };
 const Na = class Na extends I {
@@ -11274,7 +11362,7 @@ const Na = class Na extends I {
     }, this._rebuild = () => {
       const e = this._getScope(), t = /^h[2-6]$/.test(this.headingTracker) ? this.headingTracker : "h2", n = e ? Array.from(
         e.querySelectorAll(t)
-      ).filter((u) => this._isTrackable(u)) : [], o = new Set(n.map((u) => u.id).filter(Boolean)), s = n.map((u) => {
+      ).filter((u) => this._isTrackable(u)) : [], o = new Set(n.map((u) => u.id).filter(Boolean)), r = n.map((u) => {
         const p = (u.textContent ?? "").replace(/\s+/g, " ").trim();
         if (!u.id) {
           const b = this._slugify(p);
@@ -11285,7 +11373,7 @@ const Na = class Na extends I {
         }
         return { id: u.id, label: p, el: u };
       });
-      s.length === this._items.length && s.every((u, p) => u.id === this._items[p].id && u.label === this._items[p].label && u.el === this._items[p].el) || (this._items = s, this._applyScrollMargin(), this._computeActive());
+      r.length === this._items.length && r.every((u, p) => u.id === this._items[p].id && u.label === this._items[p].label && u.el === this._items[p].el) || (this._items = r, this._applyScrollMargin(), this._computeActive());
     }, this._onScroll = () => {
       if (this._holdingActive) {
         this._holdActive();
@@ -11398,7 +11486,7 @@ const Na = class Na extends I {
     });
   }
   render() {
-    if (this._items.length < 2) return X;
+    if (this._items.length < 2) return W;
     const e = `${this.id}--heading`;
     return y`
       <div class="nys-onthispage">
@@ -11416,7 +11504,7 @@ const Na = class Na extends I {
                     href="#${t.id}"
                     data-text=${t.label}
                     aria-current=${_(o ? "location" : void 0)}
-                    @click=${(s) => this._handleClick(s, t, n)}
+                    @click=${(r) => this._handleClick(r, t, n)}
                     >${t.label}</a
                   >
                 </li>
@@ -11428,7 +11516,7 @@ const Na = class Na extends I {
     `;
   }
 };
-Na.styles = $(xf);
+Na.styles = E(xf);
 let bt = Na;
 Gt([
   l({ type: String, reflect: !0 })
@@ -11461,10 +11549,10 @@ Gt([
   C()
 ], bt.prototype, "_activeId");
 customElements.get("nys-onthispage") || customElements.define("nys-onthispage", bt);
-const kf = ':host{--_nys-pagination-width: fit-content;--_nys-pagination-height: var(--nys-size-500, 40px);--_nys-pagination-radius: var(--nys-radius-xl, 12px);--_nys-pagination-gap: var(--nys-space-100, 8px);--_nys-pagination-font-size: var(--nys-font-size-ui-md, 16px);--_nys-pagination-font-weight: var(--nys-font-weight-semibold, 600);--_nys-pagination-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-pagination-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}.nys-pagination{width:var(--_nys-pagination-width);height:var(--_nys-pagination-height);border-radius:var(--_nys-pagination-radius);display:flex;align-items:center;justify-content:center;gap:var(--_nys-pagination-gap);font-family:var(--_nys-pagination-font-family);font-size:var(--_nys-pagination-font-size);font-weight:var(--_nys-pagination-font-weight);line-height:var(--_nys-pagination-line-height)}nys-button{--_nys-button-height: var(--_nys-pagination-height);--_nys-button-border-width: var(--nys-border-width-sm, 1px);--_nys-button-border-radius: var(--nys-radius-md, 4px);--_nys-button-padding--x: var(--nys-space-200, 16px)}nys-button[variant=outline]{--nys-button-background-color: var(--nys-color-ink-reverse, #ffffff);--nys-button-background-color--hover: var(--nys-color-neutral-10, #f6f6f6);--nys-button-background-color--active: var(--nys-color-neutral-50, #ededed);--nys-button-border-color: var(--nys-color-neutral-200, #bec0c1);--nys-button-border-color--hover: var(--nys-color-neutral-600, #62666a);--nys-button-border-color--active: var(--nys-color-neutral-900, #1b1b1b);--nys-button-color: var(--nys-color-link, #004dd1);--nys-button-color--hover: var(--nys-color-link-strong, #003ba1);--nys-button-color--active: var(--nys-color-link-strong, #003ba1)}nys-button[variant=filled]{--nys-button-background-color: var(--nys-color-link, #004dd1);--nys-button-background-color--hover: var(--nys-color-link-strong, #003ba1);--nys-button-background-color--active: var( --nys-color-link-strongest, #002971 );--nys-button-border-color: var(--nys-color-link, #004dd1);--nys-button-border-color--hover: var(--nys-color-link-strong, #003ba1);--nys-button-border-color--active: var(--nys-color-link-strongest, #002971);--nys-button-color: var(--nys-color-ink-reverse, #ffffff);--nys-button-color--hover: var(--nys-color-ink-reverse, #ffffff);--nys-button-color--active: var(--nys-color-ink-reverse, #ffffff)}nys-button#previous,nys-button#next,nys-button#previous--mobile,nys-button#next--mobile{--nys-button-color: var(--nys-color-text, #1b1b1b);--nys-button-color--hover: var(--nys-color-text, #1b1b1b);--nys-button-color--active: var(--nys-color-text, #1b1b1b);--_nys-button-padding--x: var(--nys-space-150, 12px)}nys-button#previous--mobile,nys-button#next--mobile{display:none}.nys-pagination__ellipsis{box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:var(--_nys-pagination-height);padding-inline:var(--nys-space-2px, 2px);color:var(--nys-color-text, #1b1b1b)}:host([currentPage="3"]) #first-spacer,:host([_twoBeforeLast]) #last-spacer{display:none}@media(min-width:0)and (max-width:767px){nys-button#prev-page,nys-button#next-page{display:none}:host([currentPage="3"]) #first-spacer,:host([_twoBeforeLast]) #last-spacer{display:flex}nys-button#previous--mobile,nys-button#next--mobile{display:block}nys-button#previous,nys-button#next{display:none}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}';
-var Cf = Object.defineProperty, Yr = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const kf = ':host{display:block;--_nys-pagination-width: fit-content;--_nys-pagination-height: var(--nys-size-500, 40px);--_nys-pagination-radius: var(--nys-radius-xl, 12px);--_nys-pagination-gap: var(--nys-space-100, 8px);--_nys-pagination-font-size: var(--nys-font-size-ui-md, 16px);--_nys-pagination-font-weight: var(--nys-font-weight-semibold, 600);--_nys-pagination-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-pagination-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}:host([hidden]){display:none}.nys-pagination{width:var(--_nys-pagination-width);height:var(--_nys-pagination-height);border-radius:var(--_nys-pagination-radius);display:flex;align-items:center;justify-content:center;gap:var(--_nys-pagination-gap);font-family:var(--_nys-pagination-font-family);font-size:var(--_nys-pagination-font-size);font-weight:var(--_nys-pagination-font-weight);line-height:var(--_nys-pagination-line-height)}nys-button{--_nys-button-height: var(--_nys-pagination-height);--_nys-button-border-width: var(--nys-border-width-sm, 1px);--_nys-button-border-radius: var(--nys-radius-md, 4px);--_nys-button-padding--x: var(--nys-space-200, 16px)}nys-button[variant=outline]{--nys-button-background-color: var(--nys-color-ink-reverse, #ffffff);--nys-button-background-color--hover: var(--nys-color-neutral-10, #f6f6f6);--nys-button-background-color--active: var(--nys-color-neutral-50, #ededed);--nys-button-border-color: var(--nys-color-neutral-200, #bec0c1);--nys-button-border-color--hover: var(--nys-color-neutral-600, #62666a);--nys-button-border-color--active: var(--nys-color-neutral-900, #1b1b1b);--nys-button-color: var(--nys-color-link, #004dd1);--nys-button-color--hover: var(--nys-color-link-strong, #003ba1);--nys-button-color--active: var(--nys-color-link-strong, #003ba1)}nys-button[variant=filled]{--nys-button-background-color: var(--nys-color-link, #004dd1);--nys-button-background-color--hover: var(--nys-color-link-strong, #003ba1);--nys-button-background-color--active: var( --nys-color-link-strongest, #002971 );--nys-button-border-color: var(--nys-color-link, #004dd1);--nys-button-border-color--hover: var(--nys-color-link-strong, #003ba1);--nys-button-border-color--active: var(--nys-color-link-strongest, #002971);--nys-button-color: var(--nys-color-ink-reverse, #ffffff);--nys-button-color--hover: var(--nys-color-ink-reverse, #ffffff);--nys-button-color--active: var(--nys-color-ink-reverse, #ffffff)}nys-button#previous,nys-button#next,nys-button#previous--mobile,nys-button#next--mobile{--nys-button-color: var(--nys-color-text, #1b1b1b);--nys-button-color--hover: var(--nys-color-text, #1b1b1b);--nys-button-color--active: var(--nys-color-text, #1b1b1b);--_nys-button-padding--x: var(--nys-space-150, 12px)}nys-button#previous--mobile,nys-button#next--mobile{display:none}.nys-pagination__ellipsis{box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:var(--_nys-pagination-height);padding-inline:var(--nys-space-2px, 2px);color:var(--nys-color-text, #1b1b1b)}:host([currentPage="3"]) #first-spacer,:host([_twoBeforeLast]) #last-spacer{display:none}@media(min-width:0)and (max-width:767px){nys-button#prev-page,nys-button#next-page{display:none}:host([currentPage="3"]) #first-spacer,:host([_twoBeforeLast]) #last-spacer{display:flex}nys-button#previous--mobile,nys-button#next--mobile{display:block}nys-button#previous,nys-button#next{display:none}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}';
+var Cf = Object.defineProperty, Ys = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Cf(e, t, o), o;
 };
 const qa = class qa extends I {
@@ -11518,8 +11606,8 @@ const qa = class qa extends I {
   _controlForKey(e) {
     const t = this.shadowRoot;
     if (!t) return null;
-    const n = e.indexOf(":"), o = e.slice(0, n), s = e.slice(n + 1);
-    return o === "page" ? t.querySelector(`nys-button[data-page="${s}"]`) : t.getElementById(s);
+    const n = e.indexOf(":"), o = e.slice(0, n), r = e.slice(n + 1);
+    return o === "page" ? t.querySelector(`nys-button[data-page="${r}"]`) : t.getElementById(r);
   }
   /**
    * A control has to be both enabled and rendered to take focus. `getClientRects()`
@@ -11559,7 +11647,7 @@ const qa = class qa extends I {
     if (await Promise.allSettled(
       n.map((u) => u.updateComplete)
     ), o !== this._focusRestoreToken || !this.isConnected) return;
-    const s = this._controlForKey(e), i = this._isFocusable(s) ? s : this._fallbackFocusTarget();
+    const r = this._controlForKey(e), i = this._isFocusable(r) ? r : this._fallbackFocusTarget();
     i && i !== t.activeElement && i.focus();
   }
   renderPageButtons() {
@@ -11582,8 +11670,8 @@ const qa = class qa extends I {
           >...</span
         >`
       );
-    }, s = this.totalPages, i = this.currentPage - 1, u = this.currentPage + 1;
-    return t(1), this.currentPage > 2 && n("first-spacer"), i > 1 && t(i, "prev-page"), this.currentPage !== 1 && this.currentPage !== s && t(this.currentPage, "current-page"), u < s && t(u, "next-page"), this.currentPage < s - 1 && n("last-spacer"), s > 1 && t(s), e;
+    }, r = this.totalPages, i = this.currentPage - 1, u = this.currentPage + 1;
+    return t(1), this.currentPage > 2 && n("first-spacer"), i > 1 && t(i, "prev-page"), this.currentPage !== 1 && this.currentPage !== r && t(this.currentPage, "current-page"), u < r && t(u, "next-page"), this.currentPage < r - 1 && n("last-spacer"), r > 1 && t(r), e;
   }
   /**
    * Event Handlers
@@ -11642,29 +11730,29 @@ const qa = class qa extends I {
   /****************** 🪡 in the Haystack Release ******/
   /****************** designsystem@its.ny.gov ********/
 };
-qa.styles = $(kf);
+qa.styles = E(kf);
 let Ln = qa;
-Yr([
+Ys([
   l({ type: String, reflect: !0 })
 ], Ln.prototype, "id");
-Yr([
+Ys([
   l({ type: String, reflect: !0 })
 ], Ln.prototype, "name");
-Yr([
+Ys([
   l({ type: Number, reflect: !0 })
 ], Ln.prototype, "currentPage");
-Yr([
+Ys([
   l({ type: Number, reflect: !0 })
 ], Ln.prototype, "totalPages");
-Yr([
+Ys([
   l({ type: Boolean, reflect: !0 })
 ], Ln.prototype, "_twoBeforeLast");
 customElements.get("nys-pagination") || customElements.define("nys-pagination", Ln);
-const $f = '@charset "UTF-8";:host{display:block;--_nys-processlist-gap: var(--nys-space-150, 12px);--_nys-processlist-theme--step: var(--nys-color-theme, #154973);--_nys-processlist-theme--connector: var(--nys-color-theme-weak, #cddde9);--_nys-processlist-color--step: var(--_nys-processlist-theme--step);--_nys-processlist-background-color--step: var(--nys-color-surface, #ffffff);--_nys-processlist-border-color--step: var(--_nys-processlist-theme--step);--_nys-processlist-color--connector: var(--_nys-processlist-theme--connector);--_nys-processlist-width--connector: var(--nys-size-2px, 2px);--_nys-processlist-size--step: var(--nys-size-400, 32px);--_nys-processlistitem-min-height: var(--nys-space-600, 48px);--_nys-processlistitem-gap: var(--nys-space-250, 20px);--_nys-processlistitem-padding-top: var(--nys-space-50, 4px);--_nys-processlistitem-font-family: var(--nys-font-family-ui, "Proxima Nova");--_nys-processlistitem-font-size: var(--nys-font-size-ui-lg, 18px);--_nys-processlistitem-font-weight: 600;--_nys-processlistitem-line-height: var(--nys-font-lineheight-ui-lg, 28px);--_nys-processlistitem-letter-spacing: var( --nys-font-letterspacing-ui-lg, .028px );--_nys-processlistitem-font-size--description: var( --nys-font-size-ui-md, 16px );--_nys-processlistitem-font-weight--description: var( --nys-font-weight-regular, 400 );--_nys-processlistitem-line-height--description: var( --nys-font-lineheight-ui-md, 24px );--_nys-processlistitem-letter-spacing--description: var( --nys-font-letterspacing-ui-md, .044px );--_nys-processlistitem-color--label: var(--nys-color-text, #1b1b1b);--_nys-processlistitem-color--description: var( --nys-color-text-weak, #4a4d4f );--_nys-processlistitem-gap--text: var(--nys-space-4px, 4px)}.nys-processlistitem{display:flex;gap:var(--_nys-processlist-gap)}.nys-processlistitem__stepwrapper{min-height:var(--_nys-processlistitem-min-height);display:flex;align-items:center;flex-direction:column}.nys-processlistitem__step{min-width:var(--_nys-processlist-size--step);width:var(--_nys-processlist-size--step);max-width:var(--_nys-processlist-size--step);min-height:var(--_nys-processlist-size--step);height:var(--_nys-processlist-size--step);max-height:var(--_nys-processlist-size--step);display:flex;align-items:center;justify-content:center;color:var(--_nys-processlist-color--step);background-color:var(--_nys-processlist-background-color--step);border:solid var(--nys-size-1px) var(--_nys-processlist-border-color--step);border-radius:var(--nys-radius-round);text-align:center;font-family:var(--_nys-processlistitem-font-family);font-size:var(--_nys-processlistitem-font-size);font-style:normal;font-weight:var(--_nys-processlistitem-font-weight);line-height:var(--_nys-processlistitem-line-height);letter-spacing:var(--_nys-processlistitem-letter-spacing)}.nys-processlistitem__connector{flex:1 1 0;min-height:0;background-color:var(--_nys-processlist-color--connector);width:var(--_nys-processlist-width--connector)}:host(:last-of-type) .nys-processlistitem__connector{display:none}.nys-processlistitem__content{width:100%;margin-bottom:var(--_nys-processlistitem-gap);padding-top:var(--_nys-processlistitem-padding-top);display:flex;flex-direction:column;align-items:flex-start;gap:var(--_nys-processlistitem-gap--text);font-family:var(--_nys-processlistitem-font-family);font-style:normal;text-align:start}.nys-processlistitem__label{color:var(--_nys-processlistitem-color--label);font-size:var(--_nys-processlistitem-font-size);font-weight:var(--_nys-processlistitem-font-weight);line-height:var(--_nys-processlistitem-line-height);letter-spacing:var(--_nys-processlistitem-letter-spacing)}.nys-processlistitem__description{margin:0;color:var(--_nys-processlistitem-color--description);font-size:var(--_nys-processlistitem-font-size--description);font-weight:var(--_nys-processlistitem-font-weight--description);line-height:var(--_nys-processlistitem-line-height--description);letter-spacing:var(--_nys-processlistitem-letter-spacing--description)}';
-var Ef = Object.defineProperty, Ca = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
-  return o && Ef(e, t, o), o;
+const Ef = '@charset "UTF-8";:host{display:block;--_nys-processlist-gap: var(--nys-space-150, 12px);--_nys-processlist-theme--step: var(--nys-color-theme, #154973);--_nys-processlist-theme--connector: var(--nys-color-theme-weak, #cddde9);--_nys-processlist-color--step: var(--_nys-processlist-theme--step);--_nys-processlist-background-color--step: var(--nys-color-surface, #ffffff);--_nys-processlist-border-color--step: var(--_nys-processlist-theme--step);--_nys-processlist-color--connector: var(--_nys-processlist-theme--connector);--_nys-processlist-width--connector: var(--nys-size-2px, 2px);--_nys-processlist-size--step: var(--nys-size-400, 32px);--_nys-processlistitem-min-height: var(--nys-space-600, 48px);--_nys-processlistitem-gap: var(--nys-space-250, 20px);--_nys-processlistitem-padding-top: var(--nys-space-50, 4px);--_nys-processlistitem-font-family: var(--nys-font-family-ui, "Proxima Nova");--_nys-processlistitem-font-size: var(--nys-font-size-ui-lg, 18px);--_nys-processlistitem-font-weight: 600;--_nys-processlistitem-line-height: var(--nys-font-lineheight-ui-lg, 28px);--_nys-processlistitem-letter-spacing: var( --nys-font-letterspacing-ui-lg, .028px );--_nys-processlistitem-font-size--description: var( --nys-font-size-ui-md, 16px );--_nys-processlistitem-font-weight--description: var( --nys-font-weight-regular, 400 );--_nys-processlistitem-line-height--description: var( --nys-font-lineheight-ui-md, 24px );--_nys-processlistitem-letter-spacing--description: var( --nys-font-letterspacing-ui-md, .044px );--_nys-processlistitem-color--label: var(--nys-color-text, #1b1b1b);--_nys-processlistitem-color--description: var( --nys-color-text-weak, #4a4d4f );--_nys-processlistitem-gap--text: var(--nys-space-4px, 4px)}.nys-processlistitem{display:flex;gap:var(--_nys-processlist-gap)}.nys-processlistitem__stepwrapper{min-height:var(--_nys-processlistitem-min-height);display:flex;align-items:center;flex-direction:column}.nys-processlistitem__step{min-width:var(--_nys-processlist-size--step);width:var(--_nys-processlist-size--step);max-width:var(--_nys-processlist-size--step);min-height:var(--_nys-processlist-size--step);height:var(--_nys-processlist-size--step);max-height:var(--_nys-processlist-size--step);display:flex;align-items:center;justify-content:center;color:var(--_nys-processlist-color--step);background-color:var(--_nys-processlist-background-color--step);border:solid var(--nys-size-1px) var(--_nys-processlist-border-color--step);border-radius:var(--nys-radius-round);text-align:center;font-family:var(--_nys-processlistitem-font-family);font-size:var(--_nys-processlistitem-font-size);font-style:normal;font-weight:var(--_nys-processlistitem-font-weight);line-height:var(--_nys-processlistitem-line-height);letter-spacing:var(--_nys-processlistitem-letter-spacing)}.nys-processlistitem__connector{flex:1 1 0;min-height:0;background-color:var(--_nys-processlist-color--connector);width:var(--_nys-processlist-width--connector)}:host(:last-of-type) .nys-processlistitem__connector{display:none}.nys-processlistitem__content{width:100%;margin-bottom:var(--_nys-processlistitem-gap);padding-top:var(--_nys-processlistitem-padding-top);display:flex;flex-direction:column;align-items:flex-start;gap:var(--_nys-processlistitem-gap--text);font-family:var(--_nys-processlistitem-font-family);font-style:normal;text-align:start}.nys-processlistitem__label{color:var(--_nys-processlistitem-color--label);font-size:var(--_nys-processlistitem-font-size);font-weight:var(--_nys-processlistitem-font-weight);line-height:var(--_nys-processlistitem-line-height);letter-spacing:var(--_nys-processlistitem-letter-spacing)}.nys-processlistitem__description{margin:0;color:var(--_nys-processlistitem-color--description);font-size:var(--_nys-processlistitem-font-size--description);font-weight:var(--_nys-processlistitem-font-weight--description);line-height:var(--_nys-processlistitem-line-height--description);letter-spacing:var(--_nys-processlistitem-letter-spacing--description)}:host([hidden]){display:none}';
+var $f = Object.defineProperty, Ca = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
+  return o && $f(e, t, o), o;
 };
 const Va = class Va extends I {
   constructor() {
@@ -11706,7 +11794,7 @@ const Va = class Va extends I {
     `;
   }
 };
-Va.styles = $($f);
+Va.styles = E(Ef);
 let Lo = Va;
 Ca([
   l({ type: String })
@@ -11718,19 +11806,19 @@ Ca([
   C()
 ], Lo.prototype, "_step");
 customElements.get("nys-processlistitem") || customElements.define("nys-processlistitem", Lo);
-const Sf = 'nys-processlist{display:block;max-width:784px}nys-processlist>:not(nys-processlistitem){display:none}nys-processlist[strong]>nys-processlistitem{--_nys-processlist-color--step: var(--nys-color-surface, #ffffff);--_nys-processlist-background-color--step: var( --_nys-processlist-theme--step )}nys-processlist[neutral]>nys-processlistitem{--_nys-processlist-theme--step: var(--nys-color-neutral-600, #62666a);--_nys-processlist-theme--connector: var(--nys-color-neutral-100, #d0d0ce)}nys-processlist[strong][neutral]>nys-processlistitem{--_nys-processlist-theme--connector: var(--nys-color-neutral-200, #bec0c1)}nys-processlist[size=sm]>nys-processlistitem{--_nys-processlistitem-font-family: var(--nys-font-family-ui, "Proxima Nova");--_nys-processlistitem-font-size: var(--nys-font-size-ui-sm, 14px);--_nys-processlistitem-font-weight: 600;--_nys-processlistitem-line-height: var(--nys-font-lineheight-ui-sm, 24px);--_nys-processlistitem-letter-spacing: var( --p-type-unpublished-font-letterspacing-ui-sm, .044px );--_nys-processlist-size--step: var(--nys-size-300, 24px);--_nys-processlistitem-padding-top: var(--nys-space-1px, 1px);--_nys-processlistitem-font-size--description: var( --nys-font-size-ui-sm, 14px );--_nys-processlistitem-line-height--description: var( --nys-font-lineheight-ui-sm, 24px );--_nys-processlistitem-letter-spacing--description: var( --nys-font-letterspacing-ui-sm, .044px )}';
-var Af = Object.defineProperty, Gr = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const Sf = 'nys-processlist{display:block;max-width:784px}nys-processlist>:not(nys-processlistitem){display:none}nys-processlist[strong]>nys-processlistitem{--_nys-processlist-color--step: var(--nys-color-surface, #ffffff);--_nys-processlist-background-color--step: var( --_nys-processlist-theme--step )}nys-processlist[neutral]>nys-processlistitem{--_nys-processlist-theme--step: var(--nys-color-neutral-600, #62666a);--_nys-processlist-theme--connector: var(--nys-color-neutral-100, #d0d0ce)}nys-processlist[strong][neutral]>nys-processlistitem{--_nys-processlist-theme--connector: var(--nys-color-neutral-200, #bec0c1)}nys-processlist[size=sm]>nys-processlistitem{--_nys-processlistitem-font-family: var(--nys-font-family-ui, "Proxima Nova");--_nys-processlistitem-font-size: var(--nys-font-size-ui-sm, 14px);--_nys-processlistitem-font-weight: 600;--_nys-processlistitem-line-height: var(--nys-font-lineheight-ui-sm, 24px);--_nys-processlistitem-letter-spacing: var( --p-type-unpublished-font-letterspacing-ui-sm, .044px );--_nys-processlist-size--step: var(--nys-size-300, 24px);--_nys-processlistitem-padding-top: var(--nys-space-1px, 1px);--_nys-processlistitem-font-size--description: var( --nys-font-size-ui-sm, 14px );--_nys-processlistitem-line-height--description: var( --nys-font-lineheight-ui-sm, 24px );--_nys-processlistitem-letter-spacing--description: var( --nys-font-letterspacing-ui-sm, .044px )}nys-processlist[hidden]{display:none}';
+var Af = Object.defineProperty, Gs = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Af(e, t, o), o;
 };
-let is = null;
+let ir = null;
 function Df() {
-  is || typeof document > "u" || (is = new CSSStyleSheet(), is.replaceSync(Sf), document.adoptedStyleSheets = [...document.adoptedStyleSheets, is]);
+  ir || typeof document > "u" || (ir = new CSSStyleSheet(), ir.replaceSync(Sf), document.adoptedStyleSheets = [...document.adoptedStyleSheets, ir]);
 }
 function Lf() {
-  return new Promise((r) => {
-    typeof requestIdleCallback == "function" ? requestIdleCallback(() => r(), { timeout: 300 }) : typeof requestAnimationFrame == "function" ? requestAnimationFrame(() => requestAnimationFrame(() => r())) : r();
+  return new Promise((s) => {
+    typeof requestIdleCallback == "function" ? requestIdleCallback(() => s(), { timeout: 300 }) : typeof requestAnimationFrame == "function" ? requestAnimationFrame(() => requestAnimationFrame(() => s())) : s();
   });
 }
 class Bo extends I {
@@ -11776,38 +11864,38 @@ class Bo extends I {
     });
   }
 }
-Gr([
+Gs([
   l({ type: String, reflect: !0 })
 ], Bo.prototype, "id");
-Gr([
+Gs([
   l({ type: Boolean, reflect: !0 })
 ], Bo.prototype, "strong");
-Gr([
+Gs([
   l({ type: Boolean, reflect: !0 })
 ], Bo.prototype, "neutral");
-Gr([
+Gs([
   l({ type: String, reflect: !0 })
 ], Bo.prototype, "size");
-Gr([
+Gs([
   l({ type: Number, reflect: !0 })
 ], Bo.prototype, "initialStep");
 customElements.get("nys-processlist") || customElements.define("nys-processlist", Bo);
-const Tf = `nys-radiobutton{--_nys-radiobutton-size: var(--nys-size-400, 32px);--_nys-radiobutton-border-radius: var(--nys-radius-md, 4px);--_nys-radiobutton-border-width: var(--nys-border-width-md, 2px);--_nys-radiobutton-outline-color: var(--nys-color-focus, #004dd1);--_nys-radiobutton-outline-width: var(--nys-border-width-md, 2px);--_nys-radiobutton-outline-offset: var(--nys-space-2px, 2px);--_nys-radiobutton-gap: var(--nys-space-150, 12px);--_nys-radiogroup-gap: var(--nys-space-200, 16px);--_nys-radiobutton-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-radiobutton-font-size: var(--nys-font-size-ui-md, 16px);--_nys-radiobutton-font-weight--label: var(--nys-font-weight-regular, 400);--_nys-radiobutton-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-radiobutton-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-radiobutton-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-radiobutton-border-color: var(--nys-color-neutral-600, #62666a);--_nys-radiobutton-background-color--hover: var( --nys-color-neutral-50, #ededed );--_nys-radiobutton-border-color--hover: var(--nys-color-ink, #1b1b1b);--_nys-radiobutton-background-color--active: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-border-color--active: var(--nys-color-ink, #1b1b1b);--_nys-radiobutton-background-color--checked: var(--nys-color-theme, #154973);--_nys-radiobutton-background-color--disabled: var( --nys-color-ink-reverse, #f0f0f0 );--_nys-radiobutton-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-radiobutton-border-color--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-background-color--checked--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-border-color--checked--disabled: var( --nys-color-neutral-100, #d0d0ce )}nys-radiobutton[size=sm]{--_nys-radiobutton-size: var(--nys-size-300, 24px);--_nys-radiobutton-border-radius: var(--nys-radius-sm, 2px);--_nys-radiogroup-gap: var(--nys-space-100, 8px);--_nys-radiobutton-gap: var(--nys-space-100, 8px)}nys-radiobutton[size=md]{--_nys-radiobutton-size: var(--nys-size-400, 32px);--_nys-radiobutton-border-radius: var(--nys-radius-md, 4px);--_nys-radiogroup-gap: var(--nys-space-200, 16px);--_nys-radiobutton-gap: var(--nys-space-150, 12px)}nys-radiobutton[tile]{--_nys-radiobutton-font-weight--label: var(--nys-font-weight-semibold, 600);--_nys-radiobutton-border-width--tile: var(--nys-border-width-sm, 1px);--_nys-radiobutton-border-radius--tile: var(--nys-radius-md, 4px);--_nys-radiobutton-border-color--tile: var(--nys-color-neutral-100, #d0d0ce);--_nys-radiobutton-background-color--tile: var( --nys-color-ink-reverse, #ffffff );--_nys-radiobutton-padding--x--tile: var(--nys-space-250, 20px);--_nys-radiobutton-padding--y--tile: var(--nys-space-200, 16px);--_nys-radiobutton-border-color--tile--hover: var( --nys-color-neutral-700, #4a4d4f );--_nys-radiobutton-background-color--tile--hover: var( --nys-color-ink-reverse, #ffffff );--_nys-radiobutton-border-color--tile--active: var( --nys-color-neutral-900, #1b1b1b );--_nys-radiobutton-background-color--tile--active: var( --nys-color-ink-reverse, #ffffff );--_nys-radiobutton-border-color--tile--checked: var( --nys-color-theme-mid, #457aa5 );--_nys-radiobutton-background-color--tile--checked: var( --nys-color-theme-faint, #f7fafd );--_nys-radiobutton-border-color--tile--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-background-color--tile--disabled: var( --nys-color-ink-reverse, #ffffff )}nys-radiobutton[tile][size=sm]{--_nys-radiobutton-padding--x--tile: var(--nys-space-200, 16px);--_nys-radiobutton-padding--y--tile: var(--nys-space-150, 12px)}.nys-radiogroup{display:flex;flex-direction:column;gap:var(--nys-space-200, 16px);font-family:var(--_nys-radiobutton-font-family);font-size:var(--_nys-radiobutton-font-size);line-height:var(--_nys-radiobutton-line-height)}.nys-radiogroup legend{margin-bottom:var(--nys-space-200, 16px)}.nys-radiogroup__content{gap:var(--_nys-radiogroup-gap);display:flex;flex-direction:column}.nys-radiobutton{display:flex;flex-direction:column;font-family:var(--_nys-radiobutton-font-family);font-size:var(--_nys-radiobutton-font-size);line-height:var(--_nys-radiobutton-line-height);border-radius:var(--_nys-radiobutton-border-radius--tile);border:var(--_nys-radiobutton-border-width--tile) solid var(--_nys-radiobutton-border-color--tile);background-color:var(--_nys-radiobutton-background-color--tile);padding:var(--_nys-radiobutton-padding--y--tile) var(--_nys-radiobutton-padding--x--tile)}.nys-radiobutton__radio{appearance:none;width:var(--_nys-radiobutton-size);height:var(--_nys-radiobutton-size);min-width:var(--_nys-radiobutton-size);min-height:var(--_nys-radiobutton-size);max-width:var(--_nys-radiobutton-size);max-height:var(--_nys-radiobutton-size);border:solid var(--_nys-radiobutton-border-width) var(--_nys-radiobutton-border-color);border-radius:100%;background-size:contain;outline-offset:var(--_nys-radiobutton-outline-offset);outline:none;margin:0 0 auto;box-sizing:border-box}.nys-radiobutton:hover,.nys-radiobutton:hover *{cursor:pointer}.nys-radiobutton__radio:not(:disabled):checked{background-image:url('data:image/svg+xml;utf8,<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" stroke="white" stroke-width="6"/></svg>');background-color:var(--_nys-radiobutton-background-color--checked)}nys-radiobutton[tile] .nys-radiobutton:has(.nys-radiobutton__radio:not(:disabled):checked){border-color:var(--_nys-radiobutton-border-color--tile--checked);background-color:var(--_nys-radiobutton-background-color--tile--checked)}nys-radiobutton[tile] .nys-radiobutton:has(.nys-radiobutton__radio:not(:disabled):checked:hover){cursor:default}.nys-radiobutton__radio:disabled:checked{background-image:url('data:image/svg+xml;utf8,<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" stroke="white" stroke-width="6"/></svg>');border-color:var(--_nys-radiobutton-border-color--checked--disabled);background-color:var(--_nys-radiobutton-background-color--checked--disabled)}nys-radiobutton[tile] .nys-radiobutton:has(.nys-radiobutton__radio:disabled){border-color:var(--_nys-radiobutton-border-color--tile--disabled);background-color:var(--_nys-radiobutton-background-color--tile--disabled)}.nys-radiobutton__radio:disabled{background-color:var(--_nys-radiobutton-background-color--disabled);border-color:var(--_nys-radiobutton-border-color--disabled);cursor:not-allowed}.nys-radiobutton__radio:hover:not(:disabled):not(:checked),.nys-radiobutton:hover .nys-radiobutton__radio:not(:disabled):not(:checked){border-color:var(--_nys-radiobutton-border-color--hover);background-color:var(--_nys-radiobutton-background-color--hover)}nys-radiobutton[tile] .nys-radiobutton:hover:has(.nys-radiobutton__radio:not(:disabled):not(:checked)){border-color:var(--_nys-radiobutton-border-color--tile--hover);background-color:var(--_nys-radiobutton-background-color--tile--hover);outline:solid var(--_nys-radiobutton-border-width--tile) var(--_nys-radiobutton-border-color--tile--hover)}.nys-radiobutton__radio:active:not(:disabled):not(:checked),.nys-radiobutton:active .nys-radiobutton__radio:not(:disabled):not(:checked){border-color:var(--_nys-radiobutton-border-color--active);background-color:var(--_nys-radiobutton-background-color--active)}nys-radiobutton[tile] .nys-radiobutton:active:has(.nys-radiobutton__radio:not(:disabled):not(:checked)){border-color:var(--_nys-radiobutton-border-color--tile--active);background-color:var(--_nys-radiobutton-background-color--tile--active);outline:solid var(--_nys-radiobutton-border-width--tile) var(--_nys-radiobutton-border-color--tile--active)}nys-radiobutton:focus-visible{outline:none}nys-radiobutton:focus-visible .nys-radiobutton__radio{outline:solid var(--_nys-radiobutton-outline-width) var(--_nys-radiobutton-outline-color)}.nys-radiobutton__radio:focus-visible,.nys-radiobutton__radio--force-outline{outline:solid var(--_nys-radiobutton-outline-width) var(--_nys-radiobutton-outline-color);outline-offset:var(--_nys-radiobutton-outline-offset)}.nys-radiobutton__main-container{display:flex;align-items:center}.nys-radiobutton__other-container{display:flex;padding-inline-start:calc(var(--_nys-radiobutton-size) + var(--_nys-radiobutton-gap))}.nys-radiobutton__main-container>nys-label{--_nys-label-font-weight: var(--_nys-radiobutton-font-weight--label);display:flex;padding-inline-start:var(--_nys-radiobutton-gap)}nys-radiobutton[tile] .nys-radiobutton__main-container>nys-label{--_nys-description-font-style: normal}.nys-radiobutton:has(.nys-radiobutton__radio:disabled) .nys-radiobutton__main-container>nys-label,.nys-radiobutton:has(.nys-radiobutton__radio:disabled) .nys-radiobutton__main-container>nys-label *{cursor:not-allowed;--_nys-label-cursor: not-allowed;--_nys-label-color: var(--_nys-radiobutton-color--disabled);--_nys-description-color: var(--_nys-radiobutton-color--disabled);color:var(--_nys-radiobutton-color--disabled)}`;
-var zf = Object.defineProperty, Ge = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const Tf = `nys-radiobutton{display:block;--_nys-radiobutton-size: var(--nys-size-400, 32px);--_nys-radiobutton-border-radius: var(--nys-radius-md, 4px);--_nys-radiobutton-border-width: var(--nys-border-width-md, 2px);--_nys-radiobutton-outline-color: var(--nys-color-focus, #004dd1);--_nys-radiobutton-outline-width: var(--nys-border-width-md, 2px);--_nys-radiobutton-outline-offset: var(--nys-space-2px, 2px);--_nys-radiobutton-gap: var(--nys-space-150, 12px);--_nys-radiogroup-gap: var(--nys-space-200, 16px);--_nys-radiobutton-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-radiobutton-font-size: var(--nys-font-size-ui-md, 16px);--_nys-radiobutton-font-weight--label: var(--nys-font-weight-regular, 400);--_nys-radiobutton-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-radiobutton-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-radiobutton-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-radiobutton-border-color: var(--nys-color-neutral-600, #62666a);--_nys-radiobutton-background-color--hover: var( --nys-color-neutral-50, #ededed );--_nys-radiobutton-border-color--hover: var(--nys-color-ink, #1b1b1b);--_nys-radiobutton-background-color--active: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-border-color--active: var(--nys-color-ink, #1b1b1b);--_nys-radiobutton-background-color--checked: var(--nys-color-theme, #154973);--_nys-radiobutton-background-color--disabled: var( --nys-color-ink-reverse, #f0f0f0 );--_nys-radiobutton-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-radiobutton-border-color--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-background-color--checked--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-border-color--checked--disabled: var( --nys-color-neutral-100, #d0d0ce )}nys-radiobutton[hidden]{display:none}nys-radiobutton[size=sm]{--_nys-radiobutton-size: var(--nys-size-300, 24px);--_nys-radiobutton-border-radius: var(--nys-radius-sm, 2px);--_nys-radiogroup-gap: var(--nys-space-100, 8px);--_nys-radiobutton-gap: var(--nys-space-100, 8px)}nys-radiobutton[size=md]{--_nys-radiobutton-size: var(--nys-size-400, 32px);--_nys-radiobutton-border-radius: var(--nys-radius-md, 4px);--_nys-radiogroup-gap: var(--nys-space-200, 16px);--_nys-radiobutton-gap: var(--nys-space-150, 12px)}nys-radiobutton[tile]{--_nys-radiobutton-font-weight--label: var(--nys-font-weight-semibold, 600);--_nys-radiobutton-border-width--tile: var(--nys-border-width-sm, 1px);--_nys-radiobutton-border-radius--tile: var(--nys-radius-md, 4px);--_nys-radiobutton-border-color--tile: var(--nys-color-neutral-100, #d0d0ce);--_nys-radiobutton-background-color--tile: var( --nys-color-ink-reverse, #ffffff );--_nys-radiobutton-padding--x--tile: var(--nys-space-250, 20px);--_nys-radiobutton-padding--y--tile: var(--nys-space-200, 16px);--_nys-radiobutton-border-color--tile--hover: var( --nys-color-neutral-700, #4a4d4f );--_nys-radiobutton-background-color--tile--hover: var( --nys-color-ink-reverse, #ffffff );--_nys-radiobutton-border-color--tile--active: var( --nys-color-neutral-900, #1b1b1b );--_nys-radiobutton-background-color--tile--active: var( --nys-color-ink-reverse, #ffffff );--_nys-radiobutton-border-color--tile--checked: var( --nys-color-theme-mid, #457aa5 );--_nys-radiobutton-background-color--tile--checked: var( --nys-color-theme-faint, #f7fafd );--_nys-radiobutton-border-color--tile--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-background-color--tile--disabled: var( --nys-color-ink-reverse, #ffffff )}nys-radiobutton[tile][size=sm]{--_nys-radiobutton-padding--x--tile: var(--nys-space-200, 16px);--_nys-radiobutton-padding--y--tile: var(--nys-space-150, 12px)}.nys-radiogroup{display:flex;flex-direction:column;gap:var(--nys-space-200, 16px);font-family:var(--_nys-radiobutton-font-family);font-size:var(--_nys-radiobutton-font-size);line-height:var(--_nys-radiobutton-line-height)}.nys-radiogroup legend{margin-bottom:var(--nys-space-200, 16px)}.nys-radiogroup__content{gap:var(--_nys-radiogroup-gap);display:flex;flex-direction:column}.nys-radiobutton{display:flex;flex-direction:column;font-family:var(--_nys-radiobutton-font-family);font-size:var(--_nys-radiobutton-font-size);line-height:var(--_nys-radiobutton-line-height);border-radius:var(--_nys-radiobutton-border-radius--tile);border:var(--_nys-radiobutton-border-width--tile) solid var(--_nys-radiobutton-border-color--tile);background-color:var(--_nys-radiobutton-background-color--tile);padding:var(--_nys-radiobutton-padding--y--tile) var(--_nys-radiobutton-padding--x--tile)}.nys-radiobutton__radio{appearance:none;width:var(--_nys-radiobutton-size);height:var(--_nys-radiobutton-size);min-width:var(--_nys-radiobutton-size);min-height:var(--_nys-radiobutton-size);max-width:var(--_nys-radiobutton-size);max-height:var(--_nys-radiobutton-size);border:solid var(--_nys-radiobutton-border-width) var(--_nys-radiobutton-border-color);border-radius:100%;background-size:contain;outline-offset:var(--_nys-radiobutton-outline-offset);outline:none;margin:0 0 auto;box-sizing:border-box}.nys-radiobutton:hover,.nys-radiobutton:hover *{cursor:pointer}.nys-radiobutton__radio:not(:disabled):checked{background-image:url('data:image/svg+xml;utf8,<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" stroke="white" stroke-width="6"/></svg>');background-color:var(--_nys-radiobutton-background-color--checked)}nys-radiobutton[tile] .nys-radiobutton:has(.nys-radiobutton__radio:not(:disabled):checked){border-color:var(--_nys-radiobutton-border-color--tile--checked);background-color:var(--_nys-radiobutton-background-color--tile--checked)}nys-radiobutton[tile] .nys-radiobutton:has(.nys-radiobutton__radio:not(:disabled):checked:hover){cursor:default}.nys-radiobutton__radio:disabled:checked{background-image:url('data:image/svg+xml;utf8,<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" stroke="white" stroke-width="6"/></svg>');border-color:var(--_nys-radiobutton-border-color--checked--disabled);background-color:var(--_nys-radiobutton-background-color--checked--disabled)}nys-radiobutton[tile] .nys-radiobutton:has(.nys-radiobutton__radio:disabled){border-color:var(--_nys-radiobutton-border-color--tile--disabled);background-color:var(--_nys-radiobutton-background-color--tile--disabled)}.nys-radiobutton__radio:disabled{background-color:var(--_nys-radiobutton-background-color--disabled);border-color:var(--_nys-radiobutton-border-color--disabled);cursor:not-allowed}.nys-radiobutton__radio:hover:not(:disabled):not(:checked),.nys-radiobutton:hover .nys-radiobutton__radio:not(:disabled):not(:checked){border-color:var(--_nys-radiobutton-border-color--hover);background-color:var(--_nys-radiobutton-background-color--hover)}nys-radiobutton[tile] .nys-radiobutton:hover:has(.nys-radiobutton__radio:not(:disabled):not(:checked)){border-color:var(--_nys-radiobutton-border-color--tile--hover);background-color:var(--_nys-radiobutton-background-color--tile--hover);outline:solid var(--_nys-radiobutton-border-width--tile) var(--_nys-radiobutton-border-color--tile--hover)}.nys-radiobutton__radio:active:not(:disabled):not(:checked),.nys-radiobutton:active .nys-radiobutton__radio:not(:disabled):not(:checked){border-color:var(--_nys-radiobutton-border-color--active);background-color:var(--_nys-radiobutton-background-color--active)}nys-radiobutton[tile] .nys-radiobutton:active:has(.nys-radiobutton__radio:not(:disabled):not(:checked)){border-color:var(--_nys-radiobutton-border-color--tile--active);background-color:var(--_nys-radiobutton-background-color--tile--active);outline:solid var(--_nys-radiobutton-border-width--tile) var(--_nys-radiobutton-border-color--tile--active)}nys-radiobutton:focus-visible{outline:none}nys-radiobutton:focus-visible .nys-radiobutton__radio{outline:solid var(--_nys-radiobutton-outline-width) var(--_nys-radiobutton-outline-color)}.nys-radiobutton__radio:focus-visible,.nys-radiobutton__radio--force-outline{outline:solid var(--_nys-radiobutton-outline-width) var(--_nys-radiobutton-outline-color);outline-offset:var(--_nys-radiobutton-outline-offset)}.nys-radiobutton__main-container{display:flex;align-items:center}.nys-radiobutton__other-container{display:flex;padding-inline-start:calc(var(--_nys-radiobutton-size) + var(--_nys-radiobutton-gap))}.nys-radiobutton__main-container>nys-label{--_nys-label-font-weight: var(--_nys-radiobutton-font-weight--label);display:flex;padding-inline-start:var(--_nys-radiobutton-gap)}nys-radiobutton[tile] .nys-radiobutton__main-container>nys-label{--_nys-description-font-style: normal}.nys-radiobutton:has(.nys-radiobutton__radio:disabled) .nys-radiobutton__main-container>nys-label,.nys-radiobutton:has(.nys-radiobutton__radio:disabled) .nys-radiobutton__main-container>nys-label *{cursor:not-allowed;--_nys-label-cursor: not-allowed;--_nys-label-color: var(--_nys-radiobutton-color--disabled);--_nys-description-color: var(--_nys-radiobutton-color--disabled);color:var(--_nys-radiobutton-color--disabled)}`;
+var zf = Object.defineProperty, Ge = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && zf(e, t, o), o;
 };
-let as = null;
+let ar = null;
 function Mf() {
-  as || typeof document > "u" || (as = new CSSStyleSheet(), as.replaceSync(Tf), document.adoptedStyleSheets = [...document.adoptedStyleSheets, as]);
+  ar || typeof document > "u" || (ar = new CSSStyleSheet(), ar.replaceSync(Tf), document.adoptedStyleSheets = [...document.adoptedStyleSheets, ar]);
 }
 function If() {
-  return new Promise((r) => {
-    typeof requestIdleCallback == "function" ? requestIdleCallback(() => r(), { timeout: 300 }) : typeof requestAnimationFrame == "function" ? requestAnimationFrame(() => requestAnimationFrame(() => r())) : r();
+  return new Promise((s) => {
+    typeof requestIdleCallback == "function" ? requestIdleCallback(() => s(), { timeout: 300 }) : typeof requestAnimationFrame == "function" ? requestAnimationFrame(() => requestAnimationFrame(() => s())) : s();
   });
 }
-class Be extends kt {
+class Be extends Ct {
   constructor() {
     super(...arguments), this.checked = !1, this.disabled = !1, this.required = !1, this.label = "", this.description = "", this.id = "", this.name = "", this.value = "", this.form = null, this.size = "md", this.tile = !1, this.other = !1, this.showOtherError = !1, this.labelledby = "", this.hideLabel = !1, this._firstUpdatePending = !0, this._handleInvalid = () => {
       this._inputEl?.classList.add("nys-radiobutton__radio--force-outline");
@@ -11913,8 +12001,8 @@ class Be extends kt {
     e.preventDefault();
     const n = this._getGroupMembers().filter((i) => !i.disabled);
     if (n.length <= 1) return;
-    const o = (n.indexOf(this) + t + n.length) % n.length, s = n[o];
-    s.checked = !0, this._uncheckOtherRadios(s), await s.updateComplete, s.focus();
+    const o = (n.indexOf(this) + t + n.length) % n.length, r = n[o];
+    r.checked = !0, this._uncheckOtherRadios(r), await r.updateComplete, r.focus();
   }
   /** The text the internal `<nys-label>` shows, and the last-resort name. */
   get _labelText() {
@@ -11996,7 +12084,7 @@ class Be extends kt {
                 label="${this._labelText}"
                 description=${_(this.description || void 0)}
               >
-              </nys-label>` : X}
+              </nys-label>` : W}
         </div>
       </div>
     `;
@@ -12051,15 +12139,15 @@ Ge([
   fo("input")
 ], Be.prototype, "_inputEl");
 customElements.get("nys-radiobutton") || customElements.define("nys-radiobutton", Be);
-const Of = `:host{--_nys-radiobutton-size: var(--nys-size-400, 32px);--_nys-radiobutton-border-radius: var(--nys-radius-md, 4px);--_nys-radiobutton-border-width: var(--nys-border-width-md, 2px);--_nys-radiobutton-outline-color: var(--nys-color-focus, #004dd1);--_nys-radiobutton-outline-width: var(--nys-border-width-md, 2px);--_nys-radiobutton-outline-offset: var(--nys-space-2px, 2px);--_nys-radiobutton-gap: var(--nys-space-150, 12px);--_nys-radiogroup-gap: var(--nys-space-200, 16px);--_nys-radiobutton-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-radiobutton-font-size: var(--nys-font-size-ui-md, 16px);--_nys-radiobutton-font-weight--label: var(--nys-font-weight-regular, 400);--_nys-radiobutton-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-radiobutton-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-radiobutton-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-radiobutton-border-color: var(--nys-color-neutral-600, #62666a);--_nys-radiobutton-background-color--hover: var( --nys-color-neutral-50, #ededed );--_nys-radiobutton-border-color--hover: var(--nys-color-ink, #1b1b1b);--_nys-radiobutton-background-color--active: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-border-color--active: var(--nys-color-ink, #1b1b1b);--_nys-radiobutton-background-color--checked: var(--nys-color-theme, #154973);--_nys-radiobutton-background-color--disabled: var( --nys-color-ink-reverse, #f0f0f0 );--_nys-radiobutton-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-radiobutton-border-color--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-background-color--checked--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-border-color--checked--disabled: var( --nys-color-neutral-100, #d0d0ce )}:host([size=sm]){--_nys-radiobutton-size: var(--nys-size-300, 24px);--_nys-radiobutton-border-radius: var(--nys-radius-sm, 2px);--_nys-radiogroup-gap: var(--nys-space-100, 8px);--_nys-radiobutton-gap: var(--nys-space-100, 8px)}:host([size=md]){--_nys-radiobutton-size: var(--nys-size-400, 32px);--_nys-radiobutton-border-radius: var(--nys-radius-md, 4px);--_nys-radiogroup-gap: var(--nys-space-200, 16px);--_nys-radiobutton-gap: var(--nys-space-150, 12px)}:host([tile]){--_nys-radiobutton-font-weight--label: var(--nys-font-weight-semibold, 600);--_nys-radiobutton-border-width--tile: var(--nys-border-width-sm, 1px);--_nys-radiobutton-border-radius--tile: var(--nys-radius-md, 4px);--_nys-radiobutton-border-color--tile: var(--nys-color-neutral-100, #d0d0ce);--_nys-radiobutton-background-color--tile: var( --nys-color-ink-reverse, #ffffff );--_nys-radiobutton-padding--x--tile: var(--nys-space-250, 20px);--_nys-radiobutton-padding--y--tile: var(--nys-space-200, 16px);--_nys-radiobutton-border-color--tile--hover: var( --nys-color-neutral-700, #4a4d4f );--_nys-radiobutton-background-color--tile--hover: var( --nys-color-ink-reverse, #ffffff );--_nys-radiobutton-border-color--tile--active: var( --nys-color-neutral-900, #1b1b1b );--_nys-radiobutton-background-color--tile--active: var( --nys-color-ink-reverse, #ffffff );--_nys-radiobutton-border-color--tile--checked: var( --nys-color-theme-mid, #457aa5 );--_nys-radiobutton-background-color--tile--checked: var( --nys-color-theme-faint, #f7fafd );--_nys-radiobutton-border-color--tile--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-background-color--tile--disabled: var( --nys-color-ink-reverse, #ffffff )}:host([tile][size=sm]){--_nys-radiobutton-padding--x--tile: var(--nys-space-200, 16px);--_nys-radiobutton-padding--y--tile: var(--nys-space-150, 12px)}:host([tile][showError]){--_nys-radiobutton-border-color--tile: var(--nys-color-danger, #b52c2c);--_nys-radiobutton-border-color--tile--hover: var( --nys-color-danger, #b52c2c );--_nys-radiobutton-border-color--tile--active: var( --nys-color-danger, #b52c2c );--_nys-radiobutton-border-color--tile--checked: var( --nys-color-danger, #b52c2c )}.nys-radiogroup{display:flex;flex-direction:column;gap:var(--nys-space-200, 16px);font-family:var(--_nys-radiobutton-font-family);font-size:var(--_nys-radiobutton-font-size);line-height:var(--_nys-radiobutton-line-height)}.nys-radiogroup legend{margin-bottom:var(--nys-space-200, 16px)}.nys-radiogroup__content{gap:var(--_nys-radiogroup-gap);display:flex;flex-direction:column}.nys-radiobutton{display:flex;flex-direction:column;font-family:var(--_nys-radiobutton-font-family);font-size:var(--_nys-radiobutton-font-size);line-height:var(--_nys-radiobutton-line-height);border-radius:var(--_nys-radiobutton-border-radius--tile);border:var(--_nys-radiobutton-border-width--tile) solid var(--_nys-radiobutton-border-color--tile);background-color:var(--_nys-radiobutton-background-color--tile);padding:var(--_nys-radiobutton-padding--y--tile) var(--_nys-radiobutton-padding--x--tile)}.nys-radiobutton__radio{appearance:none;width:var(--_nys-radiobutton-size);height:var(--_nys-radiobutton-size);min-width:var(--_nys-radiobutton-size);min-height:var(--_nys-radiobutton-size);max-width:var(--_nys-radiobutton-size);max-height:var(--_nys-radiobutton-size);border:solid var(--_nys-radiobutton-border-width) var(--_nys-radiobutton-border-color);background-color:var(--_nys-radiobutton-background-color);border-radius:100%;background-repeat:no-repeat;background-position:center;background-size:contain;outline-offset:var(--_nys-radiobutton-outline-offset);outline:none;margin:0 0 auto;box-sizing:border-box}.nys-radiobutton:hover,.nys-radiobutton:hover *{cursor:pointer}.nys-radiobutton__radio:not(:disabled):checked{background-image:url('data:image/svg+xml;utf8,<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" stroke="white" stroke-width="6"/></svg>');background-color:var(--_nys-radiobutton-background-color--checked)}:host([tile]) .nys-radiobutton:has(.nys-radiobutton__radio:not(:disabled):checked){border-color:var(--_nys-radiobutton-border-color--tile--checked);background-color:var(--_nys-radiobutton-background-color--tile--checked)}:host([tile]) .nys-radiobutton:has(.nys-radiobutton__radio:not(:disabled):checked:hover){cursor:default}.nys-radiobutton__radio:disabled:checked{background-image:url('data:image/svg+xml;utf8,<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" stroke="white" stroke-width="6"/></svg>');border-color:var(--_nys-radiobutton-border-color--checked--disabled);background-color:var(--_nys-radiobutton-background-color--checked--disabled)}:host([tile]) .nys-radiobutton:has(.nys-radiobutton__radio:disabled){border-color:var(--_nys-radiobutton-border-color--tile--disabled);background-color:var(--_nys-radiobutton-background-color--tile--disabled)}.nys-radiobutton__radio:disabled{background-color:var(--_nys-radiobutton-background-color--disabled);border-color:var(--_nys-radiobutton-border-color--disabled);cursor:not-allowed}.nys-radiobutton__radio:hover:not(:disabled):not(:checked),.nys-radiobutton:hover .nys-radiobutton__radio:not(:disabled):not(:checked){border-color:var(--_nys-radiobutton-border-color--hover);background-color:var(--_nys-radiobutton-background-color--hover)}:host([tile]) .nys-radiobutton:hover:has(.nys-radiobutton__radio:not(:disabled):not(:checked)){border-color:var(--_nys-radiobutton-border-color--tile--hover);background-color:var(--_nys-radiobutton-background-color--tile--hover);outline:solid var(--_nys-radiobutton-border-width--tile) var(--_nys-radiobutton-border-color--tile--hover)}.nys-radiobutton__radio:active:not(:disabled):not(:checked),.nys-radiobutton:active .nys-radiobutton__radio:not(:disabled):not(:checked){border-color:var(--_nys-radiobutton-border-color--active);background-color:var(--_nys-radiobutton-background-color--active)}:host([tile]) .nys-radiobutton:active:has(.nys-radiobutton__radio:not(:disabled):not(:checked)){border-color:var(--_nys-radiobutton-border-color--tile--active);background-color:var(--_nys-radiobutton-background-color--tile--active);outline:solid var(--_nys-radiobutton-border-width--tile) var(--_nys-radiobutton-border-color--tile--active)}:host(:focus-visible){outline:none}:host(:focus-visible) .nys-radiobutton__radio{outline:solid var(--_nys-radiobutton-outline-width) var(--_nys-radiobutton-outline-color)}.nys-radiobutton__radio:focus-visible,.nys-radiobutton__radio--invalid-focus{outline:solid var(--_nys-radiobutton-outline-width) var(--_nys-radiobutton-outline-color);outline-offset:var(--_nys-radiobutton-outline-offset)}.nys-radiobutton__main-container{display:flex;align-items:center}.nys-radiobutton__other-container{display:flex;padding-inline-start:calc(var(--_nys-radiobutton-size) + var(--_nys-radiobutton-gap))}.nys-radiobutton__main-container>nys-label{--_nys-label-font-weight: var(--_nys-radiobutton-font-weight--label);display:flex;padding-inline-start:var(--_nys-radiobutton-gap)}:host([tile]) .nys-radiobutton__main-container>nys-label{--_nys-description-font-style: normal}.nys-radiobutton:has(.nys-radiobutton__radio:disabled) .nys-radiobutton__main-container>nys-label,.nys-radiobutton:has(.nys-radiobutton__radio:disabled) .nys-radiobutton__main-container>nys-label *{cursor:not-allowed;--_nys-label-cursor: not-allowed;--_nys-label-color: var(--_nys-radiobutton-color--disabled);--_nys-description-color: var(--_nys-radiobutton-color--disabled);color:var(--_nys-radiobutton-color--disabled)}fieldset{all:unset;display:contents}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}`;
-var Rf = Object.defineProperty, Bf = Object.getOwnPropertyDescriptor, Pe = (r, e, t, n) => {
-  for (var o = n > 1 ? void 0 : n ? Bf(e, t) : e, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = (n ? i(e, t, o) : i(o)) || o);
+const Of = `:host{display:block;--_nys-radiobutton-size: var(--nys-size-400, 32px);--_nys-radiobutton-border-radius: var(--nys-radius-md, 4px);--_nys-radiobutton-border-width: var(--nys-border-width-md, 2px);--_nys-radiobutton-outline-color: var(--nys-color-focus, #004dd1);--_nys-radiobutton-outline-width: var(--nys-border-width-md, 2px);--_nys-radiobutton-outline-offset: var(--nys-space-2px, 2px);--_nys-radiobutton-gap: var(--nys-space-150, 12px);--_nys-radiogroup-gap: var(--nys-space-200, 16px);--_nys-radiobutton-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-radiobutton-font-size: var(--nys-font-size-ui-md, 16px);--_nys-radiobutton-font-weight--label: var(--nys-font-weight-regular, 400);--_nys-radiobutton-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-radiobutton-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-radiobutton-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-radiobutton-border-color: var(--nys-color-neutral-600, #62666a);--_nys-radiobutton-background-color--hover: var( --nys-color-neutral-50, #ededed );--_nys-radiobutton-border-color--hover: var(--nys-color-ink, #1b1b1b);--_nys-radiobutton-background-color--active: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-border-color--active: var(--nys-color-ink, #1b1b1b);--_nys-radiobutton-background-color--checked: var(--nys-color-theme, #154973);--_nys-radiobutton-background-color--disabled: var( --nys-color-ink-reverse, #f0f0f0 );--_nys-radiobutton-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-radiobutton-border-color--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-background-color--checked--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-border-color--checked--disabled: var( --nys-color-neutral-100, #d0d0ce )}:host([hidden]){display:none}:host([size=sm]){--_nys-radiobutton-size: var(--nys-size-300, 24px);--_nys-radiobutton-border-radius: var(--nys-radius-sm, 2px);--_nys-radiogroup-gap: var(--nys-space-100, 8px);--_nys-radiobutton-gap: var(--nys-space-100, 8px)}:host([size=md]){--_nys-radiobutton-size: var(--nys-size-400, 32px);--_nys-radiobutton-border-radius: var(--nys-radius-md, 4px);--_nys-radiogroup-gap: var(--nys-space-200, 16px);--_nys-radiobutton-gap: var(--nys-space-150, 12px)}:host([tile]){--_nys-radiobutton-font-weight--label: var(--nys-font-weight-semibold, 600);--_nys-radiobutton-border-width--tile: var(--nys-border-width-sm, 1px);--_nys-radiobutton-border-radius--tile: var(--nys-radius-md, 4px);--_nys-radiobutton-border-color--tile: var(--nys-color-neutral-100, #d0d0ce);--_nys-radiobutton-background-color--tile: var( --nys-color-ink-reverse, #ffffff );--_nys-radiobutton-padding--x--tile: var(--nys-space-250, 20px);--_nys-radiobutton-padding--y--tile: var(--nys-space-200, 16px);--_nys-radiobutton-border-color--tile--hover: var( --nys-color-neutral-700, #4a4d4f );--_nys-radiobutton-background-color--tile--hover: var( --nys-color-ink-reverse, #ffffff );--_nys-radiobutton-border-color--tile--active: var( --nys-color-neutral-900, #1b1b1b );--_nys-radiobutton-background-color--tile--active: var( --nys-color-ink-reverse, #ffffff );--_nys-radiobutton-border-color--tile--checked: var( --nys-color-theme-mid, #457aa5 );--_nys-radiobutton-background-color--tile--checked: var( --nys-color-theme-faint, #f7fafd );--_nys-radiobutton-border-color--tile--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-radiobutton-background-color--tile--disabled: var( --nys-color-ink-reverse, #ffffff )}:host([tile][size=sm]){--_nys-radiobutton-padding--x--tile: var(--nys-space-200, 16px);--_nys-radiobutton-padding--y--tile: var(--nys-space-150, 12px)}:host([tile][showError]){--_nys-radiobutton-border-color--tile: var(--nys-color-danger, #b52c2c);--_nys-radiobutton-border-color--tile--hover: var( --nys-color-danger, #b52c2c );--_nys-radiobutton-border-color--tile--active: var( --nys-color-danger, #b52c2c );--_nys-radiobutton-border-color--tile--checked: var( --nys-color-danger, #b52c2c )}.nys-radiogroup{display:flex;flex-direction:column;gap:var(--nys-space-200, 16px);font-family:var(--_nys-radiobutton-font-family);font-size:var(--_nys-radiobutton-font-size);line-height:var(--_nys-radiobutton-line-height)}.nys-radiogroup legend{margin-bottom:var(--nys-space-200, 16px)}.nys-radiogroup__content{gap:var(--_nys-radiogroup-gap);display:flex;flex-direction:column}.nys-radiobutton{display:flex;flex-direction:column;font-family:var(--_nys-radiobutton-font-family);font-size:var(--_nys-radiobutton-font-size);line-height:var(--_nys-radiobutton-line-height);border-radius:var(--_nys-radiobutton-border-radius--tile);border:var(--_nys-radiobutton-border-width--tile) solid var(--_nys-radiobutton-border-color--tile);background-color:var(--_nys-radiobutton-background-color--tile);padding:var(--_nys-radiobutton-padding--y--tile) var(--_nys-radiobutton-padding--x--tile)}.nys-radiobutton__radio{appearance:none;width:var(--_nys-radiobutton-size);height:var(--_nys-radiobutton-size);min-width:var(--_nys-radiobutton-size);min-height:var(--_nys-radiobutton-size);max-width:var(--_nys-radiobutton-size);max-height:var(--_nys-radiobutton-size);border:solid var(--_nys-radiobutton-border-width) var(--_nys-radiobutton-border-color);background-color:var(--_nys-radiobutton-background-color);border-radius:100%;background-repeat:no-repeat;background-position:center;background-size:contain;outline-offset:var(--_nys-radiobutton-outline-offset);outline:none;margin:0 0 auto;box-sizing:border-box}.nys-radiobutton:hover,.nys-radiobutton:hover *{cursor:pointer}.nys-radiobutton__radio:not(:disabled):checked{background-image:url('data:image/svg+xml;utf8,<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" stroke="white" stroke-width="6"/></svg>');background-color:var(--_nys-radiobutton-background-color--checked)}:host([tile]) .nys-radiobutton:has(.nys-radiobutton__radio:not(:disabled):checked){border-color:var(--_nys-radiobutton-border-color--tile--checked);background-color:var(--_nys-radiobutton-background-color--tile--checked)}:host([tile]) .nys-radiobutton:has(.nys-radiobutton__radio:not(:disabled):checked:hover){cursor:default}.nys-radiobutton__radio:disabled:checked{background-image:url('data:image/svg+xml;utf8,<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" stroke="white" stroke-width="6"/></svg>');border-color:var(--_nys-radiobutton-border-color--checked--disabled);background-color:var(--_nys-radiobutton-background-color--checked--disabled)}:host([tile]) .nys-radiobutton:has(.nys-radiobutton__radio:disabled){border-color:var(--_nys-radiobutton-border-color--tile--disabled);background-color:var(--_nys-radiobutton-background-color--tile--disabled)}.nys-radiobutton__radio:disabled{background-color:var(--_nys-radiobutton-background-color--disabled);border-color:var(--_nys-radiobutton-border-color--disabled);cursor:not-allowed}.nys-radiobutton__radio:hover:not(:disabled):not(:checked),.nys-radiobutton:hover .nys-radiobutton__radio:not(:disabled):not(:checked){border-color:var(--_nys-radiobutton-border-color--hover);background-color:var(--_nys-radiobutton-background-color--hover)}:host([tile]) .nys-radiobutton:hover:has(.nys-radiobutton__radio:not(:disabled):not(:checked)){border-color:var(--_nys-radiobutton-border-color--tile--hover);background-color:var(--_nys-radiobutton-background-color--tile--hover);outline:solid var(--_nys-radiobutton-border-width--tile) var(--_nys-radiobutton-border-color--tile--hover)}.nys-radiobutton__radio:active:not(:disabled):not(:checked),.nys-radiobutton:active .nys-radiobutton__radio:not(:disabled):not(:checked){border-color:var(--_nys-radiobutton-border-color--active);background-color:var(--_nys-radiobutton-background-color--active)}:host([tile]) .nys-radiobutton:active:has(.nys-radiobutton__radio:not(:disabled):not(:checked)){border-color:var(--_nys-radiobutton-border-color--tile--active);background-color:var(--_nys-radiobutton-background-color--tile--active);outline:solid var(--_nys-radiobutton-border-width--tile) var(--_nys-radiobutton-border-color--tile--active)}:host(:focus-visible){outline:none}:host(:focus-visible) .nys-radiobutton__radio{outline:solid var(--_nys-radiobutton-outline-width) var(--_nys-radiobutton-outline-color)}.nys-radiobutton__radio:focus-visible,.nys-radiobutton__radio--invalid-focus{outline:solid var(--_nys-radiobutton-outline-width) var(--_nys-radiobutton-outline-color);outline-offset:var(--_nys-radiobutton-outline-offset)}.nys-radiobutton__main-container{display:flex;align-items:center}.nys-radiobutton__other-container{display:flex;padding-inline-start:calc(var(--_nys-radiobutton-size) + var(--_nys-radiobutton-gap))}.nys-radiobutton__main-container>nys-label{--_nys-label-font-weight: var(--_nys-radiobutton-font-weight--label);display:flex;padding-inline-start:var(--_nys-radiobutton-gap)}:host([tile]) .nys-radiobutton__main-container>nys-label{--_nys-description-font-style: normal}.nys-radiobutton:has(.nys-radiobutton__radio:disabled) .nys-radiobutton__main-container>nys-label,.nys-radiobutton:has(.nys-radiobutton__radio:disabled) .nys-radiobutton__main-container>nys-label *{cursor:not-allowed;--_nys-label-cursor: not-allowed;--_nys-label-color: var(--_nys-radiobutton-color--disabled);--_nys-description-color: var(--_nys-radiobutton-color--disabled);color:var(--_nys-radiobutton-color--disabled)}fieldset{all:unset;display:contents}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}`;
+var Rf = Object.defineProperty, Bf = Object.getOwnPropertyDescriptor, Pe = (s, e, t, n) => {
+  for (var o = n > 1 ? void 0 : n ? Bf(e, t) : e, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = (n ? i(e, t, o) : i(o)) || o);
   return n && o && Rf(e, t, o), o;
 };
-const Ds = class Ds extends kt {
+const Dr = class Dr extends Ct {
   constructor() {
-    super(...arguments), this.id = "", this.name = "", this.required = !1, this.optional = !1, this.showError = !1, this.errorMessage = "", this.label = "", this.description = "", this.tile = !1, this.tooltip = "", this.form = null, this.size = "md", this._showOtherError = !1, this._value = null, this._syncingValueFromChildren = !1, this._slottedDescriptionText = "", this._radios = [], this.isMobile = !1, this._hasUserInteracted = !1, this._handleMobileQuery = () => {
+    super(...arguments), this.id = "", this.name = "", this.required = !1, this.optional = !1, this.label = "", this.description = "", this.tile = !1, this.tooltip = "", this.form = null, this.size = "md", this.errorMessage = "", this._showOtherError = !1, this._value = null, this._syncingValueFromChildren = !1, this._slottedDescriptionText = "", this._radios = [], this.isMobile = !1, this._hasUserInteracted = !1, this._handleMobileQuery = () => {
       this.isMobile = this._mobileQuery.matches;
     }, this._handleRadiobtnClick = (e, t) => {
       const n = this.shadowRoot?.querySelector(
@@ -12107,10 +12195,10 @@ const Ds = class Ds extends kt {
   // _manageRequire() makes from updated() is a no-op and Lit doesn't schedule
   // a second update (see lit.dev/msg/change-in-update).
   willUpdate(e) {
-    (e.has("required") || e.has("value")) && !this.showError && this.querySelector("nys-radiobutton") && (this.internalValidationMessage = this.required && !this._value ? "Please select an option." : "");
+    (e.has("required") || e.has("value")) && !this.componentErrorShowing && this.querySelector("nys-radiobutton") && (this.internalValidationMessage = this.required && !this._value ? "Please select an option." : "");
   }
   updated(e) {
-    (e.has("required") || e.has("value")) && (this.showError || this._manageRequire()), e.has("size") && this._updateRadioButtonsSize(), this._updateGroupTabIndex(), this._forwardRadioDescriptions();
+    (e.has("required") || e.has("value")) && (this.componentErrorShowing || this._manageRequire()), e.has("size") && this._updateRadioButtonsSize(), this._updateGroupTabIndex(), this._forwardRadioDescriptions();
   }
   /**
    * Form Integration
@@ -12163,40 +12251,17 @@ const Ds = class Ds extends kt {
         this.resolvedErrorMessage(),
         n ?? t
         // pass the custom element, not shadow input
-      )) : (this.showError = !1, this.internalValidationMessage = "", this.clearValidity());
+      )) : (this.setComponentError(!1), this.internalValidationMessage = "", this.clearValidity());
     }
   }
   // checkValidity()/reportValidity() come from NysFormControlElement and
   // consult ElementInternals, matching the sibling form controls. The
   // internals validity is kept current by _manageRequire and
   // _validateOtherAndEmitError.
-  // Core Keyboard & Click Logic
   _getAllRadios() {
     return Array.from(
       this.querySelectorAll("nys-radiobutton")
     );
-  }
-  // Arrow / Space / Enter navigation at group level
-  async _handleKeyDown(e) {
-    if (![
-      "ArrowUp",
-      "ArrowDown",
-      "ArrowLeft",
-      "ArrowRight",
-      " ",
-      "Enter"
-    ].includes(e.key) || (e.key === "ArrowLeft" || e.key === "ArrowRight") && e.composedPath().some((g) => g.tagName === "NYS-TEXTINPUT"))
-      return;
-    e.preventDefault();
-    const n = this._getAllRadios().filter((b) => !b.disabled), o = e.target, s = n.find(
-      (b) => this.shadowRoot?.querySelector(`#input-${b.id}`) === o
-    ) || n.find((b) => b.checked) || n[0];
-    let i = 0;
-    ["ArrowUp", "ArrowLeft"].includes(e.key) ? i = -1 : ["ArrowDown", "ArrowRight"].includes(e.key) && (i = 1);
-    let u = n.indexOf(s) + i;
-    u < 0 && (u = n.length - 1), u >= n.length && (u = 0);
-    const p = n[u];
-    this._selectRadio(p), await this.updateComplete, this._updateGroupTabIndex(), this.shadowRoot?.querySelector(`#input-${p.id}`)?.focus();
   }
   _updateGroupTabIndex() {
     const e = this._getAllRadios(), t = e.find((n) => n.checked && !n.disabled) || e.find((n) => !n.disabled);
@@ -12231,7 +12296,7 @@ const Ds = class Ds extends kt {
     if (e.checked || e.disabled) return;
     this._getAllRadios().forEach((n) => {
       n.checked = !1;
-    }), e.checked = !0, this._showOtherError = !1, this._hasUserInteracted = !1, this.name = e.name, this._setValueFromChild(e.value), this.setFormValue(e.value), this.internalValidationMessage = "", this.clearValidity(), this.showError = !1, this._updateGroupTabIndex(), this.requestUpdate(), J(this, "nys-change", {
+    }), e.checked = !0, this._showOtherError = !1, this._hasUserInteracted = !1, this.name = e.name, this._setValueFromChild(e.value), this.setFormValue(e.value), this.internalValidationMessage = "", this.clearValidity(), this.setComponentError(!1), this._updateGroupTabIndex(), this.requestUpdate(), J(this, "nys-change", {
       id: e.id,
       checked: e.checked,
       name: e.name,
@@ -12261,21 +12326,21 @@ const Ds = class Ds extends kt {
    */
   async _handleInvalid(e) {
     e.preventDefault();
-    const n = this._getAllRadios().find((s) => s.other && s.checked);
+    const n = this._getAllRadios().find((r) => r.other && r.checked);
     if (n && n.value.trim() === "") {
-      this.showError = !0, this._hasUserInteracted = !0, this._validateOtherAndEmitError(n), await this.updateComplete;
-      const s = this.shadowRoot?.querySelector("nys-textinput");
-      if (s) {
-        await s.updateComplete, s.focus();
+      this.setComponentError(!0), this._hasUserInteracted = !0, this._validateOtherAndEmitError(n), await this.updateComplete;
+      const r = this.shadowRoot?.querySelector("nys-textinput");
+      if (r) {
+        await r.updateComplete, r.focus();
         return;
       }
     }
-    this.showError = !0, await this._manageRequire();
+    this.setComponentError(!0), await this._manageRequire();
     const o = this._getAllRadios().find(
-      (s) => !s.disabled
+      (r) => !r.disabled
     );
     if (o) {
-      const s = () => {
+      const r = () => {
         const u = this.shadowRoot?.querySelector(
           `#input-${o.id}`
         );
@@ -12289,8 +12354,30 @@ const Ds = class Ds extends kt {
           return g.required && !x.some((k) => k.checked);
         }
         return typeof b.checkValidity == "function" && !b.checkValidity();
-      }) === this && s() : s();
+      }) === this && r() : r();
     }
+  }
+  // Arrow / Space / Enter navigation at group level
+  async _handleKeyDown(e) {
+    if (![
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      " ",
+      "Enter"
+    ].includes(e.key) || (e.key === "ArrowLeft" || e.key === "ArrowRight") && e.composedPath().some((g) => g.tagName === "NYS-TEXTINPUT"))
+      return;
+    e.preventDefault();
+    const n = this._getAllRadios().filter((b) => !b.disabled), o = e.target, r = n.find(
+      (b) => this.shadowRoot?.querySelector(`#input-${b.id}`) === o
+    ) || n.find((b) => b.checked) || n[0];
+    let i = 0;
+    ["ArrowUp", "ArrowLeft"].includes(e.key) ? i = -1 : ["ArrowDown", "ArrowRight"].includes(e.key) && (i = 1);
+    let u = n.indexOf(r) + i;
+    u < 0 && (u = n.length - 1), u >= n.length && (u = 0);
+    const p = n[u];
+    this._selectRadio(p), await this.updateComplete, this._updateGroupTabIndex(), this.shadowRoot?.querySelector(`#input-${p.id}`)?.focus();
   }
   _handleTextInput(e, t) {
     const n = t.target;
@@ -12320,7 +12407,7 @@ const Ds = class Ds extends kt {
       },
       this.resolvedErrorMessage(),
       n ?? e
-    ), this.showError = !0) : (this.internalValidationMessage = "", this.clearValidity(), this.showError = !1);
+    ), this.setComponentError(!0)) : (this.internalValidationMessage = "", this.clearValidity(), this.setComponentError(!1));
   }
   _handleOtherKeydown(e) {
     (e.key == "Space" || e.key === " ") && e.stopPropagation();
@@ -12440,11 +12527,11 @@ const Ds = class Ds extends kt {
       </fieldset>`;
   }
 };
-Ds.styles = $(Of), Ds.shadowRootOptions = {
+Dr.styles = E(Of), Dr.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
-let Ce = Ds;
+let Ce = Dr;
 Pe([
   l({ type: String, reflect: !0 })
 ], Ce.prototype, "id", 2);
@@ -12457,12 +12544,6 @@ Pe([
 Pe([
   l({ type: Boolean, reflect: !0 })
 ], Ce.prototype, "optional", 2);
-Pe([
-  l({ type: Boolean, reflect: !0 })
-], Ce.prototype, "showError", 2);
-Pe([
-  l({ type: String })
-], Ce.prototype, "errorMessage", 2);
 Pe([
   l({ type: String })
 ], Ce.prototype, "label", 2);
@@ -12482,6 +12563,12 @@ Pe([
   l({ type: String, reflect: !0 })
 ], Ce.prototype, "size", 2);
 Pe([
+  l({ type: String })
+], Ce.prototype, "errorMessage", 2);
+Pe([
+  l({ type: Boolean, reflect: !0, noAccessor: !0 })
+], Ce.prototype, "showError", 2);
+Pe([
   C()
 ], Ce.prototype, "_showOtherError", 2);
 Pe([
@@ -12497,9 +12584,9 @@ Pe([
   C()
 ], Ce.prototype, "isMobile", 2);
 customElements.get("nys-radiogroup") || customElements.define("nys-radiogroup", Ce);
-var Pf = Object.defineProperty, Kr = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+var Pf = Object.defineProperty, Ks = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Pf(e, t, o), o;
 };
 class Tn extends P {
@@ -12527,31 +12614,35 @@ class Tn extends P {
     `;
   }
 }
-Kr([
+Ks([
   l({ type: Boolean, reflect: !0 })
 ], Tn.prototype, "disabled");
-Kr([
+Ks([
   l({ type: Boolean, reflect: !0 })
 ], Tn.prototype, "selected");
-Kr([
+Ks([
   l({ type: String })
 ], Tn.prototype, "value");
-Kr([
+Ks([
   l({ type: String })
 ], Tn.prototype, "label");
-Kr([
+Ks([
   l({ type: Boolean, reflect: !0 })
 ], Tn.prototype, "hidden");
 customElements.get("nys-option") || customElements.define("nys-option", Tn);
-const Ff = ':host{--_nys-select-width: 100%;--_nys-select-height: var(--nys-size-500, 40px);--_nys-select-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-select-font-size: var(--nys-font-size-ui-md, 16px);--_nys-select-font-weight: var(--nys-font-weight-regular, 400);--_nys-select-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-select-gap: var(--nys-space-50, 4px);--_nys-select-border-radius: var(--nys-radius-md, 4px);--_nys-select-padding: var(--nys-space-100, 8px) var(--nys-space-400, 32px) var(--nys-space-100, 8px) var(--nys-space-100, 8px);--_nys-select-color: var(--nys-color-text, #1b1b1b);--_nys-select-color--error: var( --nys-color-danger, var(--nys-color-red-600, #b52c2c) );--_nys-select-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-select-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-select-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-select-border-width: var(--nys-border-width-sm, 1px);--_nys-select-border-color: var(--nys-color-neutral-400, #909395);--_nys-select-border-color--hover: var(--nys-color-neutral-900, #1b1b1b);--_nys-select-border-color--focus: var(--nys-color-focus, #004dd1);--_nys-select-border-color--disabled: var(--nys-color-neutral-200, #bec0c1);--_nys-select-border-default: var(--nys-border-width-sm, 1px) solid var(--nys-color-neutral-400, #909395)}:host([inverted]){--_nys-select-border-color--focus: var(--nys-color-focus-reverse, #7aa5e7)}.nys-select{display:flex;flex-direction:column;gap:var(--_nys-select-gap);font-family:var(--_nys-select-font-family)}.nys-select__select{color:var(--_nys-select-color);font-weight:var(--_nys-select-font-weight);font-family:var(--_nys-select-font-family);border-radius:var(--_nys-select-border-radius);border:solid var(--_nys-select-border-width) var(--_nys-select-border-color);font-size:var(--_nys-select-font-size);padding:var(--_nys-select-padding);width:var(--_nys-select-width);height:var(--_nys-select-height);max-width:100%;text-indent:1px;background:var(--_nys-select-background-color);appearance:none;text-overflow:ellipsis}.nys-select__selectwrapper{position:relative;display:inline-block;width:var(--_nys-select-width);max-width:100%}.nys-select__icon{color:var(--_nys-select-color);position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none}:host([width=sm]){--_nys-select-width: var(--nys-select-form-width-sm, 88px)}:host([width=md]){--_nys-select-width: var(--nys-select-form-width-md, 200px)}:host([width=lg]){--_nys-select-width: var(--nys-select-form-width-lg, 384px)}:host([width=full]){--_nys-select-width: 100%;flex:1}.nys-select__select:hover:not(:disabled){cursor:pointer;border-color:var(--_nys-select-border-color--hover);outline:solid var(--_nys-select-border-width) var(--_nys-select-border-color--hover)}.nys-select__select:focus{border-color:var(--_nys-select-border-color--focus);outline:solid var(--_nys-select-border-width) var(--_nys-select-border-color--focus)}.nys-select__select:disabled{background-color:var(--_nys-select-background-color--disabled);border-color:var(--_nys-select-border-color--disabled);cursor:not-allowed;color:var(--_nys-select-color--disabled)}.nys-select__select:disabled~.nys-select__icon{color:var(--_nys-select-color--disabled)}:host([showError]){--_nys-select-border-default: var(--nys-border-width-sm, 1px) solid var(--_nys-select-color--error)}';
-var Nf = Object.defineProperty, rt = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const Ff = ':host{display:block;--_nys-select-width: 100%;--_nys-select-height: var(--nys-size-500, 40px);--_nys-select-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-select-font-size: var(--nys-font-size-ui-md, 16px);--_nys-select-font-weight: var(--nys-font-weight-regular, 400);--_nys-select-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-select-gap: var(--nys-space-50, 4px);--_nys-select-border-radius: var(--nys-radius-md, 4px);--_nys-select-padding: var(--nys-space-100, 8px) var(--nys-space-400, 32px) var(--nys-space-100, 8px) var(--nys-space-100, 8px);--_nys-select-color: var(--nys-color-text, #1b1b1b);--_nys-select-color--error: var( --nys-color-danger, var(--nys-color-red-600, #b52c2c) );--_nys-select-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-select-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-select-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-select-border-width: var(--nys-border-width-sm, 1px);--_nys-select-border-color: var(--nys-color-neutral-400, #909395);--_nys-select-border-color--hover: var(--nys-color-neutral-900, #1b1b1b);--_nys-select-border-color--focus: var(--nys-color-focus, #004dd1);--_nys-select-border-color--disabled: var(--nys-color-neutral-200, #bec0c1);--_nys-select-border-default: var(--nys-border-width-sm, 1px) solid var(--nys-color-neutral-400, #909395)}:host([hidden]){display:none}:host([inverted]){--_nys-select-border-color--focus: var(--nys-color-focus-reverse, #7aa5e7)}.nys-select{display:flex;flex-direction:column;gap:var(--_nys-select-gap);font-family:var(--_nys-select-font-family)}.nys-select__select{color:var(--_nys-select-color);font-weight:var(--_nys-select-font-weight);font-family:var(--_nys-select-font-family);border-radius:var(--_nys-select-border-radius);border:solid var(--_nys-select-border-width) var(--_nys-select-border-color);font-size:var(--_nys-select-font-size);padding:var(--_nys-select-padding);width:var(--_nys-select-width);height:var(--_nys-select-height);max-width:100%;text-indent:1px;background:var(--_nys-select-background-color);appearance:none;text-overflow:ellipsis}.nys-select__selectwrapper{position:relative;display:inline-block;width:var(--_nys-select-width);max-width:100%}.nys-select__icon{color:var(--_nys-select-color);position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none}:host([width=sm]){--_nys-select-width: var(--nys-select-form-width-sm, 88px)}:host([width=md]){--_nys-select-width: var(--nys-select-form-width-md, 200px)}:host([width=lg]){--_nys-select-width: var(--nys-select-form-width-lg, 384px)}:host([width=full]){--_nys-select-width: 100%;flex:1}.nys-select__select:hover:not(:disabled){cursor:pointer;border-color:var(--_nys-select-border-color--hover);outline:solid var(--_nys-select-border-width) var(--_nys-select-border-color--hover)}.nys-select__select:focus{border-color:var(--_nys-select-border-color--focus);outline:solid var(--_nys-select-border-width) var(--_nys-select-border-color--focus)}.nys-select__select:disabled{background-color:var(--_nys-select-background-color--disabled);border-color:var(--_nys-select-border-color--disabled);cursor:not-allowed;color:var(--_nys-select-color--disabled)}.nys-select__select:disabled~.nys-select__icon{color:var(--_nys-select-color--disabled)}:host([showError]){--_nys-select-border-default: var(--nys-border-width-sm, 1px) solid var(--_nys-select-color--error)}';
+var Nf = Object.defineProperty, Ke = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Nf(e, t, o), o;
 };
-const Ls = class Ls extends kt {
+const Lr = class Lr extends Ct {
   constructor() {
-    super(...arguments), this.id = "", this.name = "", this.label = "", this.description = "", this.ariaLabel = "", this.value = "", this.disabled = !1, this.required = !1, this.optional = !1, this.tooltip = "", this.form = null, this.inverted = !1, this.showError = !1, this.errorMessage = "", this.width = "full", this._hasUserInteracted = !1;
+    super(...arguments), this.id = "", this.name = "", this.label = "", this.description = "", this.ariaLabel = "", this.value = "", this.disabled = !1, this.required = !1, this.optional = !1, this._placeholderToggled = !1, this.tooltip = "", this.form = null, this.inverted = !1, this.showError = !1, this.errorMessage = "", this.width = "full", this._hasUserInteracted = !1;
+  }
+  /** True while a placeholder option is rendered, including a blank one. */
+  get _hasPlaceholder() {
+    return this.placeholder != null;
   }
   // need this flag for "eager mode"
   /**
@@ -12579,7 +12670,7 @@ const Ls = class Ls extends kt {
     }), e.assignedElements({ flatten: !0 }).forEach((i) => {
       if (i instanceof Tn) {
         const u = document.createElement("option");
-        u.value = i.value, u.textContent = i.label || i.textContent?.trim() || "", u.disabled = i.disabled, u.selected = i.selected, t.appendChild(u);
+        u.value = i.value, u.textContent = i.label || i.textContent?.trim() || "", u.disabled = i.disabled, u.defaultSelected = i.selected, u.selected = i.selected, t.appendChild(u);
         return;
       }
       if (i.tagName === "OPTION") {
@@ -12592,7 +12683,7 @@ const Ls = class Ls extends kt {
         u.label = i.label, i.disabled && (u.disabled = !0), Array.from(i.children).forEach((p) => {
           if (p instanceof Tn) {
             const b = document.createElement("option");
-            b.value = p.value, b.textContent = p.label || p.textContent?.trim() || "", b.disabled = p.disabled, b.selected = p.selected, u.appendChild(b);
+            b.value = p.value, b.textContent = p.label || p.textContent?.trim() || "", b.disabled = p.disabled, b.defaultSelected = p.selected, b.selected = p.selected, u.appendChild(b);
           } else if (p.tagName === "OPTION") {
             const b = p.cloneNode(!0);
             u.appendChild(b);
@@ -12604,8 +12695,18 @@ const Ls = class Ls extends kt {
       t.value = this.value;
       return;
     }
-    const s = Array.from(t.options).find((i) => i.selected);
-    s && (this.value = s.value, this.setFormValue(this.value));
+    const r = Array.from(t.options).find((i) => i.selected);
+    r && (this.value = r.value, this.setFormValue(this.value));
+  }
+  /**
+   * The value a native `<select>` resets to: the option marked `selected` in
+   * markup, else the first enabled option (the placeholder option, when rendered).
+   */
+  _getDefaultValue() {
+    const e = this.shadowRoot?.querySelector("select");
+    if (!e) return "";
+    const t = Array.from(e.options);
+    return (t.find((o) => o.defaultSelected) ?? t.find((o) => !o.disabled && !o.closest("optgroup[disabled]")))?.value ?? "";
   }
   /**
    * Form Integration
@@ -12639,9 +12740,9 @@ const Ls = class Ls extends kt {
   }
   // This callback is automatically called when the parent form is reset.
   formResetCallback() {
-    this.value = "";
+    this.value = this._getDefaultValue();
     const e = this.shadowRoot?.querySelector("select");
-    e && (e.value = "", Array.from(e.options).forEach((t) => t.selected = !1)), this.showError = !1, this.internalValidationMessage = "", this.clearValidity(), this.requestUpdate();
+    e && (e.value = this.value), this.showError = !1, this.internalValidationMessage = "", this.clearValidity(), this.requestUpdate();
   }
   /**
    * Functions
@@ -12687,7 +12788,7 @@ const Ls = class Ls extends kt {
   // _manageRequire() makes from firstUpdated()/updated() is a no-op and Lit
   // doesn't schedule a second update (see lit.dev/msg/change-in-update).
   willUpdate(e) {
-    super.willUpdate(e), (!this.hasUpdated || e.has("value") || e.has("required")) && (this.internalValidationMessage = this.required && !this.value ? "This field is required." : "");
+    super.willUpdate(e), this._placeholderToggled = this.hasUpdated && e.has("placeholder") && e.get("placeholder") != null !== this._hasPlaceholder, (!this.hasUpdated || e.has("value") || e.has("required")) && (this.internalValidationMessage = this.required && !this.value ? "This field is required." : "");
   }
   // Check if the current value matches any option, and if so, set it as selected
   updated(e) {
@@ -12695,7 +12796,9 @@ const Ls = class Ls extends kt {
       const t = this.shadowRoot?.querySelector("select");
       t && (t.value = this.value), this._setValue();
     }
-    e.has("required") && !e.has("value") && this._manageRequire();
+    e.has("required") && !e.has("value") && this._manageRequire(), this._placeholderToggled && this.updateComplete.then(() => {
+      this.value = this._getDefaultValue();
+    });
   }
   render() {
     return y`
@@ -12735,7 +12838,7 @@ const Ls = class Ls extends kt {
             @blur="${this._handleBlur}"
             @change="${this._handleChange}"
           >
-            <option data-native hidden disabled value=""></option>
+            ${this._hasPlaceholder ? y`<option data-native value="">${this.placeholder}</option>` : W}
           </select>
           <slot
             style="display: none;"
@@ -12756,61 +12859,64 @@ const Ls = class Ls extends kt {
     `;
   }
 };
-Ls.styles = $(Ff), Ls.shadowRootOptions = {
+Lr.styles = E(Ff), Lr.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
-let Ie = Ls;
-rt([
+let ze = Lr;
+Ke([
   l({ type: String, reflect: !0 })
-], Ie.prototype, "id");
-rt([
+], ze.prototype, "id");
+Ke([
   l({ type: String, reflect: !0 })
-], Ie.prototype, "name");
-rt([
+], ze.prototype, "name");
+Ke([
   l({ type: String })
-], Ie.prototype, "label");
-rt([
+], ze.prototype, "label");
+Ke([
   l({ type: String })
-], Ie.prototype, "description");
-rt([
+], ze.prototype, "description");
+Ke([
   l({ type: String })
-], Ie.prototype, "ariaLabel");
-rt([
+], ze.prototype, "ariaLabel");
+Ke([
   l({ type: String })
-], Ie.prototype, "value");
-rt([
+], ze.prototype, "value");
+Ke([
   l({ type: Boolean, reflect: !0 })
-], Ie.prototype, "disabled");
-rt([
+], ze.prototype, "disabled");
+Ke([
   l({ type: Boolean, reflect: !0 })
-], Ie.prototype, "required");
-rt([
+], ze.prototype, "required");
+Ke([
   l({ type: Boolean, reflect: !0 })
-], Ie.prototype, "optional");
-rt([
-  l({ type: String })
-], Ie.prototype, "tooltip");
-rt([
+], ze.prototype, "optional");
+Ke([
   l({ type: String, reflect: !0 })
-], Ie.prototype, "form");
-rt([
-  l({ type: Boolean, reflect: !0 })
-], Ie.prototype, "inverted");
-rt([
-  l({ type: Boolean, reflect: !0 })
-], Ie.prototype, "showError");
-rt([
+], ze.prototype, "placeholder");
+Ke([
   l({ type: String })
-], Ie.prototype, "errorMessage");
-rt([
+], ze.prototype, "tooltip");
+Ke([
   l({ type: String, reflect: !0 })
-], Ie.prototype, "width");
-customElements.get("nys-select") || customElements.define("nys-select", Ie);
-const qf = '@charset "UTF-8";:host{--_nys-skipnav-padding--y: var(--nys-space-100, 8px);--_nys-skipnav-padding--x: var(--nys-space-200, 16px);--_nys-skipnav-gap: var(--nys-space-100, 8px);--_nys-skipnav-border-width: var(--nys-border-width-md, 2px);--_nys-skipnav-border-color: var(--nys-color-link, #004dd1);--_nys-skipnav-border-radius: var(--nys-radius-sm, 2px);--_nys-skipnav-outline-width: var(--nys-border-width-md, 2px);--_nys-skipnav-outline-offset: var(--nys-space-2px, 2px);--_nys-skipnav-outline-color: var(--nys-color-focus, #004dd1);--_nys-skipnav-font-size: var(--nys-font-size-ui-md, 16px);--_nys-skipnav-font-weight: var(--nys-font-weight-semibold, 600);--_nys-skipnav-letter-spacing: var(--nys-font-letterspacing-ui-md, .044px);--_nys-skipnav-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-skipnav-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-skipnav-color: var(--nys-color-link, #004dd1);--_nys-skipnav-background-color: var(--nys-color-surface, #ffffff)}.nys-skipnav__link{position:absolute;left:auto;top:-4.8rem;display:inline-flex;padding:var(--_nys-skipnav-padding--y) var(--_nys-skipnav-padding--x);align-items:flex-end;gap:var(--_nys-skipnav-gap);background:var(--_nys-skipnav-background-color);color:var(--_nys-skipnav-color);border:var(--_nys-skipnav-border-width) solid var(--_nys-skipnav-border-color);border-radius:var(--_nys-skipnav-border-radius);font-family:var(--_nys-skipnav-font-family);font-size:var(--_nys-skipnav-font-size);font-style:normal;font-weight:var(--_nys-skipnav-font-weight);line-height:var(--_nys-skipnav-line-height);letter-spacing:var(--_nys-skipnav-letter-spacing);text-decoration-line:underline;text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:7%;text-underline-offset:auto;text-underline-position:from-font;z-index:100;transition:.15s ease-in-out}.nys-skipnav__link:focus,.nys-skipnav__link.show{top:0;left:auto}.nys-skipnav__link:focus-visible{outline:solid var(--_nys-skipnav-outline-width) var(--_nys-skipnav-outline-color);outline-offset:var(--_nys-skipnav-outline-offset)}';
-var Vf = Object.defineProperty, id = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+], ze.prototype, "form");
+Ke([
+  l({ type: Boolean, reflect: !0 })
+], ze.prototype, "inverted");
+Ke([
+  l({ type: Boolean, reflect: !0 })
+], ze.prototype, "showError");
+Ke([
+  l({ type: String })
+], ze.prototype, "errorMessage");
+Ke([
+  l({ type: String, reflect: !0 })
+], ze.prototype, "width");
+customElements.get("nys-select") || customElements.define("nys-select", ze);
+const qf = '@charset "UTF-8";:host{display:block;--_nys-skipnav-padding--y: var(--nys-space-100, 8px);--_nys-skipnav-padding--x: var(--nys-space-200, 16px);--_nys-skipnav-gap: var(--nys-space-100, 8px);--_nys-skipnav-border-width: var(--nys-border-width-md, 2px);--_nys-skipnav-border-color: var(--nys-color-link, #004dd1);--_nys-skipnav-border-radius: var(--nys-radius-sm, 2px);--_nys-skipnav-outline-width: var(--nys-border-width-md, 2px);--_nys-skipnav-outline-offset: var(--nys-space-2px, 2px);--_nys-skipnav-outline-color: var(--nys-color-focus, #004dd1);--_nys-skipnav-font-size: var(--nys-font-size-ui-md, 16px);--_nys-skipnav-font-weight: var(--nys-font-weight-semibold, 600);--_nys-skipnav-letter-spacing: var(--nys-font-letterspacing-ui-md, .044px);--_nys-skipnav-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-skipnav-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-skipnav-color: var(--nys-color-link, #004dd1);--_nys-skipnav-background-color: var(--nys-color-surface, #ffffff)}:host([hidden]){display:none}.nys-skipnav__link{position:absolute;left:auto;top:-4.8rem;display:inline-flex;padding:var(--_nys-skipnav-padding--y) var(--_nys-skipnav-padding--x);align-items:flex-end;gap:var(--_nys-skipnav-gap);background:var(--_nys-skipnav-background-color);color:var(--_nys-skipnav-color);border:var(--_nys-skipnav-border-width) solid var(--_nys-skipnav-border-color);border-radius:var(--_nys-skipnav-border-radius);font-family:var(--_nys-skipnav-font-family);font-size:var(--_nys-skipnav-font-size);font-style:normal;font-weight:var(--_nys-skipnav-font-weight);line-height:var(--_nys-skipnav-line-height);letter-spacing:var(--_nys-skipnav-letter-spacing);text-decoration-line:underline;text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:7%;text-underline-offset:auto;text-underline-position:from-font;z-index:100;transition:.15s ease-in-out}.nys-skipnav__link:focus,.nys-skipnav__link.show{top:0;left:auto}.nys-skipnav__link:focus-visible{outline:solid var(--_nys-skipnav-outline-width) var(--_nys-skipnav-outline-color);outline-offset:var(--_nys-skipnav-outline-offset)}';
+var Vf = Object.defineProperty, id = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Vf(e, t, o), o;
 };
 const Ha = class Ha extends I {
@@ -12834,9 +12940,9 @@ const Ha = class Ha extends I {
   _handleBlur() {
     this.shadowRoot?.querySelector(".nys-skipnav__link")?.classList.remove("show");
   }
-  _handleClick() {
-    const e = (this.href || "#main-content").replace("#", ""), t = document.getElementById(e);
-    t && (t.setAttribute("tabindex", "-1"), t.focus(), t.style.outline = "none");
+  _handleClick(e) {
+    const t = (this.href || "#main-content").replace("#", ""), n = document.getElementById(t);
+    n && (e.preventDefault(), n.setAttribute("tabindex", "-1"), n.focus(), n.style.outline = "none");
   }
   render() {
     return y`
@@ -12855,19 +12961,19 @@ const Ha = class Ha extends I {
     `;
   }
 };
-Ha.styles = $(qf);
-let Nr = Ha;
+Ha.styles = E(qf);
+let Ns = Ha;
 id([
   l({ type: String, reflect: !0 })
-], Nr.prototype, "id");
+], Ns.prototype, "id");
 id([
   l({ type: String })
-], Nr.prototype, "href");
-customElements.get("nys-skipnav") || customElements.define("nys-skipnav", Nr);
-const ad = ':host{--_nys-stepper-font-size: var(--nys-font-size-ui-md, 16px);--_nys-stepper-font-weight: var(--nys-font-weight-semibold, 600);--_nys-stepper-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-stepper-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-step-color: var(--nys-color-text, #1b1b1b);--_nys-stepper-background-color: var(--nys-color-surface-raised, #f6f6f6)}.nys-stepper{font-family:var(--_nys-stepper-font-family);font-size:var(--_nys-stepper-font-size);font-weight:var(--_nys-stepper-font-weight);line-height:var(--_nys-stepper-line-height);display:flex;flex-direction:column;counter-reset:step;background-color:var(--_nys-stepper-background-color);max-width:100%;height:100%}.nys-stepper__header{display:flex;flex-direction:column;padding:var(--nys-space-400, 32px) var(--nys-space-400, 32px) var(--nys-space-150, 12px)}::slotted(div[slot=actions]){display:flex;flex-wrap:wrap;justify-content:flex-start;gap:var(--nys-space-100, 8px);margin-bottom:var(--nys-space-300, 24px)}.nys-stepper__counter{display:none;text-decoration:underline;text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:7%;text-underline-offset:auto;text-underline-position:from-font;color:var(--nys-color-text, #1b1b1b);text-overflow:ellipsis;font-family:var(--nys-font-family-ui, "Proxima Nova");font-size:var(--nys-font-size-ui-md, 16px);font-style:normal;font-weight:400;line-height:var(--nys-font-size-ui-md, 16px);cursor:pointer;width:fit-content}.nys-stepper__steps{list-style:none;margin:0;display:flex;flex-direction:column;padding:var(--nys-space-150, 12px) var(--nys-space-400, 32px) var(--nys-space-400, 32px);overflow-y:scroll;height:fit-content;height:-moz-available;scrollbar-width:none;background:linear-gradient(var(--nys-color-surface-raised, #f6f6f6) 30%,rgba(255,255,255,0)) center top,linear-gradient(rgba(255,255,255,0),var(--nys-color-surface-raised, #f6f6f6) 70%) center bottom,linear-gradient(to bottom,#63636333,#0000) top,linear-gradient(to top,#63636333,#0000) bottom;background-repeat:no-repeat;background-size:100% 40px,100% 40px,100% 14px,100% 14px;background-attachment:local,local,scroll,scroll;background-color:var(--nys-color-surface-raised, #f6f6f6)}.nys-step{position:relative;counter-increment:step;display:flex;flex-direction:column}.nys-step__contentwrapper{appearance:none;-webkit-appearance:none;background:none;border:none;margin:0;padding:0;font:inherit;color:inherit;text-align:inherit;display:flex;flex-direction:row;align-items:center;gap:var(--nys-space-150, 12px);cursor:default;width:fit-content}.nys-step__contentwrapper:focus-visible{outline:solid var(--nys-color-focus, #004dd1) var(--nys-border-width-md, 2px);outline-offset:var(--nys-space-2px, 2px);border-radius:var(--nys-radius-md, 4px)}.nys-step__linewrapper{width:24px;display:flex;justify-content:center}.nys-step__line{width:var(--nys-size-1px, 1px);height:var(--nys-size-300, 24px);border-radius:var(--nys-radius-round, 1776px);background:var(--nys-color-black-transparent-200, rgba(27, 27, 27, .2));margin:var(--nys-space-100, 8px) 0}.nys-step__number{border-radius:var(--nys-radius-round, 1776px);border:var(--nys-size-1px, 1px) solid var(--nys-color-neutral-400, #909395);background:var(--nys-color-white-transparent-900, rgba(255, 255, 255, .9));width:var(--nys-size-300, 24px);min-width:var(--nys-size-300, 24px);max-width:var(--nys-size-300, 24px);height:var(--nys-size-300, 24px);min-height:var(--nys-size-300, 24px);max-height:var(--nys-size-300, 24px);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--nys-color-text, #1b1b1b)}:host([previous]) .nys-step__number,:host([previous]) .nys-step__line,:host([current]) .nys-step__number,:host([current]) .nys-step__line{background-color:var(--nys-color-theme-stronger, #081b2b);color:var(--nys-color-text-reverse, #ffffff);border-color:var(--nys-color-theme-stronger, #081b2b)}:host([selected]) .nys-step__number{background-color:var(--nys-color-theme, #154973);color:var(--nys-color-text-reverse, #ffffff);border-color:var(--nys-color-theme, #154973);outline:var(--nys-size-50, 4px) solid var(--nys-color-theme-weak, #cddde9)}:host([first]) .nys-step__linewrapper{display:none!important}.nys-step__content{display:flex;flex-direction:column;gap:var(--nys-space-100, 8px)}.nys-step__label{color:var(--_nys-step-color);font-family:var(--_nys-stepper-font-family);font-size:var(--_nys-stepper-font-size);font-weight:var(--_nys-stepper-font-weight);line-height:var(--_nys-stepper-line-height);line-height:var(--nys-font-size-ui-md, 16px);letter-spacing:var(--nys-font-letterspacing-ui-md, .044px);text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:var(7%, 1.12px);text-underline-offset:auto}:host([current]) .nys-step__label,:host([previous]) .nys-step__label{text-decoration-line:underline}:host([current]) .nys-step__contentwrapper,:host([previous]) .nys-step__contentwrapper{cursor:pointer}:host([selected]) .nys-step__label{font-weight:700;text-decoration-line:none}:host([selected]) .nys-step__contentwrapper{cursor:default}:host([selected]) .nys-step__contentwrapper:focus-visible{outline-offset:6px}@media(max-width:1023px){.nys-stepper{max-width:1023px;width:100%}.nys-stepper__header{flex-direction:row-reverse;justify-content:space-between;padding:var(--nys-space-150, 12px);gap:var(--nys-space-200, 16px)}.nys-stepper__headertext{flex:1 1 0;min-width:0}::slotted(div[slot=actions]){margin-bottom:0;min-width:0;justify-content:end}.nys-stepper__counter{display:block}.nys-stepper__steps{flex-direction:row;gap:var(--nys-space-2px, 2px);padding:0}.nys-stepper__steps slot::slotted(*){flex:1}.nys-step__number{border-radius:0;border:none;background-color:var(--nys-color-neutral-200, #bec0c1);height:var(--nys-size-100, 8px);min-height:var(--nys-size-100, 8px);max-height:var(--nys-size-100, 8px);width:100%;min-width:100%;max-width:100%;color:transparent}:host([previous]) .nys-step__number,:host([current]) .nys-step__number{background-color:var(--nys-color-neutral-900, #1b1b1b);color:transparent}:host([selected]) .nys-step__number{background-color:var(--nys-color-theme-mid, #457aa5);outline:none}.nys-step__content,.nys-step__linewrapper{display:none}.nys-step__contentwrapper{cursor:default;pointer-events:none;width:auto}:host([isCompactExpanded]) .nys-step__content,:host([isCompactExpanded]) .nys-step__linewrapper{display:flex}:host([isCompactExpanded]) .nys-stepper__header{padding-bottom:var(--nys-space-250, 20px)}:host([isCompactExpanded]) .nys-stepper__steps{width:-webkit-fill-available;width:-moz-available;z-index:9999;overflow-y:auto;flex-direction:column;gap:0;padding:var(--nys-space-150, 12px) var(--nys-space-400, 32px) var(--nys-space-400, 32px)}:host([isCompactExpanded]) .nys-stepper__steps slot::slotted(*){flex:none}:host([isCompactExpanded]) .nys-step__number{border-radius:var(--nys-radius-round, 1776px);border:1px solid var(--nys-color-neutral-400, #909395);background:var(--nys-color-white-transparent-900, rgba(255, 255, 255, .9));width:var(--nys-space-300, 24px);min-width:var(--nys-space-300, 24px);max-width:var(--nys-space-300, 24px);height:var(--nys-space-300, 24px);min-height:var(--nys-space-300, 24px);max-height:var(--nys-space-300, 24px);color:var(--nys-color-text, #1b1b1b)}:host([isCompactExpanded][previous]) .nys-step__number,:host([isCompactExpanded][previous]) .nys-step__line,:host([isCompactExpanded][current]) .nys-step__number,:host([isCompactExpanded][current]) .nys-step__line{background:var(--nys-color-theme-stronger, #081b2b);color:var(--nys-color-text-reverse, #ffffff);border-color:var(--nys-color-theme-stronger, #081b2b)}:host([isCompactExpanded][selected]) .nys-step__number{background:var(--nys-color-theme, #154973);color:var(--nys-color-text-reverse, #ffffff);border-color:var(--nys-color-theme, #154973);outline:4px solid var(--nys-color-theme-weak, #cddde9)}:host([isCompactExpanded]) .nys-step__contentwrapper{pointer-events:all}}';
-var Hf = Object.defineProperty, Bn = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+], Ns.prototype, "href");
+customElements.get("nys-skipnav") || customElements.define("nys-skipnav", Ns);
+const ad = ':host{display:block;--_nys-stepper-font-size: var(--nys-font-size-ui-md, 16px);--_nys-stepper-font-weight: var(--nys-font-weight-semibold, 600);--_nys-stepper-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-stepper-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-step-color: var(--nys-color-text, #1b1b1b);--_nys-stepper-background-color: var(--nys-color-surface-raised, #f6f6f6)}:host([hidden]){display:none}.nys-stepper{font-family:var(--_nys-stepper-font-family);font-size:var(--_nys-stepper-font-size);font-weight:var(--_nys-stepper-font-weight);line-height:var(--_nys-stepper-line-height);display:flex;flex-direction:column;counter-reset:step;background-color:var(--_nys-stepper-background-color);max-width:100%;height:100%}.nys-stepper__header{display:flex;flex-direction:column;padding:var(--nys-space-400, 32px) var(--nys-space-400, 32px) var(--nys-space-150, 12px)}::slotted(div[slot=actions]){display:flex;flex-wrap:wrap;justify-content:flex-start;gap:var(--nys-space-100, 8px);margin-bottom:var(--nys-space-300, 24px)}.nys-stepper__counter{display:none;text-decoration:underline;text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:7%;text-underline-offset:auto;text-underline-position:from-font;color:var(--nys-color-text, #1b1b1b);text-overflow:ellipsis;font-family:var(--nys-font-family-ui, "Proxima Nova");font-size:var(--nys-font-size-ui-md, 16px);font-style:normal;font-weight:400;line-height:var(--nys-font-size-ui-md, 16px);cursor:pointer;width:fit-content}.nys-stepper__steps{list-style:none;margin:0;display:flex;flex-direction:column;padding:var(--nys-space-150, 12px) var(--nys-space-400, 32px) var(--nys-space-400, 32px);overflow-y:scroll;height:fit-content;height:-moz-available;scrollbar-width:none;background:linear-gradient(var(--nys-color-surface-raised, #f6f6f6) 30%,rgba(255,255,255,0)) center top,linear-gradient(rgba(255,255,255,0),var(--nys-color-surface-raised, #f6f6f6) 70%) center bottom,linear-gradient(to bottom,#63636333,#0000) top,linear-gradient(to top,#63636333,#0000) bottom;background-repeat:no-repeat;background-size:100% 40px,100% 40px,100% 14px,100% 14px;background-attachment:local,local,scroll,scroll;background-color:var(--nys-color-surface-raised, #f6f6f6)}.nys-step{position:relative;counter-increment:step;display:flex;flex-direction:column}.nys-step__contentwrapper{appearance:none;-webkit-appearance:none;background:none;border:none;margin:0;padding:0;font:inherit;color:inherit;text-align:inherit;display:flex;flex-direction:row;align-items:center;gap:var(--nys-space-150, 12px);cursor:default;width:fit-content}.nys-step__contentwrapper:focus-visible{outline:solid var(--nys-color-focus, #004dd1) var(--nys-border-width-md, 2px);outline-offset:var(--nys-space-2px, 2px);border-radius:var(--nys-radius-md, 4px)}.nys-step__linewrapper{width:24px;display:flex;justify-content:center}.nys-step__line{width:var(--nys-size-1px, 1px);height:var(--nys-size-300, 24px);border-radius:var(--nys-radius-round, 1776px);background:var(--nys-color-black-transparent-200, rgba(27, 27, 27, .2));margin:var(--nys-space-100, 8px) 0}.nys-step__number{border-radius:var(--nys-radius-round, 1776px);border:var(--nys-size-1px, 1px) solid var(--nys-color-neutral-400, #909395);background:var(--nys-color-white-transparent-900, rgba(255, 255, 255, .9));width:var(--nys-size-300, 24px);min-width:var(--nys-size-300, 24px);max-width:var(--nys-size-300, 24px);height:var(--nys-size-300, 24px);min-height:var(--nys-size-300, 24px);max-height:var(--nys-size-300, 24px);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--nys-color-text, #1b1b1b)}:host([previous]) .nys-step__number,:host([previous]) .nys-step__line,:host([current]) .nys-step__number,:host([current]) .nys-step__line{background-color:var(--nys-color-theme-stronger, #081b2b);color:var(--nys-color-text-reverse, #ffffff);border-color:var(--nys-color-theme-stronger, #081b2b)}:host([selected]) .nys-step__number{background-color:var(--nys-color-theme, #154973);color:var(--nys-color-text-reverse, #ffffff);border-color:var(--nys-color-theme, #154973);outline:var(--nys-size-50, 4px) solid var(--nys-color-theme-weak, #cddde9)}:host([first]) .nys-step__linewrapper{display:none!important}.nys-step__content{display:flex;flex-direction:column;gap:var(--nys-space-100, 8px)}.nys-step__label{color:var(--_nys-step-color);font-family:var(--_nys-stepper-font-family);font-size:var(--_nys-stepper-font-size);font-weight:var(--_nys-stepper-font-weight);line-height:var(--_nys-stepper-line-height);line-height:var(--nys-font-size-ui-md, 16px);letter-spacing:var(--nys-font-letterspacing-ui-md, .044px);text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:var(7%, 1.12px);text-underline-offset:auto}:host([current]) .nys-step__label,:host([previous]) .nys-step__label{text-decoration-line:underline}:host([current]) .nys-step__contentwrapper,:host([previous]) .nys-step__contentwrapper{cursor:pointer}:host([selected]) .nys-step__label{font-weight:700;text-decoration-line:none}:host([selected]) .nys-step__contentwrapper{cursor:default}:host([selected]) .nys-step__contentwrapper:focus-visible{outline-offset:6px}@media(max-width:1023px){.nys-stepper{max-width:1023px;width:100%}.nys-stepper__header{flex-direction:row-reverse;justify-content:space-between;padding:var(--nys-space-150, 12px);gap:var(--nys-space-200, 16px)}.nys-stepper__headertext{flex:1 1 0;min-width:0}::slotted(div[slot=actions]){margin-bottom:0;min-width:0;justify-content:end}.nys-stepper__counter{display:block}.nys-stepper__steps{flex-direction:row;gap:var(--nys-space-2px, 2px);padding:0}.nys-stepper__steps slot::slotted(*){flex:1}.nys-step__number{border-radius:0;border:none;background-color:var(--nys-color-neutral-200, #bec0c1);height:var(--nys-size-100, 8px);min-height:var(--nys-size-100, 8px);max-height:var(--nys-size-100, 8px);width:100%;min-width:100%;max-width:100%;color:transparent}:host([previous]) .nys-step__number,:host([current]) .nys-step__number{background-color:var(--nys-color-neutral-900, #1b1b1b);color:transparent}:host([selected]) .nys-step__number{background-color:var(--nys-color-theme-mid, #457aa5);outline:none}.nys-step__content,.nys-step__linewrapper{display:none}.nys-step__contentwrapper{cursor:default;pointer-events:none;width:auto}:host([isCompactExpanded]) .nys-step__content,:host([isCompactExpanded]) .nys-step__linewrapper{display:flex}:host([isCompactExpanded]) .nys-stepper__header{padding-bottom:var(--nys-space-250, 20px)}:host([isCompactExpanded]) .nys-stepper__steps{width:-webkit-fill-available;width:-moz-available;z-index:9999;overflow-y:auto;flex-direction:column;gap:0;padding:var(--nys-space-150, 12px) var(--nys-space-400, 32px) var(--nys-space-400, 32px)}:host([isCompactExpanded]) .nys-stepper__steps slot::slotted(*){flex:none}:host([isCompactExpanded]) .nys-step__number{border-radius:var(--nys-radius-round, 1776px);border:1px solid var(--nys-color-neutral-400, #909395);background:var(--nys-color-white-transparent-900, rgba(255, 255, 255, .9));width:var(--nys-space-300, 24px);min-width:var(--nys-space-300, 24px);max-width:var(--nys-space-300, 24px);height:var(--nys-space-300, 24px);min-height:var(--nys-space-300, 24px);max-height:var(--nys-space-300, 24px);color:var(--nys-color-text, #1b1b1b)}:host([isCompactExpanded][previous]) .nys-step__number,:host([isCompactExpanded][previous]) .nys-step__line,:host([isCompactExpanded][current]) .nys-step__number,:host([isCompactExpanded][current]) .nys-step__line{background:var(--nys-color-theme-stronger, #081b2b);color:var(--nys-color-text-reverse, #ffffff);border-color:var(--nys-color-theme-stronger, #081b2b)}:host([isCompactExpanded][selected]) .nys-step__number{background:var(--nys-color-theme, #154973);color:var(--nys-color-text-reverse, #ffffff);border-color:var(--nys-color-theme, #154973);outline:4px solid var(--nys-color-theme-weak, #cddde9)}:host([isCompactExpanded]) .nys-step__contentwrapper{pointer-events:all}}';
+var Hf = Object.defineProperty, Bn = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Hf(e, t, o), o;
 };
 const Ua = class Ua extends I {
@@ -12937,36 +13043,36 @@ const Ua = class Ua extends I {
     `;
   }
 };
-Ua.styles = $(ad);
-let Bt = Ua;
+Ua.styles = E(ad);
+let Ft = Ua;
 Bn([
   l({ type: Boolean, reflect: !0 })
-], Bt.prototype, "selected");
+], Ft.prototype, "selected");
 Bn([
   l({ type: Boolean, reflect: !0 })
-], Bt.prototype, "current");
+], Ft.prototype, "current");
 Bn([
   l({ type: String })
-], Bt.prototype, "label");
+], Ft.prototype, "label");
 Bn([
   l({ type: String })
-], Bt.prototype, "href");
+], Ft.prototype, "href");
 Bn([
   l({ type: Boolean, reflect: !0 })
-], Bt.prototype, "previous");
+], Ft.prototype, "previous");
 Bn([
   l({ type: Boolean })
-], Bt.prototype, "isCompactExpanded");
+], Ft.prototype, "isCompactExpanded");
 Bn([
   l({ attribute: !1 })
-], Bt.prototype, "onClick");
+], Ft.prototype, "onClick");
 Bn([
   l({ type: Number })
-], Bt.prototype, "stepNumber");
-customElements.get("nys-step") || customElements.define("nys-step", Bt);
-var Uf = Object.defineProperty, Zr = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+], Ft.prototype, "stepNumber");
+customElements.get("nys-step") || customElements.define("nys-step", Ft);
+var Uf = Object.defineProperty, Zs = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Uf(e, t, o), o;
 };
 const ja = class ja extends I {
@@ -12978,8 +13084,8 @@ const ja = class ja extends I {
       if (!t) return;
       const n = Array.from(this.querySelectorAll("nys-step")), o = n.findIndex(
         (i) => i.hasAttribute("current")
-      ), s = n.indexOf(t);
-      o !== -1 && s > o || t.hasAttribute("selected") || (n.forEach((i) => i.removeAttribute("selected")), t.setAttribute("selected", ""), this._updateCounter(), this.isCompactExpanded = !1);
+      ), r = n.indexOf(t);
+      o !== -1 && r > o || t.hasAttribute("selected") || (n.forEach((i) => i.removeAttribute("selected")), t.setAttribute("selected", ""), this._updateCounter(), this.isCompactExpanded = !1);
     };
   }
   connectedCallback() {
@@ -13006,11 +13112,11 @@ const ja = class ja extends I {
       return;
     }
     const o = n[0];
-    Array.from(o.children).forEach((s) => {
-      s instanceof HTMLElement && s.tagName.toLowerCase() === "nys-button" ? (s.setAttribute("size", "sm"), s.hasAttribute("fullWidth") && (s.style.flex = "1 1 0")) : (console.warn(
+    Array.from(o.children).forEach((r) => {
+      r instanceof HTMLElement && r.tagName.toLowerCase() === "nys-button" ? (r.setAttribute("size", "sm"), r.hasAttribute("fullWidth") && (r.style.flex = "1 1 0")) : (console.warn(
         "The <div> inside 'actions' slot only accepts <nys-button> elements. Removing invalid node:",
-        s
-      ), s.remove());
+        r
+      ), r.remove());
     });
   }
   _updateCounter() {
@@ -13020,7 +13126,7 @@ const ja = class ja extends I {
     else {
       this.style.height = "auto";
       const t = this.querySelectorAll("nys-step"), n = Array.from(t).findIndex(
-        (s) => s.hasAttribute("selected")
+        (r) => r.hasAttribute("selected")
       ), o = t.length;
       e = n >= 0 ? `Step ${n + 1} of ${o}` : `Step 1 of ${o}`;
     }
@@ -13028,14 +13134,14 @@ const ja = class ja extends I {
   }
   willUpdate() {
     const e = this.querySelectorAll("nys-step");
-    this._stepsNumbered || (e.forEach((s, i) => {
-      s.stepNumber = i + 1;
+    this._stepsNumbered || (e.forEach((r, i) => {
+      r.stepNumber = i + 1;
     }), this._stepsNumbered = !0);
     let t = !1, n = !1, o = !1;
-    e.forEach((s, i) => {
-      s.current && (o ? s.current = !1 : o = !0), i === 0 ? s.setAttribute("first", "") : s.removeAttribute("first"), s.current ? (t = !0, s.previous = !1) : t ? s.previous = !1 : s.previous = !0, s.selected && (t || n ? s.selected = !1 : n = !0), this.isCompactExpanded ? s.setAttribute("isCompactExpanded", "") : s.removeAttribute("isCompactExpanded");
-    }), n || (o ? e.forEach((s) => {
-      s.current && !n && (s.setAttribute("selected", ""), n = !0);
+    e.forEach((r, i) => {
+      r.current && (o ? r.current = !1 : o = !0), i === 0 ? r.setAttribute("first", "") : r.removeAttribute("first"), r.current ? (t = !0, r.previous = !1) : t ? r.previous = !1 : r.previous = !0, r.selected && (t || n ? r.selected = !1 : n = !0), this.isCompactExpanded ? r.setAttribute("isCompactExpanded", "") : r.removeAttribute("isCompactExpanded");
+    }), n || (o ? e.forEach((r) => {
+      r.current && !n && (r.setAttribute("selected", ""), n = !0);
     }) : e.length > 0 && (e[0].setAttribute("current", ""), e[0].setAttribute("selected", ""))), this._updateCounter();
   }
   _toggleCompact() {
@@ -13076,28 +13182,28 @@ const ja = class ja extends I {
     `;
   }
 };
-ja.styles = $(ad);
+ja.styles = E(ad);
 let zn = ja;
-Zr([
+Zs([
   l({ type: String, reflect: !0 })
 ], zn.prototype, "id");
-Zr([
+Zs([
   l({ type: String, reflect: !0 })
 ], zn.prototype, "name");
-Zr([
+Zs([
   l({ type: String })
 ], zn.prototype, "label");
-Zr([
+Zs([
   C()
 ], zn.prototype, "_counterText");
-Zr([
+Zs([
   l({ type: Boolean, reflect: !0 })
 ], zn.prototype, "isCompactExpanded");
 customElements.get("nys-stepper") || customElements.define("nys-stepper", zn);
-const ld = ':host{--_nys-tabgroup-gap: var(--nys-space-100, 8px);--_nys-tabgroup-padding: var(--nys-space-50, 4px);--_nys-tabgroup-background-color: var(--nys-color-surface, #ffffff);--_nys-tab-border-width: 3px;--_nys-tab-border-radius: var(--nys-radius-md, 4px);--_nys-tab-border-color: var(--nys-color-neutral-50);--_nys-tab-border-color--hover: var(--nys-color-theme-weak, #cddde9);--_nys-tab-border-color--active: var(--nys-color-theme-mid, #457aa5);--_nys-tab-border-color--disabled: var(--_nys-tab-border-color);--_nys-tab-border-color--selected: var(--nys-color-theme, #154973);--_nys-tab-border-color--selected--hover: var( --nys-color-theme-strong, #0e324f );--_nys-tab-border-color--selected--active: var( --nys-color-theme-stronger, #081b2b );--_nys-tab-background-color: var(--nys-color-surface, #ffffff);--_nys-tab-background-color--hover: var(--nys-color-theme-weaker, #eff6fb);--_nys-tab-background-color--active: var(--nys-color-theme-weak, #cddde9);--_nys-tab-background-color--disabled: var(--_nys-tab-background-color);--_nys-tab-background-color--selected: var(--nys-color-neutral-10, #f6f6f6);--_nys-tab-color: var(--nys-color-text-weak, #4a4d4f);--_nys-tab-color--selected: var(--nys-color-text, #1b1b1b);--_nys-tab-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-tab-padding--x: var(--nys-space-150, 12px);--_nys-tab-padding--y: var(--nys-space-200, 16px);--_nys-tabpanel-padding: var(--nys-space-400, 32px);--_nys-tabpanel-max-height: var(--nys-tabpanel-max-height)}.nys-tab{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;appearance:none;-webkit-appearance:none;padding:var(--_nys-tab-padding--y) var(--_nys-tab-padding--x);border-color:var(--_nys-tab-border-color);border-style:none none solid;border-width:var(--_nys-tab-border-width);border-radius:var(--_nys-tab-border-radius) var(--_nys-tab-border-radius) 0 0;background-color:var(--_nys-tab-background-color);color:var(--_nys-tab-color);font-family:var(--nys-font-family-ui, var(--nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif));font-size:var(--nys-font-size-ui-md, 16px);font-weight:var(--nys-font-weight-semibold, 600);line-height:var(--nys-size-200, 16px);text-decoration:none}:host(:not([disabled])) .nys-tab:hover{background-color:var(--_nys-tab-background-color--hover);border-color:var(--_nys-tab-border-color--hover);color:var(--_nys-tab-color)}:host(:not([disabled])) .nys-tab:active{background-color:var(--_nys-tab-background-color--active);border-color:var(--_nys-tab-border-color--active);color:var(--_nys-tab-color)}:host([disabled]) .nys-tab{background-color:var(--_nys-tab-background-color--disabled);border-color:var(--_nys-tab-border-color--disabled);color:var(--_nys-tab-color--disabled);cursor:not-allowed;pointer-events:auto}:host(:focus-visible){outline:none}:host(:focus-visible) .nys-tab{outline:solid var(--nys-border-width-md, 2px) var(--nys-color-focus, #004dd1);outline-offset:var(--nys-space-2px, 2px)}:host([selected]) .nys-tab{background-color:var(--_nys-tab-background-color--selected);border-color:var(--_nys-tab-border-color--selected);color:var(--_nys-tab-color--selected)}:host([selected]:not([disabled])) .nys-tab:hover{border-color:var(--_nys-tab-border-color--selected--hover)}:host([selected]:not([disabled])) .nys-tab:active{border-color:var(--_nys-tab-border-color--selected--active)}.nys-tabgroup{background-color:var(--_nys-tabgroup-background-color)}.nys-tabgroup__tabs-container{position:relative}.nys-tabgroup__tabs-container .scroll-shadow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;opacity:0;pointer-events:none;transition:opacity .2s;height:calc(var(--nys-space-600, 48px) + var(--_nys-tab-border-width));width:var(--nys-space-200, 16px)}.nys-tabgroup__tabs-container .scroll-shadow--left{left:0;background-image:linear-gradient(to left,transparent,var(--nys-color-neutral-100, #d0d0ce))}.nys-tabgroup__tabs-container .scroll-shadow--right{right:0;background-image:linear-gradient(to right,transparent,var(--nys-color-neutral-100, #d0d0ce))}.nys-tabgroup__tabs-container .scroll-shadow.is-visible{opacity:1}.nys-tabgroup__tabs-container .nys-tabgroup__tabs-background{position:absolute;inset:0;margin:var(--_nys-tabgroup-padding);border-bottom:solid var(--_nys-tab-border-color) var(--_nys-tab-border-width)}.nys-tabgroup__tabs-container .nys-tabgroup__tabs{position:relative;display:flex;gap:var(--_nys-tabgroup-gap);overflow-x:auto;white-space:nowrap;-ms-overflow-style:none;scrollbar-width:none;padding:var(--_nys-tabgroup-padding)}.nys-tabgroup__tabs-container .nys-tabgroup__tabs::-webkit-scrollbar{display:none}.nys-tabgroup__tabs-container .nys-tabgroup__tabs slot{display:contents}';
-var jf = Object.defineProperty, Vs = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const ld = ':host{--_nys-tabgroup-gap: var(--nys-space-100, 8px);--_nys-tabgroup-padding: var(--nys-space-50, 4px);--_nys-tabgroup-background-color: var(--nys-color-surface, #ffffff);--_nys-tab-border-width: 3px;--_nys-tab-border-radius: var(--nys-radius-md, 4px);--_nys-tab-border-color: var(--nys-color-neutral-50);--_nys-tab-border-color--hover: var(--nys-color-theme-weak, #cddde9);--_nys-tab-border-color--active: var(--nys-color-theme-mid, #457aa5);--_nys-tab-border-color--disabled: var(--_nys-tab-border-color);--_nys-tab-border-color--selected: var(--nys-color-theme, #154973);--_nys-tab-border-color--selected--hover: var( --nys-color-theme-strong, #0e324f );--_nys-tab-border-color--selected--active: var( --nys-color-theme-stronger, #081b2b );--_nys-tab-background-color: var(--nys-color-surface, #ffffff);--_nys-tab-background-color--hover: var(--nys-color-theme-weaker, #eff6fb);--_nys-tab-background-color--active: var(--nys-color-theme-weak, #cddde9);--_nys-tab-background-color--disabled: var(--_nys-tab-background-color);--_nys-tab-background-color--selected: var(--nys-color-neutral-10, #f6f6f6);--_nys-tab-color: var(--nys-color-text-weak, #4a4d4f);--_nys-tab-color--selected: var(--nys-color-text, #1b1b1b);--_nys-tab-color--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-tab-padding--x: var(--nys-space-150, 12px);--_nys-tab-padding--y: var(--nys-space-200, 16px);--_nys-tabpanel-padding: var(--nys-space-400, 32px);--_nys-tabpanel-max-height: var(--nys-tabpanel-max-height)}:host(nys-tabgroup){display:block}:host(nys-tab){display:inline-flex}:host([hidden]){display:none}.nys-tab{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;appearance:none;-webkit-appearance:none;padding:var(--_nys-tab-padding--y) var(--_nys-tab-padding--x);border-color:var(--_nys-tab-border-color);border-style:none none solid;border-width:var(--_nys-tab-border-width);border-radius:var(--_nys-tab-border-radius) var(--_nys-tab-border-radius) 0 0;background-color:var(--_nys-tab-background-color);color:var(--_nys-tab-color);font-family:var(--nys-font-family-ui, var(--nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif));font-size:var(--nys-font-size-ui-md, 16px);font-weight:var(--nys-font-weight-semibold, 600);line-height:var(--nys-size-200, 16px);text-decoration:none}:host(:not([disabled])) .nys-tab:hover{background-color:var(--_nys-tab-background-color--hover);border-color:var(--_nys-tab-border-color--hover);color:var(--_nys-tab-color)}:host(:not([disabled])) .nys-tab:active{background-color:var(--_nys-tab-background-color--active);border-color:var(--_nys-tab-border-color--active);color:var(--_nys-tab-color)}:host([disabled]) .nys-tab{background-color:var(--_nys-tab-background-color--disabled);border-color:var(--_nys-tab-border-color--disabled);color:var(--_nys-tab-color--disabled);cursor:not-allowed;pointer-events:auto}:host(:focus-visible){outline:none}:host(:focus-visible) .nys-tab{outline:solid var(--nys-border-width-md, 2px) var(--nys-color-focus, #004dd1);outline-offset:var(--nys-space-2px, 2px)}:host([selected]) .nys-tab{background-color:var(--_nys-tab-background-color--selected);border-color:var(--_nys-tab-border-color--selected);color:var(--_nys-tab-color--selected)}:host([selected]:not([disabled])) .nys-tab:hover{border-color:var(--_nys-tab-border-color--selected--hover)}:host([selected]:not([disabled])) .nys-tab:active{border-color:var(--_nys-tab-border-color--selected--active)}.nys-tabgroup{background-color:var(--_nys-tabgroup-background-color)}.nys-tabgroup__tabs-container{position:relative}.nys-tabgroup__tabs-container .scroll-shadow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;opacity:0;pointer-events:none;transition:opacity .2s;height:calc(var(--nys-space-600, 48px) + var(--_nys-tab-border-width));width:var(--nys-space-200, 16px)}.nys-tabgroup__tabs-container .scroll-shadow--left{left:0;background-image:linear-gradient(to left,transparent,var(--nys-color-neutral-100, #d0d0ce))}.nys-tabgroup__tabs-container .scroll-shadow--right{right:0;background-image:linear-gradient(to right,transparent,var(--nys-color-neutral-100, #d0d0ce))}.nys-tabgroup__tabs-container .scroll-shadow.is-visible{opacity:1}.nys-tabgroup__tabs-container .nys-tabgroup__tabs-background{position:absolute;inset:0;margin:var(--_nys-tabgroup-padding);border-bottom:solid var(--_nys-tab-border-color) var(--_nys-tab-border-width)}.nys-tabgroup__tabs-container .nys-tabgroup__tabs{position:relative;display:flex;gap:var(--_nys-tabgroup-gap);overflow-x:auto;white-space:nowrap;-ms-overflow-style:none;scrollbar-width:none;padding:var(--_nys-tabgroup-padding)}.nys-tabgroup__tabs-container .nys-tabgroup__tabs::-webkit-scrollbar{display:none}.nys-tabgroup__tabs-container .nys-tabgroup__tabs slot{display:contents}';
+var jf = Object.defineProperty, Vr = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && jf(e, t, o), o;
 };
 const Wa = class Wa extends I {
@@ -13183,31 +13289,31 @@ const Wa = class Wa extends I {
     return y`<span class="nys-tab">${this.label}</span>`;
   }
 };
-Wa.styles = $(ld);
+Wa.styles = E(ld);
 let po = Wa;
-Vs([
+Vr([
   l({ type: String, reflect: !0 })
 ], po.prototype, "id");
-Vs([
+Vr([
   l({ type: String })
 ], po.prototype, "label");
-Vs([
+Vr([
   l({ type: Boolean, reflect: !0 })
 ], po.prototype, "selected");
-Vs([
+Vr([
   l({ type: Boolean, reflect: !0 })
 ], po.prototype, "disabled");
 customElements.get("nys-tab") || customElements.define("nys-tab", po);
-var Wf = Object.defineProperty, cd = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+var Wf = Object.defineProperty, cd = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Wf(e, t, o), o;
 };
 const Ya = class Ya extends I {
   constructor() {
     super(...arguments), this.id = "", this.name = "", this._updateScrollShadows = () => {
-      const { scrollLeft: e, scrollWidth: t, clientWidth: n } = this._tabsEl, o = e > 0, s = e + n < t;
-      this._shadowLeft.classList.toggle("is-visible", o), this._shadowRight.classList.toggle("is-visible", s);
+      const { scrollLeft: e, scrollWidth: t, clientWidth: n } = this._tabsEl, o = e > 0, r = e + n < t;
+      this._shadowLeft.classList.toggle("is-visible", o), this._shadowRight.classList.toggle("is-visible", r);
     }, this._syncChildren = () => {
       const e = this._getTabs(), t = Array.from(this.children).filter(
         (i) => i.tagName.toLowerCase() === "nys-tabpanel"
@@ -13219,8 +13325,8 @@ const Ya = class Ya extends I {
       });
       const n = this._pairPanels(e, t), o = e.findIndex(
         (i) => i.hasAttribute("selected")
-      ), s = o !== -1 ? o : 0;
-      this._applySelection(e, n, s);
+      ), r = o !== -1 ? o : 0;
+      this._applySelection(e, n, r);
     }, this._handleWheel = (e) => {
       e.deltaY !== 0 && (e.preventDefault(), this._tabsEl.scrollLeft += e.deltaY);
     };
@@ -13306,10 +13412,10 @@ const Ya = class Ya extends I {
       const u = i.getAttribute("aria-labelledby");
       u ? n.set(u, i) : o.push(i);
     });
-    const s = [];
+    const r = [];
     return e.forEach((i) => {
-      i.id && n.has(i.id) ? (s.push(n.get(i.id)), n.delete(i.id)) : o.length > 0 && s.push(o.shift());
-    }), n.forEach((i) => s.push(i)), s;
+      i.id && n.has(i.id) ? (r.push(n.get(i.id)), n.delete(i.id)) : o.length > 0 && r.push(o.shift());
+    }), n.forEach((i) => r.push(i)), r;
   }
   /**
    * Single source of truth for ARIA wiring, `tabindex`, and panel visibility.
@@ -13330,11 +13436,11 @@ const Ya = class Ya extends I {
    * @returns void
    */
   _applySelection(e, t, n) {
-    e.forEach((o, s) => {
-      const i = s === n, u = t[s];
+    e.forEach((o, r) => {
+      const i = r === n, u = t[r];
       o.setAttribute("aria-selected", i ? "true" : "false"), o.setAttribute("tabindex", i ? "0" : "-1"), u?.id && o.setAttribute("aria-controls", u.id), i ? o.setAttribute("selected", "") : o.removeAttribute("selected");
-    }), t.forEach((o, s) => {
-      const i = s === n, u = e[s];
+    }), t.forEach((o, r) => {
+      const i = r === n, u = e[r];
       u && o.setAttribute("aria-labelledby", u.id), i ? o.removeAttribute("hidden") : o.setAttribute("hidden", "");
     });
   }
@@ -13354,8 +13460,8 @@ const Ya = class Ya extends I {
       (i) => i.tagName?.toLowerCase() === "nys-tab"
     );
     if (!t) return;
-    const n = this._getTabs(), o = this._getPanels(), s = n.indexOf(t);
-    s !== -1 && this._applySelection(n, o, s);
+    const n = this._getTabs(), o = this._getPanels(), r = n.indexOf(t);
+    r !== -1 && this._applySelection(n, o, r);
   }
   /**
    * Implements the
@@ -13389,24 +13495,24 @@ const Ya = class Ya extends I {
       (i) => i.tagName?.toLowerCase() === "nys-tab"
     ), o = n ? t.indexOf(n) : -1;
     if (o === -1) return;
-    let s = o;
+    let r = o;
     switch (e.key) {
       case "ArrowLeft":
-        s = (o - 1 + t.length) % t.length;
+        r = (o - 1 + t.length) % t.length;
         break;
       case "ArrowRight":
-        s = (o + 1) % t.length;
+        r = (o + 1) % t.length;
         break;
       case "Home":
-        s = 0;
+        r = 0;
         break;
       case "End":
-        s = t.length - 1;
+        r = t.length - 1;
         break;
       default:
         return;
     }
-    e.preventDefault(), s !== o && t[s].focus?.();
+    e.preventDefault(), r !== o && t[r].focus?.();
   }
   // ---------------------------------------------------------------------------
   // Render
@@ -13436,24 +13542,24 @@ const Ya = class Ya extends I {
     `;
   }
 };
-Ya.styles = $(ld);
-let qr = Ya;
+Ya.styles = E(ld);
+let qs = Ya;
 cd([
   l({ type: String, reflect: !0 })
-], qr.prototype, "id");
+], qs.prototype, "id");
 cd([
   l({ type: String })
-], qr.prototype, "name");
-customElements.get("nys-tabgroup") || customElements.define("nys-tabgroup", qr);
+], qs.prototype, "name");
+customElements.get("nys-tabgroup") || customElements.define("nys-tabgroup", qs);
 const Yf = ":host{display:block}:host([hidden]){display:none}", Gf = "nys-tabpanel{box-sizing:border-box;padding:var(--_nys-tabpanel-padding);background-color:var(--_nys-tabpanel-background-color);max-height:var(--_nys-tabpanel-max-height);overflow-y:auto}";
-var Kf = Object.defineProperty, Zf = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+var Kf = Object.defineProperty, Zf = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Kf(e, t, o), o;
 };
-let ls = null;
+let lr = null;
 function Qf() {
-  ls || typeof document > "u" || (ls = new CSSStyleSheet(), ls.replaceSync(Gf), document.adoptedStyleSheets = [...document.adoptedStyleSheets, ls]);
+  lr || typeof document > "u" || (lr = new CSSStyleSheet(), lr.replaceSync(Gf), document.adoptedStyleSheets = [...document.adoptedStyleSheets, lr]);
 }
 const Ga = class Ga extends I {
   constructor() {
@@ -13472,21 +13578,21 @@ const Ga = class Ga extends I {
     return y`<slot></slot>`;
   }
 };
-Ga.styles = $(Yf);
-let xs = Ga;
+Ga.styles = E(Yf);
+let xr = Ga;
 Zf([
   l({ type: String, reflect: !0 })
-], xs.prototype, "id");
-customElements.get("nys-tabpanel") || customElements.define("nys-tabpanel", xs);
-const Xf = ':host{--_nys-table-width: 100%;--_nys-table-radius: var(--nys-radius-xl, 12px);--_nys-table-padding: var(--nys-space-100, 8px);--_nys-table-border-color: transparent;--_nys-table-border-width: 0;--_nys-table-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif ) );--_nys-table-font-size: var(--nys-font-size-ui-md, 16px);--_nys-table-font-weight: var(--nys-font-weight-regular, 400);--_nys-table-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-table-font-weight--th: 700;--_nys-table-padding--caption: var(--nys-space-250, 20px) var(--nys-space-150, 12px);--_nys-table-font-size--caption: var(--nys-font-size-ui-lg, 18px);--_nys-table-font-weight--caption: var(--nys-font-weight-bold, 700);--_nys-table-padding--cell--x: var(--nys-space-150, 12px);--_nys-table-padding--cell--y: var( --nys-table-padding--cell--y, var(--nys-space-200, 16px) );--_nys-table-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-table-background-color--striped: var(--nys-color-neutral-10, #f6f6f6);--_nys-table-color--code: var(--nys-color-red-600, #b52c2c);--_nys-table-background-color--code: var(--nys-color-neutral-10, #f6f6f6)}:host([bordered]){--_nys-table-border-color: var(--nys-color-neutral-100, #d0d0ce);--_nys-table-border-width: var(--nys-space-1px, 1px)}:host([download]){display:flex;flex-direction:column;gap:var(--nys-space-150, 12px)}.nys-table{width:var(--_nys-table-width)}', Jf = 'nys-table table{width:var(--_nys-table-width);border-collapse:collapse;background-color:var(--_nys-table-background-color);font:var(--_nys-table-font-weight) var(--_nys-table-font-size)/var(--_nys-table-line-height) var(--_nys-table-font-family)}nys-table caption{padding:var(--_nys-table-padding--caption);font-size:var(--_nys-table-font-size--caption);font-weight:var(--_nys-table-font-weight--caption);text-align:start}nys-table caption div{display:flex;justify-content:space-between;align-items:center}nys-table td{padding:var(--_nys-table-padding--cell--y) var(--_nys-table-padding--cell--x);border:var(--_nys-table-border-width) solid var(--_nys-table-border-color)}nys-table td code{color:var(--_nys-table-color--code);background-color:var(--_nys-table-background-color--code);padding:var(--nys-space-1px) var(--nys-space-2px);border-radius:var(--nys-radius-md)}nys-table th{border:var(--_nys-table-border-width) solid var(--_nys-table-border-color);overflow:hidden;text-overflow:ellipsis;padding:var(--_nys-table-padding--cell--y) var(--_nys-table-padding--cell--x);text-align:start;font-weight:var(--_nys-table-font-weight--th)}nys-table th:has(nys-button){padding:0}nys-table th nys-button{margin:0;width:-moz-available;width:-webkit-fill-available;width:fill-available;justify-content:space-between;--_nys-button-border-width: 0;--_nys-button-border-radius: 0;--_nys-button-padding--x: var(--_nys-table-padding--cell--x);--_nys-button-justify-content: space-between;--_nys-button-outline-offset: -2px}nys-table th.nys-table__sortedcolumn{background-color:var(--nys-color-theme-weak, #cddde9)}nys-table td.nys-table__sortedcolumn{position:relative;z-index:0}nys-table td.nys-table__sortedcolumn:after{content:"";position:absolute;inset:0;background-color:var(--nys-color-theme, #154973);opacity:.1;pointer-events:none;z-index:-1}nys-table[striped] tbody tr:nth-child(odd){background-color:var(--_nys-table-background-color--striped)}nys-table[sortable] th{cursor:pointer}nys-table .sr-only{border:0!important;clip-path:inset(50%)!important;height:1px!important;overflow:hidden!important;margin:-1px!important;padding:0!important;position:absolute!important;width:1px!important;white-space:nowrap!important}';
-var eb = Object.defineProperty, wn = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+], xr.prototype, "id");
+customElements.get("nys-tabpanel") || customElements.define("nys-tabpanel", xr);
+const Xf = ':host{display:block;--_nys-table-width: 100%;--_nys-table-radius: var(--nys-radius-xl, 12px);--_nys-table-padding: var(--nys-space-100, 8px);--_nys-table-border-color: transparent;--_nys-table-border-width: 0;--_nys-table-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif ) );--_nys-table-font-size: var(--nys-font-size-ui-md, 16px);--_nys-table-font-weight: var(--nys-font-weight-regular, 400);--_nys-table-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-table-font-weight--th: 700;--_nys-table-padding--caption: var(--nys-space-250, 20px) var(--nys-space-150, 12px);--_nys-table-font-size--caption: var(--nys-font-size-ui-lg, 18px);--_nys-table-font-weight--caption: var(--nys-font-weight-bold, 700);--_nys-table-padding--cell--x: var(--nys-space-150, 12px);--_nys-table-padding--cell--y: var( --nys-table-padding--cell--y, var(--nys-space-200, 16px) );--_nys-table-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-table-background-color--striped: var(--nys-color-neutral-10, #f6f6f6);--_nys-table-color--code: var(--nys-color-red-600, #b52c2c);--_nys-table-background-color--code: var(--nys-color-neutral-10, #f6f6f6)}:host([bordered]){--_nys-table-border-color: var(--nys-color-neutral-100, #d0d0ce);--_nys-table-border-width: var(--nys-space-1px, 1px)}:host([download]){display:flex;flex-direction:column;gap:var(--nys-space-150, 12px)}:host([hidden]){display:none}.nys-table{width:var(--_nys-table-width)}', Jf = 'nys-table table{width:var(--_nys-table-width);border-collapse:collapse;background-color:var(--_nys-table-background-color);font:var(--_nys-table-font-weight) var(--_nys-table-font-size)/var(--_nys-table-line-height) var(--_nys-table-font-family)}nys-table caption{padding:var(--_nys-table-padding--caption);font-size:var(--_nys-table-font-size--caption);font-weight:var(--_nys-table-font-weight--caption);text-align:start}nys-table caption div{display:flex;justify-content:space-between;align-items:center}nys-table td{padding:var(--_nys-table-padding--cell--y) var(--_nys-table-padding--cell--x);border:var(--_nys-table-border-width) solid var(--_nys-table-border-color)}nys-table td code{color:var(--_nys-table-color--code);background-color:var(--_nys-table-background-color--code);padding:var(--nys-space-1px) var(--nys-space-2px);border-radius:var(--nys-radius-md)}nys-table th{border:var(--_nys-table-border-width) solid var(--_nys-table-border-color);overflow:hidden;text-overflow:ellipsis;padding:var(--_nys-table-padding--cell--y) var(--_nys-table-padding--cell--x);text-align:start;font-weight:var(--_nys-table-font-weight--th)}nys-table th:has(nys-button){padding:0}nys-table th nys-button{margin:0;width:-moz-available;width:-webkit-fill-available;width:fill-available;justify-content:space-between;--_nys-button-border-width: 0;--_nys-button-border-radius: 0;--_nys-button-padding--x: var(--_nys-table-padding--cell--x);--_nys-button-justify-content: space-between;--_nys-button-outline-offset: -2px}nys-table th.nys-table__sortedcolumn{background-color:var(--nys-color-theme-weak, #cddde9)}nys-table td.nys-table__sortedcolumn{position:relative;z-index:0}nys-table td.nys-table__sortedcolumn:after{content:"";position:absolute;inset:0;background-color:var(--nys-color-theme, #154973);opacity:.1;pointer-events:none;z-index:-1}nys-table[striped] tbody tr:nth-child(odd){background-color:var(--_nys-table-background-color--striped)}nys-table[sortable] th{cursor:pointer}nys-table .sr-only{border:0!important;clip-path:inset(50%)!important;height:1px!important;overflow:hidden!important;margin:-1px!important;padding:0!important;position:absolute!important;width:1px!important;white-space:nowrap!important}';
+var eb = Object.defineProperty, wn = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && eb(e, t, o), o;
 };
-let cs = null;
+let cr = null;
 function tb() {
-  cs || typeof document > "u" || (cs = new CSSStyleSheet(), cs.replaceSync(Jf), document.adoptedStyleSheets = [...document.adoptedStyleSheets, cs]);
+  cr || typeof document > "u" || (cr = new CSSStyleSheet(), cr.replaceSync(Jf), document.adoptedStyleSheets = [...document.adoptedStyleSheets, cr]);
 }
 const Ka = class Ka extends I {
   /**************** Lifecycle Methods ****************/
@@ -13557,14 +13663,14 @@ const Ka = class Ka extends I {
     if (t && n) return;
     const o = e.querySelector(
       "caption"
-    ), s = Array.from(e.querySelectorAll("tr"));
-    if (s.length === 0) return;
-    const i = document.createElement("thead"), u = document.createElement("tbody"), p = s.findIndex((b) => b.querySelector("th"));
+    ), r = Array.from(e.querySelectorAll("tr"));
+    if (r.length === 0) return;
+    const i = document.createElement("thead"), u = document.createElement("tbody"), p = r.findIndex((b) => b.querySelector("th"));
     if (p === -1)
-      s.forEach((b) => u.appendChild(b));
+      r.forEach((b) => u.appendChild(b));
     else {
-      const b = s[p];
-      i.appendChild(b), s.forEach((g, x) => {
+      const b = r[p];
+      i.appendChild(b), r.forEach((g, x) => {
         x !== p && u.appendChild(g);
       });
     }
@@ -13593,11 +13699,11 @@ const Ka = class Ka extends I {
     const t = Array.from(e.querySelectorAll("thead th"));
     t.length !== 0 && t.forEach((n, o) => {
       if (n.querySelector("nys-button[part='sort-button']")) return;
-      const s = n.textContent?.trim();
-      if (!s) return;
+      const r = n.textContent?.trim();
+      if (!r) return;
       n.textContent = "";
       const i = document.createElement("nys-button");
-      i.setAttribute("part", "sort-button"), i.setAttribute("variant", "ghost"), i.setAttribute("label", s), i.setAttribute("fullWidth", "true");
+      i.setAttribute("part", "sort-button"), i.setAttribute("variant", "ghost"), i.setAttribute("label", r), i.setAttribute("fullWidth", "true");
       const u = document.createElement("nys-icon");
       u.setAttribute("slot", "suffix-icon"), u.setAttribute("name", "height"), u.setAttribute("size", "24"), u.setAttribute("color", "var(--nys-color-text-weak, #4a4d4f)"), i.appendChild(u), i.addEventListener("nys-click", (p) => {
         p.stopPropagation(), this._onSortClick(o, e);
@@ -13606,10 +13712,10 @@ const Ka = class Ka extends I {
   }
   _updateSortIcons(e) {
     e.querySelectorAll("thead th").forEach((n, o) => {
-      const s = n.querySelector("nys-button[part='sort-button']"), i = s?.querySelector(
+      const r = n.querySelector("nys-button[part='sort-button']"), i = r?.querySelector(
         "nys-icon[slot='suffix-icon']"
       );
-      if (!(!s || !i))
+      if (!(!r || !i))
         if (o === this._sortColumn)
           switch (n.classList.add("nys-table__sortedcolumn"), this._sortDirection) {
             case "asc":
@@ -13624,29 +13730,29 @@ const Ka = class Ka extends I {
     });
   }
   _onSortClick(e, t) {
-    const o = Array.from(t.querySelectorAll("thead th"))[e]?.querySelector("nys-button[part='sort-button']")?.getAttribute("label") ?? "", s = this._sortColumn !== e ? "asc" : this._sortDirection === "asc" ? "desc" : "asc";
+    const o = Array.from(t.querySelectorAll("thead th"))[e]?.querySelector("nys-button[part='sort-button']")?.getAttribute("label") ?? "", r = this._sortColumn !== e ? "asc" : this._sortDirection === "asc" ? "desc" : "asc";
     this._emitColumnSortEvent(
       e,
       o,
-      s
-    ) || (this._sortColumn = e, this._sortDirection = s, this._withObserverPaused(t, () => {
-      this._updateSortIcons(t), this._sortTable(t, e, s);
+      r
+    ) || (this._sortColumn = e, this._sortDirection = r, this._withObserverPaused(t, () => {
+      this._updateSortIcons(t), this._sortTable(t, e, r);
     }));
   }
   _sortTable(e, t, n) {
     const o = e.querySelector("tbody");
     if (!o) return;
-    const s = Array.from(o.querySelectorAll("tr")), i = (u) => u.replace(/,/g, "");
-    s.sort((u, p) => {
+    const r = Array.from(o.querySelectorAll("tr")), i = (u) => u.replace(/,/g, "");
+    r.sort((u, p) => {
       const b = u.children[t]?.textContent?.trim() ?? "", g = p.children[t]?.textContent?.trim() ?? "", x = Number(i(b)), k = Number(i(g));
       let T;
       return !isNaN(x) && !isNaN(k) ? T = x - k : T = b.localeCompare(g), n === "asc" ? T : -T;
-    }), s.forEach((u) => o.appendChild(u)), this._updateSortedColumnStyles(e);
+    }), r.forEach((u) => o.appendChild(u)), this._updateSortedColumnStyles(e);
   }
   _updateSortedColumnStyles(e) {
     e.querySelectorAll("tbody tr").forEach((n) => {
-      Array.from(n.children).forEach((o, s) => {
-        s === this._sortColumn ? o.classList.add("nys-table__sortedcolumn") : o.classList.remove("nys-table__sortedcolumn");
+      Array.from(n.children).forEach((o, r) => {
+        r === this._sortColumn ? o.classList.add("nys-table__sortedcolumn") : o.classList.remove("nys-table__sortedcolumn");
       });
     });
   }
@@ -13688,45 +13794,45 @@ const Ka = class Ka extends I {
     `;
   }
 };
-Ka.styles = $(Xf);
-let wt = Ka;
+Ka.styles = E(Xf);
+let kt = Ka;
 wn([
   l({ type: String, reflect: !0 })
-], wt.prototype, "id");
+], kt.prototype, "id");
 wn([
   l({ type: String, reflect: !0 })
-], wt.prototype, "name");
+], kt.prototype, "name");
 wn([
   l({ type: Boolean, reflect: !0 })
-], wt.prototype, "striped");
+], kt.prototype, "striped");
 wn([
   l({ type: Boolean, reflect: !0 })
-], wt.prototype, "sortable");
+], kt.prototype, "sortable");
 wn([
   l({ type: Boolean, reflect: !0 })
-], wt.prototype, "bordered");
+], kt.prototype, "bordered");
 wn([
   l({ type: String, reflect: !0 })
-], wt.prototype, "download");
+], kt.prototype, "download");
 wn([
   C()
-], wt.prototype, "_sortColumn");
+], kt.prototype, "_sortColumn");
 wn([
   C()
-], wt.prototype, "_sortDirection");
+], kt.prototype, "_sortDirection");
 wn([
   C()
-], wt.prototype, "_captionText");
-customElements.get("nys-table") || customElements.define("nys-table", wt);
-const nb = ':host{--_nys-textarea-width: 100%;--_nys-textarea-border-radius: var(--nys-radius-md, 4px);--_nys-textarea-border-width: var(--nys-border-width-sm, 1px);--_nys-textarea-border-color: var(--nys-color-neutral-400, #909395);--_nys-textarea-padding: var(--nys-space-200, 16px);--_nys-textarea-gap: var(--nys-space-50, 4px);--_nys-textarea-color: var(--nys-color-ink, #1b1b1b);--_nys-textarea-color--placeholder: var( --nys-color-text-weaker, var(--nys-color-neutral-500, #797c7f) );--_nys-textarea-outline-color--hover: var(--nys-color-neutral-900, #1b1b1b);--_nys-textarea-outline-width: var(--nys-border-width-sm, 1px);--_nys-textarea-outline-color--focus: var(--nys-color-focus, #004dd1);--_nys-textarea-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-textarea-border-color--disabled: var(--nys-color-neutral-200, #bec0c1);--_nys-textarea-color--disabled: var( --nys-color-text-disabled, var(--nys-color-neutral-200, #bec0c1) );--_nys-textarea-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-textarea-font-size: var(--nys-font-size-ui-md, 16px);--_nys-textarea-font-weight: var(--nys-font-weight-regular, 400);--_nys-textarea-line-height: var(--nys-font-lineheight-ui-md, 24px);--nys-textarea-letterspacing-ui: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) )}:host([width=sm]){--_nys-textarea-width: var(--nys-form-width-sm, 88px)}:host([width=md]){--_nys-textarea-width: var(--nys-form-width-md, 200px)}:host([width=lg]){--_nys-textarea-width: var(--nys-form-width-lg, 384px)}:host([width=full]){--_nys-textarea-width: 100%;flex:1}:host([showError]){--_nys-textarea-border-color: var(--nys-color-danger, #b52c2c)}:host([inverted]){--_nys-textarea-outline-color--focus: var(--nys-color-focus-reverse, #7aa5e7)}.nys-textarea{font-weight:var(--_nys-textarea-font-weight);font-family:var(--_nys-textarea-font-family);line-height:var(--_nys-textarea-line-height);letter-spacing:var(--nys-textarea-letterspacing-ui);color:var(--_nys-textarea-color);gap:var(--_nys-textarea-gap);display:flex;flex-direction:column}.nys-textarea__textarea{color:var(--_nys-textarea-color);font-size:var(--_nys-textarea-font-size);font-family:var(--_nys-textarea-font-family);border-radius:var(--_nys-textarea-border-radius);border:solid var(--_nys-textarea-border-color) var(--_nys-textarea-border-width);padding:var(--_nys-textarea-padding);width:var(--_nys-textarea-width);line-height:var(--_nys-textarea-line-height);max-width:var(--_nys-textarea-width);box-sizing:border-box}.nys-textarea__textarea::placeholder{color:var(--_nys-textarea-color--placeholder)}.nys-textarea__textarea.none{resize:none}.nys-textarea__textarea:hover:not(:disabled):not(:focus):not([readonly]){outline:solid var(--_nys-textarea-outline-width) var(--_nys-textarea-outline-color--hover);border-color:var(--_nys-textarea-outline-color--hover)}.nys-textarea__textarea:focus:not([readonly]){outline:solid var(--_nys-textarea-outline-width) var(--_nys-textarea-outline-color--focus);border-color:var(--_nys-textarea-outline-color--focus);caret-color:var(--_nys-textarea-outline-color--focus)}.nys-textarea__textarea:disabled,.nys-textarea__textarea:disabled::placeholder{background-color:var(--_nys-textarea-background-color--disabled);border-color:var(--_nys-textarea-border-color--disabled);color:var(--_nys-textarea-color--disabled);cursor:not-allowed}';
-var ob = Object.defineProperty, Ee = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+], kt.prototype, "_captionText");
+customElements.get("nys-table") || customElements.define("nys-table", kt);
+const nb = ':host{display:block;--_nys-textarea-width: 100%;--_nys-textarea-border-radius: var(--nys-radius-md, 4px);--_nys-textarea-border-width: var(--nys-border-width-sm, 1px);--_nys-textarea-border-color: var(--nys-color-neutral-400, #909395);--_nys-textarea-padding: var(--nys-space-200, 16px);--_nys-textarea-gap: var(--nys-space-50, 4px);--_nys-textarea-color: var(--nys-color-ink, #1b1b1b);--_nys-textarea-color--placeholder: var( --nys-color-text-weaker, var(--nys-color-neutral-500, #797c7f) );--_nys-textarea-outline-color--hover: var(--nys-color-neutral-900, #1b1b1b);--_nys-textarea-outline-width: var(--nys-border-width-sm, 1px);--_nys-textarea-outline-color--focus: var(--nys-color-focus, #004dd1);--_nys-textarea-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-textarea-border-color--disabled: var(--nys-color-neutral-200, #bec0c1);--_nys-textarea-color--disabled: var( --nys-color-text-disabled, var(--nys-color-neutral-200, #bec0c1) );--_nys-textarea-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-textarea-font-size: var(--nys-font-size-ui-md, 16px);--_nys-textarea-font-weight: var(--nys-font-weight-regular, 400);--_nys-textarea-line-height: var(--nys-font-lineheight-ui-md, 24px);--nys-textarea-letterspacing-ui: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) )}:host([hidden]){display:none}:host([width=sm]){--_nys-textarea-width: var(--nys-form-width-sm, 88px)}:host([width=md]){--_nys-textarea-width: var(--nys-form-width-md, 200px)}:host([width=lg]){--_nys-textarea-width: var(--nys-form-width-lg, 384px)}:host([width=full]){--_nys-textarea-width: 100%;flex:1}:host([showError]){--_nys-textarea-border-color: var(--nys-color-danger, #b52c2c)}:host([inverted]){--_nys-textarea-outline-color--focus: var(--nys-color-focus-reverse, #7aa5e7)}.nys-textarea{font-weight:var(--_nys-textarea-font-weight);font-family:var(--_nys-textarea-font-family);line-height:var(--_nys-textarea-line-height);letter-spacing:var(--nys-textarea-letterspacing-ui);color:var(--_nys-textarea-color);gap:var(--_nys-textarea-gap);display:flex;flex-direction:column}.nys-textarea__textarea{color:var(--_nys-textarea-color);font-size:var(--_nys-textarea-font-size);font-family:var(--_nys-textarea-font-family);border-radius:var(--_nys-textarea-border-radius);border:solid var(--_nys-textarea-border-color) var(--_nys-textarea-border-width);padding:var(--_nys-textarea-padding);width:var(--_nys-textarea-width);line-height:var(--_nys-textarea-line-height);max-width:var(--_nys-textarea-width);box-sizing:border-box}.nys-textarea__textarea::placeholder{color:var(--_nys-textarea-color--placeholder)}.nys-textarea__textarea.none{resize:none}.nys-textarea__textarea:hover:not(:disabled):not(:focus):not([readonly]){outline:solid var(--_nys-textarea-outline-width) var(--_nys-textarea-outline-color--hover);border-color:var(--_nys-textarea-outline-color--hover)}.nys-textarea__textarea:focus:not([readonly]){outline:solid var(--_nys-textarea-outline-width) var(--_nys-textarea-outline-color--focus);border-color:var(--_nys-textarea-outline-color--focus);caret-color:var(--_nys-textarea-outline-color--focus)}.nys-textarea__textarea:disabled,.nys-textarea__textarea:disabled::placeholder{background-color:var(--_nys-textarea-background-color--disabled);border-color:var(--_nys-textarea-border-color--disabled);color:var(--_nys-textarea-color--disabled);cursor:not-allowed}';
+var ob = Object.defineProperty, $e = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && ob(e, t, o), o;
 };
-const Ts = class Ts extends kt {
+const Tr = class Tr extends Ct {
   constructor() {
-    super(...arguments), this.id = "", this.name = "", this.label = "", this.description = "", this.placeholder = "", this.value = "", this.disabled = !1, this.readonly = !1, this.required = !1, this.optional = !1, this.tooltip = "", this.inverted = !1, this.form = null, this.maxlength = null, this.width = "full", this.rows = 4, this.resize = "vertical", this.showError = !1, this.errorMessage = "", this.ariaLabel = "", this._hasUserInteracted = !1;
+    super(...arguments), this.id = "", this.name = "", this.label = "", this.description = "", this.placeholder = "", this.value = "", this.disabled = !1, this.readonly = !1, this.required = !1, this.optional = !1, this.tooltip = "", this.inverted = !1, this.form = null, this.maxlength = null, this.width = "full", this.rows = 4, this.resize = "vertical", this.errorMessage = "", this.ariaLabel = "", this._hasUserInteracted = !1;
   }
   // need this flag for "eager mode"
   /**
@@ -13771,11 +13877,11 @@ const Ts = class Ts extends kt {
   }
   _setValidityMessage(e = "") {
     const t = this.shadowRoot?.querySelector("textarea");
-    t && (this.showError = !!e, this.internalValidationMessage = e, e ? this.setValidityFromState(
+    t && (this.internalValidationMessage = e, e ? (this.setComponentError(!0), this.setValidityFromState(
       { customError: !0 },
       this.resolvedErrorMessage(),
       t
-    ) : this.clearValidity());
+    )) : (this.setComponentError(!1), this.clearValidity()));
   }
   _validate() {
     const e = this.shadowRoot?.querySelector("textarea");
@@ -13913,81 +14019,81 @@ const Ts = class Ts extends kt {
     `;
   }
 };
-Ts.styles = $(nb), Ts.shadowRootOptions = {
+Tr.styles = E(nb), Tr.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
-let ae = Ts;
-Ee([
+let ae = Tr;
+$e([
   l({ type: String, reflect: !0 })
 ], ae.prototype, "id");
-Ee([
+$e([
   l({ type: String, reflect: !0 })
 ], ae.prototype, "name");
-Ee([
+$e([
   l({ type: String })
 ], ae.prototype, "label");
-Ee([
+$e([
   l({ type: String })
 ], ae.prototype, "description");
-Ee([
+$e([
   l({ type: String })
 ], ae.prototype, "placeholder");
-Ee([
+$e([
   l({ type: String })
 ], ae.prototype, "value");
-Ee([
+$e([
   l({ type: Boolean, reflect: !0 })
 ], ae.prototype, "disabled");
-Ee([
+$e([
   l({ type: Boolean, reflect: !0 })
 ], ae.prototype, "readonly");
-Ee([
+$e([
   l({ type: Boolean, reflect: !0 })
 ], ae.prototype, "required");
-Ee([
+$e([
   l({ type: Boolean, reflect: !0 })
 ], ae.prototype, "optional");
-Ee([
+$e([
   l({ type: String })
 ], ae.prototype, "tooltip");
-Ee([
+$e([
   l({ type: Boolean, reflect: !0 })
 ], ae.prototype, "inverted");
-Ee([
+$e([
   l({ type: String, reflect: !0 })
 ], ae.prototype, "form");
-Ee([
+$e([
   l({ type: Number })
 ], ae.prototype, "maxlength");
-Ee([
+$e([
   l({ type: String, reflect: !0 })
 ], ae.prototype, "width");
-Ee([
+$e([
   l({ type: Number })
 ], ae.prototype, "rows");
-Ee([
+$e([
   l({ type: String, reflect: !0 })
 ], ae.prototype, "resize");
-Ee([
-  l({ type: Boolean, reflect: !0 })
-], ae.prototype, "showError");
-Ee([
+$e([
   l({ type: String })
 ], ae.prototype, "errorMessage");
-Ee([
+$e([
+  l({ type: Boolean, reflect: !0, noAccessor: !0 })
+], ae.prototype, "showError");
+$e([
   l({ type: String })
 ], ae.prototype, "ariaLabel");
 customElements.get("nys-textarea") || customElements.define("nys-textarea", ae);
-const rb = '@charset "UTF-8";:host{--_nys-textinput-width: 100%;--_nys-textinput-height: var(--nys-size-500, 40px);--_nys-textinput-border-radius: var(--nys-radius-md, 4px);--_nys-textinput-border-width: var(--nys-border-width-sm, 1px);--_nys-textinput-border-color: var(--nys-color-neutral-400, #909395);--_nys-textinput-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-textinput-color--placeholder: var( --nys-color-text-weaker, var(--nys-color-neutral-500, #797c7f) );--_nys-textinput-padding: var(--nys-space-100, 8px);--_nys-textinput-gap: var(--nys-space-50, 4px);--_nys-textinput-background-color: var( --nys-color-ink-reverse, var(--nys-color-white, #ffffff) );--_nys-textinput-outline-color--hover: var(--nys-color-neutral-900, #1b1b1b);--_nys-textinput-outline-width: var(--nys-border-width-sm, 1px);--_nys-textinput-outline-color--focus: var(--nys-color-focus, #004dd1);--_nys-textinput-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-textinput-border-color--disabled: var( --nys-color-neutral-200, #bec0c1 );--_nys-textinput-color--disabled: var( --nys-color-text-disabled, var(--nys-color-neutral-200, #bec0c1) );--_nys-textinput-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-textinput-font-size: var(--nys-font-size-ui-md, 16px);--_nys-textinput-font-weight: var(--nys-font-weight-regular, 400);--_nys-textinput-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-textinput-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) )}:host([width=sm]){--_nys-textinput-width: var(--nys-form-width-sm, 88px)}:host([width=md]){--_nys-textinput-width: var(--nys-form-width-md, 200px)}:host([width=lg]){--_nys-textinput-width: var(--nys-form-width-lg, 384px)}:host([width=full]){--_nys-textinput-width: 100%;flex:1}:host([showError]){--_nys-textinput-border-color: var(--nys-color-danger, #b52c2c)}:host([inverted]){--_nys-textinput-outline-color--focus: var( --nys-color-focus-reverse, #7aa5e7 )}.nys-textinput{font-weight:var(--_nys-textinput-font-weight);font-family:var(--_nys-textinput-font-family);font-size:var(--_nys-textinput-font-size);line-height:var(--_nys-textinput-line-height);letter-spacing:var(--_nys-textinput-letter-spacing);color:var(--_nys-textinput-color);gap:var(--_nys-textinput-gap);display:flex;flex-direction:column}.nys-textinput__mask-overlay{position:absolute;margin:calc(var(--_nys-textinput-padding) + var(--_nys-textinput-border-width));color:var(--nys-color-text-weaker, #797c7f);display:inline;overflow:hidden;white-space:nowrap;font:inherit;letter-spacing:normal}.nys-textinput__input{color:var(--_nys-textinput-color);border-radius:var(--_nys-textinput-border-radius);border:solid var(--_nys-textinput-border-color) var(--_nys-textinput-border-width);outline:transparent solid var(--_nys-textinput-outline-width);padding:var(--_nys-textinput-padding);width:100%;height:var(--_nys-textinput-height);box-sizing:border-box;background-color:transparent;position:relative;font:inherit}.nys-textinput__input[type=search]::-webkit-search-cancel-button,.nys-textinput__input[type=search]::-webkit-search-decoration{appearance:none;display:none}.nys-textinput__input::placeholder{color:var(--_nys-textinput-color--placeholder)}.nys-textinput__buttoncontainer{width:var(--_nys-textinput-width);max-width:100%;display:flex}.nys-textinput__buttoncontainer.has-end-button .nys-textinput__input{border-start-end-radius:0;border-end-end-radius:0;border-inline-end:none}.nys-textinput__buttoncontainer.has-start-button .nys-textinput__input{border-start-start-radius:0;border-end-start-radius:0;border-inline-start:none}.nys-textinput__container{position:relative;display:flex;align-items:center;width:100%;background-color:var(--_nys-textinput-background-color);border-radius:var(--_nys-textinput-border-radius)}.nys-textinput__container:has(.inline-icon) .nys-textinput__input{padding-inline-end:var(--nys-space-500, 40px)}::slotted(nys-button){--_nys-button-height: var(--_nys-textinput-height);--_nys-button-border-radius: var(--_nys-textinput-border-radius);--_nys-button-background-color--disabled: var( --_nys-textinput-background-color--disabled );--_nys-button-border-color--disabled: var(--_nys-textinput-color--disabled);--_nys-button-color--disabled: var(--_nys-textinput-color--disabled);--_nys-button-border-width: var(--_nys-textinput-border-width);z-index:1}.nys-textinput__buttoncontainer.has-start-button ::slotted(nys-button),.nys-textinput__buttoncontainer.has-end-button:dir(rtl) ::slotted(nys-button){--_nys-button-border-radius: var(--_nys-textinput-border-radius) 0 0 var(--_nys-textinput-border-radius)}.nys-textinput__buttoncontainer.has-end-button ::slotted(nys-button),.nys-textinput__buttoncontainer.has-start-button:dir(rtl) ::slotted(nys-button){--_nys-button-border-radius: 0 var(--_nys-textinput-border-radius) var(--_nys-textinput-border-radius) 0}.inline-icon{position:absolute;inset-inline-end:var(--nys-space-50, 4px);top:50%;transform:translateY(-50%);cursor:pointer;color:var(--_nys-textinput-color--icon);--nys-button-background-color: var(--_nys-textinput-background-color);--nys-button-background-color--hover: var(--_nys-textinput-background-color);--nys-button-background-color--active: var(--_nys-textinput-background-color);--_nys-button-outline-focus: calc(var(--_nys-button-outline-width) * -1);--_nys-button-padding--y: var(--nys-space-50, 4px);--_nys-button-padding--x: var(--nys-space-50, 4px);--_nys-button-height: var(--nys-size-300, 32px);--_nys-button-width: var(--nys-size-400, 32px)}.nys-textinput__input:hover:not(:disabled):not(:focus):not([readonly]){outline-color:var(--_nys-textinput-outline-color--hover);border-color:var(--_nys-textinput-outline-color--hover)}.nys-textinput__input:focus:not([readonly]){outline-color:var(--_nys-textinput-outline-color--focus);border-color:var(--_nys-textinput-outline-color--focus);caret-color:var(--_nys-textinput-outline-color--focus)}.nys-textinput__input:disabled,.nys-textinput__input:disabled::placeholder,.nys-textinput__input:disabled+.eye-icon{background-color:var(--_nys-textinput-background-color--disabled);border-color:var(--_nys-textinput-border-color--disabled);color:var(--_nys-textinput-color--disabled);cursor:not-allowed}';
-var sb = Object.defineProperty, Q = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
-  return o && sb(e, t, o), o;
+const sb = '@charset "UTF-8";:host{display:block;--_nys-textinput-width: 100%;--_nys-textinput-height: var(--nys-size-500, 40px);--_nys-textinput-border-radius: var(--nys-radius-md, 4px);--_nys-textinput-border-width: var(--nys-border-width-sm, 1px);--_nys-textinput-border-color: var(--nys-color-neutral-400, #909395);--_nys-textinput-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-textinput-color--placeholder: var( --nys-color-text-weaker, var(--nys-color-neutral-500, #797c7f) );--_nys-textinput-padding: var(--nys-space-100, 8px);--_nys-textinput-gap: var(--nys-space-50, 4px);--_nys-textinput-background-color: var( --nys-color-ink-reverse, var(--nys-color-white, #ffffff) );--_nys-textinput-outline-color--hover: var(--nys-color-neutral-900, #1b1b1b);--_nys-textinput-outline-width: var(--nys-border-width-sm, 1px);--_nys-textinput-outline-color--focus: var(--nys-color-focus, #004dd1);--_nys-textinput-background-color--disabled: var( --nys-color-neutral-10, #f6f6f6 );--_nys-textinput-border-color--disabled: var( --nys-color-neutral-200, #bec0c1 );--_nys-textinput-color--disabled: var( --nys-color-text-disabled, var(--nys-color-neutral-200, #bec0c1) );--_nys-textinput-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-textinput-font-size: var(--nys-font-size-ui-md, 16px);--_nys-textinput-font-weight: var(--nys-font-weight-regular, 400);--_nys-textinput-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-textinput-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) )}:host([hidden]){display:none}:host([width=sm]){--_nys-textinput-width: var(--nys-form-width-sm, 88px)}:host([width=md]){--_nys-textinput-width: var(--nys-form-width-md, 200px)}:host([width=lg]){--_nys-textinput-width: var(--nys-form-width-lg, 384px)}:host([width=full]){--_nys-textinput-width: 100%;flex:1}:host([showError]){--_nys-textinput-border-color: var(--nys-color-danger, #b52c2c)}:host([inverted]){--_nys-textinput-outline-color--focus: var( --nys-color-focus-reverse, #7aa5e7 )}.nys-textinput{font-weight:var(--_nys-textinput-font-weight);font-family:var(--_nys-textinput-font-family);font-size:var(--_nys-textinput-font-size);line-height:var(--_nys-textinput-line-height);letter-spacing:var(--_nys-textinput-letter-spacing);color:var(--_nys-textinput-color);gap:var(--_nys-textinput-gap);display:flex;flex-direction:column}.nys-textinput__mask-overlay{position:absolute;margin:calc(var(--_nys-textinput-padding) + var(--_nys-textinput-border-width));color:var(--nys-color-text-weaker, #797c7f);display:inline;overflow:hidden;white-space:nowrap;font:inherit;letter-spacing:normal}.nys-textinput__input{color:var(--_nys-textinput-color);border-radius:var(--_nys-textinput-border-radius);border:solid var(--_nys-textinput-border-color) var(--_nys-textinput-border-width);outline:transparent solid var(--_nys-textinput-outline-width);padding:var(--_nys-textinput-padding);width:100%;height:var(--_nys-textinput-height);box-sizing:border-box;background-color:transparent;position:relative;font:inherit}.nys-textinput__input[type=search]::-webkit-search-cancel-button,.nys-textinput__input[type=search]::-webkit-search-decoration{appearance:none;display:none}.nys-textinput__input::placeholder{color:var(--_nys-textinput-color--placeholder)}.nys-textinput__buttoncontainer{width:var(--_nys-textinput-width);max-width:100%;display:flex}.nys-textinput__buttoncontainer.has-end-button .nys-textinput__input{border-start-end-radius:0;border-end-end-radius:0;border-inline-end:none}.nys-textinput__buttoncontainer.has-start-button .nys-textinput__input{border-start-start-radius:0;border-end-start-radius:0;border-inline-start:none}.nys-textinput__container{position:relative;display:flex;align-items:center;width:100%;background-color:var(--_nys-textinput-background-color);border-radius:var(--_nys-textinput-border-radius)}.nys-textinput__container:has(.inline-icon) .nys-textinput__input{padding-inline-end:var(--nys-space-500, 40px)}::slotted(nys-button){--_nys-button-height: var(--_nys-textinput-height);--_nys-button-border-radius: var(--_nys-textinput-border-radius);--_nys-button-background-color--disabled: var( --_nys-textinput-background-color--disabled );--_nys-button-border-color--disabled: var(--_nys-textinput-color--disabled);--_nys-button-color--disabled: var(--_nys-textinput-color--disabled);--_nys-button-border-width: var(--_nys-textinput-border-width);z-index:1}.nys-textinput__buttoncontainer.has-start-button ::slotted(nys-button),.nys-textinput__buttoncontainer.has-end-button:dir(rtl) ::slotted(nys-button){--_nys-button-border-radius: var(--_nys-textinput-border-radius) 0 0 var(--_nys-textinput-border-radius)}.nys-textinput__buttoncontainer.has-end-button ::slotted(nys-button),.nys-textinput__buttoncontainer.has-start-button:dir(rtl) ::slotted(nys-button){--_nys-button-border-radius: 0 var(--_nys-textinput-border-radius) var(--_nys-textinput-border-radius) 0}.inline-icon{position:absolute;inset-inline-end:var(--nys-space-50, 4px);top:50%;transform:translateY(-50%);cursor:pointer;color:var(--_nys-textinput-color--icon);--nys-button-background-color: var(--_nys-textinput-background-color);--nys-button-background-color--hover: var(--_nys-textinput-background-color);--nys-button-background-color--active: var(--_nys-textinput-background-color);--_nys-button-outline-focus: calc(var(--_nys-button-outline-width) * -1);--_nys-button-padding--y: var(--nys-space-50, 4px);--_nys-button-padding--x: var(--nys-space-50, 4px);--_nys-button-height: var(--nys-size-300, 32px);--_nys-button-width: var(--nys-size-400, 32px)}.nys-textinput__input:hover:not(:disabled):not(:focus):not([readonly]){outline-color:var(--_nys-textinput-outline-color--hover);border-color:var(--_nys-textinput-outline-color--hover)}.nys-textinput__input:focus:not([readonly]){outline-color:var(--_nys-textinput-outline-color--focus);border-color:var(--_nys-textinput-outline-color--focus);caret-color:var(--_nys-textinput-outline-color--focus)}.nys-textinput__input:disabled,.nys-textinput__input:disabled::placeholder,.nys-textinput__input:disabled+.eye-icon{background-color:var(--_nys-textinput-background-color--disabled);border-color:var(--_nys-textinput-border-color--disabled);color:var(--_nys-textinput-color--disabled);cursor:not-allowed}';
+var rb = Object.defineProperty, X = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
+  return o && rb(e, t, o), o;
 };
-const zs = class zs extends kt {
+const zr = class zr extends Ct {
   constructor() {
-    super(...arguments), this.id = "", this.name = "", this.type = "text", this.label = "", this.description = "", this.placeholder = "", this.value = "", this.disabled = !1, this.readonly = !1, this.required = !1, this.optional = !1, this.tooltip = "", this.form = null, this.pattern = "", this.maxlength = null, this.ariaLabel = "", this.width = "full", this.step = null, this.min = null, this.max = null, this.inverted = !1, this.autocomplete = "", this.showError = !1, this.errorMessage = "", this.showPassword = !1, this._hasUserInteracted = !1, this._maskPatterns = {
+    super(...arguments), this.id = "", this.name = "", this.type = "text", this.label = "", this.description = "", this.placeholder = "", this.value = "", this.disabled = !1, this.readonly = !1, this.required = !1, this.optional = !1, this.tooltip = "", this.form = null, this.pattern = "", this.maxlength = null, this.ariaLabel = "", this.width = "full", this.step = null, this.min = null, this.max = null, this.inverted = !1, this.autocomplete = "", this.errorMessage = "", this.showPassword = !1, this._hasUserInteracted = !1, this._maskPatterns = {
       tel: "(___) ___-____"
     };
   }
@@ -14041,11 +14147,11 @@ const zs = class zs extends kt {
   }
   _setValidityMessage(e = "") {
     const t = this._inputEl;
-    t && (this.showError = !!e, this.internalValidationMessage = e, e ? this.setValidityFromState(
+    t && (this.internalValidationMessage = e, e ? (this.setComponentError(!0), this.setValidityFromState(
       { customError: !0 },
       this.resolvedErrorMessage(),
       t
-    ) : this.clearValidity());
+    )) : (this.setComponentError(!1), this.clearValidity()));
   }
   _validate() {
     const e = this._inputEl;
@@ -14094,19 +14200,19 @@ const zs = class zs extends kt {
       ".nys-textinput__mask-overlay"
     );
     if (!n) return;
-    const o = e, s = t.slice(o.length);
-    n.textContent = o + s;
+    const o = e, r = t.slice(o.length);
+    n.textContent = o + r;
   }
   _applyMask(e, t) {
     const n = e.replace(/\D/g, "");
     let o = "";
     if (this.type === "tel")
       return n.length > 0 && (o = "(" + n.substring(0, 3)), n.length >= 4 && (o += ") " + n.substring(3, 6)), n.length > 6 && (o += "-" + n.substring(6, 10)), o;
-    let s = 0;
+    let r = 0;
     for (let i = 0; i < t.length; i++)
       if (t[i] === "_" || t[i].match(/[d9]/i))
-        if (s < n.length)
-          o += n[s++];
+        if (r < n.length)
+          o += n[r++];
         else
           break;
       else
@@ -14156,13 +14262,13 @@ const zs = class zs extends kt {
     );
     if (!t || !n) return;
     const o = t.assignedElements();
-    let s = !1;
+    let r = !1;
     o.forEach((i) => {
-      i instanceof HTMLElement && i.tagName.toLowerCase() === "nys-button" && !s ? (s = !0, i.setAttribute("size", "sm"), i.setAttribute("variant", "primary"), this.disabled ? i.setAttribute("disabled", "true") : i.removeAttribute("disabled")) : (console.warn(
+      i instanceof HTMLElement && i.tagName.toLowerCase() === "nys-button" && !r ? (r = !0, i.setAttribute("size", "sm"), i.setAttribute("variant", "primary"), this.disabled ? i.setAttribute("disabled", "true") : i.removeAttribute("disabled")) : (console.warn(
         "The '" + e + "' slot only accepts a single <nys-button> element. Removing invalid or extra node:",
         i
       ), i.remove());
-    }), e === "startButton" ? n.classList.toggle("has-start-button", s) : e === "endButton" && n.classList.toggle("has-end-button", s);
+    }), e === "startButton" ? n.classList.toggle("has-start-button", r) : e === "endButton" && n.classList.toggle("has-end-button", r);
   }
   render() {
     return y`
@@ -14183,7 +14289,7 @@ const zs = class zs extends kt {
             @slotchange=${() => this._validateButtonSlot("startButton")}
           ></slot>
           <div class="nys-textinput__container">
-            ${this._maskPatterns[this.type] ? y`<span class="nys-textinput__mask-overlay"></span>` : X}
+            ${this._maskPatterns[this.type] ? y`<span class="nys-textinput__mask-overlay"></span>` : W}
             <input
               class="nys-textinput__input"
               type=${this.type === "password" ? this.showPassword ? "text" : "password" : this.type}
@@ -14238,7 +14344,7 @@ const zs = class zs extends kt {
                     name=${this.showPassword ? "visibility_off" : "visibility"}
                     label=${this.showPassword ? "hide password" : "show password"}
                   ></nys-icon>
-                </nys-button>` : X}
+                </nys-button>` : W}
             ${this.type === "search" && this.value && !this.disabled && !this.readonly ? y` <nys-button
                   class="inline-icon"
                   id="search-clear"
@@ -14253,7 +14359,7 @@ const zs = class zs extends kt {
                     size="2xl"
                     name="close"
                   ></nys-icon>
-                </nys-button>` : X}
+                </nys-button>` : W}
           </div>
           <slot
             name="endButton"
@@ -14269,97 +14375,97 @@ const zs = class zs extends kt {
     `;
   }
 };
-zs.styles = $(rb), zs.shadowRootOptions = {
+zr.styles = E(sb), zr.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
-let F = zs;
-Q([
+let F = zr;
+X([
   l({ type: String, reflect: !0 })
 ], F.prototype, "id");
-Q([
+X([
   l({ type: String, reflect: !0 })
 ], F.prototype, "name");
-Q([
+X([
   l({ type: String, reflect: !0 })
 ], F.prototype, "type");
-Q([
+X([
   l({ type: String })
 ], F.prototype, "label");
-Q([
+X([
   l({ type: String })
 ], F.prototype, "description");
-Q([
+X([
   l({ type: String })
 ], F.prototype, "placeholder");
-Q([
+X([
   l({ type: String })
 ], F.prototype, "value");
-Q([
+X([
   l({ type: Boolean, reflect: !0 })
 ], F.prototype, "disabled");
-Q([
+X([
   l({ type: Boolean, reflect: !0 })
 ], F.prototype, "readonly");
-Q([
+X([
   l({ type: Boolean, reflect: !0 })
 ], F.prototype, "required");
-Q([
+X([
   l({ type: Boolean, reflect: !0 })
 ], F.prototype, "optional");
-Q([
+X([
   l({ type: String })
 ], F.prototype, "tooltip");
-Q([
+X([
   l({ type: String, reflect: !0 })
 ], F.prototype, "form");
-Q([
+X([
   l({ type: String })
 ], F.prototype, "pattern");
-Q([
+X([
   l({ type: Number })
 ], F.prototype, "maxlength");
-Q([
+X([
   l({ type: String })
 ], F.prototype, "ariaLabel");
-Q([
+X([
   l({ type: String, reflect: !0 })
 ], F.prototype, "width");
-Q([
+X([
   l({ type: Number })
 ], F.prototype, "step");
-Q([
+X([
   l({ type: Number })
 ], F.prototype, "min");
-Q([
+X([
   l({ type: Number })
 ], F.prototype, "max");
-Q([
+X([
   l({ type: Boolean, reflect: !0 })
 ], F.prototype, "inverted");
-Q([
+X([
   l({ type: String })
 ], F.prototype, "autocomplete");
-Q([
-  l({ type: Boolean, reflect: !0 })
-], F.prototype, "showError");
-Q([
+X([
   l({ type: String })
 ], F.prototype, "errorMessage");
-Q([
+X([
+  l({ type: Boolean, reflect: !0, noAccessor: !0 })
+], F.prototype, "showError");
+X([
   fo("input")
 ], F.prototype, "_inputEl");
-Q([
+X([
   C()
 ], F.prototype, "showPassword");
 customElements.get("nys-textinput") || customElements.define("nys-textinput", F);
-const ib = ':host{--_nys-toggle-width: var(--nys-font-size-8xl, 44px);--_nys-toggle-height: var(--nys-size-300, 24px);--_nys-toggle-border-radius: var(--nys-radius-round, 1776px);--_nys-toggle-border-width: var(--nys-border-width-md, 2px);--_nys-toggle-size--knob: var(--nys-font-size-lg, 18px);--_nys-toggle-margin--knob: calc( (var(--_nys-toggle-height) - var(--_nys-toggle-size--knob)) / 2 );--_nys-toggle-transform--translateX: calc( var(--_nys-toggle-width) - var(--_nys-toggle-size--knob) - var( --_nys-toggle-margin--knob ) - 2px );--_nys-toggle-gap: var(--nys-space-150, 12px);--_nys-toggle-transition-duration: .3s;--_nys-toggle-outline-color: var(--nys-color-focus, #004dd1);--_nys-toggle-outline-width: var(--nys-border-width-md, 2px);--_nys-toggle-background-color: var(--nys-color-neutral-500, #797c7f);--_nys-toggle-background-color--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-toggle-background-color--checked: var(--nys-color-theme, #154973);--_nys-toggle-background-color--hover: var(--nys-color-neutral-600, #62666a);--_nys-toggle-background-color--active: var(--nys-color-neutral-700, #4a4d4f);--_nys-toggle-background-color--checked--hover: var( --nys-color-theme-strong, #0e324f );--_nys-toggle-background-color--checked--active: var( --nys-color-theme-stronger, #081b2b );--_nys-toggle-color-ink-reverse: var(--nys-color-ink-reverse, #ffffff);--_nys-toggle-color--disabled: var(--nys-color-neutral-500, #797c7f)}:host([inverted]){--_nys-toggle-outline-color: var(--nys-color-focus-reverse, #7aa5e7)}.nys-toggle__content{display:flex;gap:var(--_nys-toggle-gap)}.nys-toggle__content nys-label{--_nys-label-font-weight: var(--nys-font-weight-semibold, 600)}.nys-toggle__content:has(input:disabled) nys-label{--_nys-label-color: var(--_nys-toggle-color--disabled);cursor:not-allowed}.nys-toggle__toggle{position:relative;display:inline-block;width:var(--_nys-toggle-width);min-width:var(--_nys-toggle-width);max-width:var(--_nys-toggle-width);height:var(--_nys-toggle-height);min-height:var(--_nys-toggle-height);max-height:var(--_nys-toggle-height)}.nys-toggle__toggle input{opacity:0;width:0;height:0}.nys-toggle__toggle input:checked+.slider{background-color:var(--_nys-toggle-background-color--checked)}.nys-toggle__toggle input:checked+.slider:hover{background-color:var(--_nys-toggle-background-color--checked--hover)}.nys-toggle__toggle input:checked+.slider:hover .knob .toggle-icon{color:var(--_nys-toggle-background-color--checked--hover)}.nys-toggle__toggle input:checked+.slider .knob{transform:translate(var(--_nys-toggle-transform--translateX))}.nys-toggle__toggle input:checked+.slider .knob .toggle-icon{color:var(--_nys-toggle-background-color--checked)}.nys-toggle__toggle input:active:not(:disabled)+.slider{background-color:var(--_nys-toggle-background-color--active);outline:solid var(--_nys-toggle-outline-width) var(--_nys-toggle-outline-color)}.nys-toggle__toggle input:active:not(:disabled)+.slider .knob .toggle-icon{color:var(--_nys-toggle-background-color--active)}.nys-toggle__toggle input:active:not(:disabled)+.slider:checked{background-color:var(--_nys-toggle-background-color--checked--active)}.nys-toggle__toggle input:active:not(:disabled)+.slider:checked .knob .toggle-icon{color:var(--_nys-toggle-background-color--checked--active)}.nys-toggle__toggle input:focus+.slider{outline:solid var(--_nys-toggle-outline-width) var(--_nys-toggle-outline-color)}.nys-toggle__toggle input:disabled+.slider{background-color:var(--_nys-toggle-background-color--disabled);cursor:not-allowed}.nys-toggle__toggle input:disabled+.slider:hover{background-color:var(--_nys-toggle-background-color--disabled)}.nys-toggle__toggle input:disabled+.slider .knob .toggle-icon{color:var(--_nys-toggle-background-color--disabled)}.slider{position:absolute;cursor:pointer;border-radius:var(--_nys-toggle-border-radius);outline-offset:var(--_nys-toggle-border-width);width:var(--_nys-toggle-width);inset:0;background-color:var(--_nys-toggle-background-color);display:flex;align-items:center}.slider:hover{background-color:var(--_nys-toggle-background-color--hover)}.slider:hover .knob .toggle-icon{color:var(--_nys-toggle-background-color--hover)}.knob{content:"";height:var(--_nys-toggle-size--knob);width:var(--_nys-toggle-size--knob);margin:var(--_nys-toggle-margin--knob);border-radius:var(--nys-radius-round, 1776px);background-color:var(--_nys-toggle-color-ink-reverse);transition:all var(--_nys-toggle-transition-duration) cubic-bezier(.27,.2,.25,1.51);overflow:hidden;display:flex;align-items:center;justify-content:center}.toggle-icon{position:absolute;color:var(--_nys-toggle-background-color)}:host([size=sm]){--_nys-toggle-width: var(--nys-size-450, 36px);--_nys-toggle-height: var(--nys-size-250, 20px);--_nys-toggle-size--knob: var(--nys-size-200, 16px);--_nys-toggle-gap: var(--nys-space-100, 8px)}:host([size=sm]) .toggle-icon{font-size:var(--nys-font-size-body-xs, 12px)}@supports not (font-size: 1cap){:host([size=sm]) .toggle-icon{font-size:var(--nys-font-size-body-xs, 12px)}}:host([size=md]){--_nys-toggle-width: var(--nys-size-500, 44px);--_nys-toggle-height: var(--nys-size-300, 24px);--_nys-toggle-size--knob: var(--nys-size-250, 20px)}:host([size=md]) .toggle-icon{font-size:var(--nys-font-size-body-sm, 14px)}@supports not (font-size: 1cap){:host([size=md]) .toggle-icon{font-size:calc(var(--nys-font-size-body-sm, 14px) - 1px)}}@media(prefers-reduced-motion:reduce){:host{--_nys-toggle-transition-duration: 0s}}';
-var ab = Object.defineProperty, Ft = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const ib = ':host{display:block;--_nys-toggle-width: var(--nys-font-size-8xl, 44px);--_nys-toggle-height: var(--nys-size-300, 24px);--_nys-toggle-border-radius: var(--nys-radius-round, 1776px);--_nys-toggle-border-width: var(--nys-border-width-md, 2px);--_nys-toggle-size--knob: var(--nys-font-size-lg, 18px);--_nys-toggle-margin--knob: calc( (var(--_nys-toggle-height) - var(--_nys-toggle-size--knob)) / 2 );--_nys-toggle-transform--translateX: calc( var(--_nys-toggle-width) - var(--_nys-toggle-size--knob) - var( --_nys-toggle-margin--knob ) - 2px );--_nys-toggle-gap: var(--nys-space-150, 12px);--_nys-toggle-transition-duration: .3s;--_nys-toggle-outline-color: var(--nys-color-focus, #004dd1);--_nys-toggle-outline-width: var(--nys-border-width-md, 2px);--_nys-toggle-background-color: var(--nys-color-neutral-500, #797c7f);--_nys-toggle-background-color--disabled: var( --nys-color-neutral-100, #d0d0ce );--_nys-toggle-background-color--checked: var(--nys-color-theme, #154973);--_nys-toggle-background-color--hover: var(--nys-color-neutral-600, #62666a);--_nys-toggle-background-color--active: var(--nys-color-neutral-700, #4a4d4f);--_nys-toggle-background-color--checked--hover: var( --nys-color-theme-strong, #0e324f );--_nys-toggle-background-color--checked--active: var( --nys-color-theme-stronger, #081b2b );--_nys-toggle-color-ink-reverse: var(--nys-color-ink-reverse, #ffffff);--_nys-toggle-color--disabled: var(--nys-color-neutral-500, #797c7f)}:host([hidden]){display:none}:host([inverted]){--_nys-toggle-outline-color: var(--nys-color-focus-reverse, #7aa5e7)}.nys-toggle__content{display:flex;gap:var(--_nys-toggle-gap)}.nys-toggle__content nys-label{--_nys-label-font-weight: var(--nys-font-weight-semibold, 600)}.nys-toggle__content:has(input:disabled) nys-label{--_nys-label-color: var(--_nys-toggle-color--disabled);cursor:not-allowed}.nys-toggle__toggle{position:relative;display:inline-block;width:var(--_nys-toggle-width);min-width:var(--_nys-toggle-width);max-width:var(--_nys-toggle-width);height:var(--_nys-toggle-height);min-height:var(--_nys-toggle-height);max-height:var(--_nys-toggle-height)}.nys-toggle__toggle input{opacity:0;width:0;height:0}.nys-toggle__toggle input:checked+.slider{background-color:var(--_nys-toggle-background-color--checked)}.nys-toggle__toggle input:checked+.slider:hover{background-color:var(--_nys-toggle-background-color--checked--hover)}.nys-toggle__toggle input:checked+.slider:hover .knob .toggle-icon{color:var(--_nys-toggle-background-color--checked--hover)}.nys-toggle__toggle input:checked+.slider .knob{transform:translate(var(--_nys-toggle-transform--translateX))}.nys-toggle__toggle input:checked+.slider .knob .toggle-icon{color:var(--_nys-toggle-background-color--checked)}.nys-toggle__toggle input:active:not(:disabled)+.slider{background-color:var(--_nys-toggle-background-color--active);outline:solid var(--_nys-toggle-outline-width) var(--_nys-toggle-outline-color)}.nys-toggle__toggle input:active:not(:disabled)+.slider .knob .toggle-icon{color:var(--_nys-toggle-background-color--active)}.nys-toggle__toggle input:active:not(:disabled)+.slider:checked{background-color:var(--_nys-toggle-background-color--checked--active)}.nys-toggle__toggle input:active:not(:disabled)+.slider:checked .knob .toggle-icon{color:var(--_nys-toggle-background-color--checked--active)}.nys-toggle__toggle input:focus+.slider{outline:solid var(--_nys-toggle-outline-width) var(--_nys-toggle-outline-color)}.nys-toggle__toggle input:disabled+.slider{background-color:var(--_nys-toggle-background-color--disabled);cursor:not-allowed}.nys-toggle__toggle input:disabled+.slider:hover{background-color:var(--_nys-toggle-background-color--disabled)}.nys-toggle__toggle input:disabled+.slider .knob .toggle-icon{color:var(--_nys-toggle-background-color--disabled)}.slider{position:absolute;cursor:pointer;border-radius:var(--_nys-toggle-border-radius);outline-offset:var(--_nys-toggle-border-width);width:var(--_nys-toggle-width);inset:0;background-color:var(--_nys-toggle-background-color);display:flex;align-items:center}.slider:hover{background-color:var(--_nys-toggle-background-color--hover)}.slider:hover .knob .toggle-icon{color:var(--_nys-toggle-background-color--hover)}.knob{content:"";height:var(--_nys-toggle-size--knob);width:var(--_nys-toggle-size--knob);margin:var(--_nys-toggle-margin--knob);border-radius:var(--nys-radius-round, 1776px);background-color:var(--_nys-toggle-color-ink-reverse);transition:all var(--_nys-toggle-transition-duration) cubic-bezier(.27,.2,.25,1.51);overflow:hidden;display:flex;align-items:center;justify-content:center}.toggle-icon{position:absolute;color:var(--_nys-toggle-background-color)}:host([size=sm]){--_nys-toggle-width: var(--nys-size-450, 36px);--_nys-toggle-height: var(--nys-size-250, 20px);--_nys-toggle-size--knob: var(--nys-size-200, 16px);--_nys-toggle-gap: var(--nys-space-100, 8px)}:host([size=sm]) .toggle-icon{font-size:var(--nys-font-size-body-xs, 12px)}@supports not (font-size: 1cap){:host([size=sm]) .toggle-icon{font-size:var(--nys-font-size-body-xs, 12px)}}:host([size=md]){--_nys-toggle-width: var(--nys-size-500, 44px);--_nys-toggle-height: var(--nys-size-300, 24px);--_nys-toggle-size--knob: var(--nys-size-250, 20px)}:host([size=md]) .toggle-icon{font-size:var(--nys-font-size-body-sm, 14px)}@supports not (font-size: 1cap){:host([size=md]) .toggle-icon{font-size:calc(var(--nys-font-size-body-sm, 14px) - 1px)}}@media(prefers-reduced-motion:reduce){:host{--_nys-toggle-transition-duration: 0s}}';
+var ab = Object.defineProperty, Nt = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && ab(e, t, o), o;
 };
-const Ms = class Ms extends kt {
+const Mr = class Mr extends Ct {
   constructor() {
     super(...arguments), this.id = "", this.name = "", this.value = "", this.label = "", this.description = "", this.form = null, this.checked = !1, this.disabled = !1, this.noIcon = !1, this.inverted = !1, this.size = "md";
   }
@@ -14463,49 +14569,49 @@ const Ms = class Ms extends kt {
     `;
   }
 };
-Ms.styles = $(ib), Ms.shadowRootOptions = {
+Mr.styles = E(ib), Mr.shadowRootOptions = {
   ...P.shadowRootOptions,
   delegatesFocus: !0
 };
-let st = Ms;
-Ft([
+let rt = Mr;
+Nt([
   l({ type: String, reflect: !0 })
-], st.prototype, "id");
-Ft([
+], rt.prototype, "id");
+Nt([
   l({ type: String, reflect: !0 })
-], st.prototype, "name");
-Ft([
+], rt.prototype, "name");
+Nt([
   l({ type: String })
-], st.prototype, "value");
-Ft([
+], rt.prototype, "value");
+Nt([
   l({ type: String })
-], st.prototype, "label");
-Ft([
+], rt.prototype, "label");
+Nt([
   l({ type: String })
-], st.prototype, "description");
-Ft([
+], rt.prototype, "description");
+Nt([
   l({ type: String, reflect: !0 })
-], st.prototype, "form");
-Ft([
+], rt.prototype, "form");
+Nt([
   l({ type: Boolean, reflect: !0 })
-], st.prototype, "checked");
-Ft([
+], rt.prototype, "checked");
+Nt([
   l({ type: Boolean, reflect: !0 })
-], st.prototype, "disabled");
-Ft([
+], rt.prototype, "disabled");
+Nt([
   l({ type: Boolean })
-], st.prototype, "noIcon");
-Ft([
+], rt.prototype, "noIcon");
+Nt([
   l({ type: Boolean, reflect: !0 })
-], st.prototype, "inverted");
-Ft([
+], rt.prototype, "inverted");
+Nt([
   l({ type: String, reflect: !0 })
-], st.prototype, "size");
-customElements.get("nys-toggle") || customElements.define("nys-toggle", st);
+], rt.prototype, "size");
+customElements.get("nys-toggle") || customElements.define("nys-toggle", rt);
 const lb = `:host{--_nys-tooltip-color: var(--nys-color-text-reverse, #ffffff);--_nys-tooltip-background-color: var(--nys-color-ink, #1b1b1b);--_nys-tooltip-border-radius: var(--nys-radius-md, 4px);--_nys-tooltip-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-tooltip-font-size: var(--nys-font-size-ui-sm, 14px);--_nys-tooltip-letter-spacing: var(--nys-font-letterspacing-ui-sm, .044px);--_nys-tooltip-line-height: var(--nys-font-lineheight-ui-sm, 24px)}.nys-tooltip__content{position:fixed;top:0;left:0;max-width:400px;width:max-content;max-height:120px;padding:var(--nys-space-50, 4px) var(--nys-space-100, 8px);background-color:var(--_nys-tooltip-background-color);border-radius:var(--_nys-tooltip-border-radius);cursor:auto;z-index:1}.nys-tooltip__inner{color:var(--_nys-tooltip-color);font-family:var(--_nys-tooltip-font-family);font-size:var(--_nys-tooltip-font-size);font-weight:400;line-height:var(--_nys-tooltip-line-height);letter-spacing:var(--_nys-tooltip-letter-spacing);white-space:normal;overflow-wrap:anywhere;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical}.nys-tooltip__arrow{position:absolute;width:14px;height:6px;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="15" height="6" viewBox="0 0 15 6" fill="none"><path d="M8.15079 5.44218C7.7763 5.76317 7.2237 5.76317 6.84921 5.44218L0.5 0H14.5L8.15079 5.44218Z" fill="%231B1B1B"/></svg>') no-repeat center}.nys-tooltip__content[active]{display:block}.fade-out{opacity:0;transition:opacity .2s ease-out}@media(prefers-reduced-motion:reduce){.fade-out{transition:none}}:host([position=top]) .nys-tooltip__arrow{top:100%;left:var(--arrow-offset-x, 50%);transform:translate(-50%)}:host([position=bottom]) .nys-tooltip__arrow{bottom:100%;left:var(--arrow-offset-x, 50%);transform:translate(-50%) rotate(180deg)}:host([position=left]) .nys-tooltip__arrow{left:100%;top:50%;transform:translateY(-50%) rotate(-90deg);margin-left:-4px}:host([position=right]) .nys-tooltip__arrow{right:100%;top:50%;transform:translateY(-50%) rotate(90deg);margin-right:-4px}:host([inverted]) .nys-tooltip__content{--_nys-tooltip-color: var(--nys-color-text, #1b1b1b);--_nys-tooltip-background-color: var(--nys-color-ink-reverse, #ffffff)}:host([inverted]) .nys-tooltip__arrow{background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="15" height="6" viewBox="0 0 15 6" fill="none"><path d="M8.15079 5.44218C7.7763 5.76317 7.2237 5.76317 6.84921 5.44218L0.5 0H14.5L8.15079 5.44218Z" fill="white"/></svg>') no-repeat center}@media(max-width:400px){.nys-tooltip__content{max-width:calc(100vw - 2rem)}}`;
-var cb = Object.defineProperty, db = Object.getOwnPropertyDescriptor, Po = (r, e, t, n) => {
-  for (var o = n > 1 ? void 0 : n ? db(e, t) : e, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = (n ? i(e, t, o) : i(o)) || o);
+var cb = Object.defineProperty, db = Object.getOwnPropertyDescriptor, Po = (s, e, t, n) => {
+  for (var o = n > 1 ? void 0 : n ? db(e, t) : e, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = (n ? i(e, t, o) : i(o)) || o);
   return n && o && cb(e, t, o), o;
 };
 const Za = class Za extends I {
@@ -14532,8 +14638,8 @@ const Za = class Za extends I {
         ".nys-tooltip__content"
       ), t = this._getReferenceElement();
       if (!e || !t) return;
-      const n = e.matches(":hover"), o = t.matches(":hover"), s = document.activeElement === t;
-      !n && !o && !s || (this._hideTimeout && (clearTimeout(this._hideTimeout), this._hideTimeout = null), e.classList.remove("fade-out"), this._active = !0);
+      const n = e.matches(":hover"), o = t.matches(":hover"), r = document.activeElement === t;
+      !n && !o && !r || (this._hideTimeout && (clearTimeout(this._hideTimeout), this._hideTimeout = null), e.classList.remove("fade-out"), this._active = !0);
     }, this._handleScrollOrResize = () => {
       !this._active || this._hideTimeout || this._showTooltip();
     }, this._handleEscapeKey = (e) => {
@@ -14595,8 +14701,8 @@ const Za = class Za extends I {
     let t = document.getElementById(e);
     if (t) return t;
     const n = (o) => {
-      for (const s of Array.from(o.querySelectorAll("*"))) {
-        const i = s.shadowRoot;
+      for (const r of Array.from(o.querySelectorAll("*"))) {
+        const i = r.shadowRoot;
         if (i) {
           const u = i.getElementById(e);
           if (u) return u;
@@ -14654,17 +14760,17 @@ const Za = class Za extends I {
   _doesPositionFit(e) {
     const t = this._getReferenceElement(), n = this.shadowRoot?.querySelector(".nys-tooltip__content");
     if (!t || !n || e == null) return;
-    const o = t.getBoundingClientRect(), s = n.getBoundingClientRect(), i = 8, u = {
+    const o = t.getBoundingClientRect(), r = n.getBoundingClientRect(), i = 8, u = {
       top: o.top - i,
       left: o.left - i,
       bottom: window.innerHeight - o.bottom - i,
       right: window.innerWidth - o.right - i
     };
     return {
-      top: u.top >= s.height,
-      bottom: u.bottom >= s.height,
-      left: u.left >= s.width,
-      right: u.right >= s.width
+      top: u.top >= r.height,
+      bottom: u.bottom >= r.height,
+      left: u.left >= r.width,
+      right: u.right >= r.width
     }[e];
   }
   _userPositionTooltip() {
@@ -14679,7 +14785,7 @@ const Za = class Za extends I {
       ".nys-tooltip__content"
     );
     if (!e || !t) return;
-    const n = e.getBoundingClientRect(), o = 8, s = {
+    const n = e.getBoundingClientRect(), o = 8, r = {
       top: n.top - o,
       left: n.left - o,
       bottom: window.innerHeight - n.bottom - o,
@@ -14700,9 +14806,9 @@ const Za = class Za extends I {
         this._setInternalPosition(b), await this.updateComplete, this._positionTooltipElement(e, t, b), this._shiftTooltipIntoViewport(t);
         return;
       }
-    let u = "top", p = s.top;
+    let u = "top", p = r.top;
     for (const b of i)
-      s[b] > p && (p = s[b], u = b);
+      r[b] > p && (p = r[b], u = b);
     this._setInternalPosition(u), await this.updateComplete, this._positionTooltipElement(e, t, u), this._shiftTooltipIntoViewport(t);
   }
   _positionStartingBase() {
@@ -14712,23 +14818,23 @@ const Za = class Za extends I {
     e && (e.style.top = "0px", e.style.left = "0px");
   }
   _positionTooltipElement(e, t, n) {
-    const o = e.getBoundingClientRect(), s = t.getBoundingClientRect(), i = 8;
+    const o = e.getBoundingClientRect(), r = t.getBoundingClientRect(), i = 8;
     let u = 0, p = 0;
     switch (n) {
       case "top":
-        u = o.top - s.height - i, p = o.left + o.width / 2 - s.width / 2;
+        u = o.top - r.height - i, p = o.left + o.width / 2 - r.width / 2;
         break;
       case "bottom":
-        u = o.bottom + i, p = o.left + o.width / 2 - s.width / 2;
+        u = o.bottom + i, p = o.left + o.width / 2 - r.width / 2;
         break;
       case "left":
-        u = o.top + o.height / 2 - s.height / 2, p = o.left - s.width - i;
+        u = o.top + o.height / 2 - r.height / 2, p = o.left - r.width - i;
         break;
       case "right":
-        u = o.top + o.height / 2 - s.height / 2, p = o.right + i;
+        u = o.top + o.height / 2 - r.height / 2, p = o.right + i;
         break;
       default:
-        u = o.top - s.height - i, p = o.left + o.width / 2 - s.width / 2;
+        u = o.top - r.height - i, p = o.left + o.width / 2 - r.width / 2;
         break;
     }
     t.style.top = `${u}px`, t.style.left = `${p}px`;
@@ -14747,9 +14853,9 @@ const Za = class Za extends I {
   _shiftTooltipIntoViewport(e) {
     const t = this._getReferenceElement();
     if (!t) return;
-    const n = t.getBoundingClientRect(), o = e.getBoundingClientRect(), s = n.left + n.width / 2, i = o.left < 0, u = o.right > window.innerWidth;
+    const n = t.getBoundingClientRect(), o = e.getBoundingClientRect(), r = n.left + n.width / 2, i = o.left < 0, u = o.right > window.innerWidth;
     i ? (e.style.left = "10px", e.style.transform = "none") : u && (e.style.right = "0px", e.style.left = "auto", e.style.transform = "none");
-    const p = e.getBoundingClientRect(), b = (s - p.left) / p.width, g = Math.max(0, Math.min(1, b)) * 100;
+    const p = e.getBoundingClientRect(), b = (r - p.left) / p.width, g = Math.max(0, Math.min(1, b)) * 100;
     e.style.setProperty("--arrow-offset-x", `${g}%`);
   }
   // Reposition tooltip back to original set position (e.g. top, left, bottom, right) to avoid positioning issue base on last position
@@ -14774,7 +14880,7 @@ const Za = class Za extends I {
     `;
   }
 };
-Za.styles = $(lb);
+Za.styles = E(lb);
 let _n = Za;
 Po([
   l({ type: String, reflect: !0 })
@@ -14800,23 +14906,23 @@ customElements.get("nys-tooltip") || customElements.define("nys-tooltip", _n);
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Alert Component v1.24.2
+   * Alert Component v1.25.0
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.2
+  * New York State Design System v1.25.0
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
 */
 let ub = 0;
-function hb(r) {
-  return `${r}-${Date.now()}-${ub++}`;
+function hb(s) {
+  return `${s}-${Date.now()}-${ub++}`;
 }
-const yb = (r) => {
-  class e extends r {
+const yb = (s) => {
+  class e extends s {
     get idPrefix() {
       return this.localName || "nys-element";
     }
@@ -14828,10 +14934,10 @@ const yb = (r) => {
     }
   }
   return e;
-}, pb = /* @__PURE__ */ yb(P), fb = ':host{--_nys-alert-border-width: var(--nys-border-width-lg, 4px);--_nys-alert-border-radius: var(--nys-radius-md, 4px);--_nys-alert-color: var( --nys-alert-color, var(--nys-color-text, var(--nys-color-neutral-900, #1b1b1b)) );--_nys-alert-color--link: var( --nys-alert-color--link, var(--nys-color-link, var(--nys-color-blue-600, #004dd1)) );--_nys-alert-color--link--hover: var( --nys-alert-color--link--hover, var(--nys-color-link-strong, var(--nys-color-blue-700, #003ba1)) );--_nys-alert-color--link--active: var( --nys-alert-color--link--active, var(--nys-color-link-strongest, var(--nys-color-blue-800, #002971)) );--_nys-alert-padding: var(--nys-space-250, 20px);--_nys-alert-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-alert-font-size: var(--nys-font-size-ui-md, 16px);--_nys-alert-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-alert-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) );--_nys-alert-font-weight--regular: var(--nys-font-weight-regular, 400);--_nys-alert-font-weight--semibold: var(--nys-font-weight-semibold, 600);--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-base, var(--nys-color-neutral-600, #62666a)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-base-weak, var(--nys-color-neutral-10, #f6f6f6)) );--_nys-alert-gap--icon: var(--nys-space-150, 12px);--_nys-alert-gap--text: var(--nys-space-50, 4px);--_nys-alert-gap--actions: var(--nys-space-150, 12px)}.nys-alert__container{display:flex;background-color:var(--_nys-alert-background-color);border-inline-start:var(--_nys-alert-border-width) solid var(--_nys-alert-border-color);border-radius:var(--_nys-alert-border-radius);color:var(--_nys-alert-color);padding:var(--_nys-alert-padding);font-style:normal;font-family:var(--_nys-alert-font-family);font-size:var(--_nys-alert-font-size);line-height:var(--_nys-alert-line-height);letter-spacing:var(--_nys-alert-letter-spacing);gap:var(--_nys-alert-gap--icon)}p{margin:0}::slotted(p){margin-bottom:0!important}.nys-alert__icon{margin-top:-2px}::slotted(a){color:var(--_nys-alert-color--link)}.nys-alert__texts{display:flex;flex-direction:column;flex:1;gap:var(--_nys-alert-gap--text)}.nys-alert__header{margin:0;font-weight:var(--_nys-alert-font-weight--semibold)}.nys-alert__text{font-weight:var(--_nys-alert-font-weight--regular);margin:0}::slotted(*){font-weight:var(--_nys-alert-font-weight--regular);margin:0}.nys-alert--centered{display:flex;align-items:center}.nys-alert--centered .nys-alert__header{margin-bottom:-3px}.nys-alert--centered div[part=nys-alert__icon]{margin-top:0;display:flex;align-items:center;justify-content:center}.nys-alert__actions{display:flex;gap:var(--_nys-alert-gap--actions);flex-wrap:wrap}.nys-alert__actions nys-button{--_nys-button-padding--y: 0}#dismiss-btn{margin-top:-8px}:host([type=info]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-info, var(--nys-color-blue-600, #004dd1)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-info-weak, var(--nys-color-blue-50, #e5effa)) )}:host([type=success]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-success, var(--nys-color-green-600, #1e752e)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-success-weak, var(--nys-color-green-50, #e8f1ea)) )}:host([type=warning]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-warning, var(--nys-color-yellow-400, #face00)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-warning-weak, var(--nys-color-yellow-50, #fefae5)) )}:host([type=danger]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-danger, var(--nys-color-red-600, #b52c2c)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-danger-weak, var(--nys-color-red-50, #f7eaea)) )}:host([type=emergency]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-emergency, var(--nys-color-red-800, #721c1c)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-emergency, var(--nys-color-red-800, #721c1c)) );--_nys-alert-color: var( --nys-alert-color, var(--nys-color-text-reverse, var(--nys-color-white, #ffffff)) );--_nys-alert-color--link: var( --nys-alert-color--link, var(--nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff)) );--_nys-alert-color--link--hover: var( --nys-alert-color--link--hover, var(--nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff)) );--_nys-alert-color--link--active: var( --nys-alert-color--link--active, var(--nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff)) )}:host([type=emergency]) nys-button{--nys-button-color: var(--_nys-alert-color--link);--nys-button-color--hover: var(--_nys-alert-color--link--hover);--nys-button-color--active: var(--_nys-alert-color--link--active);--_nys-button-text-decoration-thickness--hover: 2px;--_nys-button-text-decoration-thickness--active: 3px}';
-var bb = Object.defineProperty, _t = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+}, pb = /* @__PURE__ */ yb(P), fb = ':host{display:block;--_nys-alert-border-width: var(--nys-border-width-lg, 4px);--_nys-alert-border-radius: var(--nys-radius-md, 4px);--_nys-alert-color: var( --nys-alert-color, var(--nys-color-text, var(--nys-color-neutral-900, #1b1b1b)) );--_nys-alert-color--link: var( --nys-alert-color--link, var(--nys-color-link, var(--nys-color-blue-600, #004dd1)) );--_nys-alert-color--link--hover: var( --nys-alert-color--link--hover, var(--nys-color-link-strong, var(--nys-color-blue-700, #003ba1)) );--_nys-alert-color--link--active: var( --nys-alert-color--link--active, var(--nys-color-link-strongest, var(--nys-color-blue-800, #002971)) );--_nys-alert-padding: var(--nys-space-250, 20px);--_nys-alert-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-alert-font-size: var(--nys-font-size-ui-md, 16px);--_nys-alert-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-alert-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) );--_nys-alert-font-weight--regular: var(--nys-font-weight-regular, 400);--_nys-alert-font-weight--semibold: var(--nys-font-weight-semibold, 600);--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-base, var(--nys-color-neutral-600, #62666a)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-base-weak, var(--nys-color-neutral-10, #f6f6f6)) );--_nys-alert-gap--icon: var(--nys-space-150, 12px);--_nys-alert-gap--text: var(--nys-space-50, 4px);--_nys-alert-gap--actions: var(--nys-space-150, 12px)}:host([hidden]){display:none}.nys-alert__container{display:flex;background-color:var(--_nys-alert-background-color);border-inline-start:var(--_nys-alert-border-width) solid var(--_nys-alert-border-color);border-radius:var(--_nys-alert-border-radius);color:var(--_nys-alert-color);padding:var(--_nys-alert-padding);font-style:normal;font-family:var(--_nys-alert-font-family);font-size:var(--_nys-alert-font-size);line-height:var(--_nys-alert-line-height);letter-spacing:var(--_nys-alert-letter-spacing);gap:var(--_nys-alert-gap--icon)}p{margin:0}::slotted(p){margin-bottom:0!important}.nys-alert__icon{margin-top:-2px}::slotted(a){color:var(--_nys-alert-color--link)}.nys-alert__texts{display:flex;flex-direction:column;flex:1;gap:var(--_nys-alert-gap--text)}.nys-alert__header{margin:0;font-weight:var(--_nys-alert-font-weight--semibold)}.nys-alert__text{font-weight:var(--_nys-alert-font-weight--regular);margin:0}::slotted(*){font-weight:var(--_nys-alert-font-weight--regular);margin:0}.nys-alert--centered{display:flex;align-items:center}.nys-alert--centered .nys-alert__header{margin-bottom:-3px}.nys-alert--centered div[part=nys-alert__icon]{margin-top:0;display:flex;align-items:center;justify-content:center}.nys-alert__actions{display:flex;gap:var(--_nys-alert-gap--actions);flex-wrap:wrap}.nys-alert__actions nys-button{--_nys-button-padding--y: 0}#dismiss-btn{margin-top:-8px}:host([type=info]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-info, var(--nys-color-blue-600, #004dd1)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-info-weak, var(--nys-color-blue-50, #e5effa)) )}:host([type=success]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-success, var(--nys-color-green-600, #1e752e)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-success-weak, var(--nys-color-green-50, #e8f1ea)) )}:host([type=warning]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-warning, var(--nys-color-yellow-400, #face00)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-warning-weak, var(--nys-color-yellow-50, #fefae5)) )}:host([type=danger]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-danger, var(--nys-color-red-600, #b52c2c)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-danger-weak, var(--nys-color-red-50, #f7eaea)) )}:host([type=emergency]){--_nys-alert-border-color: var( --nys-alert-border-color, var(--nys-color-emergency, var(--nys-color-red-800, #721c1c)) );--_nys-alert-background-color: var( --nys-alert-background-color, var(--nys-color-emergency, var(--nys-color-red-800, #721c1c)) );--_nys-alert-color: var( --nys-alert-color, var(--nys-color-text-reverse, var(--nys-color-white, #ffffff)) );--_nys-alert-color--link: var( --nys-alert-color--link, var(--nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff)) );--_nys-alert-color--link--hover: var( --nys-alert-color--link--hover, var(--nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff)) );--_nys-alert-color--link--active: var( --nys-alert-color--link--active, var(--nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff)) )}:host([type=emergency]) nys-button{--nys-button-color: var(--_nys-alert-color--link);--nys-button-color--hover: var(--_nys-alert-color--link--hover);--nys-button-color--active: var(--_nys-alert-color--link--active);--_nys-button-text-decoration-thickness--hover: 2px;--_nys-button-text-decoration-thickness--active: 3px}';
+var bb = Object.defineProperty, gt = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && bb(e, t, o), o;
 };
 const dd = class extends pb {
@@ -14954,45 +15060,45 @@ const dd = class extends pb {
     `;
   }
 };
-dd.styles = $(fb);
+dd.styles = E(fb);
 let at = dd;
-_t([
+gt([
   l({ type: String, reflect: !0 })
 ], at.prototype, "id");
-_t([
+gt([
   l({ type: String })
 ], at.prototype, "heading");
-_t([
+gt([
   l({ type: String })
 ], at.prototype, "icon");
-_t([
+gt([
   l({ type: Boolean, reflect: !0 })
 ], at.prototype, "dismissible");
-_t([
+gt([
   l({ type: Number, reflect: !0 })
 ], at.prototype, "duration");
-_t([
+gt([
   l({ type: String })
 ], at.prototype, "text");
-_t([
+gt([
   l({ type: String })
 ], at.prototype, "primaryAction");
-_t([
+gt([
   l({ type: String })
 ], at.prototype, "secondaryAction");
-_t([
+gt([
   l({ type: String })
 ], at.prototype, "primaryLabel");
-_t([
+gt([
   l({ type: String })
 ], at.prototype, "secondaryLabel");
-_t([
+gt([
   l({ type: String, reflect: !0 })
 ], at.prototype, "type");
-_t([
+gt([
   C()
 ], at.prototype, "_alertClosed");
-_t([
+gt([
   C()
 ], at.prototype, "_slotHasContent");
 customElements.get("nys-alert") || customElements.define("nys-alert", at);
@@ -15012,16 +15118,16 @@ const vb = `<svg xmlns="http://www.w3.org/2000/svg" width="91" height="55" viewB
   <path d="M51.7107 54.9999C51.577 54.9999 51.4335 54.974 51.2939 54.8965C51.085 54.7803 50.9395 54.5876 50.8858 54.3551C50.8233 54.0868 50.8936 53.7868 51.082 53.5116L51.1426 53.4202C51.2041 53.3268 51.2685 53.2354 51.3407 53.1519C51.4218 53.0595 51.5047 52.995 51.5741 52.9493C51.5243 52.6691 51.5418 52.4267 51.5682 52.2061C51.5877 52.0233 51.6346 51.8683 51.6726 51.7451C51.6892 51.6925 51.7058 51.6388 51.7185 51.5812C51.8201 51.145 51.8855 50.7397 51.9206 50.3453C51.9528 49.9916 51.947 49.9846 51.8864 49.9061C51.7 49.6707 51.3847 49.5018 51.0498 49.3229C50.8878 49.2365 50.7286 49.1491 50.5754 49.0557C49.607 48.4536 48.6376 47.8505 47.6701 47.2465L47.3294 47.0339C47.2513 46.9862 47.1147 46.9156 46.9516 46.8282C45.8817 46.2659 45.172 45.8526 45.0539 45.2595C45.0363 45.173 44.9465 44.9644 44.884 44.864C44.8411 44.8611 44.7307 44.8521 44.6546 44.8471C44.3032 44.8183 43.7711 44.7726 43.3484 44.3196C43.2635 44.2272 43.1786 44.1408 43.1005 44.0583C42.5098 43.4443 42.0003 42.9148 41.9329 41.5993C41.9241 41.4275 41.9251 41.2506 41.928 41.0728C41.9339 40.5283 41.927 40.1836 41.7103 39.962C41.6078 39.8567 41.435 39.7862 41.2349 39.7037C40.9889 39.6034 40.7097 39.4881 40.45 39.2686C40.37 39.2 40.2792 39.1007 40.1776 38.9854C40.0712 38.8602 39.9082 38.6724 39.7969 38.6337C38.974 38.3436 37.986 38.3178 36.96 38.3178L3.07245 38.2909C2.85964 38.2909 2.66927 38.3138 2.48477 38.3347C2.07378 38.3823 1.60812 38.437 1.2313 38.0962C0.866192 37.7664 0.815429 37.2607 0.814452 36.8076L0.8125 34.3993C0.8125 34.2722 0.847644 34.147 0.913051 34.0387C1.22544 33.529 1.83265 33.2558 2.3686 33.0144C2.56872 32.924 2.77666 32.8316 2.88795 32.7571C3.17593 32.5623 3.43561 32.302 3.7109 32.0248C3.91688 31.8182 4.13068 31.6046 4.36887 31.4059C4.69786 31.1317 5.07078 30.931 5.43296 30.7372C5.74535 30.5703 6.03821 30.4124 6.24127 30.2395C6.38575 30.1173 6.49216 29.9146 6.61906 29.6792C6.75476 29.4238 6.90998 29.1337 7.15208 28.8804C7.41273 28.6081 7.7427 28.4194 8.03263 28.2535C8.69744 27.871 8.68182 27.8322 8.57736 27.5769C8.52855 27.4577 8.48072 27.3553 8.43972 27.2639C8.24447 26.8357 8.07754 26.4681 8.19078 25.7051C8.2025 25.6306 8.21616 25.5521 8.22983 25.4706C8.25619 25.3325 8.30305 25.0772 8.27571 25.0037C8.27571 25.0037 8.26204 24.9927 8.23471 24.9778C8.21128 24.9659 8.12928 24.9669 8.06875 24.9679C7.87448 24.9659 7.51914 24.9768 7.2497 24.6689C6.98124 24.3629 6.99686 23.9555 7.03982 23.6356C7.08179 23.3127 7.06032 23.1051 7.03982 22.9223C6.95684 22.1453 7.21358 21.7817 8.10097 21.424C10.7524 20.351 12.901 19.9884 14.8613 20.2805C14.9775 20.2974 15.1356 20.2656 15.3182 20.2269C15.5944 20.1702 15.9351 20.1017 16.312 20.1752L18.3952 20.5766C19.2475 20.7415 19.6653 20.9054 20.3047 21.4995C20.6327 21.8046 20.7655 21.7718 21.3327 21.5661C21.6168 21.4638 21.9399 21.3485 22.3323 21.2949C22.9727 21.2084 23.5731 21.2661 24.153 21.3227C24.4136 21.3475 24.6762 21.3734 24.9408 21.3843C25.2356 21.3952 25.6085 21.2561 25.9717 21.121C26.1318 21.0614 26.2889 21.0028 26.4412 20.9541C26.78 20.8468 27.0973 20.7991 27.4038 20.7514C27.5551 20.7266 27.7064 20.7037 27.8607 20.6729C27.8714 20.6531 27.8821 20.6332 27.8939 20.6113C27.9417 20.5249 27.9944 20.4345 28.0598 20.3411C28.3419 19.9497 28.7471 19.7003 29.0722 19.4966L29.2078 19.4122C29.5564 19.1916 29.8629 18.9879 30.105 18.7386C30.5423 18.2796 31.1232 18.3114 31.5108 18.3312C31.6455 18.3392 31.8495 18.3481 31.91 18.3223C32.1678 18.207 31.9413 17.3993 31.8065 16.9165C31.7119 16.5777 31.6299 16.2846 31.6133 16.0183C31.5664 15.2642 31.9764 14.7317 32.3064 14.3045C32.5651 13.9687 32.7213 13.7481 32.7164 13.5355C32.7164 13.4948 32.7027 13.4382 32.6851 13.3845C32.4587 13.4948 32.0955 13.6369 31.6796 13.4421C31.0129 13.1302 30.6468 12.0264 30.8508 11.3985C31.0197 10.8779 31.54 10.5421 31.9198 10.2957L32.0565 10.2053C32.3806 9.98471 32.7242 9.79792 33.0542 9.6181C33.5159 9.36873 33.9513 9.13227 34.2949 8.82726C34.4404 8.69711 34.5761 8.56994 34.7089 8.44376C35.0076 8.1626 35.3161 7.8715 35.6792 7.61319C35.7056 7.5188 35.728 7.34096 35.7437 7.22571C35.7729 7.00714 35.8022 6.78062 35.8803 6.5849C36.2513 5.64304 37.1592 4.90884 37.9597 4.25908C38.2252 4.04448 38.4771 3.84081 38.6743 3.65602C38.7992 3.53878 38.9222 3.42055 39.0452 3.30332C39.6388 2.73701 40.2509 2.15084 40.9967 1.68289C41.601 1.30536 42.3898 0.833439 43.1249 0.552274C44.0972 0.1807 44.5579 0.208518 45.4766 0.262168L45.6474 0.27111C47.3607 0.371455 49.1384 0.32476 50.8575 0.281045C51.7205 0.258194 52.5796 0.235343 53.4347 0.230376C53.6651 0.230376 54.0156 0.185667 54.3836 0.138972C55.6078 -0.0140291 56.994 -0.188888 57.7818 0.503592C58.1118 0.792705 58.2924 1.19806 58.3031 1.67594C58.311 2.05248 58.1567 2.33464 58.0435 2.54129C58.0064 2.60686 57.9527 2.7082 57.9458 2.74297C57.9488 2.73205 57.9849 2.78768 58.0103 2.82742C58.1362 3.01718 58.3686 3.37088 58.2748 3.89843C58.2397 4.10111 58.1811 4.3167 58.1216 4.53528C58.0464 4.81147 57.9693 5.09761 57.9624 5.31419C57.9498 5.69073 57.6335 5.99376 57.2703 5.97289C56.9013 5.95998 56.6104 5.64603 56.6231 5.26849C56.6367 4.89195 56.7392 4.50944 56.831 4.17264C56.8788 3.9948 56.9276 3.82094 56.9569 3.65502C56.9481 3.65502 56.9218 3.62323 56.8993 3.58746C56.791 3.42254 56.6065 3.14535 56.6065 2.73701C56.6065 2.36345 56.7607 2.08328 56.873 1.87862C56.9072 1.81702 56.9589 1.72462 56.9657 1.69084C56.9608 1.58354 56.9267 1.55274 56.9072 1.53685C56.5694 1.23979 55.2544 1.40372 54.5496 1.49313C54.1386 1.5438 53.752 1.59348 53.4435 1.59547C52.5971 1.60043 51.7439 1.62229 50.8907 1.64315C49.1442 1.68886 47.3382 1.73654 45.5722 1.63421L45.3985 1.62328C44.5345 1.57162 44.3022 1.55871 43.5964 1.82894C42.9618 2.07235 42.2101 2.5244 41.7006 2.84431C41.0699 3.23973 40.533 3.75338 39.9648 4.29683C39.8379 4.41804 39.712 4.53925 39.5831 4.65947C39.3479 4.87804 39.0794 5.09661 38.7953 5.32611C38.1237 5.87056 37.3642 6.48555 37.1231 7.09457C37.1065 7.14425 37.085 7.30221 37.0713 7.40753C37.0147 7.84666 36.9424 8.3931 36.5041 8.69016C36.1927 8.90277 35.9145 9.16704 35.6187 9.44523C35.4771 9.57935 35.3317 9.71546 35.1774 9.85257C34.7186 10.2629 34.1924 10.548 33.6838 10.8222C33.3675 10.9931 33.0698 11.1541 32.8033 11.3369C32.7554 11.3707 32.6978 11.4064 32.6373 11.4462C32.5114 11.5276 32.2332 11.7065 32.1346 11.8217C32.1424 11.8992 32.1726 12.0115 32.2117 12.1009C32.3757 12.0214 32.6041 11.924 32.8804 11.9459C33.6633 12.0135 34.0401 12.8937 34.0558 13.4988C34.0743 14.2191 33.677 14.7337 33.3587 15.145C33.0971 15.4868 32.9351 15.7074 32.9487 15.9319C32.9565 16.0511 33.0288 16.3114 33.0932 16.5419C33.3314 17.3933 33.7746 18.978 32.4479 19.5701C32.0965 19.7281 31.7314 19.7082 31.4375 19.6933C31.3126 19.6864 31.1046 19.6764 31.047 19.7023C30.7171 20.051 30.3227 20.3113 29.9166 20.5706L29.7692 20.663C29.5212 20.816 29.2654 20.976 29.1405 21.1488C29.1083 21.1935 29.0819 21.2412 29.0585 21.2859C28.9345 21.5085 28.7256 21.884 28.174 21.9993C27.9827 22.04 27.7943 22.0708 27.6059 22.0996C27.3364 22.1414 27.0807 22.1811 26.8386 22.2566C26.7087 22.2993 26.5711 22.35 26.4334 22.4017C25.9697 22.5745 25.4435 22.7732 24.8871 22.7474C24.5981 22.7355 24.3131 22.7087 24.027 22.6808C23.4989 22.6282 22.9981 22.5805 22.511 22.6481C22.2572 22.6828 22.0258 22.7653 21.7817 22.8537C21.1716 23.0733 20.3369 23.3733 19.4046 22.508C18.9927 22.1265 18.8267 22.049 18.1473 21.9178L16.065 21.5164C15.942 21.4936 15.775 21.5264 15.5818 21.5651C15.3289 21.6168 15.0136 21.6784 14.6719 21.6297C12.9508 21.3724 11.0218 21.7112 8.59689 22.6928C8.49829 22.7325 8.42703 22.7643 8.37431 22.7891C8.39579 22.9779 8.42312 23.2491 8.39091 23.6217C8.53343 23.6416 8.69353 23.6843 8.86047 23.7737C9.81228 24.2834 9.63461 25.256 9.5487 25.724C9.53601 25.7876 9.52528 25.8511 9.51551 25.9127C9.4628 26.2694 9.49501 26.3429 9.65511 26.6917C9.70392 26.798 9.75664 26.9162 9.81326 27.0543C10.3941 28.4681 9.28415 29.1039 8.68865 29.4447C8.46705 29.5719 8.23764 29.701 8.11268 29.8331C7.99944 29.9524 7.89987 30.1372 7.79541 30.3329C7.62945 30.6448 7.44104 30.9975 7.10522 31.2847C6.79088 31.5529 6.41894 31.7536 6.05871 31.9454C5.74144 32.1153 5.44077 32.2762 5.21623 32.464C5.02782 32.6219 4.84527 32.8048 4.65295 32.9985C4.34252 33.3085 4.02524 33.6294 3.62499 33.8976C3.41901 34.0347 3.17203 34.147 2.9104 34.2652C2.69661 34.3606 2.33443 34.5225 2.14992 34.6626L2.15383 36.8096C2.15383 36.8881 2.15578 36.9527 2.15871 37.0023C2.21533 36.9974 2.27586 36.9904 2.32662 36.9835C2.5287 36.9606 2.77959 36.9308 3.06952 36.9308L36.9581 36.9566C38.0573 36.9566 39.2141 36.9884 40.2304 37.3471C40.6755 37.5021 40.9801 37.8538 41.1812 38.0853C41.2281 38.1399 41.2681 38.1896 41.3052 38.2234C41.4018 38.3048 41.5551 38.3674 41.7328 38.441C42.0129 38.5562 42.3615 38.7003 42.6572 39.0043C43.2811 39.6411 43.2713 40.4469 43.2645 41.0927C43.2606 41.2417 43.2606 41.3897 43.2664 41.5328C43.3084 42.3326 43.5261 42.5581 44.0532 43.1055C44.1372 43.1929 44.2251 43.2853 44.3188 43.3847C44.3842 43.4542 44.5287 43.4701 44.761 43.491C45.0412 43.5138 45.3897 43.5417 45.6953 43.7751C46.0291 44.0275 46.2546 44.5888 46.3376 44.8809C46.5455 45.0846 47.2777 45.4711 47.5647 45.6211C47.7639 45.7264 47.9298 45.8158 48.0265 45.8754L48.3672 46.088C49.3346 46.6891 50.3011 47.2922 51.2705 47.8943C51.3993 47.9727 51.533 48.0463 51.6707 48.1188C52.0924 48.3443 52.5698 48.6006 52.9291 49.0567C53.3215 49.5544 53.2942 50.0045 53.259 50.4029C53.3156 50.2936 53.3781 50.1893 53.4513 50.0879C53.5841 49.8982 53.7393 49.7541 53.877 49.626C54.0136 49.4998 54.1073 49.4104 54.1396 49.3388C54.1132 49.2772 54.0527 49.1739 54.0117 49.1034C53.8487 48.8232 53.6271 48.4387 53.7315 47.9857C53.7725 47.8108 53.8789 47.6588 54.0283 47.5634C54.0849 47.5276 54.205 47.4591 54.3631 47.3717C54.5818 47.2495 55.1373 46.9405 55.475 46.71C54.9723 45.5913 55.1392 44.2163 55.2886 42.9843C55.3345 42.6038 55.3784 42.2451 55.3989 41.9222C55.4204 41.5467 55.7337 41.2606 56.1076 41.2834C56.4776 41.3063 56.7588 41.6301 56.7353 42.0057C56.7148 42.3693 56.667 42.7498 56.6182 43.1522C56.4776 44.3166 56.3165 45.637 56.833 46.3911C56.954 46.5669 56.994 46.7895 56.9452 47.0021C56.8417 47.4502 56.3898 47.7879 55.1958 48.4606C55.352 48.7308 55.5395 49.0904 55.4731 49.5167C55.4623 49.5812 55.4487 49.6428 55.4321 49.7015C55.766 49.5793 56.1154 49.464 56.4845 49.3577C57.8775 48.9543 59.3409 48.7745 61.225 48.7745C62.0587 48.7745 62.8006 48.5053 63.5874 48.2211C64.2103 47.9946 64.8546 47.7621 65.576 47.6508C66.1852 47.5555 66.5005 47.7562 66.7728 47.9688C66.8636 48.0403 66.93 48.09 67.0442 48.1357C67.3625 48.2619 67.7325 48.2211 68.1601 48.1754C68.5925 48.1277 69.0836 48.0731 69.5844 48.2042C69.8821 48.2837 70.09 48.5579 70.0861 48.8709C70.0744 50.0571 68.5076 50.5459 67.7549 50.7814L67.0384 51.0099C66.4985 51.1848 65.9567 51.3586 65.41 51.5176C65.1631 51.5881 64.918 51.6587 64.672 51.7223C64.3889 51.7948 64.099 51.9597 63.7944 52.1316C63.481 52.3094 63.1579 52.4922 62.786 52.6174C62.1426 52.83 61.4837 52.9413 60.6471 52.9761C60.4069 52.987 60.1746 53.0943 59.9295 53.2056C59.5674 53.3735 59.1154 53.5801 58.6107 53.4132C58.3949 53.3864 57.5534 53.6775 57.1502 53.8196C56.832 53.9289 56.5577 54.0242 56.3419 54.0759C55.598 54.2528 54.8415 54.3918 54.1103 54.527L53.5968 54.6223C53.1516 54.7058 52.7035 54.7922 52.2613 54.8926L52.2076 54.9085C52.0797 54.9482 51.9021 55.0038 51.7078 55.0038L51.7107 54.9999ZM53.0735 51.6746C53.0569 51.7471 53.0403 51.8196 53.0237 51.8941C53.0032 51.9806 52.9788 52.064 52.9544 52.1455C52.9281 52.2359 52.9066 52.3055 52.8988 52.3651C52.8793 52.5379 52.8773 52.6313 52.8978 52.7247C52.9495 52.9791 52.9388 53.1907 52.8949 53.3645C53.0482 53.3347 53.2024 53.3049 53.3566 53.2751L53.875 53.1808C54.5896 53.0486 55.3296 52.9125 56.0412 52.7436C56.1906 52.7078 56.4483 52.6194 56.7217 52.525C57.7721 52.1604 58.4994 51.9359 59.0295 52.1127C59.0646 52.1058 59.2559 52.0173 59.3828 51.9597C59.7001 51.8137 60.0945 51.6328 60.5924 51.611C61.3021 51.5812 61.8498 51.4908 62.372 51.3169C62.622 51.2345 62.8748 51.0914 63.1442 50.9374C63.5123 50.7298 63.892 50.5142 64.3469 50.3969C64.5793 50.3373 64.8136 50.2707 65.0459 50.2042C65.5789 50.0482 66.11 49.8773 66.6362 49.7064L67.1253 49.5514C66.9388 49.5246 66.7504 49.4779 66.56 49.4014C66.2672 49.2862 66.0836 49.1411 65.9616 49.0457C65.9313 49.0229 65.906 48.999 65.8757 48.9812C65.8737 48.9851 65.8405 48.9851 65.7781 48.9941C65.1845 49.0855 64.6281 49.2862 64.0394 49.4998C63.1794 49.8107 62.293 50.1326 61.2279 50.1326C59.4717 50.1326 58.1235 50.2966 56.8535 50.6642C55.7142 50.992 54.7868 51.3984 54.0166 51.9031C53.7901 52.0521 53.5001 52.0481 53.2776 51.8951C53.1917 51.8365 53.1214 51.76 53.0735 51.6716V51.6746Z" fill="#154973"/>
   <path d="M67.6348 51.8019C67.6348 51.8019 67.6173 51.782 67.6173 51.7303C67.6173 51.6787 67.6348 51.6588 67.6348 51.6588H68.5564C68.5564 51.6588 68.5749 51.6806 68.5749 51.7303C68.5749 51.78 68.5564 51.8019 68.5564 51.8019H68.1932V52.9205C68.1932 52.9205 68.1659 52.9404 68.0976 52.9404C68.0292 52.9404 67.998 52.9205 67.998 52.9205V51.8019H67.6348Z" fill="#154973"/>
   <path d="M69.4282 52.8659C69.4135 52.8748 69.3891 52.8858 69.3471 52.8858C69.3178 52.8858 69.2837 52.8798 69.27 52.8659L68.9889 52.1476C68.9723 52.1088 68.9459 52.0323 68.944 52.0214C68.944 52.0264 68.9371 52.1277 68.9332 52.1565L68.8815 52.9205C68.8815 52.9205 68.8561 52.9404 68.7858 52.9404C68.7155 52.9404 68.6862 52.9205 68.6862 52.9205L68.7839 51.6787C68.7839 51.6787 68.8112 51.6588 68.8776 51.6588C68.9518 51.6588 68.9781 51.6787 68.9781 51.6787L69.3042 52.5162L69.3471 52.6533C69.3481 52.6473 69.3774 52.5559 69.392 52.5162L69.7181 51.6787C69.7181 51.6787 69.7464 51.6588 69.8206 51.6588C69.886 51.6588 69.9124 51.6787 69.9124 51.6787L70.01 52.9205C70.01 52.9205 69.9807 52.9404 69.9104 52.9404C69.8401 52.9404 69.8167 52.9205 69.8167 52.9205L69.763 52.1546L69.7523 52.0194C69.7523 52.0194 69.722 52.1148 69.7093 52.1456L69.4282 52.8659Z" fill="#154973"/>
-</svg>`, _b = '@charset "UTF-8";:host{--_nys-unavheader-padding--gutter: var(--nys-gutter-xs, 20px);--_nys-unavheader-background-color: var( --nys-color-surface, var(--nys-color-white, #ffffff) );--_nys-unavheader-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-unavheader-max-width--content: var( --nys-max-width--content, var(--nys-unavheader-max-width--content, 1280px) );--_nys-unavheader-background-color--section-raised: var( --nys-color-surface-raised, var(--nys-color-neutral-10, #f6f6f6) );--_nys-unavheader-background-color--language-dropdown: var( --nys-color-surface, #ffffff );--_nys-unavheader-border-color--language-dropdown: var( --nys-color-neutral-100, #d0d0ce );--_nys-unavheader-border-radius--language-dropdown: var(--nys-radius-md, 4px);font-size:var(--nys-font-size-ui-md, 16px);font-weight:var(--nys-font-weight-semibold, 600);line-height:var(--nys-font-lineheight-ui-md, 24px);font-family:var(--nys-font-family-ui, var(--nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif))}.nys-unavheader{display:flex;flex-direction:column}.nys-unavheader>*{padding:0 var(--_nys-unavheader-padding--gutter)}.nys-unavheader__alert.wrapper{order:3;background-color:var(--_nys-unavheader-alert-background-color)}.nys-unavheader__alert.wrapper[data-type=info]{--_nys-unavheader-alert-background-color: var(--nys-color-info, #004dd1);--_nys-alert-color: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--hover: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--active: var(--nys-color-ink-reverse, #ffffff)}.nys-unavheader__alert.wrapper[data-type=success]{--_nys-unavheader-alert-background-color: var(--nys-color-success, #1e752e);--_nys-alert-color: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--hover: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--active: var(--nys-color-ink-reverse, #ffffff)}.nys-unavheader__alert.wrapper[data-type=warning]{--_nys-unavheader-alert-background-color: var(--nys-color-warning, #face00);--_nys-alert-color: var(--nys-color-ink, #1b1b1b);--_nys-alert-color--link: var(--nys-color-ink, #1b1b1b);--_nys-alert-color--link--hover: var(--nys-color-ink, #1b1b1b);--_nys-alert-color--link--active: var(--nys-color-ink, #1b1b1b)}.nys-unavheader__alert.wrapper[data-type=danger]{--_nys-unavheader-alert-background-color: var(--nys-color-danger, #b52c2c);--_nys-alert-color: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--hover: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--active: var(--nys-color-ink-reverse, #ffffff)}.nys-unavheader__alert.wrapper[data-type=emergency]{--_nys-unavheader-alert-background-color: var( --nys-color-emergency, #721c1c );--_nys-alert-color: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--hover: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--active: var(--nys-color-ink-reverse, #ffffff)}.nys-unavheader__alert.wrapper[data-type=base]{--_nys-unavheader-alert-background-color: var(--nys-color-base, #62666a);--_nys-alert-color: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--hover: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--active: var(--nys-color-ink-reverse, #ffffff)}.nys-unavheader__alert.wrapper nys-alert{--_nys-alert-background-color: var( --_nys-unavheader-alert-background-color );--_nys-alert-border-radius: 0;--_nys-alert-border-width: 0;--_nys-alert-padding: var(--nys-space-250, 20px) 0;display:block;max-width:var(--_nys-unavheader-max-width--content);margin:0 auto}.nys-unavheader__alert-text{font-weight:var(--nys-font-weight-regular, 400)}.nys-unavheader__main.wrapper{background-color:var(--_nys-unavheader-background-color)}.nys-unavheader__main.content{display:flex;align-items:center;justify-content:space-between;gap:var(--nys-space-300, 24px);padding-top:var(--nys-space-100, 8px);padding-bottom:var(--nys-space-100, 8px)}.nys-unavheader__spacer{flex:1}.nys-unavheader__trustbar.wrapper{background-color:var(--nys-color-neutral-100, #d0d0ce);padding-top:var(--nys-space-100, 8px);padding-bottom:var(--nys-space-100, 8px)}.nys-unavheader__trustbar.wrapper>.content,.nys-unavheader__trustbar.wrapper>.content *{cursor:pointer}.nys-unavheader__trustbar.inline,.nys-unavheader__trustbar.inline #nys-unavheader__official{background-color:transparent;cursor:default}.nys-unavheader__trustbar>.content,.nys-unavheader__trustbar.inline{display:flex;align-items:center;gap:var(--nys-space-100, 8px);height:fit-content;font-size:var(--nys-font-size-ui-xs, 12px);font-weight:var(--nys-font-weight-regular, 400);line-height:var(--nys-font-lineheight-ui-xs, 20px);font-family:var(--nys-font-family-ui, var(--nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif))}a#nys-unavheader__logolink{outline-offset:var(--nys-space-2px, 2px)}.nys-unavheader__logo svg{vertical-align:top;height:var(--nys-size-500, 40px);width:auto}#nys-unavheader__know,#nys-unavheader__know--inline{width:max-content;display:flex;align-items:center;cursor:pointer;gap:var(--nys-space-50, 4px);--_nys-button-padding--x: var(--nys-space-50, 4px);--_nys-button-padding--y: var(--nys-space-2px, 2px);--_nys-button-height: var(--nys-font-lineheight-ui-xs, 20px);--_nys-button-border-radius: var(--nys-radius-md, 4px);--_nys-button-border-width: 0px;--_nys-button-font-size: var(--nys-font-size-ui-xs, 12px);--_nys-button-font-weight: var(--nys-font-weight-regular, 400);--_nys-button-line-height: var(--nys-font-lineheight-ui-xs, 20px);--_nys-button-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}.hide{display:none}.nys-unavheader__trustpanel.wrapper.show{background-color:var(--_nys-unavheader-background-color--section-raised);display:flex;padding-top:var(--nys-space-400, 32px);padding-bottom:var(--nys-space-400, 32px)}.nys-unavheader__messagewrapper{display:flex;gap:var(--nys-space-400, 32px)}.nys-unavheader__trustpanel.content{display:flex;flex-direction:row-reverse}.nys-unavheader__trustcontentmessage{flex:1;display:flex;flex-direction:column;gap:var(--nys-space-100, 8px);font-family:var(--nys-font-family-ui, "Proxima Nova");font-size:var(--nys-font-size-ui-sm, 14px);font-style:normal;font-weight:400;line-height:var(--nys-font-lineheight-ui-sm, 24px);letter-spacing:var(--nys-font-letterspacing-ui-sm, .044px)}.nys-unavheader__searchdropdown.wrapper{background-color:var(--_nys-unavheader-background-color--section-raised);padding-top:var(--nys-space-250, 20px);padding-bottom:var(--nys-space-250, 20px)}.nys-unavheader__trustpanel.wrapper>.content,.nys-unavheader__main.wrapper>.content,.nys-unavheader__trustbar>.content,.nys-unavheader__searchdropdown.wrapper>.content,.nys-unavheader__disclaimer.wrapper>.content{max-width:var(--_nys-unavheader-max-width--content);margin:0 auto}.nys-unavheader__disclaimer.wrapper{background-color:var(--_nys-unavheader-background-color--section-raised)}.nys-unavheader__disclaimer.wrapper nys-alert{--_nys-alert-background-color: var( --_nys-unavheader-background-color--section-raised );--_nys-alert-border-radius: 0;--_nys-alert-border-width: 0;--_nys-alert-border-color: transparent;--_nys-alert-padding: var(--nys-space-250, 20px) 0;display:block;max-width:var(--_nys-unavheader-max-width--content);margin:0 auto}.nys-unavheader__search{max-width:var(--nys-form-width-md, 200px);transition:max-width .5s ease;--_nys-textinput-gap: 0px}.nys-unavheader__search:focus{width:var(--nys-form-width-lg, 384px);max-width:var(--nys-form-width-lg, 384px)}#nys-unavheader__translate--desktop,#nys-unavheader__translate--mobile,#nys-unavheader__searchbutton{--nys-button-color: var(--nys-color-state-blue-700, #154973);--nys-button-color--hover: var(--nys-color-state-blue-700, #154973);--nys-button-color--active: var(--nys-color-state-blue-700, #154973);--_nys-button-border-width: 0px}.nys-unavheader__iconbutton{--_nys-button-width: var(--nys-size-400, 32px);--_nys-button-height: var(--nys-size-400, 32px);--_nys-button-padding--y: 0;--_nys-button-padding--x: 0}.nys-unavheader__translatewrapper{position:relative}.nys-unavheader__languagelist.show{position:absolute;inset-inline-end:0;display:flex;flex-direction:column;min-width:fit-content;width:max-content;z-index:99999;background-color:var(--_nys-unavheader-background-color--language-dropdown);border:var(--_nys-unavheader-border-color--language-dropdown) solid var(--nys-border-width-md, 2px);border-radius:var(--_nys-unavheader-border-radius--language-dropdown);color:var(--nys-color-state-blue-700, #154973);margin-top:var(--nys-space-150, 12px)}.nys-unavheader__languagelink{--_nys-button-padding: var(--nys-space-200, 16px) var(--nys-space-250, 20px);--nys-button-color: var(--nys-color-state-blue-700, #154973);--nys-button-color--hover: var(--nys-color-state-blue-800, #0e324f);--nys-button-color--active: var(--nys-color-state-blue-900, #081b2b);--_nys-button-border-radius: 0;--_nys-button-justify-content: start;--_nys-button-outline-width: var(--nys-border-width-md, 2px);--_nys-button-outline-offset: calc(-1 * var(--nys-border-width-md, 2px))}@media(min-width:0)and (max-width:479px){:host{--_nys-unavheader-padding--gutter: var(--nys-gutter-xs, 20px)}#nys-unavheader__know{--_nys-button-padding--x: 0px;--_nys-button-padding--y: 0px;--_nys-button-height: var(--nys-space-200, 16px)}.nys-unavheader__trustbar>.content{flex-direction:column;align-items:flex-start;gap:0;line-height:16px}.nys-unavheader__trustbar.wrapper{padding-top:var(--nys-space-50, 4px);padding-bottom:var(--nys-space-50, 4px)}.nys-unavheader__trustbar.inline{display:none}.nys-unavheader__messagewrapper{flex-direction:column}#nys-unavheader__translate--desktop,#nys-unavheader__searchbar{display:none}}@media(min-width:480px)and (max-width:767px){:host{--_nys-unavheader-padding--gutter: var(--nys-gutter-sm, 20px)}.nys-unavheader__trustbar.inline{display:none}.nys-unavheader__messagewrapper{flex-direction:column}#nys-unavheader__translate--desktop,#nys-unavheader__searchbar{display:none}}@media(min-width:768px)and (max-width:1023px){:host{--_nys-unavheader-padding--gutter: var(--nys-gutter-md, 32px)}.nys-unavheader__trustbar.wrapper,#nys-unavheader__translate--desktop,#nys-unavheader__searchbar{display:none}.nys-unavheader__trustpanel.wrapper.show{order:2}}@media(min-width:1024px)and (max-width:1279px){:host{--_nys-unavheader-padding--gutter: var(--nys-gutter-lg, 32px)}.nys-unavheader__trustbar.wrapper,#nys-unavheader__translate--mobile,#nys-unavheader__searchbutton[circle],.nys-unavheader__searchdropdown.wrapper{display:none}.nys-unavheader__languagelist.show{margin-top:var(--nys-space-100, 8px)}.nys-unavheader__trustpanel.wrapper.show{order:2}}@media(min-width:1280px){:host{--_nys-unavheader-padding--gutter: var(--nys-gutter-xl, 64px)}.nys-unavheader__trustbar.wrapper,#nys-unavheader__translate--mobile,#nys-unavheader__searchbutton[circle],.nys-unavheader__searchdropdown.wrapper{display:none}.nys-unavheader__languagelist.show{margin-top:var(--nys-space-100, 8px)}.nys-unavheader__trustpanel.wrapper.show{order:2}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}';
-var gb = Object.defineProperty, Ct = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+</svg>`, _b = '@charset "UTF-8";:host{display:block;--_nys-unavheader-padding--gutter: var(--nys-gutter-xs, 20px);--_nys-unavheader-background-color: var( --nys-color-surface, var(--nys-color-white, #ffffff) );--_nys-unavheader-color: var( --nys-color-text, var(--nys-color-neutral-900, #1b1b1b) );--_nys-unavheader-max-width--content: var( --nys-max-width--content, var(--nys-unavheader-max-width--content, 1280px) );--_nys-unavheader-background-color--section-raised: var( --nys-color-surface-raised, var(--nys-color-neutral-10, #f6f6f6) );--_nys-unavheader-background-color--language-dropdown: var( --nys-color-surface, #ffffff );--_nys-unavheader-border-color--language-dropdown: var( --nys-color-neutral-100, #d0d0ce );--_nys-unavheader-border-radius--language-dropdown: var(--nys-radius-md, 4px);font-size:var(--nys-font-size-ui-md, 16px);font-weight:var(--nys-font-weight-semibold, 600);line-height:var(--nys-font-lineheight-ui-md, 24px);font-family:var(--nys-font-family-ui, var(--nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif))}:host([hidden]){display:none}.nys-unavheader{display:flex;flex-direction:column}.nys-unavheader>*{padding:0 var(--_nys-unavheader-padding--gutter)}.nys-unavheader__alert.wrapper{order:3;background-color:var(--_nys-unavheader-alert-background-color)}.nys-unavheader__alert.wrapper[data-type=info]{--_nys-unavheader-alert-background-color: var(--nys-color-info, #004dd1);--_nys-alert-color: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--hover: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--active: var(--nys-color-ink-reverse, #ffffff)}.nys-unavheader__alert.wrapper[data-type=success]{--_nys-unavheader-alert-background-color: var(--nys-color-success, #1e752e);--_nys-alert-color: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--hover: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--active: var(--nys-color-ink-reverse, #ffffff)}.nys-unavheader__alert.wrapper[data-type=warning]{--_nys-unavheader-alert-background-color: var(--nys-color-warning, #face00);--_nys-alert-color: var(--nys-color-ink, #1b1b1b);--_nys-alert-color--link: var(--nys-color-ink, #1b1b1b);--_nys-alert-color--link--hover: var(--nys-color-ink, #1b1b1b);--_nys-alert-color--link--active: var(--nys-color-ink, #1b1b1b)}.nys-unavheader__alert.wrapper[data-type=danger]{--_nys-unavheader-alert-background-color: var(--nys-color-danger, #b52c2c);--_nys-alert-color: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--hover: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--active: var(--nys-color-ink-reverse, #ffffff)}.nys-unavheader__alert.wrapper[data-type=emergency]{--_nys-unavheader-alert-background-color: var( --nys-color-emergency, #721c1c );--_nys-alert-color: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--hover: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--active: var(--nys-color-ink-reverse, #ffffff)}.nys-unavheader__alert.wrapper[data-type=base]{--_nys-unavheader-alert-background-color: var(--nys-color-base, #62666a);--_nys-alert-color: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--hover: var(--nys-color-ink-reverse, #ffffff);--_nys-alert-color--link--active: var(--nys-color-ink-reverse, #ffffff)}.nys-unavheader__alert.wrapper nys-alert{--_nys-alert-background-color: var( --_nys-unavheader-alert-background-color );--_nys-alert-border-radius: 0;--_nys-alert-border-width: 0;--_nys-alert-padding: var(--nys-space-250, 20px) 0;display:block;max-width:var(--_nys-unavheader-max-width--content);margin:0 auto}.nys-unavheader__alert-text{font-weight:var(--nys-font-weight-regular, 400)}.nys-unavheader__main.wrapper{background-color:var(--_nys-unavheader-background-color)}.nys-unavheader__main.content{display:flex;align-items:center;justify-content:space-between;gap:var(--nys-space-300, 24px);padding-top:var(--nys-space-100, 8px);padding-bottom:var(--nys-space-100, 8px)}.nys-unavheader__spacer{flex:1}.nys-unavheader__trustbar.wrapper{background-color:var(--nys-color-neutral-100, #d0d0ce);padding-top:var(--nys-space-100, 8px);padding-bottom:var(--nys-space-100, 8px)}.nys-unavheader__trustbar.wrapper>.content,.nys-unavheader__trustbar.wrapper>.content *{cursor:pointer}.nys-unavheader__trustbar.inline,.nys-unavheader__trustbar.inline #nys-unavheader__official{background-color:transparent;cursor:default}.nys-unavheader__trustbar>.content,.nys-unavheader__trustbar.inline{display:flex;align-items:center;gap:var(--nys-space-100, 8px);height:fit-content;font-size:var(--nys-font-size-ui-xs, 12px);font-weight:var(--nys-font-weight-regular, 400);line-height:var(--nys-font-lineheight-ui-xs, 20px);font-family:var(--nys-font-family-ui, var(--nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif))}a#nys-unavheader__logolink{outline-offset:var(--nys-space-2px, 2px)}.nys-unavheader__logo svg{vertical-align:top;height:var(--nys-size-500, 40px);width:auto}#nys-unavheader__know,#nys-unavheader__know--inline{width:max-content;display:flex;align-items:center;cursor:pointer;gap:var(--nys-space-50, 4px);--_nys-button-padding--x: var(--nys-space-50, 4px);--_nys-button-padding--y: var(--nys-space-2px, 2px);--_nys-button-height: var(--nys-font-lineheight-ui-xs, 20px);--_nys-button-border-radius: var(--nys-radius-md, 4px);--_nys-button-border-width: 0px;--_nys-button-font-size: var(--nys-font-size-ui-xs, 12px);--_nys-button-font-weight: var(--nys-font-weight-regular, 400);--_nys-button-line-height: var(--nys-font-lineheight-ui-xs, 20px);--_nys-button-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}.hide{display:none}.nys-unavheader__trustpanel.wrapper.show{background-color:var(--_nys-unavheader-background-color--section-raised);display:flex;padding-top:var(--nys-space-400, 32px);padding-bottom:var(--nys-space-400, 32px)}.nys-unavheader__messagewrapper{display:flex;gap:var(--nys-space-400, 32px)}.nys-unavheader__trustpanel.content{display:flex;flex-direction:row-reverse}.nys-unavheader__trustcontentmessage{flex:1;display:flex;flex-direction:column;gap:var(--nys-space-100, 8px);font-family:var(--nys-font-family-ui, "Proxima Nova");font-size:var(--nys-font-size-ui-sm, 14px);font-style:normal;font-weight:400;line-height:var(--nys-font-lineheight-ui-sm, 24px);letter-spacing:var(--nys-font-letterspacing-ui-sm, .044px)}.nys-unavheader__searchdropdown.wrapper{background-color:var(--_nys-unavheader-background-color--section-raised);padding-top:var(--nys-space-250, 20px);padding-bottom:var(--nys-space-250, 20px)}.nys-unavheader__trustpanel.wrapper>.content,.nys-unavheader__main.wrapper>.content,.nys-unavheader__trustbar>.content,.nys-unavheader__searchdropdown.wrapper>.content,.nys-unavheader__disclaimer.wrapper>.content{max-width:var(--_nys-unavheader-max-width--content);margin:0 auto}.nys-unavheader__disclaimer.wrapper{background-color:var(--_nys-unavheader-background-color--section-raised)}.nys-unavheader__disclaimer.wrapper nys-alert{--_nys-alert-background-color: var( --_nys-unavheader-background-color--section-raised );--_nys-alert-border-radius: 0;--_nys-alert-border-width: 0;--_nys-alert-border-color: transparent;--_nys-alert-padding: var(--nys-space-250, 20px) 0;display:block;max-width:var(--_nys-unavheader-max-width--content);margin:0 auto}.nys-unavheader__search{max-width:var(--nys-form-width-md, 200px);transition:max-width .5s ease;--_nys-textinput-gap: 0px}.nys-unavheader__search:focus{width:var(--nys-form-width-lg, 384px);max-width:var(--nys-form-width-lg, 384px)}#nys-unavheader__translate--desktop,#nys-unavheader__translate--mobile,#nys-unavheader__searchbutton{--nys-button-color: var(--nys-color-state-blue-700, #154973);--nys-button-color--hover: var(--nys-color-state-blue-700, #154973);--nys-button-color--active: var(--nys-color-state-blue-700, #154973);--_nys-button-border-width: 0px}.nys-unavheader__iconbutton{--_nys-button-width: var(--nys-size-400, 32px);--_nys-button-height: var(--nys-size-400, 32px);--_nys-button-padding--y: 0;--_nys-button-padding--x: 0}.nys-unavheader__translatewrapper{position:relative}.nys-unavheader__languagelist.show{position:absolute;inset-inline-end:0;display:flex;flex-direction:column;min-width:fit-content;width:max-content;z-index:99999;background-color:var(--_nys-unavheader-background-color--language-dropdown);border:var(--_nys-unavheader-border-color--language-dropdown) solid var(--nys-border-width-md, 2px);border-radius:var(--_nys-unavheader-border-radius--language-dropdown);color:var(--nys-color-state-blue-700, #154973);margin-top:var(--nys-space-150, 12px)}.nys-unavheader__languagelink{--_nys-button-padding: var(--nys-space-200, 16px) var(--nys-space-250, 20px);--nys-button-color: var(--nys-color-state-blue-700, #154973);--nys-button-color--hover: var(--nys-color-state-blue-800, #0e324f);--nys-button-color--active: var(--nys-color-state-blue-900, #081b2b);--_nys-button-border-radius: 0;--_nys-button-justify-content: start;--_nys-button-outline-width: var(--nys-border-width-md, 2px);--_nys-button-outline-offset: calc(-1 * var(--nys-border-width-md, 2px))}@media(min-width:0)and (max-width:479px){:host{--_nys-unavheader-padding--gutter: var(--nys-gutter-xs, 20px)}#nys-unavheader__know{--_nys-button-padding--x: 0px;--_nys-button-padding--y: 0px;--_nys-button-height: var(--nys-space-200, 16px)}.nys-unavheader__trustbar>.content{flex-direction:column;align-items:flex-start;gap:0;line-height:16px}.nys-unavheader__trustbar.wrapper{padding-top:var(--nys-space-50, 4px);padding-bottom:var(--nys-space-50, 4px)}.nys-unavheader__trustbar.inline{display:none}.nys-unavheader__messagewrapper{flex-direction:column}#nys-unavheader__translate--desktop,#nys-unavheader__searchbar{display:none}}@media(min-width:480px)and (max-width:767px){:host{--_nys-unavheader-padding--gutter: var(--nys-gutter-sm, 20px)}.nys-unavheader__trustbar.inline{display:none}.nys-unavheader__messagewrapper{flex-direction:column}#nys-unavheader__translate--desktop,#nys-unavheader__searchbar{display:none}}@media(min-width:768px)and (max-width:1023px){:host{--_nys-unavheader-padding--gutter: var(--nys-gutter-md, 32px)}.nys-unavheader__trustbar.wrapper,#nys-unavheader__translate--desktop,#nys-unavheader__searchbar{display:none}.nys-unavheader__trustpanel.wrapper.show{order:2}}@media(min-width:1024px)and (max-width:1279px){:host{--_nys-unavheader-padding--gutter: var(--nys-gutter-lg, 32px)}.nys-unavheader__trustbar.wrapper,#nys-unavheader__translate--mobile,#nys-unavheader__searchbutton[circle],.nys-unavheader__searchdropdown.wrapper{display:none}.nys-unavheader__languagelist.show{margin-top:var(--nys-space-100, 8px)}.nys-unavheader__trustpanel.wrapper.show{order:2}}@media(min-width:1280px){:host{--_nys-unavheader-padding--gutter: var(--nys-gutter-xl, 64px)}.nys-unavheader__trustbar.wrapper,#nys-unavheader__translate--mobile,#nys-unavheader__searchbutton[circle],.nys-unavheader__searchdropdown.wrapper{display:none}.nys-unavheader__languagelist.show{margin-top:var(--nys-space-100, 8px)}.nys-unavheader__trustpanel.wrapper.show{order:2}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}';
+var gb = Object.defineProperty, $t = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && gb(e, t, o), o;
 };
 const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://alerts-cta-dev.static-assets.ny.gov/alerts.json", wb = "https://alerts-cta-stage.static-assets.ny.gov/alerts.json", kb = "data-environment", Cb = () => {
-  const r = document.body?.getAttribute(kb)?.trim().toLowerCase();
-  return r === "dev" ? xb : r === "stage" ? wb : mb;
-}, $b = {
+  const s = document.body?.getAttribute(kb)?.trim().toLowerCase();
+  return s === "dev" ? xb : s === "stage" ? wb : mb;
+}, Eb = {
   high: "emergency",
   medium: "warning",
   low: "info",
@@ -15032,7 +15138,7 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
   success: "success",
   info: "info",
   base: "base"
-}, Eb = {
+}, $b = {
   virus: "coronavirus",
   coronavirus: "coronavirus",
   snow: "ac_unit",
@@ -15056,95 +15162,95 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
   notifications: "notifications",
   schedule: "schedule",
   location_on: "location_on"
-}, Sb = (r) => r?.trim().toLowerCase() === "on", Ab = (r) => r.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), yc = "nys-unavheader__languagelist", Db = "Translate", aa = "nys-unavheader__languagelink", Ar = [
+}, Sb = (s) => s?.trim().toLowerCase() === "on", yc = "nys-unavheader__languagelist", Ab = "Translate", aa = "nys-unavheader__languagelink", As = [
   "nys-unavheader__translate--desktop",
   "nys-unavheader__translate--mobile"
-], Lb = (r) => r.shadowRoot?.querySelector(".nys-button") ?? r, Tb = {
+], Db = (s) => s.shadowRoot?.querySelector(".nys-button") ?? s, Lb = {
   zh: "zh-Hans",
   "zh-traditional": "zh-Hant"
-}, pc = (r) => Tb[r] ?? r, fc = "New York State", Qa = class Qa extends I {
+}, pc = (s) => Lb[s] ?? s, fc = "New York State", Tb = [
+  { code: "en", label: "English", nativeText: "English" },
+  {
+    code: "es",
+    label: "Espa\xF1ol",
+    nativeText: "Spanish",
+    disclaimer: 'Las traducciones autom\xE1ticas no son perfectas y no pretenden reemplazar a los traductores humanos. Es posible que algunas p\xE1ginas o parte del contenido no est\xE9n traducidos de forma precisa debido a las limitaciones del software de traducci\xF3n. <a href="https://ny.gov/web-translation-services">Lea la exenci\xF3n de responsabilidad completa</a>'
+  },
+  {
+    code: "zh-cn",
+    label: "\u4E2D\u6587",
+    nativeText: "Chinese",
+    disclaimer: '\u81EA\u52D5\u7FFB\u8B6F\u4E26\u4E0D\u5B8C\u7F8E\u3001\u4E5F\u4E0D\u662F\u70BA\u4E86\u53D6\u4EE3\u4EBA\u5DE5\u7FFB\u8B6F\u3002\u7531\u65BC\u7FFB\u8B6F\u8EDF\u9AD4\u9650\u5236\u3001\u67D0\u4E9B\u9801\u9762\u6216\u5167\u5BB9\u53EF\u80FD\u7121\u6CD5\u6E96\u78BA\u7FFB\u8B6F\u3002<a href="https://ny.gov/web-translation-services">\u95B1\u8B80\u5B8C\u6574\u7684\u514D\u8CAC\u8072\u660E</a>'
+  },
+  {
+    code: "zh-hk",
+    label: "\u7E41\u9AD4\u4E2D\u6587",
+    nativeText: "Traditional Chinese",
+    disclaimer: '\u81EA\u52D5\u7FFB\u8B6F\u4E26\u4E0D\u5B8C\u7F8E\u3001\u4E5F\u4E0D\u662F\u70BA\u4E86\u53D6\u4EE3\u4EBA\u5DE5\u7FFB\u8B6F\u3002\u7531\u65BC\u7FFB\u8B6F\u8EDF\u9AD4\u9650\u5236\u3001\u67D0\u4E9B\u9801\u9762\u6216\u5167\u5BB9\u53EF\u80FD\u7121\u6CD5\u6E96\u78BA\u7FFB\u8B6F\u3002<a href="https://ny.gov/web-translation-services">\u95B1\u8B80\u5B8C\u6574\u7684\u514D\u8CAC\u8072\u660E</a>'
+  },
+  {
+    code: "yi",
+    label: "\u05D9\u05D9\u05D3\u05D9\u05E9",
+    nativeText: "Yiddish",
+    disclaimer: '\u05E7\u05D9\u05D9\u05DF \u05D0\u05D9\u05D9\u05DF \u05D0\u05D5\u05D9\u05D8\u05D0\u05DE\u05D0\u05D8\u05D9\u05E9\u05E2 \u05D0\u05D9\u05D1\u05E2\u05E8\u05D6\u05E2\u05E6\u05D5\u05E0\u05D2 \u05D0\u05D9\u05D6 \u05E0\u05D9\u05E9\u05D8 \u05D0\u05D9\u05E0\u05D2\u05D0\u05E0\u05E6\u05DF \u05E4\u05D0\u05E8\u05DC\u05E2\u05E1\u05DC\u05D9\u05DA, \u05D0\u05D5\u05DF \u05E2\u05E1 \u05D0\u05D9\u05D6 \u05E0\u05D9\u05E9\u05D8 \u05D2\u05E2\u05DE\u05D0\u05DB\u05D8 \u05E6\u05D5 \u05E2\u05E8\u05D6\u05E2\u05E6\u05DF \u05D0 \u05DE\u05E2\u05E0\u05D8\u05E9\u05DC\u05D9\u05DB\u05E2 \u05D0\u05D9\u05D1\u05E2\u05E8\u05D6\u05E2\u05E6\u05E2\u05E8. \u05D8\u05D9\u05D9\u05DC \u05D1\u05DC\u05E2\u05D8\u05E2\u05E8 \u05D0\u05D3\u05E2\u05E8 \u05D0\u05D9\u05E0\u05D4\u05D0\u05DC\u05D8 \u05D6\u05E2\u05E0\u05E2\u05DF \u05DE\u05E2\u05D2\u05DC\u05D9\u05DA \u05E0\u05D9\u05E9\u05D8 \u05E4\u05D5\u05E0\u05E7\u05D8\u05DC\u05D9\u05DA \u05D0\u05D9\u05D1\u05E2\u05E8\u05D2\u05E2\u05D6\u05E2\u05E6\u05D8 \u05E6\u05D5\u05DC\u05D9\u05D1 \u05D3\u05D9 \u05D1\u05D0\u05D2\u05E8\u05E2\u05E0\u05D9\u05E6\u05D8\u05E2 \u05DE\u05E2\u05D2\u05DC\u05D9\u05DB\u05E7\u05D9\u05D9\u05D8\u05DF \u05E4\u05D5\u05DF \u05D3\u05D9 \u05D0\u05D9\u05D1\u05E2\u05E8\u05D6\u05E2\u05E6\u05D5\u05E0\u05D2 \u05D8\u05E2\u05DB\u05E0\u05D0\u05DC\u05D0\u05D2\u05D9\u05E2. <a href="https://ny.gov/web-translation-services">\u05DC\u05D9\u05D9\u05E2\u05E0\u05D8 \u05D3\u05D9 \u05E4\u05D5\u05DC\u05E2 \u05D0\u05D5\u05D9\u05E1\u05E7\u05DC\u05D0\u05E8\u05D5\u05E0\u05D2</a>'
+  },
+  {
+    code: "ru",
+    label: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
+    nativeText: "Russian",
+    disclaimer: '\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u043F\u0435\u0440\u0435\u0432\u043E\u0434 \u043D\u0435 \u044F\u0432\u043B\u044F\u0435\u0442\u0441\u044F \u0431\u0435\u0437\u0443\u043F\u0440\u0435\u0447\u043D\u044B\u043C \u0438 \u043D\u0435 \u043C\u043E\u0436\u0435\u0442 \u0437\u0430\u043C\u0435\u043D\u0438\u0442\u044C \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u0447\u0438\u043A\u0430-\u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430. \u041D\u0435\u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438\u043B\u0438 \u0438\u0445 \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0435 \u043C\u043E\u0433\u0443\u0442 \u0431\u044B\u0442\u044C \u043F\u0435\u0440\u0435\u0432\u0435\u0434\u0435\u043D\u044B \u043D\u0435\u0442\u043E\u0447\u043D\u043E \u0438\u0437-\u0437\u0430 \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u0439 \u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u043D\u043E\u0433\u043E \u043E\u0431\u0435\u0441\u043F\u0435\u0447\u0435\u043D\u0438\u044F \u0434\u043B\u044F \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u0430. <a href="https://ny.gov/web-translation-services">\u041E\u0437\u043D\u0430\u043A\u043E\u043C\u044C\u0442\u0435\u0441\u044C \u0441 \u043F\u043E\u043B\u043D\u044B\u043C \u0442\u0435\u043A\u0441\u0442\u043E\u043C \u043E\u0442\u043A\u0430\u0437\u0430 \u043E\u0442 \u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0441\u0442\u0438</a>'
+  },
+  {
+    code: "bn",
+    label: "\u09AC\u09BE\u0982\u09B2\u09BE",
+    nativeText: "Bengali",
+    disclaimer: '\u0995\u09CB\u09A8 \u09B8\u09CD\u09AC\u09AF\u09BC\u0982\u0995\u09CD\u09B0\u09BF\u09AF\u09BC \u0985\u09A8\u09C1\u09AC\u09BE\u09A6 \u09A8\u09BF\u0996\u09C1\u0981\u0924 \u09A8\u09AF\u09BC, \u09A8\u09BE \u098F\u09B0 \u0989\u09A6\u09CD\u09A6\u09C7\u09B6\u09CD\u09AF \u09AE\u09BE\u09A8\u09C1\u09B7 \u0985\u09A8\u09C1\u09AC\u09BE\u09A6\u0995\u09A6\u09C7\u09B0 \u09AA\u09CD\u09B0\u09A4\u09BF\u09B8\u09CD\u09A5\u09BE\u09AA\u09A8 \u0995\u09B0\u09BE\u0964 \u0985\u09A8\u09C1\u09AC\u09BE\u09A6 \u09B8\u09AB\u09CD\u099F\u0993\u09AF\u09BC\u09CD\u09AF\u09BE\u09B0\u09C7\u09B0 \u09B8\u09C0\u09AE\u09BE\u09AC\u09A6\u09CD\u09A7\u09A4\u09BE\u09B0 \u0995\u09BE\u09B0\u09A3\u09C7 \u0995\u09BF\u099B\u09C1 \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE \u09AC\u09BE \u09AC\u09BF\u09B7\u09AF\u09BC\u09AC\u09B8\u09CD\u09A4\u09C1 \u09B8\u09A0\u09BF\u0995\u09AD\u09BE\u09AC\u09C7 \u0985\u09A8\u09C1\u09AC\u09BE\u09A6 \u09A8\u09BE\u0993 \u0995\u09B0\u09BE \u09B9\u09A4\u09C7 \u09AA\u09BE\u09B0\u09C7\u0964 <a href="https://ny.gov/web-translation-services">\u0627\u09B8\u09AE\u09CD\u09AA\u09C2\u09B0\u09CD\u09A3 \u09A6\u09BE\u09DF-\u09AA\u09B0\u09BF\u09A4\u09CD\u09AF\u09BE\u0997\u0995\u09BE\u09B0\u09C0 \u09AC\u09BF\u099C\u09CD\u099E\u09AA\u09CD\u09A4\u09BF\u099F\u09BF \u09AA\u09A1\u09BC\u09C1\u09A8</a>'
+  },
+  {
+    code: "ko",
+    label: "\uD55C\uAD6D\uC5B4",
+    nativeText: "Korean",
+    disclaimer: '\uC790\uB3D9 \uBC88\uC5ED\uC740 \uC644\uBCBD\uD558\uC9C0 \uC54A\uC73C\uBA70, \uBC88\uC5ED\uAC00\uB97C \uB300\uCCB4\uD558\uAE30 \uC704\uD574 \uC758\uB3C4\uB41C \uAC83\uB3C4 \uC544\uB2D9\uB2C8\uB2E4. \uBC88\uC5ED \uC18C\uD504\uD2B8\uC6E8\uC5B4\uC758 \uD55C\uACC4\uB85C \uC778\uD574 \uC77C\uBD80 \uD398\uC774\uC9C0 \uB610\uB294 \uB0B4\uC6A9\uC774 \uC815\uD655\uD558\uAC8C \uBC88\uC5ED\uB418\uC9C0 \uC54A\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4 <a href="https://ny.gov/web-translation-services">\uBA74\uCC45 \uC870\uD56D \uC804\uBB38 \uC77D\uAE30</a>'
+  },
+  {
+    code: "ht",
+    label: "Krey\xF2l Ayisyen",
+    nativeText: "Haitian Creole",
+    disclaimer: 'Okenn tradiksyon otomatik pa paf\xE8, ni pa gen entansyon pou ranplase tradikt\xE8 imen. Gen k\xE8k paj oswa kontni ki ka pa tradui av\xE8k presizyon ak\xF2z limit nan lojisy\xE8l tradiksyon an. <a href="https://ny.gov/web-translation-services">Li Tout Avi sou Dechaj Responsabilite a</a>'
+  },
+  {
+    code: "it",
+    label: "Italiano",
+    nativeText: "Italian",
+    disclaimer: 'Nessuna traduzione automatica \xE8 perfetta, n\xE9 \xE8 destinata a sostituire i traduttori umani. Alcune pagine o contenuti potrebbero non essere tradotti accuratamente a causa delle limitazioni del software di traduzione. <a href="https://ny.gov/web-translation-services">Leggere l\u2019intera liberatoria</a>'
+  },
+  {
+    code: "ar",
+    label: "\u0627\u0644\u0639\u0631\u0628\u064A\u0629",
+    nativeText: "Arabic",
+    disclaimer: '\u0627\u0644\u062A\u0631\u062C\u0645\u0629 \u0627\u0644\u0622\u0644\u064A\u0629 \u0644\u0627 \u062A\u0643\u0648\u0646 \u0645\u062B\u0627\u0644\u064A\u0629 \u0628\u0623\u064A \u062D\u0627\u0644 \u0645\u0646 \u0627\u0644\u0623\u062D\u0648\u0627\u0644\u060C \u0648\u0644\u0627 \u064A\u0642\u0635\u062F \u0628\u0647\u0627 \u0623\u0646 \u062A\u062D\u0644 \u0645\u062D\u0644 \u0627\u0644\u0645\u062A\u0631\u062C\u0645\u064A\u0646 \u0645\u0646 \u0628\u0646\u064A \u0627\u0644\u0628\u0634\u0631. \u0642\u062F \u062A\u0643\u0648\u0646 \u062A\u0631\u062C\u0645\u0629 \u0628\u0639\u0636 \u0627\u0644\u0645\u062D\u062A\u0648\u064A\u0627\u062A \u0623\u0648 \u0627\u0644\u0635\u0641\u062D\u0627\u062A \u063A\u064A\u0631 \u062F\u0642\u064A\u0642\u0629 \u0628\u0633\u0628\u0628 \u0645\u062D\u062F\u062F\u0627\u062A \u0628\u0631\u0645\u062C\u064A\u0629 \u0627\u0644\u062A\u0631\u062C\u0645\u0629. <a href="https://ny.gov/web-translation-services">\u0627\u0642\u0631\u0623 \u0628\u064A\u0627\u0646 \u0625\u062E\u0644\u0627\u0621 \u0627\u0644\u0645\u0633\u0624\u0648\u0644\u064A\u0629 \u0628\u0627\u0644\u0643\u0627\u0645\u0644</a>'
+  },
+  {
+    code: "pl",
+    label: "Polski",
+    nativeText: "Polish",
+    disclaimer: '\u017Badne t\u0142umaczenie automatyczne nie jest doskona\u0142e, ani te\u017C nie ma na celu zast\u0105pienia t\u0142umacze\u0144 wykonywanych przez ludzi. Niekt\xF3re strony lub tre\u015Bci mog\u0105 by\u0107 niedok\u0142adnie przet\u0142umaczone z powodu ogranicze\u0144 oprogramowania do wykonywania t\u0142umacze\u0144 <a href="https://ny.gov/web-translation-services">Przeczytaj pe\u0142n\u0105 klauzul\u0119 wy\u0142\u0105czenia odpowiedzialno\u015Bci</a>'
+  },
+  {
+    code: "fr",
+    label: "Fran\xE7ais",
+    nativeText: "French",
+    disclaimer: `Aucune traduction automatique n'est parfaite, ni n'est destin\xE9e \xE0 remplacer les traducteurs humains. Certaines pages ou du contenu peuvent ne pas \xEAtre traduits exactement en raison des limitations du logiciel de traduction. <a href="https://ny.gov/web-translation-services">Lire enti\xE8rement la clause de non-responsabilit\xE9</a>`
+  },
+  {
+    code: "ur",
+    label: "\u0627\u0631\u062F\u0648",
+    nativeText: "Urdu",
+    disclaimer: '\u06A9\u0648\u0626\u06CC \u0628\u06BE\u06CC \u062E\u0648\u062F \u06A9\u0627\u0631 \u062A\u0631\u062C\u0645\u06C1 \u0628\u0627\u0644\u06A9\u0644 \u062F\u0631\u0633\u062A \u0646\u06C1\u06CC\u06BA \u06C1\u0648\u062A\u0627 \u06C1\u06D2\u060C \u0646\u06C1 \u06C1\u06CC \u0627\u0633 \u06A9\u0627 \u0645\u0642\u0635\u062F \u0627\u0646\u0633\u0627\u0646\u06CC \u062A\u0631\u062C\u0645\u06C1 \u0646\u06AF\u0627\u0631\u0648\u06BA \u06A9\u06CC \u062C\u06AF\u06C1 \u0644\u06CC\u0646\u0627 \u06C1\u0648\u062A\u0627 \u06C1\u06D2\u06D4 \u0645\u0645\u06A9\u0646 \u06C1\u06D2 \u06A9\u06C1 \u062A\u0631\u062C\u0645\u06C1 \u0633\u0627\u0641\u0679 \u0648\u06CC\u0626\u0631 \u06A9\u06CC \u0645\u062D\u062F\u0648\u062F \u0635\u0644\u0627\u062D\u06CC\u062A\u0648\u06BA \u06A9\u06CC \u0648\u062C\u06C1 \u0633\u06D2 \u06A9\u0686\u06BE \u0635\u0641\u062D\u0627\u062A \u06CC\u0627 \u0645\u0648\u0627\u062F \u06A9\u0627 \u062A\u0631\u062C\u0645\u06C1 \u0628\u0627\u0644\u06A9\u0644 \u062F\u0631\u0633\u062A \u0646\u06C1 \u06C1\u0648 \u067E\u0627\u0626\u06D2\u06D4 <a href="https://ny.gov/web-translation-services">\u0645\u06A9\u0645\u0644 \u0628\u0631\u0627\u0621\u062A \u0646\u0627\u0645\u06C1 \u067E\u0691\u06BE\u06CC\u06BA</a>'
+  }
+], Qa = class Qa extends I {
   constructor() {
-    super(...arguments), this._trustbarVisible = !1, this._searchDropdownVisible = !1, this._languageVisible = !1, this._isSearchFocused = !1, this._translateDisclaimer = null, this.hideTranslate = !1, this.hideSearch = !1, this.searchUrl = "", this.translateKey = "", this.landmarkLabel = fc, this.languages = [
-      { code: "en", label: "English", nativeText: "English" },
-      {
-        code: "es",
-        label: "Espa\xF1ol",
-        nativeText: "Spanish",
-        disclaimer: 'Las traducciones autom\xE1ticas no son perfectas y no pretenden reemplazar a los traductores humanos. Es posible que algunas p\xE1ginas o parte del contenido no est\xE9n traducidos de forma precisa debido a las limitaciones del software de traducci\xF3n. <a href="https://ny.gov/web-translation-services">Lea la exenci\xF3n de responsabilidad completa</a>'
-      },
-      {
-        code: "zh-cn",
-        label: "\u4E2D\u6587",
-        nativeText: "Chinese",
-        disclaimer: '\u81EA\u52D5\u7FFB\u8B6F\u4E26\u4E0D\u5B8C\u7F8E\u3001\u4E5F\u4E0D\u662F\u70BA\u4E86\u53D6\u4EE3\u4EBA\u5DE5\u7FFB\u8B6F\u3002\u7531\u65BC\u7FFB\u8B6F\u8EDF\u9AD4\u9650\u5236\u3001\u67D0\u4E9B\u9801\u9762\u6216\u5167\u5BB9\u53EF\u80FD\u7121\u6CD5\u6E96\u78BA\u7FFB\u8B6F\u3002<a href="https://ny.gov/web-translation-services">\u95B1\u8B80\u5B8C\u6574\u7684\u514D\u8CAC\u8072\u660E</a>'
-      },
-      {
-        code: "zh-hk",
-        label: "\u7E41\u9AD4\u4E2D\u6587",
-        nativeText: "Traditional Chinese",
-        disclaimer: '\u81EA\u52D5\u7FFB\u8B6F\u4E26\u4E0D\u5B8C\u7F8E\u3001\u4E5F\u4E0D\u662F\u70BA\u4E86\u53D6\u4EE3\u4EBA\u5DE5\u7FFB\u8B6F\u3002\u7531\u65BC\u7FFB\u8B6F\u8EDF\u9AD4\u9650\u5236\u3001\u67D0\u4E9B\u9801\u9762\u6216\u5167\u5BB9\u53EF\u80FD\u7121\u6CD5\u6E96\u78BA\u7FFB\u8B6F\u3002<a href="https://ny.gov/web-translation-services">\u95B1\u8B80\u5B8C\u6574\u7684\u514D\u8CAC\u8072\u660E</a>'
-      },
-      {
-        code: "yi",
-        label: "\u05D9\u05D9\u05D3\u05D9\u05E9",
-        nativeText: "Yiddish",
-        disclaimer: '\u05E7\u05D9\u05D9\u05DF \u05D0\u05D9\u05D9\u05DF \u05D0\u05D5\u05D9\u05D8\u05D0\u05DE\u05D0\u05D8\u05D9\u05E9\u05E2 \u05D0\u05D9\u05D1\u05E2\u05E8\u05D6\u05E2\u05E6\u05D5\u05E0\u05D2 \u05D0\u05D9\u05D6 \u05E0\u05D9\u05E9\u05D8 \u05D0\u05D9\u05E0\u05D2\u05D0\u05E0\u05E6\u05DF \u05E4\u05D0\u05E8\u05DC\u05E2\u05E1\u05DC\u05D9\u05DA, \u05D0\u05D5\u05DF \u05E2\u05E1 \u05D0\u05D9\u05D6 \u05E0\u05D9\u05E9\u05D8 \u05D2\u05E2\u05DE\u05D0\u05DB\u05D8 \u05E6\u05D5 \u05E2\u05E8\u05D6\u05E2\u05E6\u05DF \u05D0 \u05DE\u05E2\u05E0\u05D8\u05E9\u05DC\u05D9\u05DB\u05E2 \u05D0\u05D9\u05D1\u05E2\u05E8\u05D6\u05E2\u05E6\u05E2\u05E8. \u05D8\u05D9\u05D9\u05DC \u05D1\u05DC\u05E2\u05D8\u05E2\u05E8 \u05D0\u05D3\u05E2\u05E8 \u05D0\u05D9\u05E0\u05D4\u05D0\u05DC\u05D8 \u05D6\u05E2\u05E0\u05E2\u05DF \u05DE\u05E2\u05D2\u05DC\u05D9\u05DA \u05E0\u05D9\u05E9\u05D8 \u05E4\u05D5\u05E0\u05E7\u05D8\u05DC\u05D9\u05DA \u05D0\u05D9\u05D1\u05E2\u05E8\u05D2\u05E2\u05D6\u05E2\u05E6\u05D8 \u05E6\u05D5\u05DC\u05D9\u05D1 \u05D3\u05D9 \u05D1\u05D0\u05D2\u05E8\u05E2\u05E0\u05D9\u05E6\u05D8\u05E2 \u05DE\u05E2\u05D2\u05DC\u05D9\u05DB\u05E7\u05D9\u05D9\u05D8\u05DF \u05E4\u05D5\u05DF \u05D3\u05D9 \u05D0\u05D9\u05D1\u05E2\u05E8\u05D6\u05E2\u05E6\u05D5\u05E0\u05D2 \u05D8\u05E2\u05DB\u05E0\u05D0\u05DC\u05D0\u05D2\u05D9\u05E2. <a href="https://ny.gov/web-translation-services">\u05DC\u05D9\u05D9\u05E2\u05E0\u05D8 \u05D3\u05D9 \u05E4\u05D5\u05DC\u05E2 \u05D0\u05D5\u05D9\u05E1\u05E7\u05DC\u05D0\u05E8\u05D5\u05E0\u05D2</a>'
-      },
-      {
-        code: "ru",
-        label: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
-        nativeText: "Russian",
-        disclaimer: '\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u043F\u0435\u0440\u0435\u0432\u043E\u0434 \u043D\u0435 \u044F\u0432\u043B\u044F\u0435\u0442\u0441\u044F \u0431\u0435\u0437\u0443\u043F\u0440\u0435\u0447\u043D\u044B\u043C \u0438 \u043D\u0435 \u043C\u043E\u0436\u0435\u0442 \u0437\u0430\u043C\u0435\u043D\u0438\u0442\u044C \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u0447\u0438\u043A\u0430-\u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430. \u041D\u0435\u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438\u043B\u0438 \u0438\u0445 \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0435 \u043C\u043E\u0433\u0443\u0442 \u0431\u044B\u0442\u044C \u043F\u0435\u0440\u0435\u0432\u0435\u0434\u0435\u043D\u044B \u043D\u0435\u0442\u043E\u0447\u043D\u043E \u0438\u0437-\u0437\u0430 \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u0439 \u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u043D\u043E\u0433\u043E \u043E\u0431\u0435\u0441\u043F\u0435\u0447\u0435\u043D\u0438\u044F \u0434\u043B\u044F \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u0430. <a href="https://ny.gov/web-translation-services">\u041E\u0437\u043D\u0430\u043A\u043E\u043C\u044C\u0442\u0435\u0441\u044C \u0441 \u043F\u043E\u043B\u043D\u044B\u043C \u0442\u0435\u043A\u0441\u0442\u043E\u043C \u043E\u0442\u043A\u0430\u0437\u0430 \u043E\u0442 \u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0441\u0442\u0438</a>'
-      },
-      {
-        code: "bn",
-        label: "\u09AC\u09BE\u0982\u09B2\u09BE",
-        nativeText: "Bengali",
-        disclaimer: '\u0995\u09CB\u09A8 \u09B8\u09CD\u09AC\u09AF\u09BC\u0982\u0995\u09CD\u09B0\u09BF\u09AF\u09BC \u0985\u09A8\u09C1\u09AC\u09BE\u09A6 \u09A8\u09BF\u0996\u09C1\u0981\u0924 \u09A8\u09AF\u09BC, \u09A8\u09BE \u098F\u09B0 \u0989\u09A6\u09CD\u09A6\u09C7\u09B6\u09CD\u09AF \u09AE\u09BE\u09A8\u09C1\u09B7 \u0985\u09A8\u09C1\u09AC\u09BE\u09A6\u0995\u09A6\u09C7\u09B0 \u09AA\u09CD\u09B0\u09A4\u09BF\u09B8\u09CD\u09A5\u09BE\u09AA\u09A8 \u0995\u09B0\u09BE\u0964 \u0985\u09A8\u09C1\u09AC\u09BE\u09A6 \u09B8\u09AB\u09CD\u099F\u0993\u09AF\u09BC\u09CD\u09AF\u09BE\u09B0\u09C7\u09B0 \u09B8\u09C0\u09AE\u09BE\u09AC\u09A6\u09CD\u09A7\u09A4\u09BE\u09B0 \u0995\u09BE\u09B0\u09A3\u09C7 \u0995\u09BF\u099B\u09C1 \u09AA\u09C3\u09B7\u09CD\u09A0\u09BE \u09AC\u09BE \u09AC\u09BF\u09B7\u09AF\u09BC\u09AC\u09B8\u09CD\u09A4\u09C1 \u09B8\u09A0\u09BF\u0995\u09AD\u09BE\u09AC\u09C7 \u0985\u09A8\u09C1\u09AC\u09BE\u09A6 \u09A8\u09BE\u0993 \u0995\u09B0\u09BE \u09B9\u09A4\u09C7 \u09AA\u09BE\u09B0\u09C7\u0964 <a href="https://ny.gov/web-translation-services">\u0627\u09B8\u09AE\u09CD\u09AA\u09C2\u09B0\u09CD\u09A3 \u09A6\u09BE\u09DF-\u09AA\u09B0\u09BF\u09A4\u09CD\u09AF\u09BE\u0997\u0995\u09BE\u09B0\u09C0 \u09AC\u09BF\u099C\u09CD\u099E\u09AA\u09CD\u09A4\u09BF\u099F\u09BF \u09AA\u09A1\u09BC\u09C1\u09A8</a>'
-      },
-      {
-        code: "ko",
-        label: "\uD55C\uAD6D\uC5B4",
-        nativeText: "Korean",
-        disclaimer: '\uC790\uB3D9 \uBC88\uC5ED\uC740 \uC644\uBCBD\uD558\uC9C0 \uC54A\uC73C\uBA70, \uBC88\uC5ED\uAC00\uB97C \uB300\uCCB4\uD558\uAE30 \uC704\uD574 \uC758\uB3C4\uB41C \uAC83\uB3C4 \uC544\uB2D9\uB2C8\uB2E4. \uBC88\uC5ED \uC18C\uD504\uD2B8\uC6E8\uC5B4\uC758 \uD55C\uACC4\uB85C \uC778\uD574 \uC77C\uBD80 \uD398\uC774\uC9C0 \uB610\uB294 \uB0B4\uC6A9\uC774 \uC815\uD655\uD558\uAC8C \uBC88\uC5ED\uB418\uC9C0 \uC54A\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4 <a href="https://ny.gov/web-translation-services">\uBA74\uCC45 \uC870\uD56D \uC804\uBB38 \uC77D\uAE30</a>'
-      },
-      {
-        code: "ht",
-        label: "Krey\xF2l Ayisyen",
-        nativeText: "Haitian Creole",
-        disclaimer: 'Okenn tradiksyon otomatik pa paf\xE8, ni pa gen entansyon pou ranplase tradikt\xE8 imen. Gen k\xE8k paj oswa kontni ki ka pa tradui av\xE8k presizyon ak\xF2z limit nan lojisy\xE8l tradiksyon an. <a href="https://ny.gov/web-translation-services">Li Tout Avi sou Dechaj Responsabilite a</a>'
-      },
-      {
-        code: "it",
-        label: "Italiano",
-        nativeText: "Italian",
-        disclaimer: 'Nessuna traduzione automatica \xE8 perfetta, n\xE9 \xE8 destinata a sostituire i traduttori umani. Alcune pagine o contenuti potrebbero non essere tradotti accuratamente a causa delle limitazioni del software di traduzione. <a href="https://ny.gov/web-translation-services">Leggere l\u2019intera liberatoria</a>'
-      },
-      {
-        code: "ar",
-        label: "\u0627\u0644\u0639\u0631\u0628\u064A\u0629",
-        nativeText: "Arabic",
-        disclaimer: '\u0627\u0644\u062A\u0631\u062C\u0645\u0629 \u0627\u0644\u0622\u0644\u064A\u0629 \u0644\u0627 \u062A\u0643\u0648\u0646 \u0645\u062B\u0627\u0644\u064A\u0629 \u0628\u0623\u064A \u062D\u0627\u0644 \u0645\u0646 \u0627\u0644\u0623\u062D\u0648\u0627\u0644\u060C \u0648\u0644\u0627 \u064A\u0642\u0635\u062F \u0628\u0647\u0627 \u0623\u0646 \u062A\u062D\u0644 \u0645\u062D\u0644 \u0627\u0644\u0645\u062A\u0631\u062C\u0645\u064A\u0646 \u0645\u0646 \u0628\u0646\u064A \u0627\u0644\u0628\u0634\u0631. \u0642\u062F \u062A\u0643\u0648\u0646 \u062A\u0631\u062C\u0645\u0629 \u0628\u0639\u0636 \u0627\u0644\u0645\u062D\u062A\u0648\u064A\u0627\u062A \u0623\u0648 \u0627\u0644\u0635\u0641\u062D\u0627\u062A \u063A\u064A\u0631 \u062F\u0642\u064A\u0642\u0629 \u0628\u0633\u0628\u0628 \u0645\u062D\u062F\u062F\u0627\u062A \u0628\u0631\u0645\u062C\u064A\u0629 \u0627\u0644\u062A\u0631\u062C\u0645\u0629. <a href="https://ny.gov/web-translation-services">\u0627\u0642\u0631\u0623 \u0628\u064A\u0627\u0646 \u0625\u062E\u0644\u0627\u0621 \u0627\u0644\u0645\u0633\u0624\u0648\u0644\u064A\u0629 \u0628\u0627\u0644\u0643\u0627\u0645\u0644</a>'
-      },
-      {
-        code: "pl",
-        label: "Polski",
-        nativeText: "Polish",
-        disclaimer: '\u017Badne t\u0142umaczenie automatyczne nie jest doskona\u0142e, ani te\u017C nie ma na celu zast\u0105pienia t\u0142umacze\u0144 wykonywanych przez ludzi. Niekt\xF3re strony lub tre\u015Bci mog\u0105 by\u0107 niedok\u0142adnie przet\u0142umaczone z powodu ogranicze\u0144 oprogramowania do wykonywania t\u0142umacze\u0144 <a href="https://ny.gov/web-translation-services">Przeczytaj pe\u0142n\u0105 klauzul\u0119 wy\u0142\u0105czenia odpowiedzialno\u015Bci</a>'
-      },
-      {
-        code: "fr",
-        label: "Fran\xE7ais",
-        nativeText: "French",
-        disclaimer: `Aucune traduction automatique n'est parfaite, ni n'est destin\xE9e \xE0 remplacer les traducteurs humains. Certaines pages ou du contenu peuvent ne pas \xEAtre traduits exactement en raison des limitations du logiciel de traduction. <a href="https://ny.gov/web-translation-services">Lire enti\xE8rement la clause de non-responsabilit\xE9</a>`
-      },
-      {
-        code: "ur",
-        label: "\u0627\u0631\u062F\u0648",
-        nativeText: "Urdu",
-        disclaimer: '\u06A9\u0648\u0626\u06CC \u0628\u06BE\u06CC \u062E\u0648\u062F \u06A9\u0627\u0631 \u062A\u0631\u062C\u0645\u06C1 \u0628\u0627\u0644\u06A9\u0644 \u062F\u0631\u0633\u062A \u0646\u06C1\u06CC\u06BA \u06C1\u0648\u062A\u0627 \u06C1\u06D2\u060C \u0646\u06C1 \u06C1\u06CC \u0627\u0633 \u06A9\u0627 \u0645\u0642\u0635\u062F \u0627\u0646\u0633\u0627\u0646\u06CC \u062A\u0631\u062C\u0645\u06C1 \u0646\u06AF\u0627\u0631\u0648\u06BA \u06A9\u06CC \u062C\u06AF\u06C1 \u0644\u06CC\u0646\u0627 \u06C1\u0648\u062A\u0627 \u06C1\u06D2\u06D4 \u0645\u0645\u06A9\u0646 \u06C1\u06D2 \u06A9\u06C1 \u062A\u0631\u062C\u0645\u06C1 \u0633\u0627\u0641\u0679 \u0648\u06CC\u0626\u0631 \u06A9\u06CC \u0645\u062D\u062F\u0648\u062F \u0635\u0644\u0627\u062D\u06CC\u062A\u0648\u06BA \u06A9\u06CC \u0648\u062C\u06C1 \u0633\u06D2 \u06A9\u0686\u06BE \u0635\u0641\u062D\u0627\u062A \u06CC\u0627 \u0645\u0648\u0627\u062F \u06A9\u0627 \u062A\u0631\u062C\u0645\u06C1 \u0628\u0627\u0644\u06A9\u0644 \u062F\u0631\u0633\u062A \u0646\u06C1 \u06C1\u0648 \u067E\u0627\u0626\u06D2\u06D4 <a href="https://ny.gov/web-translation-services">\u0645\u06A9\u0645\u0644 \u0628\u0631\u0627\u0621\u062A \u0646\u0627\u0645\u06C1 \u067E\u0691\u06BE\u06CC\u06BA</a>'
-      }
-    ], this._translateTrigger = Ar[0], this._activeOption = 0, this._openWithFocus = null, this._alerts = [], this._alertRequest = null;
+    super(...arguments), this._trustbarVisible = !1, this._searchDropdownVisible = !1, this._languageVisible = !1, this._isSearchFocused = !1, this._translateDisclaimer = null, this.hideTranslate = !1, this.hideSearch = !1, this.searchUrl = "", this.translateKey = "", this.landmarkLabel = fc, this.languages = Tb, this._translateTrigger = As[0], this._activeOption = 0, this._openWithFocus = null, this._alerts = [], this._alertRequest = null;
   }
   /**
    * Lifecycle Methods
@@ -15195,7 +15301,7 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
    */
   _closeLanguageList() {
     this._languageVisible && (this._languageVisible = !1, this.updateComplete.then(() => {
-      (this.shadowRoot?.getElementById(this._translateTrigger) ?? this.shadowRoot?.getElementById(Ar[1]))?.focus();
+      (this.shadowRoot?.getElementById(this._translateTrigger) ?? this.shadowRoot?.getElementById(As[1]))?.focus();
     }));
   }
   /**
@@ -15241,7 +15347,7 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
   async _syncLanguageMenuAria() {
     const e = this._languageOptions();
     e.length && (this._activeOption > e.length - 1 && (this._activeOption = 0), await Promise.all(e.map((t) => t.updateComplete)), e.forEach((t, n) => {
-      Lb(t).setAttribute(
+      Db(t).setAttribute(
         "tabindex",
         n === this._activeOption ? "0" : "-1"
       );
@@ -15258,46 +15364,15 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
     this._activeOption = (e % n + n) % n, await this._syncLanguageMenuAria(), t[this._activeOption]?.focus();
   }
   /**
-   * Smartling fallback (no `translateKey`)
-   * --------------------------------------------------------------------------
-   * Instead of client-side translation, each language option is rendered as a
-   * real link (`nys-button`'s `href`) to the same URL with the language code
-   * prepended as a subdomain label — agency.ny.gov -> es.agency.ny.gov. English
-   * strips the label entirely rather than adding "en.", since the untranslated
-   * site lives at the bare host.
-   */
-  /** Removes a leading language-code subdomain label (e.g. "es.") if present. */
-  _stripLanguagePrefix(e) {
-    const t = this.languages.map((o) => o.code).filter((o) => o.toLowerCase() !== "en");
-    if (!t.length) return e;
-    const n = new RegExp(
-      `^(?:${t.map(Ab).join("|")})\\.`,
-      "i"
-    );
-    return e.replace(n, "");
-  }
-  /** Builds the Smartling redirect URL for `languageCode`, preserving path/query/hash. */
-  _smartlingUrl(e) {
-    const t = this._stripLanguagePrefix(window.location.hostname);
-    e.toLowerCase() === "zh-cn" ? e = "zh" : e.toLowerCase() === "zh-hk" && (e = "zh-traditional");
-    const n = e.toLowerCase() === "en" ? t : `${e.toLowerCase()}.${t}`, o = new URL(window.location.href);
-    return o.hostname = n, o.hostname !== n && console.warn(
-      `nys-unavheader: can't build a Smartling subdomain URL for "${e}" \u2014 "${window.location.hostname}" is an IP address, which has no subdomains. Test the Smartling fallback on a hostname (e.g. localhost) instead.`
-    ), o.toString();
-  }
-  /**
    * The navigation target for a language option's `href`, or `undefined` when
    * the option isn't a link — Localize handles that case via `setLanguage`
    * from a click on a plain button instead.
    *
-   * An explicit per-language `url` always wins, even with a `translateKey`
-   * configured. Otherwise: no `translateKey` means Localize can't run at all,
-   * so every option is a Smartling subdomain link.
+   * Only an explicit per-language `url` makes an option a link, and it always
+   * wins, even with a `translateKey` configured. There is no other fallback.
    */
   _languageHref(e) {
-    if (e.url) return e.url;
-    if (!this.translateKey)
-      return this._smartlingUrl(e.code);
+    return e.url || void 0;
   }
   _initLocalize() {
     if (this.hideTranslate || !this.translateKey)
@@ -15361,7 +15436,7 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
     }
     if (this._languageHref(t))
       return;
-    typeof window.Localize < "u" && window.Localize.setLanguage(t.code), this._updateTranslateDisclaimer(t.code);
+    this.translateKey && typeof window.Localize < "u" && window.Localize.setLanguage(t.code), this._updateTranslateDisclaimer(t.code);
     const o = localStorage.getItem("ljs-views");
     o && parseInt(
       o,
@@ -15389,7 +15464,7 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
         e.stopPropagation(), this._closeLanguageList();
         return;
       }
-      Ar.includes(t.id) ? this._handleTriggerKeydown(e, t.id) : t.classList.contains(aa) && this._handleOptionKeydown(e);
+      As.includes(t.id) ? this._handleTriggerKeydown(e, t.id) : t.classList.contains(aa) && this._handleOptionKeydown(e);
     }
   }
   _handleTriggerKeydown(e, t) {
@@ -15501,7 +15576,7 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
   }
   /** Feed severity → `nys-alert` type. */
   _alertType(e) {
-    return $b[e?.trim().toLowerCase() ?? ""] ?? "info";
+    return Eb[e?.trim().toLowerCase() ?? ""] ?? "info";
   }
   /**
    * Feed icon name → `nys-icon` name. Unknown names resolve to "", which leaves
@@ -15509,7 +15584,7 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
    */
   _alertIcon(e) {
     const t = e?.trim().toLowerCase().replace(/\s+/g, "_");
-    return t && Eb[t] || "";
+    return t && $b[t] || "";
   }
   /**
    * One full-bleed band per published alert, so alerts of different severities keep
@@ -15520,7 +15595,7 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
     return this._alerts.map((e) => this._renderAlert(e));
   }
   _renderAlert(e) {
-    if (!e.headline?.trim() && !e.description?.trim()) return X;
+    if (!e.headline?.trim() && !e.description?.trim()) return W;
     const t = this._alertType(e.severity), n = this._alertIcon(e.icon), o = e.linkTitle?.trim() || "Learn more";
     return y`
       <div class="nys-unavheader__alert wrapper" data-type=${t}>
@@ -15532,13 +15607,13 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
         >
           ${e.description ? y`<p class="nys-unavheader__alert-text">
                 ${e.description}
-              </p>` : X}
+              </p>` : W}
           ${e.link ? y`<a
                 class="nys-unavheader__alert-link"
                 href=${e.link}
-                aria-label=${e.linkAriaLabel?.trim() || X}
+                aria-label=${e.linkAriaLabel?.trim() || W}
                 >${o}</a
-              >` : X}
+              >` : W}
         </nys-alert>
       </div>
     `;
@@ -15568,7 +15643,7 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
           ${vd(this._translateDisclaimer)}
         </nys-alert>
       </div>
-    ` : X;
+    ` : W;
   }
   render() {
     return y`
@@ -15689,7 +15764,7 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
                     ariaExpanded="${this._languageVisible}"
                     id="nys-unavheader__translate--mobile"
                     class="nys-unavheader__iconbutton"
-                    @nys-click=${() => this._toggleLanguageList(Ar[1])}
+                    @nys-click=${() => this._toggleLanguageList(As[1])}
                   >
                     <nys-icon
                       slot="circle-icon"
@@ -15706,12 +15781,12 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
                           prefixIcon="language"
                           suffixIcon=${this._languageVisible ? "chevron_up" : "chevron_down"}
                           id="nys-unavheader__translate--desktop"
-                          @nys-click="${() => this._toggleLanguageList(Ar[0])}"
+                          @nys-click="${() => this._toggleLanguageList(As[0])}"
                         ></nys-button>`}
                   <div
                     id="${yc}"
                     role="list"
-                    aria-label="${Db}"
+                    aria-label="${Ab}"
                     class="nys-unavheader__languagelist ${this._languageVisible ? "show" : "hide"}"
                   >
                     ${this.languages.map((e) => {
@@ -15727,7 +15802,7 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
                         <span lang="${pc(e.code)}" notranslate
                           >${e.label}</span
                         >
-                        ${t || !e.nativeText ? X : y`<span class="sr-only" lang="${this._locale}"
+                        ${t || !e.nativeText ? W : y`<span class="sr-only" lang="${this._locale}"
                               >${e.nativeText}</span
                             >`}
                       </nys-button>`;
@@ -15806,45 +15881,45 @@ const mb = "https://alerts-cta.static-assets.ny.gov/alerts.json", xb = "https://
     `;
   }
 };
-Qa.styles = $(_b);
-let ot = Qa;
-Ct([
+Qa.styles = E(_b);
+let st = Qa;
+$t([
   C()
-], ot.prototype, "_trustbarVisible");
-Ct([
+], st.prototype, "_trustbarVisible");
+$t([
   C()
-], ot.prototype, "_searchDropdownVisible");
-Ct([
+], st.prototype, "_searchDropdownVisible");
+$t([
   C()
-], ot.prototype, "_languageVisible");
-Ct([
+], st.prototype, "_languageVisible");
+$t([
   C()
-], ot.prototype, "_isSearchFocused");
-Ct([
+], st.prototype, "_isSearchFocused");
+$t([
   C()
-], ot.prototype, "_translateDisclaimer");
-Ct([
+], st.prototype, "_translateDisclaimer");
+$t([
   l({ type: Boolean })
-], ot.prototype, "hideTranslate");
-Ct([
+], st.prototype, "hideTranslate");
+$t([
   l({ type: Boolean })
-], ot.prototype, "hideSearch");
-Ct([
+], st.prototype, "hideSearch");
+$t([
   l({ type: String })
-], ot.prototype, "searchUrl");
-Ct([
+], st.prototype, "searchUrl");
+$t([
   l({ type: String })
-], ot.prototype, "translateKey");
-Ct([
+], st.prototype, "translateKey");
+$t([
   l({ type: String })
-], ot.prototype, "landmarkLabel");
-Ct([
+], st.prototype, "landmarkLabel");
+$t([
   l({ type: Array })
-], ot.prototype, "languages");
-Ct([
+], st.prototype, "languages");
+$t([
   C()
-], ot.prototype, "_alerts");
-customElements.get("nys-unavheader") || customElements.define("nys-unavheader", ot);
+], st.prototype, "_alerts");
+customElements.get("nys-unavheader") || customElements.define("nys-unavheader", st);
 const zb = `<svg xmlns="http://www.w3.org/2000/svg" width="91" height="55" viewBox="0 0 91 55" fill="none">
   <path d="M55.1158 7.50499L58.2905 12.6494V7.5189C58.2905 7.5189 58.6487 7.26356 59.5098 7.26356C60.3708 7.26356 60.7378 7.5189 60.7378 7.5189V16.4327C60.7378 16.4327 60.3942 16.689 59.5215 16.689C58.6487 16.689 58.3295 16.4605 58.3295 16.4605L55.1421 11.3171V16.4337C55.1421 16.4337 54.7848 16.69 53.9111 16.69C53.0374 16.69 52.7065 16.4337 52.7065 16.4337V7.51989C52.7065 7.51989 53.0384 7.26456 53.9248 7.26456C54.8112 7.26456 55.1148 7.50697 55.1148 7.50697L55.1158 7.50499Z" fill="white"/>
   <path d="M67.2209 12.5948H64.9063V14.8709H68.2538C68.2538 14.8709 68.5047 15.1531 68.5047 15.772C68.5047 16.391 68.2538 16.688 68.2538 16.688H62.4589V7.26257H67.9892C67.9892 7.26257 68.2538 7.54572 68.2538 8.17859C68.2538 8.81146 67.9892 9.09362 67.9892 9.09362H64.9063V10.7637H67.2209C67.2209 10.7637 67.4728 11.0598 67.4728 11.6787C67.4728 12.2977 67.2209 12.5948 67.2209 12.5948Z" fill="white"/>
@@ -15861,16 +15936,16 @@ const zb = `<svg xmlns="http://www.w3.org/2000/svg" width="91" height="55" viewB
   <path d="M51.7107 54.9999C51.577 54.9999 51.4335 54.974 51.2939 54.8965C51.085 54.7803 50.9395 54.5876 50.8858 54.3551C50.8233 54.0868 50.8936 53.7868 51.082 53.5116L51.1426 53.4202C51.2041 53.3268 51.2685 53.2354 51.3407 53.1519C51.4218 53.0595 51.5047 52.995 51.5741 52.9493C51.5243 52.6691 51.5418 52.4267 51.5682 52.2061C51.5877 52.0233 51.6346 51.8683 51.6726 51.7451C51.6892 51.6925 51.7058 51.6388 51.7185 51.5812C51.8201 51.145 51.8855 50.7397 51.9206 50.3453C51.9528 49.9916 51.947 49.9846 51.8864 49.9061C51.7 49.6707 51.3847 49.5018 51.0498 49.3229C50.8878 49.2365 50.7286 49.1491 50.5754 49.0557C49.607 48.4536 48.6376 47.8505 47.6701 47.2465L47.3294 47.0339C47.2513 46.9862 47.1147 46.9156 46.9516 46.8282C45.8817 46.2659 45.172 45.8526 45.0539 45.2595C45.0363 45.173 44.9465 44.9644 44.884 44.864C44.8411 44.8611 44.7307 44.8521 44.6546 44.8471C44.3032 44.8183 43.7711 44.7726 43.3484 44.3196C43.2635 44.2272 43.1786 44.1408 43.1005 44.0583C42.5098 43.4443 42.0003 42.9148 41.9329 41.5993C41.9241 41.4275 41.9251 41.2506 41.928 41.0728C41.9339 40.5283 41.927 40.1836 41.7103 39.962C41.6078 39.8567 41.435 39.7862 41.2349 39.7037C40.9889 39.6034 40.7097 39.4881 40.45 39.2686C40.37 39.2 40.2792 39.1007 40.1776 38.9854C40.0712 38.8602 39.9082 38.6724 39.7969 38.6337C38.974 38.3436 37.986 38.3178 36.96 38.3178L3.07245 38.2909C2.85964 38.2909 2.66927 38.3138 2.48477 38.3347C2.07378 38.3823 1.60812 38.437 1.2313 38.0962C0.866192 37.7664 0.815429 37.2607 0.814452 36.8076L0.8125 34.3993C0.8125 34.2722 0.847644 34.147 0.913051 34.0387C1.22544 33.529 1.83265 33.2558 2.3686 33.0144C2.56872 32.924 2.77666 32.8316 2.88795 32.7571C3.17593 32.5623 3.43561 32.302 3.7109 32.0248C3.91688 31.8182 4.13068 31.6046 4.36887 31.4059C4.69786 31.1317 5.07078 30.931 5.43296 30.7372C5.74535 30.5703 6.03821 30.4124 6.24127 30.2395C6.38575 30.1173 6.49216 29.9146 6.61906 29.6792C6.75476 29.4238 6.90998 29.1337 7.15208 28.8804C7.41273 28.6081 7.7427 28.4194 8.03263 28.2535C8.69744 27.871 8.68182 27.8322 8.57736 27.5769C8.52855 27.4577 8.48072 27.3553 8.43972 27.2639C8.24447 26.8357 8.07754 26.4681 8.19078 25.7051C8.2025 25.6306 8.21616 25.5521 8.22983 25.4706C8.25619 25.3325 8.30305 25.0772 8.27571 25.0037C8.27571 25.0037 8.26204 24.9927 8.23471 24.9778C8.21128 24.9659 8.12928 24.9669 8.06875 24.9679C7.87448 24.9659 7.51914 24.9768 7.2497 24.6689C6.98124 24.3629 6.99686 23.9555 7.03982 23.6356C7.08179 23.3127 7.06032 23.1051 7.03982 22.9223C6.95684 22.1453 7.21358 21.7817 8.10097 21.424C10.7524 20.351 12.901 19.9884 14.8613 20.2805C14.9775 20.2974 15.1356 20.2656 15.3182 20.2269C15.5944 20.1702 15.9351 20.1017 16.312 20.1752L18.3952 20.5766C19.2475 20.7415 19.6653 20.9054 20.3047 21.4995C20.6327 21.8046 20.7655 21.7718 21.3327 21.5661C21.6168 21.4638 21.9399 21.3485 22.3323 21.2949C22.9727 21.2084 23.5731 21.2661 24.153 21.3227C24.4136 21.3475 24.6762 21.3734 24.9408 21.3843C25.2356 21.3952 25.6085 21.2561 25.9717 21.121C26.1318 21.0614 26.2889 21.0028 26.4412 20.9541C26.78 20.8468 27.0973 20.7991 27.4038 20.7514C27.5551 20.7266 27.7064 20.7037 27.8607 20.6729C27.8714 20.6531 27.8821 20.6332 27.8939 20.6113C27.9417 20.5249 27.9944 20.4345 28.0598 20.3411C28.3419 19.9497 28.7471 19.7003 29.0722 19.4966L29.2078 19.4122C29.5564 19.1916 29.8629 18.9879 30.105 18.7386C30.5423 18.2796 31.1232 18.3114 31.5108 18.3312C31.6455 18.3392 31.8495 18.3481 31.91 18.3223C32.1678 18.207 31.9413 17.3993 31.8065 16.9165C31.7119 16.5777 31.6299 16.2846 31.6133 16.0183C31.5664 15.2642 31.9764 14.7317 32.3064 14.3045C32.5651 13.9687 32.7213 13.7481 32.7164 13.5355C32.7164 13.4948 32.7027 13.4382 32.6851 13.3845C32.4587 13.4948 32.0955 13.6369 31.6796 13.4421C31.0129 13.1302 30.6468 12.0264 30.8508 11.3985C31.0197 10.8779 31.54 10.5421 31.9198 10.2957L32.0565 10.2053C32.3806 9.98471 32.7242 9.79792 33.0542 9.6181C33.5159 9.36873 33.9513 9.13227 34.2949 8.82726C34.4404 8.69711 34.5761 8.56994 34.7089 8.44376C35.0076 8.1626 35.3161 7.8715 35.6792 7.61319C35.7056 7.5188 35.728 7.34096 35.7437 7.22571C35.7729 7.00714 35.8022 6.78062 35.8803 6.5849C36.2513 5.64304 37.1592 4.90884 37.9597 4.25908C38.2252 4.04448 38.4771 3.84081 38.6743 3.65602C38.7992 3.53878 38.9222 3.42055 39.0452 3.30332C39.6388 2.73701 40.2509 2.15084 40.9967 1.68289C41.601 1.30536 42.3898 0.833439 43.1249 0.552274C44.0972 0.1807 44.5579 0.208518 45.4766 0.262168L45.6474 0.27111C47.3607 0.371455 49.1384 0.32476 50.8575 0.281045C51.7205 0.258194 52.5796 0.235343 53.4347 0.230376C53.6651 0.230376 54.0156 0.185667 54.3836 0.138972C55.6078 -0.0140291 56.994 -0.188888 57.7818 0.503592C58.1118 0.792705 58.2924 1.19806 58.3031 1.67594C58.311 2.05248 58.1567 2.33464 58.0435 2.54129C58.0064 2.60686 57.9527 2.7082 57.9458 2.74297C57.9488 2.73205 57.9849 2.78768 58.0103 2.82742C58.1362 3.01718 58.3686 3.37088 58.2748 3.89843C58.2397 4.10111 58.1811 4.3167 58.1216 4.53528C58.0464 4.81147 57.9693 5.09761 57.9624 5.31419C57.9498 5.69073 57.6335 5.99376 57.2703 5.97289C56.9013 5.95998 56.6104 5.64603 56.6231 5.26849C56.6367 4.89195 56.7392 4.50944 56.831 4.17264C56.8788 3.9948 56.9276 3.82094 56.9569 3.65502C56.9481 3.65502 56.9218 3.62323 56.8993 3.58746C56.791 3.42254 56.6065 3.14535 56.6065 2.73701C56.6065 2.36345 56.7607 2.08328 56.873 1.87862C56.9072 1.81702 56.9589 1.72462 56.9657 1.69084C56.9608 1.58354 56.9267 1.55274 56.9072 1.53685C56.5694 1.23979 55.2544 1.40372 54.5496 1.49313C54.1386 1.5438 53.752 1.59348 53.4435 1.59547C52.5971 1.60043 51.7439 1.62229 50.8907 1.64315C49.1442 1.68886 47.3382 1.73654 45.5722 1.63421L45.3985 1.62328C44.5345 1.57162 44.3022 1.55871 43.5964 1.82894C42.9618 2.07235 42.2101 2.5244 41.7006 2.84431C41.0699 3.23973 40.533 3.75338 39.9648 4.29683C39.8379 4.41804 39.712 4.53925 39.5831 4.65947C39.3479 4.87804 39.0794 5.09661 38.7953 5.32611C38.1237 5.87056 37.3642 6.48555 37.1231 7.09457C37.1065 7.14425 37.085 7.30221 37.0713 7.40753C37.0147 7.84666 36.9424 8.3931 36.5041 8.69016C36.1927 8.90277 35.9145 9.16704 35.6187 9.44523C35.4771 9.57935 35.3317 9.71546 35.1774 9.85257C34.7186 10.2629 34.1924 10.548 33.6838 10.8222C33.3675 10.9931 33.0698 11.1541 32.8033 11.3369C32.7554 11.3707 32.6978 11.4064 32.6373 11.4462C32.5114 11.5276 32.2332 11.7065 32.1346 11.8217C32.1424 11.8992 32.1726 12.0115 32.2117 12.1009C32.3757 12.0214 32.6041 11.924 32.8804 11.9459C33.6633 12.0135 34.0401 12.8937 34.0558 13.4988C34.0743 14.2191 33.677 14.7337 33.3587 15.145C33.0971 15.4868 32.9351 15.7074 32.9487 15.9319C32.9565 16.0511 33.0288 16.3114 33.0932 16.5419C33.3314 17.3933 33.7746 18.978 32.4479 19.5701C32.0965 19.7281 31.7314 19.7082 31.4375 19.6933C31.3126 19.6864 31.1046 19.6764 31.047 19.7023C30.7171 20.051 30.3227 20.3113 29.9166 20.5706L29.7692 20.663C29.5212 20.816 29.2654 20.976 29.1405 21.1488C29.1083 21.1935 29.0819 21.2412 29.0585 21.2859C28.9345 21.5085 28.7256 21.884 28.174 21.9993C27.9827 22.04 27.7943 22.0708 27.6059 22.0996C27.3364 22.1414 27.0807 22.1811 26.8386 22.2566C26.7087 22.2993 26.5711 22.35 26.4334 22.4017C25.9697 22.5745 25.4435 22.7732 24.8871 22.7474C24.5981 22.7355 24.3131 22.7087 24.027 22.6808C23.4989 22.6282 22.9981 22.5805 22.511 22.6481C22.2572 22.6828 22.0258 22.7653 21.7817 22.8537C21.1716 23.0733 20.3369 23.3733 19.4046 22.508C18.9927 22.1265 18.8267 22.049 18.1473 21.9178L16.065 21.5164C15.942 21.4936 15.775 21.5264 15.5818 21.5651C15.3289 21.6168 15.0136 21.6784 14.6719 21.6297C12.9508 21.3724 11.0218 21.7112 8.59689 22.6928C8.49829 22.7325 8.42703 22.7643 8.37431 22.7891C8.39579 22.9779 8.42312 23.2491 8.39091 23.6217C8.53343 23.6416 8.69353 23.6843 8.86047 23.7737C9.81228 24.2834 9.63461 25.256 9.5487 25.724C9.53601 25.7876 9.52528 25.8511 9.51551 25.9127C9.4628 26.2694 9.49501 26.3429 9.65511 26.6917C9.70392 26.798 9.75664 26.9162 9.81326 27.0543C10.3941 28.4681 9.28415 29.1039 8.68865 29.4447C8.46705 29.5719 8.23764 29.701 8.11268 29.8331C7.99944 29.9524 7.89987 30.1372 7.79541 30.3329C7.62945 30.6448 7.44104 30.9975 7.10522 31.2847C6.79088 31.5529 6.41894 31.7536 6.05871 31.9454C5.74144 32.1153 5.44077 32.2762 5.21623 32.464C5.02782 32.6219 4.84527 32.8048 4.65295 32.9985C4.34252 33.3085 4.02524 33.6294 3.62499 33.8976C3.41901 34.0347 3.17203 34.147 2.9104 34.2652C2.69661 34.3606 2.33443 34.5225 2.14992 34.6626L2.15383 36.8096C2.15383 36.8881 2.15578 36.9527 2.15871 37.0023C2.21533 36.9974 2.27586 36.9904 2.32662 36.9835C2.5287 36.9606 2.77959 36.9308 3.06952 36.9308L36.9581 36.9566C38.0573 36.9566 39.2141 36.9884 40.2304 37.3471C40.6755 37.5021 40.9801 37.8538 41.1812 38.0853C41.2281 38.1399 41.2681 38.1896 41.3052 38.2234C41.4018 38.3048 41.5551 38.3674 41.7328 38.441C42.0129 38.5562 42.3615 38.7003 42.6572 39.0043C43.2811 39.6411 43.2713 40.4469 43.2645 41.0927C43.2606 41.2417 43.2606 41.3897 43.2664 41.5328C43.3084 42.3326 43.5261 42.5581 44.0532 43.1055C44.1372 43.1929 44.2251 43.2853 44.3188 43.3847C44.3842 43.4542 44.5287 43.4701 44.761 43.491C45.0412 43.5138 45.3897 43.5417 45.6953 43.7751C46.0291 44.0275 46.2546 44.5888 46.3376 44.8809C46.5455 45.0846 47.2777 45.4711 47.5647 45.6211C47.7639 45.7264 47.9298 45.8158 48.0265 45.8754L48.3672 46.088C49.3346 46.6891 50.3011 47.2922 51.2705 47.8943C51.3993 47.9727 51.533 48.0463 51.6707 48.1188C52.0924 48.3443 52.5698 48.6006 52.9291 49.0567C53.3215 49.5544 53.2942 50.0045 53.259 50.4029C53.3156 50.2936 53.3781 50.1893 53.4513 50.0879C53.5841 49.8982 53.7393 49.7541 53.877 49.626C54.0136 49.4998 54.1073 49.4104 54.1396 49.3388C54.1132 49.2772 54.0527 49.1739 54.0117 49.1034C53.8487 48.8232 53.6271 48.4387 53.7315 47.9857C53.7725 47.8108 53.8789 47.6588 54.0283 47.5634C54.0849 47.5276 54.205 47.4591 54.3631 47.3717C54.5818 47.2495 55.1373 46.9405 55.475 46.71C54.9723 45.5913 55.1392 44.2163 55.2886 42.9843C55.3345 42.6038 55.3784 42.2451 55.3989 41.9222C55.4204 41.5467 55.7337 41.2606 56.1076 41.2834C56.4776 41.3063 56.7588 41.6301 56.7353 42.0057C56.7148 42.3693 56.667 42.7498 56.6182 43.1522C56.4776 44.3166 56.3165 45.637 56.833 46.3911C56.954 46.5669 56.994 46.7895 56.9452 47.0021C56.8417 47.4502 56.3898 47.7879 55.1958 48.4606C55.352 48.7308 55.5395 49.0904 55.4731 49.5167C55.4623 49.5812 55.4487 49.6428 55.4321 49.7015C55.766 49.5793 56.1154 49.464 56.4845 49.3577C57.8775 48.9543 59.3409 48.7745 61.225 48.7745C62.0587 48.7745 62.8006 48.5053 63.5874 48.2211C64.2103 47.9946 64.8546 47.7621 65.576 47.6508C66.1852 47.5555 66.5005 47.7562 66.7728 47.9688C66.8636 48.0403 66.93 48.09 67.0442 48.1357C67.3625 48.2619 67.7325 48.2211 68.1601 48.1754C68.5925 48.1277 69.0836 48.0731 69.5844 48.2042C69.8821 48.2837 70.09 48.5579 70.0861 48.8709C70.0744 50.0571 68.5076 50.5459 67.7549 50.7814L67.0384 51.0099C66.4985 51.1848 65.9567 51.3586 65.41 51.5176C65.1631 51.5881 64.918 51.6587 64.672 51.7223C64.3889 51.7948 64.099 51.9597 63.7944 52.1316C63.481 52.3094 63.1579 52.4922 62.786 52.6174C62.1426 52.83 61.4837 52.9413 60.6471 52.9761C60.4069 52.987 60.1746 53.0943 59.9295 53.2056C59.5674 53.3735 59.1154 53.5801 58.6107 53.4132C58.3949 53.3864 57.5534 53.6775 57.1502 53.8196C56.832 53.9289 56.5577 54.0242 56.3419 54.0759C55.598 54.2528 54.8415 54.3918 54.1103 54.527L53.5968 54.6223C53.1516 54.7058 52.7035 54.7922 52.2613 54.8926L52.2076 54.9085C52.0797 54.9482 51.9021 55.0038 51.7078 55.0038L51.7107 54.9999ZM53.0735 51.6746C53.0569 51.7471 53.0403 51.8196 53.0237 51.8941C53.0032 51.9806 52.9788 52.064 52.9544 52.1455C52.9281 52.2359 52.9066 52.3055 52.8988 52.3651C52.8793 52.5379 52.8773 52.6313 52.8978 52.7247C52.9495 52.9791 52.9388 53.1907 52.8949 53.3645C53.0482 53.3347 53.2024 53.3049 53.3566 53.2751L53.875 53.1808C54.5896 53.0486 55.3296 52.9125 56.0412 52.7436C56.1906 52.7078 56.4483 52.6194 56.7217 52.525C57.7721 52.1604 58.4994 51.9359 59.0295 52.1127C59.0646 52.1058 59.2559 52.0173 59.3828 51.9597C59.7001 51.8137 60.0945 51.6328 60.5924 51.611C61.3021 51.5812 61.8498 51.4908 62.372 51.3169C62.622 51.2345 62.8748 51.0914 63.1442 50.9374C63.5123 50.7298 63.892 50.5142 64.3469 50.3969C64.5793 50.3373 64.8136 50.2707 65.0459 50.2042C65.5789 50.0482 66.11 49.8773 66.6362 49.7064L67.1253 49.5514C66.9388 49.5246 66.7504 49.4779 66.56 49.4014C66.2672 49.2862 66.0836 49.1411 65.9616 49.0457C65.9313 49.0229 65.906 48.999 65.8757 48.9812C65.8737 48.9851 65.8405 48.9851 65.7781 48.9941C65.1845 49.0855 64.6281 49.2862 64.0394 49.4998C63.1794 49.8107 62.293 50.1326 61.2279 50.1326C59.4717 50.1326 58.1235 50.2966 56.8535 50.6642C55.7142 50.992 54.7868 51.3984 54.0166 51.9031C53.7901 52.0521 53.5001 52.0481 53.2776 51.8951C53.1917 51.8365 53.1214 51.76 53.0735 51.6716V51.6746Z" fill="white"/>
   <path d="M67.6348 51.8019C67.6348 51.8019 67.6173 51.782 67.6173 51.7303C67.6173 51.6787 67.6348 51.6588 67.6348 51.6588H68.5564C68.5564 51.6588 68.5749 51.6806 68.5749 51.7303C68.5749 51.78 68.5564 51.8019 68.5564 51.8019H68.1932V52.9205C68.1932 52.9205 68.1659 52.9404 68.0976 52.9404C68.0292 52.9404 67.998 52.9205 67.998 52.9205V51.8019H67.6348Z" fill="white"/>
   <path d="M69.4282 52.8659C69.4135 52.8748 69.3891 52.8858 69.3471 52.8858C69.3178 52.8858 69.2837 52.8798 69.27 52.8659L68.9889 52.1476C68.9723 52.1088 68.9459 52.0323 68.944 52.0214C68.944 52.0264 68.9371 52.1277 68.9332 52.1565L68.8815 52.9205C68.8815 52.9205 68.8561 52.9404 68.7858 52.9404C68.7155 52.9404 68.6862 52.9205 68.6862 52.9205L68.7839 51.6787C68.7839 51.6787 68.8112 51.6588 68.8776 51.6588C68.9518 51.6588 68.9781 51.6787 68.9781 51.6787L69.3042 52.5162L69.3471 52.6533C69.3481 52.6473 69.3774 52.5559 69.392 52.5162L69.7181 51.6787C69.7181 51.6787 69.7464 51.6588 69.8206 51.6588C69.886 51.6588 69.9124 51.6787 69.9124 51.6787L70.01 52.9205C70.01 52.9205 69.9807 52.9404 69.9104 52.9404C69.8401 52.9404 69.8167 52.9205 69.8167 52.9205L69.763 52.1546L69.7523 52.0194C69.7523 52.0194 69.722 52.1148 69.7093 52.1456L69.4282 52.8659Z" fill="white"/>
-</svg>`, Mb = '@charset "UTF-8";:host{--_nys-unavfooter-color: var( --nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff) );--_nys-unavfooter-background-color: var(--nys-color-surface-reverse, #1b1b1b);--_nys-unavfooter-gap: var(--nys-space-200, 16px);--_nys-unavfooter-padding: var(--nys-space-250, 20px);--_nys-unavfooter-padding--gutter: var(--nys-gutter-sm, 20px);--_nys-unavfooter-font-size: var( --nys-font-size-body-md, var(--nys-font-size-md, 16px) );--_nys-unavfooter-font-weight: var(--nys-font-weight-semibold, 600);--_nys-unavfooter-max-width--content: var( --nys-max-width--content, var(--nys-unavfooter-max-width--content, 1280px) );--_nys-unavfooter-row-gap: var(--nys-space-250, 20px);--_nys-unavfooter-column-gap: var(--nys-space-600, 48px);--_nys-unavfooter-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-unavfooter-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) );--_nys-unavfooter-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-unavfooter-text-decoration-thickness: var(--nys-size-2px, 2px);box-sizing:border-box}*,*:before,*:after{box-sizing:inherit}ul{list-style-type:none;padding:0;margin:0}li{margin:0;padding:0}a{color:var(--_nys-unavfooter-color);text-decoration:none;font-family:var(--_nys-unavfooter-font-family);font-size:var(--_nys-unavfooter-font-size);font-style:normal;font-weight:var(--_nys-unavfooter-font-weight);line-height:var(--_nys-unavfooter-line-height);letter-spacing:var(--_nys-unavfooter-letter-spacing);text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:7%;text-underline-offset:auto;text-underline-position:from-font}a:hover{text-decoration-line:underline}a:active{text-decoration-thickness:var(--_nys-unavfooter-text-decoration-thickness)}.nys-unavfooter{background-color:var(--_nys-unavfooter-background-color);width:100%;padding:var(--_nys-unavfooter-padding) var(--_nys-unavfooter-padding--gutter)}.nys-unavfooter__cta{display:flex;margin-left:auto;align-items:center;justify-content:flex-end;box-sizing:border-box;gap:var(--nys-space-200, 16px);color:var(--nys-color-ink-reverse, #ffffff);margin-inline-start:var(--nys-space-200, 16px);flex-direction:column;--nys-button-background-color: var(--nys-color-ink-reverse, #ffffff);--nys-button-background-color--hover: var(--nys-color-accent, #face00);--nys-button-background-color--active: var(--nys-color-accent, #face00);--nys-button-color: var(--nys-color-ink, #1b1b1b);--nys-button-color--hover: var(--nys-color-ink, #1b1b1b);--nys-button-color--active: var(--nys-color-ink, #1b1b1b)}@media(min-width:768px){.nys-unavfooter__cta{flex-direction:row}}.nys-unavfooter__cta-text{margin:0;font-weight:var(--nys-font-weight-regular, 400)}.nys-unavfooter__main-container{display:flex;max-width:var(--_nys-unavfooter-max-width--content);margin:auto;flex-direction:column;gap:var(--nys-space-400, 32px)}@media(min-width:1023px){.nys-unavfooter__main-container{flex-direction:row;justify-content:space-between}}.nys-unavfooter__container_menu{display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:100%;max-width:var(--_nys-unavfooter-max-width--content);gap:var(--_nys-unavfooter-gap)}.nys-unavfooter__logo a{display:flex;align-items:center;line-height:0}.nys-unavfooter__content{display:flex;align-items:center}.nys-unavfooter__content ul{display:flex;justify-content:center;gap:var(--_nys-unavfooter-row-gap) var(--_nys-unavfooter-column-gap);flex-wrap:wrap}@media(min-width:768px){.nys-unavfooter__container_menu{flex-direction:row;justify-content:center}.nys-unavfooter__content ul{justify-content:flex-start}:host{--_nys-unavfooter-padding--gutter: var(--nys-gutter-lg, 32px);--_nys-unavfooter-column-gap: var(--nys-space-600, 48px);--_nys-unavfooter-gap-spacing: var(--nys-space-800, 64px)}}@media(min-width:1280px){:host{--_nys-unavfooter-padding--gutter: var(--nys-gutter-xl, 64px)}}';
-var Ib = Object.defineProperty, ud = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+</svg>`, Mb = '@charset "UTF-8";:host{display:block;--_nys-unavfooter-color: var( --nys-color-link-reverse-neutral, var(--nys-color-white, #ffffff) );--_nys-unavfooter-background-color: var(--nys-color-surface-reverse, #1b1b1b);--_nys-unavfooter-gap: var(--nys-space-200, 16px);--_nys-unavfooter-padding: var(--nys-space-250, 20px);--_nys-unavfooter-padding--gutter: var(--nys-gutter-sm, 20px);--_nys-unavfooter-font-size: var( --nys-font-size-body-md, var(--nys-font-size-md, 16px) );--_nys-unavfooter-font-weight: var(--nys-font-weight-semibold, 600);--_nys-unavfooter-max-width--content: var( --nys-max-width--content, var(--nys-unavfooter-max-width--content, 1280px) );--_nys-unavfooter-row-gap: var(--nys-space-250, 20px);--_nys-unavfooter-column-gap: var(--nys-space-600, 48px);--_nys-unavfooter-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-unavfooter-letter-spacing: var( --nys-font-letterspacing-ui-md, var(--nys-font-letterspacing-400, .044px) );--_nys-unavfooter-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-unavfooter-text-decoration-thickness: var(--nys-size-2px, 2px);box-sizing:border-box}:host([hidden]){display:none}*,*:before,*:after{box-sizing:inherit}ul{list-style-type:none;padding:0;margin:0}li{margin:0;padding:0}a{color:var(--_nys-unavfooter-color);text-decoration:none;font-family:var(--_nys-unavfooter-font-family);font-size:var(--_nys-unavfooter-font-size);font-style:normal;font-weight:var(--_nys-unavfooter-font-weight);line-height:var(--_nys-unavfooter-line-height);letter-spacing:var(--_nys-unavfooter-letter-spacing);text-decoration-style:solid;text-decoration-skip-ink:auto;text-decoration-thickness:7%;text-underline-offset:auto;text-underline-position:from-font}a:hover{text-decoration-line:underline}a:active{text-decoration-thickness:var(--_nys-unavfooter-text-decoration-thickness)}.nys-unavfooter{background-color:var(--_nys-unavfooter-background-color);width:100%;padding:var(--_nys-unavfooter-padding) var(--_nys-unavfooter-padding--gutter)}.nys-unavfooter__cta{display:flex;margin-left:auto;align-items:center;justify-content:flex-end;box-sizing:border-box;gap:var(--nys-space-200, 16px);color:var(--nys-color-ink-reverse, #ffffff);margin-inline-start:var(--nys-space-200, 16px);flex-direction:column;--nys-button-background-color: var(--nys-color-ink-reverse, #ffffff);--nys-button-background-color--hover: var(--nys-color-accent, #face00);--nys-button-background-color--active: var(--nys-color-accent, #face00);--nys-button-color: var(--nys-color-ink, #1b1b1b);--nys-button-color--hover: var(--nys-color-ink, #1b1b1b);--nys-button-color--active: var(--nys-color-ink, #1b1b1b)}@media(min-width:768px){.nys-unavfooter__cta{flex-direction:row}}.nys-unavfooter__cta-text{margin:0;font-weight:var(--nys-font-weight-regular, 400)}.nys-unavfooter__main-container{display:flex;max-width:var(--_nys-unavfooter-max-width--content);margin:auto;flex-direction:column;gap:var(--nys-space-400, 32px)}@media(min-width:1023px){.nys-unavfooter__main-container{flex-direction:row;justify-content:space-between}}.nys-unavfooter__container_menu{display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:100%;max-width:var(--_nys-unavfooter-max-width--content);gap:var(--_nys-unavfooter-gap)}.nys-unavfooter__logo a{display:flex;align-items:center;line-height:0}.nys-unavfooter__content{display:flex;align-items:center}.nys-unavfooter__content ul{display:flex;justify-content:center;gap:var(--_nys-unavfooter-row-gap) var(--_nys-unavfooter-column-gap);flex-wrap:wrap}@media(min-width:768px){.nys-unavfooter__container_menu{flex-direction:row;justify-content:center}.nys-unavfooter__content ul{justify-content:flex-start}:host{--_nys-unavfooter-padding--gutter: var(--nys-gutter-lg, 32px);--_nys-unavfooter-column-gap: var(--nys-space-600, 48px);--_nys-unavfooter-gap-spacing: var(--nys-space-800, 64px)}}@media(min-width:1280px){:host{--_nys-unavfooter-padding--gutter: var(--nys-gutter-xl, 64px)}}';
+var Ib = Object.defineProperty, ud = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Ib(e, t, o), o;
 };
 const bc = "New York State", Ob = "https://alerts-cta.static-assets.ny.gov/cta.json", Rb = "https://alerts-cta-dev.static-assets.ny.gov/cta.json", Bb = "https://alerts-cta-stage.static-assets.ny.gov/cta.json", Pb = "data-environment", Fb = () => {
-  const r = document.body?.getAttribute(Pb)?.trim().toLowerCase();
-  return r === "dev" ? Rb : r === "stage" ? Bb : Ob;
-}, Nb = (r) => r?.trim().toLowerCase() === "on", vc = "nys-unavfooter__cta-button", Xa = class Xa extends I {
+  const s = document.body?.getAttribute(Pb)?.trim().toLowerCase();
+  return s === "dev" ? Rb : s === "stage" ? Bb : Ob;
+}, Nb = (s) => s?.trim().toLowerCase() === "on", vc = "nys-unavfooter__cta-button", Xa = class Xa extends I {
   constructor() {
     super(...arguments), this.landmarkLabel = bc, this._cta = null, this._ctaRequest = null;
   }
@@ -15952,7 +16027,7 @@ const bc = "New York State", Ob = "https://alerts-cta.static-assets.ny.gov/cta.j
     await t.updateComplete, (t.shadowRoot?.querySelector(".nys-button") ?? t).setAttribute("aria-label", e);
   }
   _renderCta() {
-    if (!this._cta) return X;
+    if (!this._cta) return W;
     const { buttonText: e, description: t, link: n } = this._cta;
     return y`
       <div class="nys-unavfooter__cta">
@@ -15961,8 +16036,8 @@ const bc = "New York State", Ob = "https://alerts-cta.static-assets.ny.gov/cta.j
               class="nys-unavfooter__cta-button"
               label="${e}"
               href="${_(n || void 0)}"
-            ></nys-button>` : X}
-        ${t ? y`<p class="nys-unavfooter__cta-text">${t}</p>` : X}
+            ></nys-button>` : W}
+        ${t ? y`<p class="nys-unavfooter__cta-text">${t}</p>` : W}
       </div>
     `;
   }
@@ -16009,19 +16084,19 @@ const bc = "New York State", Ob = "https://alerts-cta.static-assets.ny.gov/cta.j
     `;
   }
 };
-Xa.styles = $(Mb);
-let Vr = Xa;
+Xa.styles = E(Mb);
+let Vs = Xa;
 ud([
   l({ type: String })
-], Vr.prototype, "landmarkLabel");
+], Vs.prototype, "landmarkLabel");
 ud([
   C()
-], Vr.prototype, "_cta");
-customElements.get("nys-unavfooter") || customElements.define("nys-unavfooter", Vr);
-const hd = ':host{--_nys-verticalnav-color: var(--nys-color-text, #1b1b1b);--_nys-verticalnav-color--accordion: var(--nys-color-text-weak, #4a4d4f);--_nys-verticalnav-background-color: var(--nys-color-surface, #ffffff);--_nys-verticalnav-border-color: var(--nys-color-neutral-50, #bec0c1);--_nys-verticalnav-font-size: var(--nys-font-size-ui-md, 16px);--_nys-verticalnav-font-size--header: var(--nys-font-size-ui-lg, 18px);--_nys-verticalnav-font-weight--header: var(--nys-font-weight-bold, 700);--_nys-verticalnav-font-weight--header-accordion: var( --nys-font-weight-semibold, 600 );--_nys-verticalnav-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-verticalnav-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-verticalnav-trigger--hover: var(--nys-color-neutral-10, #f6f6f6);--_nys-verticalnav-trigger--active: var(--nys-color-neutral-50, #ededed);--_nys-verticalnav-trigger--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-verticalnav-trigger--focus: var(--nys-color-focus, #004dd1);--_nys-verticalnav-trigger--current: var(--nys-color-theme-faint, #f7fafd);--_nys-verticalnav-trigger--current--hover: var( --nys-color-theme-weaker, #eff6fb );--_nys-verticalnav-trigger--current--active: var( --nys-color-theme-weak, #cddde9 );display:flex;flex-direction:column;height:100%}nys-accordion{--nys-accordionitem-padding: var(--nys-space-100, 8px) var(--nys-space-150, 12px);--nys-accordion-content-max-width: 100%}.nys-verticalnav{display:flex;flex-direction:column;background-color:var(--_nys-verticalnav-background-color);font-family:var(--_nys-verticalnav-font-family);font-size:var(--_nys-verticalnav-font-size);font-weight:var(--_nys-verticalnav-font-weight);line-height:var(--_nys-verticalnav-line-height);padding:0;width:auto;flex:1 1 auto;box-sizing:border-box}@media(min-width:1024px){.nys-verticalnav{max-width:249px;min-width:204px;width:100%;border-right:2px solid var(--_nys-verticalnav-border-color);gap:10px}}.nys-verticalnav .nys-verticalnav__heading{color:var(--_nys-verticalnav-color);border-top:none;font-size:var(--_nys-verticalnav-font-size--header);font-weight:var(--_nys-verticalnav-font-weight--header);text-transform:none;margin:0;margin-left:var(--nys-space-150, 12px)}.nys-verticalnavgroup__trigger{display:flex;align-items:center;justify-content:space-between;width:100%;padding:var(--nys-space-100, 8px) var(--nys-space-200, 16px) var(--nys-space-100, 8px) var(--nys-space-150, 12px);background-color:transparent;border:none;cursor:pointer;color:var(--_nys-verticalnav-color--accordion);font-family:var(--_nys-verticalnav-font-family);font-size:var(--_nys-verticalnav-font-size);font-weight:var(--_nys-verticalnav-font-weight--header-accordion);line-height:var(--_nys-verticalnav-line-height);text-align:start;gap:var(--nys-space-100, 8px)}.nys-verticalnavgroup__trigger:not(:disabled):hover{background-color:var(--_nys-verticalnav-trigger--hover)}.nys-verticalnavgroup__trigger:not(:disabled):active{background-color:var(--_nys-verticalnav-trigger--active)}.nys-verticalnavgroup__trigger:focus-visible{outline:var(--nys-border-width-md, 2px) solid var(--_nys-verticalnav-trigger--focus);outline-offset:-2px}.nys-verticalnavgroup__trigger:disabled{color:var(--_nys-verticalnav-trigger--disabled)}.nys-verticalnavgroup__label{min-width:0;overflow-wrap:break-word}.nys-verticalnavgroup__chevron{transition:transform .3s cubic-bezier(.4,0,.2,1) 0ms}@media(prefers-reduced-motion:reduce){.nys-verticalnavgroup__chevron{transition:none}}.nys-verticalnavgroup__items{display:block;visibility:hidden;height:0;overflow:hidden;--_nys-verticalnav-link-indent: var(--nys-space-300, 24px)}:host([expanded]) .nys-verticalnavgroup__items{visibility:visible;height:auto}:host([disabled]) .nys-verticalnavgroup__trigger:disabled{color:var(--_nys-verticalnav-trigger--disabled);cursor:not-allowed}:host([expanded]) .nys-verticalnavgroup__chevron{transform:rotate(180deg)}:host([expanded]) .nys-verticalnavgroup__items{display:block}:host([active]:not([expanded])) .nys-verticalnavgroup__trigger{background-color:var(--_nys-verticalnav-trigger--current)}:host([active]:not([expanded])) .nys-verticalnavgroup__trigger:hover{background-color:var(--_nys-verticalnav-trigger--current--hover)}:host([active]:not([expanded])) .nys-verticalnavgroup__trigger:active{background-color:var(--_nys-verticalnav-trigger--current--active)}', qb = 'nys-verticalnav{--_nys-verticalnav-font-size: var(--nys-font-size-ui-md, 16px);--_nys-verticalnav-font-size--header: var(--nys-font-size-ui-lg, 18px);--_nys-verticalnav-font-size--subheader: var(--nys-font-size-ui-sm, 14px);--_nys-verticalnav-font-weight: var(--nys-font-weight-semibold, 600);--_nys-verticalnav-font-weight--group-links: var( --nys-font-weight-regular, 400 );--_nys-verticalnav-font-weight--subheader: var(--nys-font-weight-bold, 700);--_nys-verticalnav-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-verticalnav-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}nys-verticalnav ul{list-style-type:none;padding:0;margin:0;display:flex;flex-direction:column;gap:var(--nys-space-100, 8px)}@media(min-width:1024px){nys-verticalnav ul{gap:0}}nys-verticalnav ul ul{display:flex;flex-direction:column}nys-verticalnav ul li{display:flex;flex-direction:column;margin:0}nys-verticalnav ul a{color:var(--nys-color-text-weak, #4a4d4f);display:flex;padding:var(--nys-space-100, 8px) var(--nys-space-100, 8px) var(--nys-space-100, 8px) var(--nys-space-150, 12px);text-decoration:none;font-family:var(--_nys-verticalnav-font-family);font-size:var(--_nys-verticalnav-font-size);font-weight:var(--_nys-verticalnav-font-weight);line-height:var(--_nys-verticalnav-line-height)}nys-verticalnav ul a:not([aria-disabled=true]):hover{color:var(--nys-color-text, #1b1b1b);background-color:var(--nys-color-neutral-10, #f6f6f6);text-decoration:none}nys-verticalnav ul a:not([aria-disabled=true]):active{background-color:var(--nys-color-neutral-50, #ededed)}nys-verticalnav ul a:focus-visible{outline:var(--nys-border-width-md, 2px) solid var(--nys-color-focus, #004dd1);outline-offset:-2px}nys-verticalnav ul a:focus{color:var(--nys-color-text, #1b1b1b);text-decoration:none}nys-verticalnav ul a[aria-disabled=true]{color:var(--nys-color-text-disabled, #bec0c1);cursor:not-allowed;text-decoration:none}nys-verticalnav ul a[aria-current=page]{color:var(--nys-color-theme, #154973);background-color:var(--nys-color-theme-faint, #f7fafd);border-left:var(--nys-border-width-lg, 4px) solid var(--nys-color-theme, #154973);font-weight:var(--nys-font-weight-semibold, 600)}nys-verticalnav ul a[aria-current=page]:not(:disabled):hover{color:var(--nys-color-theme-strong, #0e324f);background-color:var(--nys-color-theme-weaker, #eff6fb)}nys-verticalnav ul a[aria-current=page]:not(:disabled):active{color:var(--nys-color-theme-stronger, #081b2b);background-color:var(--nys-color-theme-weak, #cddde9)}nys-verticalnav ul li :is(h1,h2,h3,h4,h5,h6){font-family:var(--_nys-verticalnav-font-family);font-size:var(--_nys-verticalnav-font-size--subheader);font-weight:var(--_nys-verticalnav-font-weight--subheader);line-height:var(--_nys-verticalnav-line-height);padding:var(--nys-space-250, 20px) var(--nys-space-100, 8px) var(--nys-space-100, 8px) var(--nys-space-150, 12px);margin:0;text-transform:uppercase;color:var(--nys-color-text, #1b1b1b)}nys-verticalnavgroup ul{gap:0}nys-verticalnavgroup ul li{margin-bottom:0}nys-verticalnavgroup ul li a{color:var(--nys-color-text, #1b1b1b);padding:var(--nys-space-100, 8px) var(--nys-space-100, 8px) var(--nys-space-100, 8px) var(--nys-space-300, 24px);font-family:var(--_nys-verticalnav-font-family);font-size:var(--_nys-verticalnav-font-size);font-weight:var(--_nys-verticalnav-font-weight--group-links);line-height:var(--_nys-verticalnav-line-height)}@media(max-width:1023px){nys-verticalnav ul>li:not(:last-child){border-bottom:var(--nys-size-1px, 1px) solid var(--nys-color-neutral-100, #e4e5e6)}nys-verticalnav ul>li:not(:last-child) a{margin-bottom:var(--nys-space-100, 8px)}nys-verticalnav nys-verticalnavgroup ul>li:not(:last-child){border-bottom:none}}';
-var Vb = Object.defineProperty, Qr = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+], Vs.prototype, "_cta");
+customElements.get("nys-unavfooter") || customElements.define("nys-unavfooter", Vs);
+const hd = ':host{--_nys-verticalnav-color: var(--nys-color-text, #1b1b1b);--_nys-verticalnav-color--accordion: var(--nys-color-text-weak, #4a4d4f);--_nys-verticalnav-background-color: var(--nys-color-surface, #ffffff);--_nys-verticalnav-border-color: var(--nys-color-neutral-50, #bec0c1);--_nys-verticalnav-font-size: var(--nys-font-size-ui-md, 16px);--_nys-verticalnav-font-size--header: var(--nys-font-size-ui-lg, 18px);--_nys-verticalnav-font-weight--header: var(--nys-font-weight-bold, 700);--_nys-verticalnav-font-weight--header-accordion: var( --nys-font-weight-semibold, 600 );--_nys-verticalnav-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-verticalnav-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-verticalnav-trigger--hover: var(--nys-color-neutral-10, #f6f6f6);--_nys-verticalnav-trigger--active: var(--nys-color-neutral-50, #ededed);--_nys-verticalnav-trigger--disabled: var(--nys-color-text-disabled, #bec0c1);--_nys-verticalnav-trigger--focus: var(--nys-color-focus, #004dd1);--_nys-verticalnav-trigger--current: var(--nys-color-theme-faint, #f7fafd);--_nys-verticalnav-trigger--current--hover: var( --nys-color-theme-weaker, #eff6fb );--_nys-verticalnav-trigger--current--active: var( --nys-color-theme-weak, #cddde9 );display:flex;flex-direction:column;height:100%}nys-accordion{--nys-accordionitem-padding: var(--nys-space-100, 8px) var(--nys-space-150, 12px);--nys-accordion-content-max-width: 100%}.nys-verticalnav{display:flex;flex-direction:column;background-color:var(--_nys-verticalnav-background-color);font-family:var(--_nys-verticalnav-font-family);font-size:var(--_nys-verticalnav-font-size);font-weight:var(--_nys-verticalnav-font-weight);line-height:var(--_nys-verticalnav-line-height);padding:0;width:auto;flex:1 1 auto;box-sizing:border-box}@media(min-width:1024px){.nys-verticalnav{max-width:249px;min-width:204px;width:100%;border-right:2px solid var(--_nys-verticalnav-border-color);gap:10px}}.nys-verticalnav .nys-verticalnav__heading{color:var(--_nys-verticalnav-color);border-top:none;font-size:var(--_nys-verticalnav-font-size--header);font-weight:var(--_nys-verticalnav-font-weight--header);text-transform:none;margin:0;margin-left:var(--nys-space-150, 12px)}.nys-verticalnavgroup__trigger{display:flex;align-items:center;justify-content:space-between;width:100%;padding:var(--nys-space-100, 8px) var(--nys-space-200, 16px) var(--nys-space-100, 8px) var(--nys-space-150, 12px);background-color:transparent;border:none;cursor:pointer;color:var(--_nys-verticalnav-color--accordion);font-family:var(--_nys-verticalnav-font-family);font-size:var(--_nys-verticalnav-font-size);font-weight:var(--_nys-verticalnav-font-weight--header-accordion);line-height:var(--_nys-verticalnav-line-height);text-align:start;gap:var(--nys-space-100, 8px)}.nys-verticalnavgroup__trigger:not(:disabled):hover{background-color:var(--_nys-verticalnav-trigger--hover)}.nys-verticalnavgroup__trigger:not(:disabled):active{background-color:var(--_nys-verticalnav-trigger--active)}.nys-verticalnavgroup__trigger:focus-visible{outline:var(--nys-border-width-md, 2px) solid var(--_nys-verticalnav-trigger--focus);outline-offset:-2px}.nys-verticalnavgroup__trigger:disabled{color:var(--_nys-verticalnav-trigger--disabled)}.nys-verticalnavgroup__label{min-width:0;overflow-wrap:break-word}.nys-verticalnavgroup__chevron{transition:transform .3s cubic-bezier(.4,0,.2,1) 0ms}@media(prefers-reduced-motion:reduce){.nys-verticalnavgroup__chevron{transition:none}}.nys-verticalnavgroup__items{display:block;visibility:hidden;height:0;overflow:hidden;--_nys-verticalnav-link-indent: var(--nys-space-300, 24px)}:host([expanded]) .nys-verticalnavgroup__items{visibility:visible;height:auto}:host([disabled]) .nys-verticalnavgroup__trigger:disabled{color:var(--_nys-verticalnav-trigger--disabled);cursor:not-allowed}:host([expanded]) .nys-verticalnavgroup__chevron{transform:rotate(180deg)}:host([expanded]) .nys-verticalnavgroup__items{display:block}:host([active]:not([expanded])) .nys-verticalnavgroup__trigger{background-color:var(--_nys-verticalnav-trigger--current)}:host([active]:not([expanded])) .nys-verticalnavgroup__trigger:hover{background-color:var(--_nys-verticalnav-trigger--current--hover)}:host([active]:not([expanded])) .nys-verticalnavgroup__trigger:active{background-color:var(--_nys-verticalnav-trigger--current--active)}:host([hidden]){display:none}', qb = 'nys-verticalnav{--_nys-verticalnav-font-size: var(--nys-font-size-ui-md, 16px);--_nys-verticalnav-font-size--header: var(--nys-font-size-ui-lg, 18px);--_nys-verticalnav-font-size--subheader: var(--nys-font-size-ui-sm, 14px);--_nys-verticalnav-font-weight: var(--nys-font-weight-semibold, 600);--_nys-verticalnav-font-weight--group-links: var( --nys-font-weight-regular, 400 );--_nys-verticalnav-font-weight--subheader: var(--nys-font-weight-bold, 700);--_nys-verticalnav-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-verticalnav-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}nys-verticalnav ul{list-style-type:none;padding:0;margin:0;display:flex;flex-direction:column;gap:var(--nys-space-100, 8px)}@media(min-width:1024px){nys-verticalnav ul{gap:0}}nys-verticalnav ul ul{display:flex;flex-direction:column}nys-verticalnav ul li{display:flex;flex-direction:column;margin:0}nys-verticalnav ul a{color:var(--nys-color-text-weak, #4a4d4f);display:flex;padding:var(--nys-space-100, 8px) var(--nys-space-100, 8px) var(--nys-space-100, 8px) var(--nys-space-150, 12px);text-decoration:none;font-family:var(--_nys-verticalnav-font-family);font-size:var(--_nys-verticalnav-font-size);font-weight:var(--_nys-verticalnav-font-weight);line-height:var(--_nys-verticalnav-line-height)}nys-verticalnav ul a:not([aria-disabled=true]):hover{color:var(--nys-color-text, #1b1b1b);background-color:var(--nys-color-neutral-10, #f6f6f6);text-decoration:none}nys-verticalnav ul a:not([aria-disabled=true]):active{background-color:var(--nys-color-neutral-50, #ededed)}nys-verticalnav ul a:focus-visible{outline:var(--nys-border-width-md, 2px) solid var(--nys-color-focus, #004dd1);outline-offset:-2px}nys-verticalnav ul a:focus{color:var(--nys-color-text, #1b1b1b);text-decoration:none}nys-verticalnav ul a[aria-disabled=true]{color:var(--nys-color-text-disabled, #bec0c1);cursor:not-allowed;text-decoration:none}nys-verticalnav ul a[aria-current=page]{color:var(--nys-color-theme, #154973);background-color:var(--nys-color-theme-faint, #f7fafd);border-left:var(--nys-border-width-lg, 4px) solid var(--nys-color-theme, #154973);font-weight:var(--nys-font-weight-semibold, 600)}nys-verticalnav ul a[aria-current=page]:not(:disabled):hover{color:var(--nys-color-theme-strong, #0e324f);background-color:var(--nys-color-theme-weaker, #eff6fb)}nys-verticalnav ul a[aria-current=page]:not(:disabled):active{color:var(--nys-color-theme-stronger, #081b2b);background-color:var(--nys-color-theme-weak, #cddde9)}nys-verticalnav ul li :is(h1,h2,h3,h4,h5,h6){font-family:var(--_nys-verticalnav-font-family);font-size:var(--_nys-verticalnav-font-size--subheader);font-weight:var(--_nys-verticalnav-font-weight--subheader);line-height:var(--_nys-verticalnav-line-height);padding:var(--nys-space-250, 20px) var(--nys-space-100, 8px) var(--nys-space-100, 8px) var(--nys-space-150, 12px);margin:0;text-transform:uppercase;color:var(--nys-color-text, #1b1b1b)}nys-verticalnavgroup ul{gap:0}nys-verticalnavgroup ul li{margin-bottom:0}nys-verticalnavgroup ul li a{color:var(--nys-color-text, #1b1b1b);padding:var(--nys-space-100, 8px) var(--nys-space-100, 8px) var(--nys-space-100, 8px) var(--nys-space-300, 24px);font-family:var(--_nys-verticalnav-font-family);font-size:var(--_nys-verticalnav-font-size);font-weight:var(--_nys-verticalnav-font-weight--group-links);line-height:var(--_nys-verticalnav-line-height)}@media(max-width:1023px){nys-verticalnav ul>li:not(:last-child){border-bottom:var(--nys-size-1px, 1px) solid var(--nys-color-neutral-100, #e4e5e6)}nys-verticalnav ul>li:not(:last-child) a{margin-bottom:var(--nys-space-100, 8px)}nys-verticalnav nys-verticalnavgroup ul>li:not(:last-child){border-bottom:none}}';
+var Vb = Object.defineProperty, Qs = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Vb(e, t, o), o;
 };
 const Ja = class Ja extends I {
@@ -16070,21 +16145,21 @@ const Ja = class Ja extends I {
     `;
   }
 };
-Ja.styles = $(hd);
+Ja.styles = E(hd);
 let Mn = Ja;
-Qr([
+Qs([
   l({ type: String, reflect: !0 })
 ], Mn.prototype, "id");
-Qr([
+Qs([
   l({ type: String })
 ], Mn.prototype, "label");
-Qr([
+Qs([
   l({ type: Boolean, reflect: !0 })
 ], Mn.prototype, "expanded");
-Qr([
+Qs([
   l({ type: Boolean, reflect: !0 })
 ], Mn.prototype, "disabled");
-Qr([
+Qs([
   l({ type: Boolean, reflect: !0 })
 ], Mn.prototype, "active");
 customElements.get("nys-verticalnavgroup") || customElements.define("nys-verticalnavgroup", Mn);
@@ -16093,23 +16168,23 @@ customElements.get("nys-verticalnavgroup") || customElements.define("nys-vertica
    * █ █ █  █▄▄▄█  ▀▀▀▄▄  █   █ ▀▀▀▄▄
    * █  ▀█    █    █▄▄▄█  █▄▄▀  █▄▄▄█
    *
-   * Accordion Component v1.24.2
+   * Accordion Component v1.25.0
    * Part of the New York State Design System
    * Repository: https://github.com/its-hcd/nysds
    * License: MIT
 */
 /*!
-  * New York State Design System v1.24.2
+  * New York State Design System v1.25.0
   * Description: A design system for New York State's digital products.
   * Repository: https://github.com/its-hcd/nysds
   * License: MIT
 */
 let Hb = 0;
-function Ub(r) {
-  return `${r}-${Date.now()}-${Hb++}`;
+function Ub(s) {
+  return `${s}-${Date.now()}-${Hb++}`;
 }
-const jb = (r) => {
-  class e extends r {
+const jb = (s) => {
+  class e extends s {
     get idPrefix() {
       return this.localName || "nys-element";
     }
@@ -16121,16 +16196,16 @@ const jb = (r) => {
     }
   }
   return e;
-}, yd = /* @__PURE__ */ jb(P), pd = ':host{--_nys-accordion-border-radius: var(--nys-radius-md, 4px);--_nys-accordion-border-width: var(--nys-border-width-md, 2px);--_nys-accordion-border-color: var(--nys-color-neutral-50, #ededed);--_nys-accordion-padding--x: var(--nys-space-250, 20px);--_nys-accordion-padding--y: var(--nys-space-200, 16px);--_nys-accordion-outline-width: var(--nys-border-width-md, 2px);--_nys-accordion-outline-offset: var(--nys-space-2px, 2px);--_nys-accordion-outline-color: var(--nys-color-focus, #004dd1);--_nys-accordion-gap: var(--nys-space-100, 8px);--_nys-accordion-color--header: var( --nys-accordion-color--header, var(--nys-color-text, #1b1b1b) );--_nys-accordion-background-color--header: var( --nys-accordion-background-color--header, var(--nys-color-neutral-50, #ededed) );--_nys-accordion-background-color--header--hover: var( --nys-accordion-background-color--header--hover, var(--nys-color-neutral-100, #d0d0ce) );--_nys-accordionitem-gap: var(--nys-space-200, 16px);--_nys-accordionitem-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-accordionitem-padding: var( --nys-accordionitem-padding, var(--nys-space-200, 16px) var(--nys-space-250, 20px) );--_nys-accordion-content-max-width: var( --nys-accordion-content-max-width, 80ch );--_nys-accordion-font-size: var(--nys-font-size-ui-xl, 20px);--_nys-accordion-font-weight: var(--nys-font-weight-bold, 700);--_nys-accordion-line-height: var(--nys-font-lineheight-ui-xl, 28px);--_nys-accordion-letter-spacing: var(--nys-font-letterspacing-ui-xl, .017px);--_nys-accordion-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}::slotted(p),p{margin:0!important}.nys-accordionitem{font-family:var(--_nys-accordion-font-family);font-size:var(--_nys-accordion-font-size);font-weight:var(--_nys-accordion-font-weight);line-height:var(--_nys-accordion-line-height);letter-spacing:var(--_nys-accordion-letter-spacing);display:flex;flex-direction:column}.nys-accordionitem__title{margin:0;font:inherit;color:inherit;display:flex;flex:1;align-self:stretch}.nys-accordionitem__heading{all:unset;color:var(--_nys-accordion-color--header);flex:1;gap:var(--_nys-accordionitem-gap);display:flex;padding:var(--_nys-accordion-padding--y) var(--_nys-accordion-padding--x);align-items:center;align-self:stretch;border-radius:var(--_nys-accordion-border-radius);background-color:var(--_nys-accordion-background-color--header);cursor:pointer;transition:.05s all ease-in-out}.nys-accordionitem__heading:hover{border-radius:var(--_nys-accordion-border-radius);background-color:var(--_nys-accordion-background-color--header--hover)}.nys-accordionitem__heading:focus-visible{outline-offset:var(--_nys-accordion-outline-offset);outline:solid var(--_nys-accordion-outline-width) var(--_nys-accordion-outline-color);position:relative;z-index:1}.nys-accordionitem__heading .nys-accordionitem__heading-title{flex:1}.nys-accordionitem__content{height:0;overflow:hidden;transition:all .3s cubic-bezier(.4,0,.2,1) 0ms;visibility:hidden}.nys-accordionitem__content[hidden]{display:none}.nys-accordionitem__content.expanded{visibility:visible}.nys-accordionitem__content-slot-container{display:flex;flex-direction:column;gap:var(--_nys-accordion-gap);align-self:stretch;padding:var(--_nys-accordionitem-padding);background-color:var(--_nys-accordionitem-background-color)}.nys-accordionitem__content-slot-container-text{max-width:var(--_nys-accordion-content-max-width)}.expand-icon{transition:all .3s cubic-bezier(.4,0,.2,1) 0ms}:host([expanded]) .expand-icon{transform:rotate(180deg)}:host([bordered][expanded]) .nys-accordionitem__heading{border-radius:var(--_nys-accordion-border-radius) var(--_nys-accordion-border-radius) 0 0}:host([bordered]) .nys-accordionitem__content-slot-container{border:var(--_nys-accordion-border-width) solid var(--_nys-accordion-border-color);border-top:none;border-radius:0 0 var(--_nys-accordion-border-radius) var(--_nys-accordion-border-radius)}.nys-accordion{display:flex;flex-direction:column;gap:var(--_nys-accordion-gap)}';
-var Wb = Object.defineProperty, Fo = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+}, yd = /* @__PURE__ */ jb(P), pd = ':host{display:block;--_nys-accordion-border-radius: var(--nys-radius-md, 4px);--_nys-accordion-border-width: var(--nys-border-width-md, 2px);--_nys-accordion-border-color: var(--nys-color-neutral-50, #ededed);--_nys-accordion-padding--x: var(--nys-space-250, 20px);--_nys-accordion-padding--y: var(--nys-space-200, 16px);--_nys-accordion-outline-width: var(--nys-border-width-md, 2px);--_nys-accordion-outline-offset: var(--nys-space-2px, 2px);--_nys-accordion-outline-color: var(--nys-color-focus, #004dd1);--_nys-accordion-gap: var(--nys-space-100, 8px);--_nys-accordion-color--header: var( --nys-accordion-color--header, var(--nys-color-text, #1b1b1b) );--_nys-accordion-background-color--header: var( --nys-accordion-background-color--header, var(--nys-color-neutral-50, #ededed) );--_nys-accordion-background-color--header--hover: var( --nys-accordion-background-color--header--hover, var(--nys-color-neutral-100, #d0d0ce) );--_nys-accordionitem-gap: var(--nys-space-200, 16px);--_nys-accordionitem-background-color: var(--nys-color-ink-reverse, #ffffff);--_nys-accordionitem-padding: var( --nys-accordionitem-padding, var(--nys-space-200, 16px) var(--nys-space-250, 20px) );--_nys-accordion-content-max-width: var( --nys-accordion-content-max-width, 80ch );--_nys-accordion-font-size: var(--nys-font-size-ui-xl, 20px);--_nys-accordion-font-weight: var(--nys-font-weight-bold, 700);--_nys-accordion-line-height: var(--nys-font-lineheight-ui-xl, 28px);--_nys-accordion-letter-spacing: var(--nys-font-letterspacing-ui-xl, .017px);--_nys-accordion-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) )}:host([hidden]){display:none}::slotted(p),p{margin:0!important}.nys-accordionitem{font-family:var(--_nys-accordion-font-family);font-size:var(--_nys-accordion-font-size);font-weight:var(--_nys-accordion-font-weight);line-height:var(--_nys-accordion-line-height);letter-spacing:var(--_nys-accordion-letter-spacing);display:flex;flex-direction:column}.nys-accordionitem__title{margin:0;font:inherit;color:inherit;display:flex;flex:1;align-self:stretch}.nys-accordionitem__heading{all:unset;color:var(--_nys-accordion-color--header);flex:1;gap:var(--_nys-accordionitem-gap);display:flex;padding:var(--_nys-accordion-padding--y) var(--_nys-accordion-padding--x);align-items:center;align-self:stretch;border-radius:var(--_nys-accordion-border-radius);background-color:var(--_nys-accordion-background-color--header);cursor:pointer;transition:.05s all ease-in-out}.nys-accordionitem__heading:hover{border-radius:var(--_nys-accordion-border-radius);background-color:var(--_nys-accordion-background-color--header--hover)}.nys-accordionitem__heading:focus-visible{outline-offset:var(--_nys-accordion-outline-offset);outline:solid var(--_nys-accordion-outline-width) var(--_nys-accordion-outline-color);position:relative;z-index:1}.nys-accordionitem__heading .nys-accordionitem__heading-title{flex:1}.nys-accordionitem__content{height:0;overflow:hidden;transition:all .3s cubic-bezier(.4,0,.2,1) 0ms;visibility:hidden}.nys-accordionitem__content[hidden]{display:none}.nys-accordionitem__content.expanded{visibility:visible}.nys-accordionitem__content-slot-container{display:flex;flex-direction:column;gap:var(--_nys-accordion-gap);align-self:stretch;padding:var(--_nys-accordionitem-padding);background-color:var(--_nys-accordionitem-background-color)}.nys-accordionitem__content-slot-container-text{max-width:var(--_nys-accordion-content-max-width)}.expand-icon{transition:all .3s cubic-bezier(.4,0,.2,1) 0ms}:host([expanded]) .expand-icon{transform:rotate(180deg)}:host([bordered][expanded]) .nys-accordionitem__heading{border-radius:var(--_nys-accordion-border-radius) var(--_nys-accordion-border-radius) 0 0}:host([bordered]) .nys-accordionitem__content-slot-container{border:var(--_nys-accordion-border-width) solid var(--_nys-accordion-border-color);border-top:none;border-radius:0 0 var(--_nys-accordion-border-radius) var(--_nys-accordion-border-radius)}.nys-accordion{display:flex;flex-direction:column;gap:var(--_nys-accordion-gap)}';
+var Wb = Object.defineProperty, Fo = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Wb(e, t, o), o;
 };
 const Yb = "h3", Gb = ["h2", "h3", "h4", "h5", "h6"];
-function _c(r) {
-  if (typeof r != "string") return null;
-  const e = r.trim().toLowerCase();
+function _c(s) {
+  if (typeof s != "string") return null;
+  const e = s.trim().toLowerCase();
   return Gb.includes(e) ? e : null;
 }
 const fd = class extends yd {
@@ -16234,7 +16309,7 @@ const fd = class extends yd {
     `;
   }
 };
-fd.styles = $(pd);
+fd.styles = E(pd);
 let mo = fd;
 Fo([
   l({ type: String, reflect: !0 })
@@ -16255,9 +16330,9 @@ Fo([
   fo(".nys-accordionitem__content")
 ], mo.prototype, "_contentContainer");
 customElements.get("nys-accordionitem") || customElements.define("nys-accordionitem", mo);
-var Kb = Object.defineProperty, Hs = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+var Kb = Object.defineProperty, Hr = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Kb(e, t, o), o;
 };
 const bd = class extends yd {
@@ -16314,29 +16389,29 @@ const bd = class extends yd {
     </div>`;
   }
 };
-bd.styles = $(pd);
-let Xr = bd;
-Hs([
+bd.styles = E(pd);
+let Xs = bd;
+Hr([
   l({ type: String, reflect: !0 })
-], Xr.prototype, "id");
-Hs([
+], Xs.prototype, "id");
+Hr([
   l({ type: Boolean, reflect: !0 })
-], Xr.prototype, "singleSelect");
-Hs([
+], Xs.prototype, "singleSelect");
+Hr([
   l({ type: Boolean, reflect: !0 })
-], Xr.prototype, "bordered");
-Hs([
+], Xs.prototype, "bordered");
+Hr([
   l({ type: String, reflect: !0 })
-], Xr.prototype, "headingLevel");
-customElements.get("nys-accordion") || customElements.define("nys-accordion", Xr);
-var Zb = Object.defineProperty, No = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+], Xs.prototype, "headingLevel");
+customElements.get("nys-accordion") || customElements.define("nys-accordion", Xs);
+var Zb = Object.defineProperty, No = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Zb(e, t, o), o;
 };
-let ds = null;
+let dr = null;
 function Qb() {
-  ds || typeof document > "u" || (ds = new CSSStyleSheet(), ds.replaceSync(qb), document.adoptedStyleSheets = [...document.adoptedStyleSheets, ds]);
+  dr || typeof document > "u" || (dr = new CSSStyleSheet(), dr.replaceSync(qb), document.adoptedStyleSheets = [...document.adoptedStyleSheets, dr]);
 }
 const el = class el extends I {
   constructor() {
@@ -16413,10 +16488,10 @@ const el = class el extends I {
     if (!e) return;
     const t = this._slottedHeader();
     if (t) {
-      e.removeAttribute("aria-labelledby"), Rr(e, "labelledby", [t]), this.heading && e.setAttribute("aria-label", this.heading);
+      e.removeAttribute("aria-labelledby"), Rs(e, "labelledby", [t]), this.heading && e.setAttribute("aria-label", this.heading);
       return;
     }
-    Rr(e, "labelledby", []);
+    Rs(e, "labelledby", []);
     const n = this.shadowRoot?.querySelector(
       ".nys-verticalnav__heading"
     );
@@ -16509,7 +16584,7 @@ const el = class el extends I {
     return this._isMobile ? this.renderContentMobile() : this.renderContentDesktop();
   }
 };
-el.styles = $(hd);
+el.styles = E(hd);
 let gn = el;
 No([
   l({ type: String, reflect: !0 })
@@ -16530,10 +16605,10 @@ No([
   C()
 ], gn.prototype, "_isMobile");
 customElements.get("nys-verticalnav") || customElements.define("nys-verticalnav", gn);
-const Xb = '@charset "UTF-8";:host{--_nys-video-width: fit-content;--_nys-video-height: var(--nys-size-600, 48px);--_nys-video-radius: var(--nys-radius-lg, 8px);--_nys-video-padding: var(--nys-space-100, 8px);--_nys-video-gap: var(--nys-space-100, 8px);--_nys-video-font-size: var(--nys-font-size-ui-md, 16px);--_nys-video-font-weight: var(--nys-font-weight-semibold, 600);--_nys-video-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-video-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-video-background-color--play-button: var( --nys-color-black-transparent-600, rgba(27, 27, 27, .6) );--_nys-video-outline-color--play-button: var(--nys-color-focus, #004dd1);--_nys-video-outline-width--play-button: 3.5px;--_nys-video-svg-color--play-button: var( --nys-color-white-transparent-400, rgba(255, 255, 255, .4) );--_nys-video-color--title-text: var(--nys-color-text-reverse, #ffffff);--_nys-video-background-color--title-text: var( --nys-color-ink, var(--nys-color-neutral-900, #1b1b1b) );--_nys-video-padding--title-text: var(--nys-space-250, 20px);display:block;width:100%;max-width:675px}:host([size=full]){max-width:none}:host([size=sm]){min-width:320px;max-width:439px}:host([size=full]) .nys-video .nys-video__title-text{position:absolute;bottom:0;--_nys-video-background-color--title-text: var( --nys-color-black-transparent-900, rgba(27, 27, 27, .9) )}@media(min-width:480px){.nys-video:not(.nys-video--sm):not(.nys-video--md) .nys-video__title-text{position:absolute;bottom:0;--_nys-video-background-color--title-text: var( --nys-color-black-transparent-900, rgba(27, 27, 27, .9) )}}.nys-video{border-radius:var(--_nys-video-radius);display:flex;flex-direction:column;position:relative;overflow:hidden}.nys-video .nys-video__ratio-box{aspect-ratio:16/9;position:relative}.nys-video .nys-video__ratio-box iframe,.nys-video .nys-video__ratio-box .nys-video__thumbnail{position:absolute;top:0;left:0;width:100%;height:100%;display:block;border:none}.nys-video .nys-video__ratio-box .nys-video__thumbnail{padding:0;background-color:transparent}.nys-video .nys-video__ratio-box .nys-video__thumbnail img{width:100%;height:100%;object-fit:cover}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon{position:absolute;inset:0;width:100%;height:100%;padding:0;border:none;background-color:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon .nys-video__play-badge{width:96px;height:96px;background-color:var(--_nys-video-background-color--play-button);border-radius:50%;display:flex;align-items:center;justify-content:center}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon svg{display:flex;margin-left:10px}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon:focus-visible{outline:var(--_nys-video-outline-width--play-button) solid var(--_nys-video-outline-color--play-button);outline-offset:calc(-1 * var(--_nys-video-outline-width--play-button))}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon:hover{--_nys-video-background-color--play-button: var( --nys-color-black-transparent-700, rgba(27, 27, 27, .7) )}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon:active{--_nys-video-background-color--play-button: var( --nys-color-black-transparent-800, rgba(27, 27, 27, .8) )}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon:disabled{cursor:not-allowed}.nys-video--disabled .nys-video__ratio-box{cursor:not-allowed}.nys-video--disabled .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon,.nys-video--disabled .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon:hover,.nys-video--disabled .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon:active{--_nys-video-background-color--play-button: var( --nys-color-black-transparent-200, rgba(27, 27, 27, .2) )}.nys-video--disabled .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon svg{fill:var(--_nys-video-svg-color--play-button)}.nys-video .nys-video__title-text{width:100%;padding:var(--_nys-video-padding--title-text);background-color:var(--_nys-video-background-color--title-text);box-sizing:border-box;color:var(--_nys-video-color--title-text);display:flex;justify-content:start;font-family:var(--_nys-video-font-family);font-size:var(--_nys-video-font-size);font-weight:var(--_nys-video-font-weight);line-height:var(--_nys-video-line-height)}.nys-video .nys-video__title-text p{margin:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}';
-var Jb = Object.defineProperty, Nt = (r, e, t, n) => {
-  for (var o = void 0, s = r.length - 1, i; s >= 0; s--)
-    (i = r[s]) && (o = i(e, t, o) || o);
+const Xb = '@charset "UTF-8";:host{--_nys-video-width: fit-content;--_nys-video-height: var(--nys-size-600, 48px);--_nys-video-radius: var(--nys-radius-lg, 8px);--_nys-video-padding: var(--nys-space-100, 8px);--_nys-video-gap: var(--nys-space-100, 8px);--_nys-video-font-size: var(--nys-font-size-ui-md, 16px);--_nys-video-font-weight: var(--nys-font-weight-semibold, 600);--_nys-video-line-height: var(--nys-font-lineheight-ui-md, 24px);--_nys-video-font-family: var( --nys-font-family-ui, var( --nys-font-family-sans, "Proxima Nova", "Helvetica Neue", "Helvetica", "Arial", sans-serif ) );--_nys-video-background-color--play-button: var( --nys-color-black-transparent-600, rgba(27, 27, 27, .6) );--_nys-video-outline-color--play-button: var(--nys-color-focus, #004dd1);--_nys-video-outline-width--play-button: 3.5px;--_nys-video-svg-color--play-button: var( --nys-color-white-transparent-400, rgba(255, 255, 255, .4) );--_nys-video-color--title-text: var(--nys-color-text-reverse, #ffffff);--_nys-video-background-color--title-text: var( --nys-color-ink, var(--nys-color-neutral-900, #1b1b1b) );--_nys-video-padding--title-text: var(--nys-space-250, 20px);display:block;width:100%;max-width:675px}:host([size=full]){max-width:none}:host([size=sm]){min-width:320px;max-width:439px}:host([size=full]) .nys-video .nys-video__title-text{position:absolute;bottom:0;--_nys-video-background-color--title-text: var( --nys-color-black-transparent-900, rgba(27, 27, 27, .9) )}@media(min-width:480px){.nys-video:not(.nys-video--sm):not(.nys-video--md) .nys-video__title-text{position:absolute;bottom:0;--_nys-video-background-color--title-text: var( --nys-color-black-transparent-900, rgba(27, 27, 27, .9) )}}.nys-video{border-radius:var(--_nys-video-radius);display:flex;flex-direction:column;position:relative;overflow:hidden}.nys-video .nys-video__ratio-box{aspect-ratio:16/9;position:relative}.nys-video .nys-video__ratio-box iframe,.nys-video .nys-video__ratio-box .nys-video__thumbnail{position:absolute;top:0;left:0;width:100%;height:100%;display:block;border:none}.nys-video .nys-video__ratio-box .nys-video__thumbnail{padding:0;background-color:transparent}.nys-video .nys-video__ratio-box .nys-video__thumbnail img{width:100%;height:100%;object-fit:cover}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon{position:absolute;inset:0;width:100%;height:100%;padding:0;border:none;background-color:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon .nys-video__play-badge{width:96px;height:96px;background-color:var(--_nys-video-background-color--play-button);border-radius:50%;display:flex;align-items:center;justify-content:center}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon svg{display:flex;margin-left:10px}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon:focus-visible{outline:var(--_nys-video-outline-width--play-button) solid var(--_nys-video-outline-color--play-button);outline-offset:calc(-1 * var(--_nys-video-outline-width--play-button))}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon:hover{--_nys-video-background-color--play-button: var( --nys-color-black-transparent-700, rgba(27, 27, 27, .7) )}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon:active{--_nys-video-background-color--play-button: var( --nys-color-black-transparent-800, rgba(27, 27, 27, .8) )}.nys-video .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon:disabled{cursor:not-allowed}.nys-video--disabled .nys-video__ratio-box{cursor:not-allowed}.nys-video--disabled .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon,.nys-video--disabled .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon:hover,.nys-video--disabled .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon:active{--_nys-video-background-color--play-button: var( --nys-color-black-transparent-200, rgba(27, 27, 27, .2) )}.nys-video--disabled .nys-video__ratio-box .nys-video__thumbnail .nys-video__play-icon svg{fill:var(--_nys-video-svg-color--play-button)}.nys-video .nys-video__title-text{width:100%;padding:var(--_nys-video-padding--title-text);background-color:var(--_nys-video-background-color--title-text);box-sizing:border-box;color:var(--_nys-video-color--title-text);display:flex;justify-content:start;font-family:var(--_nys-video-font-family);font-size:var(--_nys-video-font-size);font-weight:var(--_nys-video-font-weight);line-height:var(--_nys-video-line-height)}.nys-video .nys-video__title-text p{margin:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0}:host([hidden]){display:none}';
+var Jb = Object.defineProperty, qt = (s, e, t, n) => {
+  for (var o = void 0, r = s.length - 1, i; r >= 0; r--)
+    (i = s[r]) && (o = i(e, t, o) || o);
   return o && Jb(e, t, o), o;
 };
 const tl = class tl extends I {
@@ -16721,39 +16796,39 @@ const tl = class tl extends I {
     </div>`;
   }
 };
-tl.styles = $(Xb);
+tl.styles = E(Xb);
 let it = tl;
-Nt([
+qt([
   l({ type: String, reflect: !0 })
 ], it.prototype, "id");
-Nt([
+qt([
   l({ type: String, reflect: !0 })
 ], it.prototype, "titleText");
-Nt([
+qt([
   l({ type: String })
 ], it.prototype, "videourl");
-Nt([
+qt([
   l({ type: String, reflect: !0 })
 ], it.prototype, "size");
-Nt([
+qt([
   l({ type: String })
 ], it.prototype, "loading");
-Nt([
+qt([
   l({ type: Number })
 ], it.prototype, "starttime");
-Nt([
+qt([
   l({ type: String })
 ], it.prototype, "thumbnail");
-Nt([
+qt([
   l({ type: Boolean })
 ], it.prototype, "autoplay");
-Nt([
+qt([
   l({ type: Boolean, reflect: !0 })
 ], it.prototype, "disabled");
-Nt([
+qt([
   C()
 ], it.prototype, "_playerActive");
-Nt([
+qt([
   C()
 ], it.prototype, "_announcement");
 customElements.get("nys-video") || customElements.define("nys-video", it);
@@ -16770,26 +16845,26 @@ export {
   ft as NysAvatar,
   An as NysBacktotop,
   eh as NysBadge,
-  Ut as NysBreadcrumbs,
+  jt as NysBreadcrumbs,
   N as NysButton,
   Le as NysCard,
-  re as NysCheckbox,
+  se as NysCheckbox,
   Te as NysCheckboxgroup,
-  Y as NysCombobox,
+  G as NysCombobox,
   Dy as NysDatepicker,
-  Pr as NysDivider,
+  Ps as NysDivider,
   ho as NysDropdownMenu,
   fn as NysDropdownMenuItem,
   yo as NysErrorMessage,
   Dn as NysFileItem,
   _e as NysFileinput,
   bn as NysGlobalFooter,
-  jt as NysGlobalHeader,
+  Wt as NysGlobalHeader,
   cf as NysIcon,
-  qs as NysIconlist,
+  qr as NysIconlist,
   Do as NysIconlistitem,
   vn as NysLabel,
-  Rt as NysModal,
+  Pt as NysModal,
   bt as NysOnthispage,
   Tn as NysOption,
   Ln as NysPagination,
@@ -16797,20 +16872,20 @@ export {
   Lo as NysProcesslistitem,
   Be as NysRadiobutton,
   Ce as NysRadiogroup,
-  Ie as NysSelect,
-  Nr as NysSkipnav,
-  Bt as NysStep,
+  ze as NysSelect,
+  Ns as NysSkipnav,
+  Ft as NysStep,
   zn as NysStepper,
   po as NysTab,
-  qr as NysTabgroup,
-  wt as NysTable,
-  xs as NysTabpanel,
+  qs as NysTabgroup,
+  kt as NysTable,
+  xr as NysTabpanel,
   ae as NysTextarea,
   F as NysTextinput,
-  st as NysToggle,
+  rt as NysToggle,
   _n as NysTooltip,
-  Vr as NysUnavFooter,
-  ot as NysUnavHeader,
+  Vs as NysUnavFooter,
+  st as NysUnavHeader,
   gn as NysVerticalnav,
   Mn as NysVerticalnavGroup,
   it as NysVideo,

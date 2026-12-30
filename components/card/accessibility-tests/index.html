@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Card Accessibility Checklist - New York State Design System</title>
+
+<meta name="description" content="How to build and test an accessible card.">
+<link rel="canonical" href="https://designsystem.ny.gov/components/card/accessibility-tests/">
+<link rel="icon" type="image/svg+xml" href="https://designsystem.ny.gov/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="https://designsystem.ny.gov/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="NYSDS">
+
+<meta property="og:title" content="Card Accessibility Checklist">
+<meta property="og:site_name" content="New York State Design System">
+<meta property="og:url" content="https://designsystem.ny.gov/components/card/accessibility-tests/">
+<meta property="og:description" content="How to build and test an accessible card.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+
+<meta property="og:image" content="https://designsystem.ny.gov/assets/img/nysds_og_image.png">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:logo" content="https://designsystem.ny.gov/assets/img/nysds-logo-mark.png">
+<meta name="google-site-verification" content="3HnIZEb3eGAR0wp23L9DnHO-pVHPXkewO5BuVaXlrSk">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://designsystem.ny.gov/"},{"@type":"ListItem","position":2,"name":"Web Components","item":"https://designsystem.ny.gov/components/"},{"@type":"ListItem","position":3,"name":"Card","item":"https://designsystem.ny.gov/components/card/"},{"@type":"ListItem","position":4,"name":"Card Accessibility Checklist","item":"https://designsystem.ny.gov/components/card/accessibility-tests/"}]}]}</script>
+
+
+<link href="https://designsystem.ny.gov/assets/css/vendor/nysds-full.min.css" rel="stylesheet"><link rel="preload" href="https://designsystem.ny.gov/assets/fonts/proximanova-regular.woff2" as="font" type="font/woff2" crossorigin="">
+<link href="https://designsystem.ny.gov/assets/fonts/nysds-fonts.css" rel="stylesheet">
+<link href="https://designsystem.ny.gov/pagefind/pagefind-ui.css" rel="stylesheet">
+<link href="https://designsystem.ny.gov/assets/css/prism-theme.css" rel="stylesheet">
+<link href="https://designsystem.ny.gov/assets/css/nysds-site.css" rel="stylesheet">
+
+
+    
+    <link href="https://designsystem.ny.gov/assets/nysa11y/checkbox-native.css" rel="stylesheet">
+    
+
+
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-M4JYBJ7BZY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+
+  gtag('config', 'G-M4JYBJ7BZY');
+</script>
+
+    
+    <!-- Latest Build: 2026-12-30T20:45:44.491Z -->
+  </head>
+  
+  <body class="single-page page-a11y-tests section-components">
+  <nys-skipnav></nys-skipnav>
+  <nys-unavheader translateKey="FEMUycIHVVN4N" searchUrl="/search/?q="></nys-unavheader>
+
+
+  <nys-globalheader appName="NYS Design System" homepageLink="/">
+  <ul data-pagefind-ignore="all">
+    <li class=""><a href="/get-started" title="Get Started">Get Started</a></li>
+    <li class=""><a href="/foundations" title="Foundations">Foundations</a></li>
+    <li class=""><a href="/tokens" title="Token Reference">Tokens</a></li>
+    <li class=""><a href="/utilities" title="Utilities">Utilities</a></li>
+    <li class=" site-header__item--active"><a href="/components" title="Components">Components</a></li>
+    <li class=""><a href="/learn" title="NYS Design System Video Series">Learn</a></li>
+    <li class=""><a href="/about" title="About the NYS Design System">About</a></li>
+    <li class=""><a href="/about/updates" title="Whatʼs New">Whatʼs New</a></li>
+  </ul>
+</nys-globalheader>
+
+
+<div class="section-header" data-pagefind-ignore="all">
+    <div class="section-header__inner nys-grid-container-widescreen">
+        <div class="nys-grid-row">
+            <div class="section-header__title">
+                Components
+            </div>
+            <div class="section-header__media">
+                    <img src="/assets/img/components/card-header.svg" alt="Card Accessibility Checklist" width="578" height="145">
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+  <main role="main" id="main-content" data-pagefind-body="">
+  
+      
+<div class="nys-grid-container-widescreen">
+<div class="nys-grid-row nys-grid-gap nys-desktop:nys-grid-gap-x-400">
+  <aside class="nys-desktop:nys-grid-col-auto">
+    
+
+  
+  
+
+  
+  
+
+      
+      
+
+
+ 
+ 
+
+  
+  
+
+  <div class="verticalnav-container">
+    <nys-verticalnav heading="Components" hideHeading="" data-pagefind-ignore="all">
+      <ul>
+        
+        
+          
+          
+
+        
+          <li>
+            <a href="/components/">
+              Web Components
+            </a>
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/accordion/">
+              Accordion
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/alert/">
+              Alert
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/avatar/">
+              Avatar
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/backtotop/">
+              Back To Top
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/badge/">
+              Badge
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/breadcrumbs/">
+              Breadcrumbs
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/button/">
+              Button
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+              
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/card/">
+              Card
+            </a>
+            
+              <ul>
+                
+                  <li>
+                    <a href="/components/card/accessibility-tests/" aria-current="page">
+                      Accessibility Checklist
+                    </a>
+                  </li>
+                
+              </ul>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/checkbox/">
+              Checkbox
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/combobox/">
+              Combobox
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/datepicker/">
+              Datepicker
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/divider/">
+              Divider
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/dropdownmenu/">
+              Dropdown Menu
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/fileinput/">
+              File Input
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/globalfooter/">
+              Global Footer
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/globalheader/">
+              Global Header
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/icon/">
+              Icon
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/iconlist/">
+              Icon List
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/modal/">
+              Modal
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/onthispage/">
+              On this page
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/pagination/">
+              Pagination
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/processlist/">
+              Process List
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/radiobutton/">
+              Radio Button
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/select/">
+              Select
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/skipnav/">
+              Skip Navigation
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/stepper/">
+              Stepper
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/tab/">
+              Tab
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/table/">
+              Table
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/textarea/">
+              Text Area
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/textinput/">
+              Text Input
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/toggle/">
+              Toggle
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/tooltip/">
+              Tooltip
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/unavfooter/">
+              UNav Footer
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/unavheader/">
+              UNav Header
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/verticalnav/">
+              Vertical Navigation
+            </a>
+            
+          </li>
+        
+      
+          
+          
+            
+          
+
+        
+          
+          <li>
+            <a href="/components/video/">
+              Video Player
+            </a>
+            
+          </li>
+        
+      
+      </ul>
+    </nys-verticalnav>
+  </div>
+
+  </aside>
+  <div class="nys-desktop:nys-grid-col-fill nys-order-1 nys-desktop:nys-order-0">  
+    
+
+<article data-template="a11yTests" data-pattern="card">
+    <section id="overview">
+        <h1 id="card-accessibility-checklist">Card Accessibility Checklist</h1>
+        Any card used in a New York State website should pass these tests and checklists.
+        Also use these acceptance criteria when you evaluate third-party open source or licensed component libraries.
+    </section>
+
+    <section class="test-status">
+        <nys-table bordered="">
+            <table>
+                <caption>
+                    NYSDS Card accessibility status
+                </caption>
+                <tr>
+                    <th>Total tests</th>
+                    <th>Passes</th>
+                    <th>Fails</th>
+                    <th>To do</th>
+                </tr>
+                <tr>
+                    <td>19</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>19</td>
+                </tr>
+            </table>
+        </nys-table>
+        
+        <p class="nys-margin-t-200">The NYSDS team hasn't run these tests on this component yet.</p>
+        
+    </section>
+
+    <section class="anyone-can-do-it">
+        <h2 id="accessibility-tests">Accessibility tests</h2>
+        <div class="card--bisect">
+            <div class="card--bisect__start color-theme--faint">
+                <mark class="subhead nys-font-h6">Anyone can run these accessibility tests, no special tools needed.</mark>
+                <p>
+                    Each passing test removes a real barrier for New Yorkers who navigate by keyboard,
+                    screen reader, or voice control.
+                </p>
+            </div>
+            <div class="card--bisect__end nys-grid-row nys-grid-gap-500">
+                <div class="nys-tablet:nys-grid-col-4">
+                    <i class="color-theme--faint">
+                        <nys-icon color="var(--nys-color-theme)" name="search" size="20"></nys-icon>
+                    </i>
+                    <mark class="subhead stronger">Find what you need</mark>
+                    <p>
+                        All of these tests can be run from your browser.
+                        Each section tells you what to use and where to get it.
+                    </p>
+                </div>
+                <div class="nys-tablet:nys-grid-col-4">
+                    <i class="color-theme--faint">
+                        <nys-icon color="var(--nys-color-theme)" name="edit_square" size="18"></nys-icon>
+                    </i>
+                    <mark class="subhead stronger">Follow the checklists</mark>
+                    <p>
+                        Each checkbox tells you exactly what to do and what a passing result looks or sounds like.
+                    </p>
+                </div>
+                <div class="nys-tablet:nys-grid-col-4">
+                    <i class="color-theme--faint">
+                        <nys-icon color="var(--nys-color-theme)" name="check" size="24"></nys-icon>
+                    </i>
+                    <mark class="subhead stronger">Track and share results</mark>
+                    <p>
+                        Run each test, record what passes and what needs work, and print your results to share with your team.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    
+    <section class="test-keyboard checkbox__tile">
+        <h3 id="keyboard-navigation">Keyboard navigation</h3>
+        
+        <p>
+            Limit interaction with the component to only the <kbd>Tab</kbd>, <kbd>Enter</kbd>, and <kbd>Spacebar</kbd> keys.
+            While testing keyboard navigation do not use a mouse whatsoever.
+        </p>
+        
+    
+    <label id="card-kb-1">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when keyboard test 1 passes" aria-describedby="card-kb-1-desc">
+        <span id="card-kb-1-desc" class="nysa11y checkbox__label checkbox__title">WHEN I use <kbd>Tab</kbd> to move into a card without <code>href</code> or a click handler that has footer buttons, such as <q>Apply online</q></span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I see focus moves to the first footer button, not to the card.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">keyboard test 1</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+    <label id="card-kb-2">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when keyboard test 2 passes" aria-describedby="card-kb-2-desc">
+        <span id="card-kb-2-desc" class="nysa11y checkbox__label checkbox__title">WHEN I use <kbd>Tab</kbd> to move focus to a card that has an <code>href</code></span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I see focus is strongly visually indicated around the whole card.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">keyboard test 2</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+    <label id="card-kb-3">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when keyboard test 3 passes" aria-describedby="card-kb-3-desc">
+        <span id="card-kb-3-desc" class="nysa11y checkbox__label checkbox__title">WHEN focus is on a card that has an <code>href</code> and no footer content, and I use <kbd>Tab</kbd></span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I see focus moves to the next focusable element after the card, so the card is one tab stop.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">keyboard test 3</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+    <label id="card-kb-4">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when keyboard test 4 passes" aria-describedby="card-kb-4-desc">
+        <span id="card-kb-4-desc" class="nysa11y checkbox__label checkbox__title">WHEN focus is on a card that has an <code>href</code> and I use <kbd>Enter</kbd></span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I see the card's destination page opens.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">keyboard test 4</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+    <label id="card-kb-5">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when keyboard test 5 passes" aria-describedby="card-kb-5-desc">
+        <span id="card-kb-5-desc" class="nysa11y checkbox__label checkbox__title">WHEN focus is on a card that has a click handler and I use <kbd>Enter</kbd> or <kbd>Spacebar</kbd></span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I see the card's action runs.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">keyboard test 5</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+        
+    </section>
+    
+    
+    
+    <section class="test-mouse checkbox__tile">
+        <h3 id="mouse">Mouse</h3>
+        
+        <p>
+            A two-button mouse with scroll wheel is assumed.
+        </p>
+        
+    
+    <label id="card-mouse-1">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when mouse test 1 passes" aria-describedby="card-mouse-1-desc">
+        <span id="card-mouse-1-desc" class="nysa11y checkbox__label checkbox__title">WHEN I use a mouse and I hover over a card that has an <code>href</code> or a click handler</span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I see the hover is strongly visually indicated on the card.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">mouse test 1</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+    <label id="card-mouse-2">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when mouse test 2 passes" aria-describedby="card-mouse-2-desc">
+        <span id="card-mouse-2-desc" class="nysa11y checkbox__label checkbox__title">WHEN I use a mouse and I click the description text of a card that has an <code>href</code> or a click handler</span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I see the card's link or action runs.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">mouse test 2</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+        
+    </section>
+    
+    
+    
+    <section class="test-screenreader checkbox__tile">
+        <h3 id="desktop-screen-reader">Desktop screen reader</h3>
+        
+        <p>
+            Test with at least two out of the three most common screen readers.
+            <a href="https://www.nvaccess.org/download/" target="_blank">NVDA</a>
+            runs under Windows and is a free download.
+            <a href="https://support.freedomscientific.com/Downloads/JAWS" target="_blank">JAWS</a>
+            runs under Windows and is a commercial product.
+            <a href="https://support.apple.com/guide/voiceover/welcome/mac" target="_blank">VoiceOver</a>
+            is built into macOS.
+            While using a screen reader do not use a mouse whatsoever.
+        </p>
+        
+    
+    <label id="card-sr-1">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when screen reader test 1 passes" aria-describedby="card-sr-1-desc">
+        <span id="card-sr-1-desc" class="nysa11y checkbox__label checkbox__title">WHEN I use a desktop screen reader and I list headings on a page with a card that has <code>headingLevel="h3"</code></span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I hear the card heading, such as <q>Renew your license</q>, as a level 3 heading.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">screen reader test 1</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+    <label id="card-sr-2">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when screen reader test 2 passes" aria-describedby="card-sr-2-desc">
+        <span id="card-sr-2-desc" class="nysa11y checkbox__label checkbox__title">WHEN I read a card without <code>href</code> or a click handler with an <kbd>Arrow</kbd> key</span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I hear the preheading, heading, subheading, description, and footer content in visual order.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">screen reader test 2</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+    <label id="card-sr-3">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when screen reader test 3 passes" aria-describedby="card-sr-3-desc">
+        <span id="card-sr-3-desc" class="nysa11y checkbox__label checkbox__title">WHEN I use <kbd>Tab</kbd> to move to a card that has an <code>href</code></span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I hear a name that starts with the card heading, such as <q>Renew your license</q>.</li>
+                
+                <li>THEN I hear it identifies its role of link.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">screen reader test 3</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+    <label id="card-sr-4">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when screen reader test 4 passes" aria-describedby="card-sr-4-desc">
+        <span id="card-sr-4-desc" class="nysa11y checkbox__label checkbox__title">WHEN I use <kbd>Tab</kbd> to move to a card that has a click handler</span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I hear it identifies its role of button.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">screen reader test 4</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+    <label id="card-sr-5">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when screen reader test 5 passes" aria-describedby="card-sr-5-desc">
+        <span id="card-sr-5-desc" class="nysa11y checkbox__label checkbox__title">WHEN I read a card that has a <code>media-accent</code> date over its media, such as <q>Mar</q> and <q>14</q></span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I hear the month and day together, in that order, such as <q>Mar 14</q>.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">screen reader test 5</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+        
+    </section>
+    
+    
+    
+    <section class="test-screenreadermobile checkbox__tile">
+        <h3 id="mobile-screen-reader">Mobile screen reader</h3>
+        
+        <p>
+            Test with at least one, ideally both, of the primary mobile screen readers.
+            <a href="https://support.apple.com/guide/iphone/turn-on-and-practice-voiceover-iph3e2e415f/ios" target="_blank">VoiceOver</a>
+            is part of iOS and
+            <a href="https://support.google.com/accessibility/android/answer/6283677?hl=en" target="_blank">TalkBack</a>
+            is included with most Android devices.
+        </p>
+        
+    
+    <label id="card-srm-1">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when mobile screen reader test 1 passes" aria-describedby="card-srm-1-desc">
+        <span id="card-srm-1-desc" class="nysa11y checkbox__label checkbox__title">WHEN I use a mobile screen reader and I swipe through a card without <code>href</code> or a click handler</span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I hear the heading and content in visual order.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">mobile screen reader test 1</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+    <label id="card-srm-2">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when mobile screen reader test 2 passes" aria-describedby="card-srm-2-desc">
+        <span id="card-srm-2-desc" class="nysa11y checkbox__label checkbox__title">WHEN I swipe to a card that has an <code>href</code></span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I hear one link whose name starts with the card heading.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">mobile screen reader test 2</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+    <label id="card-srm-3">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when mobile screen reader test 3 passes" aria-describedby="card-srm-3-desc">
+        <span id="card-srm-3-desc" class="nysa11y checkbox__label checkbox__title">WHEN I double-tap with a card that has a click handler in focus</span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I hear the card's action runs.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">mobile screen reader test 3</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+        
+    </section>
+    
+    
+    
+    <section class="test-voice checkbox__tile">
+        <h3 id="voice">Voice</h3>
+        
+        <p>
+            <a href="https://support.microsoft.com/en-us/topic/get-started-with-voice-access-bd2aa2dc-46c2-486c-93ae-3d75f7d053a4" target="_blank">Voice Access</a>
+            is part of the Windows OS, and
+            <a href="https://support.apple.com/guide/mac-help/get-started-with-voice-control-mchl1a04f324/mac" target="_blank">Voice Control</a>
+            is part of macOS.
+        </p>
+        
+    
+    <label id="card-voice-1">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when voice test 1 passes" aria-describedby="card-voice-1-desc">
+        <span id="card-voice-1-desc" class="nysa11y checkbox__label checkbox__title">WHEN I use a voice control system and I command, <q>Click <em>card heading</em></q> for a card that has an <code>href</code> or a click handler</span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li><mark>If <em>card heading</em> is recognized as unique, or identified via a multiple match workflow</mark></li>
+                
+                <li>THEN I see the card's link or action runs.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">voice test 1</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+        
+    </section>
+    
+    
+    
+    <section class="test-zoom checkbox__tile">
+        <h3 id="zoom">Zoom</h3>
+        
+        <h4 class="nys-font-h6" id="test-text-resize-by-modifying-browser-settings">
+            Test <a target="_blank" href="https://www.w3.org/WAI/WCAG22/quickref/#resize-text">Text Resize</a>
+            by modifying browser settings.
+        </h4>
+        <ul>
+            <li>
+                In Chrome-based browsers, go to Settings &rarr; Appearance &rarr; Font size. Select "very large."
+            </li>
+            <li>
+                In FireFox, go to Settings &rarr; Accessibility &rarr; Default zoom. Select "200%" and mark the checkbox "Zoom text only."
+            </li>
+        </ul>
+        <h4 class="nys-font-h6" id="test-reflow-with-browser-devtools">
+            Test <a target="_blank" href="https://www.w3.org/WAI/WCAG22/quickref/#reflow">Reflow</a>
+            with browser devtools.
+        </h4>
+        <ul>
+            <li>
+                In <a href="https://firefox-source-docs.mozilla.org/devtools-user/responsive_design_mode/" target="_blank">Firefox</a>, open the toolbar menu button &rarr; More tools &rarr; Web Developer tools <em>or</em> <kbd>Ctrl <span aria-hidden="true">/</span><span class="sr-only">on windows or on mac</span> Cmd</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> &rarr; Responsive Design Mode <em>or</em> <kbd>Ctrl <span aria-hidden="true">/</span><span class="sr-only">on windows or on mac</span> Cmd</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>.
+            </li>
+            <li>
+                In <a href="https://developer.chrome.com/docs/devtools/device-mode#open_the_device_toolbar" target="_blank">Chrome-based browsers</a>, open the toolbar menu button &rarr; More tools &rarr; Developer tools <em>or</em> <kbd>Ctrl <span aria-hidden="true">/</span><span class="sr-only">on windows or on mac</span> Cmd</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> &rarr; Toggle Device Toolbar <em>or</em> <kbd>Ctrl <span aria-hidden="true">/</span><span class="sr-only">on windows or on mac</span> Cmd</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>.
+            </li>
+            <li>
+                Finally, set dimensions to "responsive," "320 width by 256 height," and "landscape" orientation.
+            </li>
+        </ul>
+        
+    
+    <label id="card-zoom-1">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when zoom test 1 passes" aria-describedby="card-zoom-1-desc">
+        <span id="card-zoom-1-desc" class="nysa11y checkbox__label checkbox__title">WHEN a row of cards is in view and I use various means to magnify the screen to 200%</span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I see each card's heading and text without truncation or overlap.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">zoom test 1</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+    <label id="card-zoom-2">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when zoom test 2 passes" aria-describedby="card-zoom-2-desc">
+        <span id="card-zoom-2-desc" class="nysa11y checkbox__label checkbox__title">WHEN I magnify the screen to 400% at 1280 pixels wide</span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I see the cards in one column, with media, text, and footer in order, without horizontal scrolling.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">zoom test 2</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+    <label id="card-zoom-3">
+        <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when zoom test 3 passes" aria-describedby="card-zoom-3-desc">
+        <span id="card-zoom-3-desc" class="nysa11y checkbox__label checkbox__title">WHEN I turn on a Windows contrast theme (forced colors) and view a card that has an <code>href</code></span>
+        <div class="nysa11y checkbox__more">
+            <ul>
+                
+                <li>THEN I see the card's boundary.</li>
+                
+                <li>THEN I see the focus indicator around the whole card when it has keyboard focus.</li>
+                
+            </ul>
+            <mark class="subhead">
+                <span class="sr-only">zoom test 3</span>
+                <nys-badge label="to do" intent="warning" prefixIcon="">
+                </nys-badge>
+            </mark>
+        </div>
+    </label>
+    
+        
+    </section>
+    
+    
+
+    
+    <section id="design-checklist" class="wcag checkbox__tile">
+        <h2 id="use-this-checklist-at-the-design-stage">Use this checklist at the design stage</h2>
+        <p>
+            This checklist breaks down the specific design and interaction requirements behind the tests above,
+            organized by disability type so you can see exactly who each requirement serves and what it means in practice.
+            Each item links to the related
+            <a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank">WCAG 2.2 resources</a>.
+        </p>
+        
+        
+        <h3 id="blindness">blindness</h3>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when blindness requirement 1 is ensured" aria-describedby="card-blindness-1-desc">
+            <span id="card-blindness-1-desc" class="nysa11y checkbox__label checkbox__title">Set headingLevel so card headings fit the page outline; the default is h2</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships" target="_blank">
+                    1.3.1 Info and Relationships (A)
+                </a>
+            </div>
+            
+        </label>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when blindness requirement 2 is ensured" aria-describedby="card-blindness-2-desc">
+            <span id="card-blindness-2-desc" class="nysa11y checkbox__label checkbox__title">Media images have alt text, or empty alt when decorative</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content" target="_blank">
+                    1.1.1 Non-text Content (A)
+                </a>
+            </div>
+            
+        </label>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when blindness requirement 3 is ensured" aria-describedby="card-blindness-3-desc">
+            <span id="card-blindness-3-desc" class="nysa11y checkbox__label checkbox__title">Don&#39;t put links or buttons in a card that has an href or a click handler</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value" target="_blank">
+                    4.1.2 Name, Role, Value (A)
+                </a>
+            </div>
+            
+        </label>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when blindness requirement 4 is ensured" aria-describedby="card-blindness-4-desc">
+            <span id="card-blindness-4-desc" class="nysa11y checkbox__label checkbox__title">Each card has one link target, not repeated links to the same destination</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context" target="_blank">
+                    2.4.4 Link Purpose (In Context) (A)
+                </a>
+            </div>
+            
+        </label>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when blindness requirement 5 is ensured" aria-describedby="card-blindness-5-desc">
+            <span id="card-blindness-5-desc" class="nysa11y checkbox__label checkbox__title">The media-accent date reads in a logical place, next to the content it belongs to</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence" target="_blank">
+                    1.3.2 Meaningful Sequence (A)
+                </a>
+            </div>
+            
+        </label>
+        
+        
+        
+        
+        <h3 id="cognitive">cognitive</h3>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when cognitive requirement 1 is ensured" aria-describedby="card-cognitive-1-desc">
+            <span id="card-cognitive-1-desc" class="nysa11y checkbox__label checkbox__title">Headings and footer links say where they go, such as &quot;Find a DMV office&quot; instead of &quot;Read more&quot;</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context" target="_blank">
+                    2.4.4 Link Purpose (In Context) (A)
+                </a>
+            </div>
+            
+        </label>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when cognitive requirement 2 is ensured" aria-describedby="card-cognitive-2-desc">
+            <span id="card-cognitive-2-desc" class="nysa11y checkbox__label checkbox__title">Cards in a group use a consistent structure</span>
+            
+        </label>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when cognitive requirement 3 is ensured" aria-describedby="card-cognitive-3-desc">
+            <span id="card-cognitive-3-desc" class="nysa11y checkbox__label checkbox__title">Card heading, subheading, and description don&#39;t clip with increased text spacing</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing" target="_blank">
+                    1.4.12 Text Spacing (AA)
+                </a>
+            </div>
+            
+        </label>
+        
+        
+        
+        
+        <h3 id="color-perception">color perception</h3>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when color perception requirement 1 is ensured" aria-describedby="card-color-perception-1-desc">
+            <span id="card-color-perception-1-desc" class="nysa11y checkbox__label checkbox__title">An interactive card is identifiable without color, such as by border, shadow, or heading style</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color" target="_blank">
+                    1.4.1 Use of Color (A)
+                </a>
+            </div>
+            
+        </label>
+        
+        
+        
+        
+        
+        
+        <h3 id="low-vision">low vision</h3>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when low vision requirement 1 is ensured" aria-describedby="card-low-vision-1-desc">
+            <span id="card-low-vision-1-desc" class="nysa11y checkbox__label checkbox__title">Preheading, heading, subheading, and description text have a 4.5:1 minimum contrast ratio against the card background</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum" target="_blank">
+                    1.4.3 Contrast (Minimum) (AA)
+                </a>
+            </div>
+            
+        </label>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when low vision requirement 2 is ensured" aria-describedby="card-low-vision-2-desc">
+            <span id="card-low-vision-2-desc" class="nysa11y checkbox__label checkbox__title">The media-accent date text has a 4.5:1 minimum contrast ratio against its background</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum" target="_blank">
+                    1.4.3 Contrast (Minimum) (AA)
+                </a>
+            </div>
+            
+        </label>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when low vision requirement 3 is ensured" aria-describedby="card-low-vision-3-desc">
+            <span id="card-low-vision-3-desc" class="nysa11y checkbox__label checkbox__title">The border of an interactive card has a 3:1 minimum contrast ratio against the page background</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast" target="_blank">
+                    1.4.11 Non-text Contrast (AA)
+                </a>
+            </div>
+            
+        </label>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when low vision requirement 4 is ensured" aria-describedby="card-low-vision-4-desc">
+            <span id="card-low-vision-4-desc" class="nysa11y checkbox__label checkbox__title">Cards reflow at 320 CSS pixels wide without horizontal scrolling</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow" target="_blank">
+                    1.4.10 Reflow (AA)
+                </a>
+            </div>
+            
+        </label>
+        
+        
+        
+        
+        <h3 id="motor">motor</h3>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when motor requirement 1 is ensured" aria-describedby="card-motor-1-desc">
+            <span id="card-motor-1-desc" class="nysa11y checkbox__label checkbox__title">A card with an href or a click handler works with a keyboard</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard" target="_blank">
+                    2.1.1 Keyboard (A)
+                </a>
+            </div>
+            
+        </label>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when motor requirement 2 is ensured" aria-describedby="card-motor-2-desc">
+            <span id="card-motor-2-desc" class="nysa11y checkbox__label checkbox__title">The accessible name of an interactive card contains its visible heading text</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/label-in-name" target="_blank">
+                    2.5.3 Label in Name (A)
+                </a>
+            </div>
+            
+        </label>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when motor requirement 3 is ensured" aria-describedby="card-motor-3-desc">
+            <span id="card-motor-3-desc" class="nysa11y checkbox__label checkbox__title">An interactive card shows a visible focus indicator around the whole card</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible" target="_blank">
+                    2.4.7 Focus Visible (AA)
+                </a>
+            </div>
+            
+        </label>
+        
+        <label>
+            <input type="checkbox" class="nysa11y checkbox" data-component="checkbox" data-html="native" aria-label="Mark when motor requirement 4 is ensured" aria-describedby="card-motor-4-desc">
+            <span id="card-motor-4-desc" class="nysa11y checkbox__label checkbox__title">The card focus indicator has a 3:1 minimum contrast ratio against the card and the page background</span>
+            
+            <div class="nysa11y checkbox__more">
+                <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast" target="_blank">
+                    1.4.11 Non-text Contrast (AA)
+                </a>
+            </div>
+            
+        </label>
+        
+        
+        
+    </section>
+    
+
+    <section class="contact-points">
+    <a class="card card--horizontal" href="https://teams.microsoft.com/l/team/19%3AsOgJ0qBW2ZBGB9h8LxC37mmdQJKwOfLdAmwsOEDD5cY1%40thread.tacv2/conversations?groupId=e9810b17-e32f-499d-a5b0-192e4adcdce3&tenantId=f46cb8ea-7900-4d10-8ceb-80e8c1c81ee7" aria-label="NYS Digital Accessibility MS Teams channel">
+        <div class="card__inner">
+            <div class="card__media card__media--thin">
+                <img src="/assets/img/teams-channel.svg" aria-hidden="true">
+            </div>
+            <div class="card__content">
+                <div class="card__title">
+                    NYS Digital Accessibility MS Teams channel
+                </div>
+                <div class="card__desc">
+                    Have a quick question or need immediate guidance? Jump into our Microsoft Teams channel to chat with the team in real-time.
+                    <p></p>
+                    <nys-badge label="For NYS staff" prefixIcon="lock_filled"></nys-badge>
+                </div>
+            </div>
+        </div>
+    </a>
+    <a class="card card--horizontal" href="https://github.com/ITS-HCD/nysds/issues" aria-label="Report a bug on GitHub">
+        <div class="card__inner">
+            <div class="card__media card__media--thin">
+                <img src="/assets/img/report-bug.svg" aria-hidden="true">
+            </div>
+            <div class="card__content">
+                <div class="card__title">
+                    Report a bug on GitHub
+                </div>
+                <div class="card__desc">
+                    Spotted an issue or a visual glitch? Open a GitHub ticket with a clear description and reproduction steps so we can squash it.
+                    <p></p>
+                    <nys-badge label="Requires a GitHub account"></nys-badge>
+                </div>
+            </div>
+        </div>
+    </a>
+</section>
+
+</article>
+
+    
+  <div class="edit-page-link" data-pagefind-ignore="all">
+    <p><a href="https://github.com/its-hcd/nysds-site/edit/main/src/content/components/a11y-tests.njk">Edit this page on GitHub</a> (Permissions required)</p>
+    <p>Last updated: December 30, 2026</p>
+  </div>
+
+  </div>
+  <aside class="nys-desktop:nys-grid-col-2 nys-order-0 nys-desktop:nys-order-1">
+    <div class="onpage-nav" data-pagefind-ignore="all">
+  <nys-onthispage></nys-onthispage>
+</div>
+
+  </aside>
+</div>
+</div>
+
+
+  </main>
+  <nys-backtotop id="backtotop-demo"></nys-backtotop>
+  
+  <nys-globalfooter agencyName="NYS Design System" agencySubheading="NYS Office of Information Technology Services">
+  <ul data-pagefind-ignore="all">
+    <li><span>Learn More</span>
+      <ul>
+        <li><a href="/get-started/" title="Get started using the NYS Design System.">Get Started</a></li>
+        <li><a href="/foundations/" title="Learn about the foundations of the design system.">Foundations</a></li>
+        <li><a href="/components/" title="Explore the web components.">Components</a></li>
+        <li><a href="/foundations/accessibility/" title="Learn about accessibility on this site.">Accessibility</a></li>
+      </ul>
+    </li>
+    <li><span>Resources</span>
+      <ul>
+        <li><a href="https://github.com/ITS-HCD/nysds" title="Visit the NYS Design System GitHub repository.">GitHub <nys-icon name="open_in_new" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+        <li><a href="https://www.npmjs.com/org/nysds" title="Explore NYS Design System NPM packages.">NPM Packages <nys-icon name="open_in_new" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+        <li><a href="https://www.figma.com/community/file/1574803287825265318/new-york-state-design-system" title="Access the NYS Design System Figma library.">Community Figma <nys-icon name="language" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+        <li><a href="https://github.com/ITS-HCD/nysds-fonts" title="Visit the NYS Design System Fonts GitHub repository.">Fonts GitHub <nys-icon name="lock_filled" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+        <li><a href="https://www.figma.com/design/U2QpuSUXRTxbgG64Fzi9bu/%F0%9F%92%A0-NYS-Design-System" title="Access the NYS Design System Figma library.">ITS Figma <nys-icon name="lock_filled" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+      </ul>
+    </li>
+  </ul>
+</nys-globalfooter>
+
+  <nys-unavfooter></nys-unavfooter>
+
+  <script src="https://designsystem.ny.gov/assets/js/vendor/nysds.js"></script>
+<script src="https://designsystem.ny.gov/assets/js/nysds-site.js"></script>
+
+
+
+  
+  </body>
+</html>

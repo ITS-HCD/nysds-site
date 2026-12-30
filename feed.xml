@@ -94,6 +94,12 @@
 <p>If you set <code>showError</code> yourself, it now stays on until you turn it off. Previously, a component's own validation could clear it, for example when a user filled in a required nys-textinput. If you set <code>showError</code> in your code, make sure you also set it to false once the error is resolved. Resetting the form also clears it.</p>
 <p>If you don't set <code>showError</code>, nothing changes. Built-in validation still shows and clears its own errors.</p>
 <p>Note: <code>showError</code> only controls the error display. It doesn't make a field invalid or block form submission.</p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/robert-chen.jpg"></nys-avatar>
+    <a href="https://github.com/novacat35">Robert Chen</a> fixed the bug.
+  </div>
+</div>
 <h2>Official “Emmons” release song</h2>
 <p><nys-video videourl="https://www.youtube.com/watch?v=pRgHYWOtqqc" size="md" titleText="Angine de Poitrine - Fabienk"></nys-video></p>
 <h2>Bug fixes</h2>
@@ -200,6 +206,12 @@
 <p>If you set <code>showError</code> yourself, it now stays on until you turn it off. Previously, a component's own validation could clear it, for example when a user filled in a required nys-textinput. If you set <code>showError</code> in your code, make sure you also set it to false once the error is resolved. Resetting the form also clears it.</p>
 <p>If you don't set <code>showError</code>, nothing changes. Built-in validation still shows and clears its own errors.</p>
 <p>Note: <code>showError</code> only controls the error display. It doesn't make a field invalid or block form submission.</p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/robert-chen.jpg"></nys-avatar>
+    <a href="https://github.com/novacat35">Robert Chen</a> fixed the bug.
+  </div>
+</div>
 <h2>Official “Emmons” release song</h2>
 <p><nys-video videourl="https://www.youtube.com/watch?v=pRgHYWOtqqc" size="md" titleText="Angine de Poitrine - Fabienk"></nys-video></p>
 <h2>Bug fixes</h2>

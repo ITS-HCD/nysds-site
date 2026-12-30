@@ -26,7 +26,7 @@
 <meta property="og:logo" content="https://designsystem.ny.gov/assets/img/nysds-logo-mark.png">
 <meta name="google-site-verification" content="3HnIZEb3eGAR0wp23L9DnHO-pVHPXkewO5BuVaXlrSk">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://designsystem.ny.gov/"},{"@type":"ListItem","position":2,"name":"About the NYSDS","item":"https://designsystem.ny.gov/about/"},{"@type":"ListItem","position":3,"name":"Updates","item":"https://designsystem.ny.gov/about/updates/"},{"@type":"ListItem","position":4,"name":"NYS Design System Release 1.25.0 “Emmons”","item":"https://designsystem.ny.gov/about/updates/1.25.0-release/"}]},{"@type":"BlogPosting","headline":"NYS Design System Release 1.25.0 “Emmons”","description":"We're wrapping up 2026 with our last release of the year. Take the 2026 Wrapped quiz to see what component you are. Badge now supports any icon from any library (looking at you material, and font awesome). Bug fixes for Angular and a new placeholder property for \u003cnys-select>. We also upgraded our design tokens to the official DTCG format.\n","datePublished":"2026-12-29T00:00:00.000Z","dateModified":"2026-12-30T10:36:49-05:00","author":{"@type":"Person","name":"Eric Steinborn"},"image":"https://designsystem.ny.gov/assets/i/2026/release-1.25.0.png","mainEntityOfPage":"https://designsystem.ny.gov/about/updates/1.25.0-release/","isPartOf":{"@id":"https://designsystem.ny.gov/#website"},"publisher":{"@type":"GovernmentOrganization","@id":"https://its.ny.gov/#organization","name":"New York State Office of Information Technology Services","alternateName":"NYS ITS","url":"https://its.ny.gov/","parentOrganization":{"@type":"GovernmentOrganization","name":"State of New York","url":"https://www.ny.gov/"}}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://designsystem.ny.gov/"},{"@type":"ListItem","position":2,"name":"About the NYSDS","item":"https://designsystem.ny.gov/about/"},{"@type":"ListItem","position":3,"name":"Updates","item":"https://designsystem.ny.gov/about/updates/"},{"@type":"ListItem","position":4,"name":"NYS Design System Release 1.25.0 “Emmons”","item":"https://designsystem.ny.gov/about/updates/1.25.0-release/"}]},{"@type":"BlogPosting","headline":"NYS Design System Release 1.25.0 “Emmons”","description":"We're wrapping up 2026 with our last release of the year. Take the 2026 Wrapped quiz to see what component you are. Badge now supports any icon from any library (looking at you material, and font awesome). Bug fixes for Angular and a new placeholder property for \u003cnys-select>. We also upgraded our design tokens to the official DTCG format.\n","datePublished":"2026-12-29T00:00:00.000Z","dateModified":"2026-12-30T13:46:18-05:00","author":{"@type":"Person","name":"Eric Steinborn"},"image":"https://designsystem.ny.gov/assets/i/2026/release-1.25.0.png","mainEntityOfPage":"https://designsystem.ny.gov/about/updates/1.25.0-release/","isPartOf":{"@id":"https://designsystem.ny.gov/#website"},"publisher":{"@type":"GovernmentOrganization","@id":"https://its.ny.gov/#organization","name":"New York State Office of Information Technology Services","alternateName":"NYS ITS","url":"https://its.ny.gov/","parentOrganization":{"@type":"GovernmentOrganization","name":"State of New York","url":"https://www.ny.gov/"}}}]}</script>
 
 
 <link href="https://designsystem.ny.gov/assets/css/vendor/nysds-full.min.css" rel="stylesheet"><link rel="preload" href="https://designsystem.ny.gov/assets/fonts/proximanova-regular.woff2" as="font" type="font/woff2" crossorigin="">
@@ -48,7 +48,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-30T18:18:59.983Z -->
+    <!-- Latest Build: 2026-12-30T20:45:44.491Z -->
   </head>
   
   <body class="single-page page-release-1.25.0 section-updates">
@@ -94,8 +94,8 @@
 
 
 <div class="nys-grid-container-widescreen">
-  <div class="nys-grid-row nys-grid-gap">
-    <div class="nys-desktop:nys-grid-col-10 nys-order-1 nys-desktop:nys-order-0">  
+  <div class="nys-grid-row nys-grid-gap nys-desktop:nys-grid-gap-x-400">
+    <div class="nys-desktop:nys-grid-col-10">  
     
       <section class="page-content">
 
@@ -216,6 +216,12 @@
 <p>If you set <code>showError</code> yourself, it now stays on until you turn it off. Previously, a component's own validation could clear it, for example when a user filled in a required nys-textinput. If you set <code>showError</code> in your code, make sure you also set it to false once the error is resolved. Resetting the form also clears it.</p>
 <p>If you don't set <code>showError</code>, nothing changes. Built-in validation still shows and clears its own errors.</p>
 <p>Note: <code>showError</code> only controls the error display. It doesn't make a field invalid or block form submission.</p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/robert-chen.jpg"></nys-avatar>
+    <a href="https://github.com/novacat35">Robert Chen</a> fixed the bug.
+  </div>
+</div>
 <h2 id="official-emmons-release-song">Official “Emmons” release song</h2>
 <p><nys-video videourl="https://www.youtube.com/watch?v=pRgHYWOtqqc" size="md" titleText="Angine de Poitrine - Fabienk"></nys-video></p>
 <h2 id="bug-fixes">Bug fixes</h2>

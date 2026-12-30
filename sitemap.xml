@@ -177,13 +177,13 @@
         </url>
         <url>
             <loc>https://designsystem.ny.gov/tokens/primitives/</loc>
-            <lastmod>2026-04-02T12:57:13-04:00</lastmod>
+            <lastmod>2026-12-29T09:09:59-05:00</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.5</priority>
         </url>
         <url>
             <loc>https://designsystem.ny.gov/tokens/other/</loc>
-            <lastmod>2026-04-02T11:05:36-04:00</lastmod>
+            <lastmod>2026-12-29T09:09:59-05:00</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.5</priority>
         </url>
@@ -423,37 +423,13 @@
         </url>
         <url>
             <loc>https://designsystem.ny.gov/components/table/</loc>
-            <lastmod>2026-12-07T15:01:05-05:00</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.5</priority>
-        </url>
-        <url>
-            <loc>https://designsystem.ny.gov/components/table/accessibility-tests/</loc>
-            <lastmod>2026-10-30T10:20:02-04:00</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.5</priority>
-        </url>
-        <url>
-            <loc>https://designsystem.ny.gov/components/table/accessibility-build/</loc>
-            <lastmod>2026-10-30T10:20:02-04:00</lastmod>
+            <lastmod>2026-12-14T12:53:06-05:00</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.5</priority>
         </url>
         <url>
             <loc>https://designsystem.ny.gov/components/tab/</loc>
-            <lastmod>2026-12-07T15:01:05-05:00</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.5</priority>
-        </url>
-        <url>
-            <loc>https://designsystem.ny.gov/components/tab/accessibility-tests/</loc>
-            <lastmod>2026-10-30T10:20:02-04:00</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.5</priority>
-        </url>
-        <url>
-            <loc>https://designsystem.ny.gov/components/tab/accessibility-build/</loc>
-            <lastmod>2026-10-30T10:20:02-04:00</lastmod>
+            <lastmod>2026-12-14T12:53:06-05:00</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.5</priority>
         </url>
@@ -501,19 +477,7 @@
         </url>
         <url>
             <loc>https://designsystem.ny.gov/components/modal/</loc>
-            <lastmod>2026-12-15T11:59:02-05:00</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.5</priority>
-        </url>
-        <url>
-            <loc>https://designsystem.ny.gov/components/modal/accessibility-tests/</loc>
-            <lastmod>2026-10-30T10:20:02-04:00</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.5</priority>
-        </url>
-        <url>
-            <loc>https://designsystem.ny.gov/components/modal/accessibility-build/</loc>
-            <lastmod>2026-10-30T10:20:02-04:00</lastmod>
+            <lastmod>2026-12-30T13:32:46-05:00</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.5</priority>
         </url>
@@ -591,19 +555,7 @@
         </url>
         <url>
             <loc>https://designsystem.ny.gov/components/breadcrumbs/</loc>
-            <lastmod>2026-12-15T11:59:02-05:00</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.5</priority>
-        </url>
-        <url>
-            <loc>https://designsystem.ny.gov/components/breadcrumbs/accessibility-tests/</loc>
-            <lastmod>2026-10-30T10:20:02-04:00</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.5</priority>
-        </url>
-        <url>
-            <loc>https://designsystem.ny.gov/components/breadcrumbs/accessibility-build/</loc>
-            <lastmod>2026-10-30T10:20:02-04:00</lastmod>
+            <lastmod>2026-12-30T13:32:46-05:00</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.5</priority>
         </url>
@@ -633,19 +585,223 @@
         </url>
         <url>
             <loc>https://designsystem.ny.gov/components/accordion/</loc>
-            <lastmod>2026-12-15T11:59:02-05:00</lastmod>
+            <lastmod>2026-12-30T13:32:46-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/video/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/verticalnav/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/unavheader/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/unavfooter/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/tooltip/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/toggle/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/textinput/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/textarea/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/table/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/tab/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/stepper/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/skipnav/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/select/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/radiobutton/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/processlist/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/pagination/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/onthispage/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/modal/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/iconlist/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/icon/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/globalheader/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/globalfooter/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/fileinput/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/dropdownmenu/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/divider/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/datepicker/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/combobox/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/checkbox/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/card/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/button/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/breadcrumbs/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/badge/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/backtotop/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/avatar/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.5</priority>
+        </url>
+        <url>
+            <loc>https://designsystem.ny.gov/components/alert/accessibility-tests/</loc>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.5</priority>
         </url>
         <url>
             <loc>https://designsystem.ny.gov/components/accordion/accessibility-tests/</loc>
-            <lastmod>2026-10-30T10:20:02-04:00</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.5</priority>
-        </url>
-        <url>
-            <loc>https://designsystem.ny.gov/components/accordion/accessibility-build/</loc>
-            <lastmod>2026-10-30T10:20:02-04:00</lastmod>
+            <lastmod>2026-12-14T12:47:58-05:00</lastmod>
             <changefreq>monthly</changefreq>
             <priority>0.5</priority>
         </url>
