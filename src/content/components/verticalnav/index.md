@@ -226,7 +226,7 @@ A `heading` is required for the vertical navigation. If a visible heading is not
 ### Page layout
 
 <nys-alert heading="Placement on desktop" type="info">
-  <p>On desktop, place the component in a left side column (for left-to-right languages). If the page also uses <code>&lt;nys-onthispage&gt;</code>, that goes in the right column. See its <a href="/components/onthispage/#page-layout">page layout</a>.</p>
+  <p>On desktop, place the component in a left side column (for left-to-right languages). If the page also uses <code>&lt;nys-onthispage&gt;</code>, that component goes in the right column. <a href="/components/onthispage/#page-layout">Read more about setting page layout</a>.</p>
 </nys-alert>
 <br/>
 <nys-alert heading="Always show this component on mobile and tablet" type="warning">
