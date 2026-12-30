@@ -378,7 +378,9 @@
   "nys-select": {
     "dos": [
       "Use when a user needs to select a single item from a dropdown list.",
-      "Use the `<option>` element to define options and the native `<optgroup>` to group them."
+      "Use the `<option>` element to define options and the native `<optgroup>` to group them.",
+      "Like a native `<select>`, the first enabled option is selected by default. Mark an option `selected` to start on a different one.",
+      "Use `placeholder` when there is no sensible default and the user must make a choice, such as nationality. It adds an empty first option, labeled with the attribute's text (`placeholder=\"Choose one\"`) or left blank when used as a bare attribute. Pair it with `required` so the empty option fails validation."
     ],
     "donts": [
       "Don't use when users need to select multiple items. Use a checkbox group instead.",
