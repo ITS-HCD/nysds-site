@@ -7,6 +7,225 @@
     <description>Guidelines, components, and tools for building digital services in New York State.</description>
     <language>en</language>
     <item>
+      <title>NYS Design System Release 1.25.0 “Emmons”</title>
+      <link>https://designsystem.ny.gov/about/updates/1.25.0-release/</link>
+      <description><![CDATA[<div class="snow-layer" aria-hidden="true">
+  <span class="flake" style="--x: 10vw; --size: 8px; --dur: 9s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 35vw; --size: 6px; --dur: 12s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 62vw; --size: 10px; --dur: 8s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 85vw; --size: 7px; --dur: 11s; --delay: -1s;"></span>
+  <span class="flake" style="--x: 20vw; --size: 11px; --dur: 8s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 55vw; --size: 12px; --dur: 7s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 75vw; --size: 13px; --dur: 6s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 99vw; --size: 14px; --dur: 12s; --delay: -1s;"></span>
+  <span class="flake" style="--x: 12vw; --size: 8px; --dur: 13s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 58vw; --size: 6px; --dur: 11s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 89vw; --size: 10px; --dur: 6s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 67vw; --size: 7px; --dur: 14s; --delay: -1s;"></span>
+  <span class="flake" style="--x: 56vw; --size: 11px; --dur: 10s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 69vw; --size: 12px; --dur: 11s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 96vw; --size: 13px; --dur: 9s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 39vw; --size: 14px; --dur: 15s; --delay: -1s;"></span>
+</div>
+<style>
+  .snow-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .flake {
+    position: absolute;
+    top: -16px;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--nys-color-theme-weak);
+    opacity: 0.85;
+    will-change: transform;
+    animation: fall var(--dur) linear var(--delay) infinite;
+  }
+  @keyframes fall {
+    to { transform: translate3d(24px, 105vh, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flake { animation: none; display: none; }
+  }
+</style>
+<nys-alert heading="BREAKING CHANGES in this release: 1.25.0" type="danger">
+  <p>This release strips out the backup translation provider from <strong>nys-unavheader</strong>. All new and existing translation requirements will be satisfied by using <a href="https://designsystem.ny.gov/components/unavheader">the official NYS Design System UNAV Header</a></p>
+  <p><a href="https://designsystem.ny.gov/about/updates/1.25.0-release/#breaking-changes">Read about other breaking changes in this release.</a></p>
+</nys-alert>
+<h2>Ho Ho Ho! 🎄 Merry “Emmons”-mas and Happy NY Year!</h2>
+<p>The winning vote during Office Hours was for naming this release “Emmons” after the 40<sup>th</sup> highest peak in New York: Mount Emmons. The mountain has an elevation of 4,040 ft (1,230 m). Thats 8,805 candy canes tall end to end. Or 53 Rockefeller Center trees (~75 ft each), topped with 5 Times Square balls. Three million lights, five tons of Waterford crystal, zero structural integrity.</p>
+<p>It is named for New York state geologist Ebenezer <s>Scrooge</s> Emmons, who gave the mountains the popular name &quot;Adirondacks&quot;, named at least five individual mountains, and made ascents of four during a survey of the region between 1837 and 1842.</p>
+<p>This is our last release named after an Adirondack high peak. Next year we'll unveil our next naming schema.</p>
+<p><a href="https://en.wikipedia.org/wiki/Mount_Emmons_(New_York)">Learn more about Mount Emmons <nys-icon name="open_in_new"></nys-icon></a></p>
+<h2>What NYS Design System component are you?</h2>
+<p>Take the quiz in our yearly &quot;Wrapped&quot; and learn how the design system improved over the last year. Plus you'll find out what NYS Design System component you are!</p>
+<p><a href="https://designsystem.ny.gov/2026-wrapped/">Take the 2026 wrapped NYS Design System quiz today!</a></p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/emily-gorelik.jpg"></nys-avatar>
+    <a href="https://github.com/emilygorelik">Emily Gorelik</a> wrapped up this year with a bow.
+  </div>
+</div>
+<h2>Badge now supports icons from external libraries</h2>
+<p>Now you can slot in an <code>&lt;nys-icon&gt;</code> into the badge component. This way it now supports displaying icons from another library.</p>
+<p><a href="https://designsystem.ny.gov/components/badge">Read the <code>&lt;nys-badge&gt;</code> docs to learn more.</a></p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/emily-gorelik.jpg"></nys-avatar>
+    <a href="https://github.com/emilygorelik">Emily Gorelik</a> supported this effort.
+  </div>
+</div>
+<h2><code>@nysds/tokens</code> is now Design Tokens Community Group JSON spec compliant</h2>
+<p>Our Design Tokens have always been a set of manually maintained, Terrazzo 0.x formatted, JSON files. This release upgrades to the latest 2025.10 specification published by the Design Tokens Community Group. The new tokens are Terrazzo 2.0 compatible and will be kept up to date with any updates to the DTCG spec.</p>
+<p><strong>NOTE:</strong> the @nysds/tokens package's tokens.json now stores colors and sizes as objects instead of strings, which breaks anyone importing @nysds/tokens directly. The CSS variables keep the same names and equivalent values.</p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/eric-steinborn.jpg"></nys-avatar>
+    <a href="https://github.com/esteinborn">Eric Steinborn</a> could've used more tokens.
+  </div>
+</div>
+<h2><code>showError</code> on form components</h2>
+<p>If you set <code>showError</code> yourself, it now stays on until you turn it off. Previously, a component's own validation could clear it, for example when a user filled in a required nys-textinput. If you set <code>showError</code> in your code, make sure you also set it to false once the error is resolved. Resetting the form also clears it.</p>
+<p>If you don't set <code>showError</code>, nothing changes. Built-in validation still shows and clears its own errors.</p>
+<p>Note: <code>showError</code> only controls the error display. It doesn't make a field invalid or block form submission.</p>
+<h2>Official “Emmons” release song</h2>
+<p><nys-video videourl="https://www.youtube.com/watch?v=pRgHYWOtqqc" size="md" titleText="Angine de Poitrine - Fabienk"></nys-video></p>
+<h2>Bug fixes</h2>
+<ul>
+<li>Angular fixes for <code>&lt;nys-skipnav&gt;</code> and <code>&lt;nys-textinput&gt;</code></li>
+<li>Updated all NPM modules with vulnerabilities. Sitting at 0 vulnerabilities as of 12/29/2026</li>
+<li>Blank option no longer default in <code>&lt;nys-select&gt;</code>, you can add a placeholder now.</li>
+</ul>
+<h2>Breaking changes</h2>
+<ul>
+<li>In this release: 1.25.0 - <strong>On Dec 31, 2026, ITS will no longer provide access to Smartling™ translation services.</strong> We have moved to a new translation provider, which <a href="https://designsystem.ny.gov/components/unavheader/#translate-key">we support in the <code>&lt;nys-unavheader&gt;</code></a>. Migration instructions for the translation provider can be found on the <a href="https://github.com/ITS-HCD/unav-next/blob/main/README.md">unav-next repo</a>. You can <a href="https://designsystem.ny.gov/about/contribute/">contact us with any questions you may have.</a></li>
+<li>In this release: 1.25.0 - ALL custom elements have now set their defaule <code>display</code> values to be the same as the base components. If you were overriding the display property for the custom elements, you can remove that workaround now. You should check your code and layouts when upgrading to ensure they still look like they should.</li>
+<li>In this release: 1.25.0 - <code>&lt;nys-select&gt;</code> no longer injects a blank option as the first option in the list. <a href="https://designsystem.ny.gov/components/select">Read how to customize the first option in a select list</a></li>
+</ul>
+<h2>Known issues</h2>
+<ul>
+<li>If you notice any issues, please add them to <a href="https://github.com/ITS-HCD/nysds/issues">our GitHub Issue Tracker</a></li>
+</ul>
+<h4>For full component updates, bug fixes, and the detailed changelog:</h4>
+<p><a href="https://github.com/ITS-HCD/nysds/releases/tag/v1.25.0">See the full developer release notes for v.1.25.0 →</a></p>
+]]></description>
+      <content><![CDATA[<div class="snow-layer" aria-hidden="true">
+  <span class="flake" style="--x: 10vw; --size: 8px; --dur: 9s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 35vw; --size: 6px; --dur: 12s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 62vw; --size: 10px; --dur: 8s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 85vw; --size: 7px; --dur: 11s; --delay: -1s;"></span>
+  <span class="flake" style="--x: 20vw; --size: 11px; --dur: 8s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 55vw; --size: 12px; --dur: 7s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 75vw; --size: 13px; --dur: 6s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 99vw; --size: 14px; --dur: 12s; --delay: -1s;"></span>
+  <span class="flake" style="--x: 12vw; --size: 8px; --dur: 13s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 58vw; --size: 6px; --dur: 11s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 89vw; --size: 10px; --dur: 6s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 67vw; --size: 7px; --dur: 14s; --delay: -1s;"></span>
+  <span class="flake" style="--x: 56vw; --size: 11px; --dur: 10s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 69vw; --size: 12px; --dur: 11s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 96vw; --size: 13px; --dur: 9s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 39vw; --size: 14px; --dur: 15s; --delay: -1s;"></span>
+</div>
+<style>
+  .snow-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .flake {
+    position: absolute;
+    top: -16px;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--nys-color-theme-weak);
+    opacity: 0.85;
+    will-change: transform;
+    animation: fall var(--dur) linear var(--delay) infinite;
+  }
+  @keyframes fall {
+    to { transform: translate3d(24px, 105vh, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flake { animation: none; display: none; }
+  }
+</style>
+<nys-alert heading="BREAKING CHANGES in this release: 1.25.0" type="danger">
+  <p>This release strips out the backup translation provider from <strong>nys-unavheader</strong>. All new and existing translation requirements will be satisfied by using <a href="https://designsystem.ny.gov/components/unavheader">the official NYS Design System UNAV Header</a></p>
+  <p><a href="https://designsystem.ny.gov/about/updates/1.25.0-release/#breaking-changes">Read about other breaking changes in this release.</a></p>
+</nys-alert>
+<h2>Ho Ho Ho! 🎄 Merry “Emmons”-mas and Happy NY Year!</h2>
+<p>The winning vote during Office Hours was for naming this release “Emmons” after the 40<sup>th</sup> highest peak in New York: Mount Emmons. The mountain has an elevation of 4,040 ft (1,230 m). Thats 8,805 candy canes tall end to end. Or 53 Rockefeller Center trees (~75 ft each), topped with 5 Times Square balls. Three million lights, five tons of Waterford crystal, zero structural integrity.</p>
+<p>It is named for New York state geologist Ebenezer <s>Scrooge</s> Emmons, who gave the mountains the popular name &quot;Adirondacks&quot;, named at least five individual mountains, and made ascents of four during a survey of the region between 1837 and 1842.</p>
+<p>This is our last release named after an Adirondack high peak. Next year we'll unveil our next naming schema.</p>
+<p><a href="https://en.wikipedia.org/wiki/Mount_Emmons_(New_York)">Learn more about Mount Emmons <nys-icon name="open_in_new"></nys-icon></a></p>
+<h2>What NYS Design System component are you?</h2>
+<p>Take the quiz in our yearly &quot;Wrapped&quot; and learn how the design system improved over the last year. Plus you'll find out what NYS Design System component you are!</p>
+<p><a href="https://designsystem.ny.gov/2026-wrapped/">Take the 2026 wrapped NYS Design System quiz today!</a></p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/emily-gorelik.jpg"></nys-avatar>
+    <a href="https://github.com/emilygorelik">Emily Gorelik</a> wrapped up this year with a bow.
+  </div>
+</div>
+<h2>Badge now supports icons from external libraries</h2>
+<p>Now you can slot in an <code>&lt;nys-icon&gt;</code> into the badge component. This way it now supports displaying icons from another library.</p>
+<p><a href="https://designsystem.ny.gov/components/badge">Read the <code>&lt;nys-badge&gt;</code> docs to learn more.</a></p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/emily-gorelik.jpg"></nys-avatar>
+    <a href="https://github.com/emilygorelik">Emily Gorelik</a> supported this effort.
+  </div>
+</div>
+<h2><code>@nysds/tokens</code> is now Design Tokens Community Group JSON spec compliant</h2>
+<p>Our Design Tokens have always been a set of manually maintained, Terrazzo 0.x formatted, JSON files. This release upgrades to the latest 2025.10 specification published by the Design Tokens Community Group. The new tokens are Terrazzo 2.0 compatible and will be kept up to date with any updates to the DTCG spec.</p>
+<p><strong>NOTE:</strong> the @nysds/tokens package's tokens.json now stores colors and sizes as objects instead of strings, which breaks anyone importing @nysds/tokens directly. The CSS variables keep the same names and equivalent values.</p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/eric-steinborn.jpg"></nys-avatar>
+    <a href="https://github.com/esteinborn">Eric Steinborn</a> could've used more tokens.
+  </div>
+</div>
+<h2><code>showError</code> on form components</h2>
+<p>If you set <code>showError</code> yourself, it now stays on until you turn it off. Previously, a component's own validation could clear it, for example when a user filled in a required nys-textinput. If you set <code>showError</code> in your code, make sure you also set it to false once the error is resolved. Resetting the form also clears it.</p>
+<p>If you don't set <code>showError</code>, nothing changes. Built-in validation still shows and clears its own errors.</p>
+<p>Note: <code>showError</code> only controls the error display. It doesn't make a field invalid or block form submission.</p>
+<h2>Official “Emmons” release song</h2>
+<p><nys-video videourl="https://www.youtube.com/watch?v=pRgHYWOtqqc" size="md" titleText="Angine de Poitrine - Fabienk"></nys-video></p>
+<h2>Bug fixes</h2>
+<ul>
+<li>Angular fixes for <code>&lt;nys-skipnav&gt;</code> and <code>&lt;nys-textinput&gt;</code></li>
+<li>Updated all NPM modules with vulnerabilities. Sitting at 0 vulnerabilities as of 12/29/2026</li>
+<li>Blank option no longer default in <code>&lt;nys-select&gt;</code>, you can add a placeholder now.</li>
+</ul>
+<h2>Breaking changes</h2>
+<ul>
+<li>In this release: 1.25.0 - <strong>On Dec 31, 2026, ITS will no longer provide access to Smartling™ translation services.</strong> We have moved to a new translation provider, which <a href="https://designsystem.ny.gov/components/unavheader/#translate-key">we support in the <code>&lt;nys-unavheader&gt;</code></a>. Migration instructions for the translation provider can be found on the <a href="https://github.com/ITS-HCD/unav-next/blob/main/README.md">unav-next repo</a>. You can <a href="https://designsystem.ny.gov/about/contribute/">contact us with any questions you may have.</a></li>
+<li>In this release: 1.25.0 - ALL custom elements have now set their defaule <code>display</code> values to be the same as the base components. If you were overriding the display property for the custom elements, you can remove that workaround now. You should check your code and layouts when upgrading to ensure they still look like they should.</li>
+<li>In this release: 1.25.0 - <code>&lt;nys-select&gt;</code> no longer injects a blank option as the first option in the list. <a href="https://designsystem.ny.gov/components/select">Read how to customize the first option in a select list</a></li>
+</ul>
+<h2>Known issues</h2>
+<ul>
+<li>If you notice any issues, please add them to <a href="https://github.com/ITS-HCD/nysds/issues">our GitHub Issue Tracker</a></li>
+</ul>
+<h4>For full component updates, bug fixes, and the detailed changelog:</h4>
+<p><a href="https://github.com/ITS-HCD/nysds/releases/tag/v1.25.0">See the full developer release notes for v.1.25.0 →</a></p>
+]]></content>
+      <pubDate>Tue, 29 Dec 2026 24:00:00 GMT</pubDate>
+      <dc:creator>NYS ITS Design System Team</dc:creator>
+      <guid>https://designsystem.ny.gov/about/updates/1.25.0-release/</guid>
+    </item>
+    <item>
       <title>NYS Design System Release 1.24.2 “Cliff”</title>
       <link>https://designsystem.ny.gov/about/updates/1.24.2-release/</link>
       <description><![CDATA[<nys-alert heading="BREAKING CHANGES coming in 1.25.0" type="danger">

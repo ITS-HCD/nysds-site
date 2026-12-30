@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NYS Design System Release 1.25.0 “Emmons” - New York State Design System</title>
+
+<meta name="description" content="We&#39;re wrapping up 2026 with our last release of the year. Take the 2026 Wrapped quiz to see what component you are. Badge now supports any icon from any library (looking at you material, and font awesome). Bug fixes for Angular and a new placeholder property for &lt;nys-select&gt;. We also upgraded our design tokens to the official DTCG format.
+">
+<link rel="canonical" href="https://designsystem.ny.gov/about/updates/1.25.0-release/">
+<link rel="icon" type="image/svg+xml" href="https://designsystem.ny.gov/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="https://designsystem.ny.gov/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="NYSDS">
+
+<meta property="og:title" content="NYS Design System Release 1.25.0 “Emmons”">
+<meta property="og:site_name" content="New York State Design System">
+<meta property="og:url" content="https://designsystem.ny.gov/about/updates/1.25.0-release/">
+<meta property="og:description" content="We&#39;re wrapping up 2026 with our last release of the year. Take the 2026 Wrapped quiz to see what component you are. Badge now supports any icon from any library (looking at you material, and font awesome). Bug fixes for Angular and a new placeholder property for &lt;nys-select&gt;. We also upgraded our design tokens to the official DTCG format.
+">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+
+<meta property="og:image" content="https://designsystem.ny.gov/assets/i/2026/release-1.25.0.png">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:logo" content="https://designsystem.ny.gov/assets/img/nysds-logo-mark.png">
+<meta name="google-site-verification" content="3HnIZEb3eGAR0wp23L9DnHO-pVHPXkewO5BuVaXlrSk">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://designsystem.ny.gov/"},{"@type":"ListItem","position":2,"name":"About the NYSDS","item":"https://designsystem.ny.gov/about/"},{"@type":"ListItem","position":3,"name":"Updates","item":"https://designsystem.ny.gov/about/updates/"},{"@type":"ListItem","position":4,"name":"NYS Design System Release 1.25.0 “Emmons”","item":"https://designsystem.ny.gov/about/updates/1.25.0-release/"}]},{"@type":"BlogPosting","headline":"NYS Design System Release 1.25.0 “Emmons”","description":"We're wrapping up 2026 with our last release of the year. Take the 2026 Wrapped quiz to see what component you are. Badge now supports any icon from any library (looking at you material, and font awesome). Bug fixes for Angular and a new placeholder property for \u003cnys-select>. We also upgraded our design tokens to the official DTCG format.\n","datePublished":"2026-12-29T00:00:00.000Z","dateModified":"2026-12-30T10:36:49-05:00","author":{"@type":"Person","name":"Eric Steinborn"},"image":"https://designsystem.ny.gov/assets/i/2026/release-1.25.0.png","mainEntityOfPage":"https://designsystem.ny.gov/about/updates/1.25.0-release/","isPartOf":{"@id":"https://designsystem.ny.gov/#website"},"publisher":{"@type":"GovernmentOrganization","@id":"https://its.ny.gov/#organization","name":"New York State Office of Information Technology Services","alternateName":"NYS ITS","url":"https://its.ny.gov/","parentOrganization":{"@type":"GovernmentOrganization","name":"State of New York","url":"https://www.ny.gov/"}}}]}</script>
+
+
+<link href="https://designsystem.ny.gov/assets/css/vendor/nysds-full.min.css" rel="stylesheet"><link rel="preload" href="https://designsystem.ny.gov/assets/fonts/proximanova-regular.woff2" as="font" type="font/woff2" crossorigin="">
+<link href="https://designsystem.ny.gov/assets/fonts/nysds-fonts.css" rel="stylesheet">
+<link href="https://designsystem.ny.gov/pagefind/pagefind-ui.css" rel="stylesheet">
+<link href="https://designsystem.ny.gov/assets/css/prism-theme.css" rel="stylesheet">
+<link href="https://designsystem.ny.gov/assets/css/nysds-site.css" rel="stylesheet">
+
+
+
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-M4JYBJ7BZY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+
+  gtag('config', 'G-M4JYBJ7BZY');
+</script>
+
+    
+    <!-- Latest Build: 2026-12-30T18:18:59.983Z -->
+  </head>
+  
+  <body class="single-page page-release-1.25.0 section-updates">
+  <nys-skipnav></nys-skipnav>
+  <nys-unavheader translateKey="FEMUycIHVVN4N" searchUrl="/search/?q="></nys-unavheader>
+
+
+  <nys-globalheader appName="NYS Design System" homepageLink="/">
+  <ul data-pagefind-ignore="all">
+    <li class=""><a href="/get-started" title="Get Started">Get Started</a></li>
+    <li class=""><a href="/foundations" title="Foundations">Foundations</a></li>
+    <li class=""><a href="/tokens" title="Token Reference">Tokens</a></li>
+    <li class=""><a href="/utilities" title="Utilities">Utilities</a></li>
+    <li class=""><a href="/components" title="Components">Components</a></li>
+    <li class=""><a href="/learn" title="NYS Design System Video Series">Learn</a></li>
+    <li class=""><a href="/about" title="About the NYS Design System">About</a></li>
+    <li class=" site-header__item--active"><a href="/about/updates" title="Whatʼs New">Whatʼs New</a></li>
+  </ul>
+</nys-globalheader>
+
+
+<div class="section-header" data-pagefind-ignore="all">
+    <div class="section-header__inner nys-grid-container-widescreen">
+        <div class="nys-grid-row">
+            <div class="section-header__title">
+                Updates
+            </div>
+            <div class="section-header__media">
+                    <img src="https://designsystem.ny.gov/assets/img/sections/section-updates.svg" alt="Updates section header" width="578" height="145">
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+  <main role="main" id="main-content" data-pagefind-body="">
+  
+      
+
+
+
+
+<div class="nys-grid-container-widescreen">
+  <div class="nys-grid-row nys-grid-gap">
+    <div class="nys-desktop:nys-grid-col-10 nys-order-1 nys-desktop:nys-order-0">  
+    
+      <section class="page-content">
+
+        <header class="page-header"><h1 class="page-title" id="nys-design-system-release-1-25-0-emmons">
+            <span class="release-mark" aria-hidden="true"></span>NYS Design System Release 1.25.0 “Emmons”
+          </h1><p class="page-subtitle">We&#39;re wrapping up 2026 with our last release of the year. Take the 2026 Wrapped quiz to see what component you are. Badge now supports any icon from any library (looking at you material, and font awesome). Bug fixes for Angular and a new placeholder property for &lt;nys-select&gt;. We also upgraded our design tokens to the official DTCG format.
+</p><div class="page-meta">
+            
+            <div class="page-author">
+              <nys-avatar image="/assets/img/authors/eric-steinborn.jpg"></nys-avatar>
+              <span class="page-author__name">Eric Steinborn</span>
+            </div>
+            <time class="page-meta__date" datetime="2026-12-29T00:00:00.000Z">December 29, 2026</time>
+            <div class="page-meta__readtime">4 min read time</div>
+            
+          </div>
+          <div class="nys-grid-col">        
+        <ul class="nys-margin-t-200 taglist" data-pagefind-ignore="all">
+          
+            
+              <li><nys-badge label="release"></nys-badge></li>
+            
+          
+            
+              <li><nys-badge label="BREAKING CHANGES" intent="error" prefixIcon=""></nys-badge></li>
+            
+          
+            
+              <li><nys-badge label="Emmons"></nys-badge></li>
+            
+          
+        </ul>
+        </div>
+        </header>
+
+        <div class="snow-layer" aria-hidden="true">
+  <span class="flake" style="--x: 10vw; --size: 8px; --dur: 9s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 35vw; --size: 6px; --dur: 12s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 62vw; --size: 10px; --dur: 8s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 85vw; --size: 7px; --dur: 11s; --delay: -1s;"></span>
+  <span class="flake" style="--x: 20vw; --size: 11px; --dur: 8s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 55vw; --size: 12px; --dur: 7s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 75vw; --size: 13px; --dur: 6s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 99vw; --size: 14px; --dur: 12s; --delay: -1s;"></span>
+  <span class="flake" style="--x: 12vw; --size: 8px; --dur: 13s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 58vw; --size: 6px; --dur: 11s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 89vw; --size: 10px; --dur: 6s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 67vw; --size: 7px; --dur: 14s; --delay: -1s;"></span>
+  <span class="flake" style="--x: 56vw; --size: 11px; --dur: 10s; --delay: -2s;"></span>
+  <span class="flake" style="--x: 69vw; --size: 12px; --dur: 11s; --delay: -6s;"></span>
+  <span class="flake" style="--x: 96vw; --size: 13px; --dur: 9s; --delay: -4s;"></span>
+  <span class="flake" style="--x: 39vw; --size: 14px; --dur: 15s; --delay: -1s;"></span>
+</div>
+<style>
+  .snow-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .flake {
+    position: absolute;
+    top: -16px;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--nys-color-theme-weak);
+    opacity: 0.85;
+    will-change: transform;
+    animation: fall var(--dur) linear var(--delay) infinite;
+  }
+  @keyframes fall {
+    to { transform: translate3d(24px, 105vh, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flake { animation: none; display: none; }
+  }
+</style>
+<nys-alert heading="BREAKING CHANGES in this release: 1.25.0" type="danger">
+  <p>This release strips out the backup translation provider from <strong>nys-unavheader</strong>. All new and existing translation requirements will be satisfied by using <a href="/components/unavheader">the official NYS Design System UNAV Header</a></p>
+  <p><a href="#breaking-changes">Read about other breaking changes in this release.</a></p>
+</nys-alert>
+<h2 id="ho-ho-ho-merry-emmons-mas-and-happy-ny-year">Ho Ho Ho! 🎄 Merry “Emmons”-mas and Happy NY Year!</h2>
+<p>The winning vote during Office Hours was for naming this release “Emmons” after the 40<sup>th</sup> highest peak in New York: Mount Emmons. The mountain has an elevation of 4,040 ft (1,230 m). Thats 8,805 candy canes tall end to end. Or 53 Rockefeller Center trees (~75 ft each), topped with 5 Times Square balls. Three million lights, five tons of Waterford crystal, zero structural integrity.</p>
+<p>It is named for New York state geologist Ebenezer <s>Scrooge</s> Emmons, who gave the mountains the popular name &quot;Adirondacks&quot;, named at least five individual mountains, and made ascents of four during a survey of the region between 1837 and 1842.</p>
+<p>This is our last release named after an Adirondack high peak. Next year we'll unveil our next naming schema.</p>
+<p><a href="https://en.wikipedia.org/wiki/Mount_Emmons_(New_York)">Learn more about Mount Emmons <nys-icon name="open_in_new"></nys-icon></a></p>
+<h2 id="what-nys-design-system-component-are-you">What NYS Design System component are you?</h2>
+<p>Take the quiz in our yearly &quot;Wrapped&quot; and learn how the design system improved over the last year. Plus you'll find out what NYS Design System component you are!</p>
+<p><a href="/2026-wrapped/">Take the 2026 wrapped NYS Design System quiz today!</a></p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/emily-gorelik.jpg"></nys-avatar>
+    <a href="https://github.com/emilygorelik">Emily Gorelik</a> wrapped up this year with a bow.
+  </div>
+</div>
+<h2 id="badge-now-supports-icons-from-external-libraries">Badge now supports icons from external libraries</h2>
+<p>Now you can slot in an <code>&lt;nys-icon&gt;</code> into the badge component. This way it now supports displaying icons from another library.</p>
+<p><a href="/components/badge">Read the <code>&lt;nys-badge&gt;</code> docs to learn more.</a></p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/emily-gorelik.jpg"></nys-avatar>
+    <a href="https://github.com/emilygorelik">Emily Gorelik</a> supported this effort.
+  </div>
+</div>
+<h2 id="nysds-tokens-is-now-design-tokens-community-group-json-spec-compliant"><code>@nysds/tokens</code> is now Design Tokens Community Group JSON spec compliant</h2>
+<p>Our Design Tokens have always been a set of manually maintained, Terrazzo 0.x formatted, JSON files. This release upgrades to the latest 2025.10 specification published by the Design Tokens Community Group. The new tokens are Terrazzo 2.0 compatible and will be kept up to date with any updates to the DTCG spec.</p>
+<p><strong>NOTE:</strong> the @nysds/tokens package's tokens.json now stores colors and sizes as objects instead of strings, which breaks anyone importing @nysds/tokens directly. The CSS variables keep the same names and equivalent values.</p>
+<div class="page-meta author-card">
+  <div class="page-author">
+    <nys-avatar image="/assets/img/authors/eric-steinborn.jpg"></nys-avatar>
+    <a href="https://github.com/esteinborn">Eric Steinborn</a> could've used more tokens.
+  </div>
+</div>
+<h2 id="showerror-on-form-components"><code>showError</code> on form components</h2>
+<p>If you set <code>showError</code> yourself, it now stays on until you turn it off. Previously, a component's own validation could clear it, for example when a user filled in a required nys-textinput. If you set <code>showError</code> in your code, make sure you also set it to false once the error is resolved. Resetting the form also clears it.</p>
+<p>If you don't set <code>showError</code>, nothing changes. Built-in validation still shows and clears its own errors.</p>
+<p>Note: <code>showError</code> only controls the error display. It doesn't make a field invalid or block form submission.</p>
+<h2 id="official-emmons-release-song">Official “Emmons” release song</h2>
+<p><nys-video videourl="https://www.youtube.com/watch?v=pRgHYWOtqqc" size="md" titleText="Angine de Poitrine - Fabienk"></nys-video></p>
+<h2 id="bug-fixes">Bug fixes</h2>
+<ul>
+<li>Angular fixes for <code>&lt;nys-skipnav&gt;</code> and <code>&lt;nys-textinput&gt;</code></li>
+<li>Updated all NPM modules with vulnerabilities. Sitting at 0 vulnerabilities as of 12/29/2026</li>
+<li>Blank option no longer default in <code>&lt;nys-select&gt;</code>, you can add a placeholder now.</li>
+</ul>
+<h2 id="breaking-changes">Breaking changes</h2>
+<ul>
+<li>In this release: 1.25.0 - <strong>On Dec 31, 2026, ITS will no longer provide access to Smartling™ translation services.</strong> We have moved to a new translation provider, which <a href="/components/unavheader/#translate-key">we support in the <code>&lt;nys-unavheader&gt;</code></a>. Migration instructions for the translation provider can be found on the <a href="https://github.com/ITS-HCD/unav-next/blob/main/README.md">unav-next repo</a>. You can <a href="/about/contribute/">contact us with any questions you may have.</a></li>
+<li>In this release: 1.25.0 - ALL custom elements have now set their defaule <code>display</code> values to be the same as the base components. If you were overriding the display property for the custom elements, you can remove that workaround now. You should check your code and layouts when upgrading to ensure they still look like they should.</li>
+<li>In this release: 1.25.0 - <code>&lt;nys-select&gt;</code> no longer injects a blank option as the first option in the list. <a href="/components/select">Read how to customize the first option in a select list</a></li>
+</ul>
+<h2 id="known-issues">Known issues</h2>
+<ul>
+<li>If you notice any issues, please add them to <a href="https://github.com/ITS-HCD/nysds/issues">our GitHub Issue Tracker</a></li>
+</ul>
+<h4 id="for-full-component-updates-bug-fixes-and-the-detailed-changelog">For full component updates, bug fixes, and the detailed changelog:</h4>
+<p><a href="https://github.com/ITS-HCD/nysds/releases/tag/v1.25.0">See the full developer release notes for v.1.25.0 →</a></p>
+
+
+    
+        <div class="nys-grid-row nys-margin-t-400">
+          <div class="nys-grid-col">
+            <div></div>
+            <div>Previous : <a href="/about/updates/1.24.2-release/" title="Read: NYS Design System Release 1.24.2 “Cliff”"><b>NYS Design System Release 1.24.2 “Cliff”</b></a></div>
+          </div>
+        </div>
+
+        
+  <div class="edit-page-link" data-pagefind-ignore="all">
+    <p><a href="https://github.com/its-hcd/nysds-site/edit/main/src/content/updates/2026-12-31-release-1.25.0.md">Edit this page on GitHub</a> (Permissions required)</p>
+    <p>Last updated: December 29, 2026</p>
+  </div>
+
+
+      </section>
+    </div>
+    <aside class="nys-desktop:nys-grid-col-2 nys-order-0 nys-desktop:nys-order-1">
+      <div class="onpage-nav" data-pagefind-ignore="all">
+  <nys-onthispage></nys-onthispage>
+</div>
+
+    </aside>
+  </div>
+</div>
+
+  </main>
+  <nys-backtotop id="backtotop-demo"></nys-backtotop>
+  
+  <nys-globalfooter agencyName="NYS Design System" agencySubheading="NYS Office of Information Technology Services">
+  <ul data-pagefind-ignore="all">
+    <li><span>Learn More</span>
+      <ul>
+        <li><a href="/get-started/" title="Get started using the NYS Design System.">Get Started</a></li>
+        <li><a href="/foundations/" title="Learn about the foundations of the design system.">Foundations</a></li>
+        <li><a href="/components/" title="Explore the web components.">Components</a></li>
+        <li><a href="/foundations/accessibility/" title="Learn about accessibility on this site.">Accessibility</a></li>
+      </ul>
+    </li>
+    <li><span>Resources</span>
+      <ul>
+        <li><a href="https://github.com/ITS-HCD/nysds" title="Visit the NYS Design System GitHub repository.">GitHub <nys-icon name="open_in_new" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+        <li><a href="https://www.npmjs.com/org/nysds" title="Explore NYS Design System NPM packages.">NPM Packages <nys-icon name="open_in_new" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+        <li><a href="https://www.figma.com/community/file/1574803287825265318/new-york-state-design-system" title="Access the NYS Design System Figma library.">Community Figma <nys-icon name="language" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+        <li><a href="https://github.com/ITS-HCD/nysds-fonts" title="Visit the NYS Design System Fonts GitHub repository.">Fonts GitHub <nys-icon name="lock_filled" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+        <li><a href="https://www.figma.com/design/U2QpuSUXRTxbgG64Fzi9bu/%F0%9F%92%A0-NYS-Design-System" title="Access the NYS Design System Figma library.">ITS Figma <nys-icon name="lock_filled" color="var(--nys-color-theme)" size="2xl"></nys-icon></a></li>
+      </ul>
+    </li>
+  </ul>
+</nys-globalfooter>
+
+  <nys-unavfooter></nys-unavfooter>
+
+  <script src="https://designsystem.ny.gov/assets/js/vendor/nysds.js"></script>
+<script src="https://designsystem.ny.gov/assets/js/nysds-site.js"></script>
+
+
+
+  
+  </body>
+</html>
