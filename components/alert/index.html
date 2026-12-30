@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-30T20:45:44.491Z -->
+    <!-- Latest Build: 2026-12-30T20:48:02.780Z -->
   </head>
   
   <body class="single-page page-alert section-components">
@@ -1254,16 +1254,16 @@ Proposal</a>.
     </div>
     <div class="code-preview__code-container expanded">
       <div class="code-preview__code-block">
-        <pre class="language-js"><code class="language-js"><span class="token comment">// Select the alert component</span>
-<span class="token keyword">const</span> alert <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"nys-alert"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token comment">/*
-Consider persisting dismissal state (e.g., to localStorage or analytics)
-This can be used to prevent the alert from appearing again
-*/</span>
+        <pre class="language-js"><code class="language-js"><span class="token comment">/**
+ * For dismissal alerts: consider persisting dismissal state (e.g., to localStorage or analytics)
+ * This can be used to prevent the alert from appearing again
+ */</span>
+<span class="token comment">// Select the alert component</span>
+<span class="token keyword">const</span> alert <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"nys-alert"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>&#10;
 <span class="token comment">// Listen for the 'nys-close' event</span>
 alert<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"nys-close"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
-<span class="token keyword">const</span> <span class="token punctuation">{</span> id<span class="token punctuation">,</span> type<span class="token punctuation">,</span> label <span class="token punctuation">}</span> <span class="token operator">=</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">;</span>
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>\`Alert $<span class="token punctuation">{</span>id<span class="token punctuation">}</span> closed<span class="token punctuation">.</span> Type<span class="token operator">:</span> $<span class="token punctuation">{</span>type<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token literal-property property">Label</span><span class="token operator">:</span> $<span class="token punctuation">{</span>label<span class="token punctuation">}</span>\`<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> <span class="token punctuation">{</span> id<span class="token punctuation">,</span> type<span class="token punctuation">,</span> label <span class="token punctuation">}</span> <span class="token operator">=</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">;</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>\`Alert $<span class="token punctuation">{</span>id<span class="token punctuation">}</span> closed<span class="token punctuation">.</span> Type<span class="token operator">:</span> $<span class="token punctuation">{</span>type<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token literal-property property">Label</span><span class="token operator">:</span> $<span class="token punctuation">{</span>label<span class="token punctuation">}</span>\`<span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
       </div>
     </div>

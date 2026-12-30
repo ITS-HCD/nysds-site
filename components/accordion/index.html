@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-30T20:45:44.491Z -->
+    <!-- Latest Build: 2026-12-30T20:48:02.780Z -->
   </head>
   
   <body class="single-page page-accordion section-components">
@@ -1103,11 +1103,11 @@ You can listen to these events using JavaScript:
 <span class="token keyword">const</span> accordion <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">"nys-accordionitem"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>&#10;
 <span class="token comment">// Listen for the 'nys-accordionitem-toggle' event</span>
 accordion<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"nys-accordionitem-toggle"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"Accordion toggled:"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
-<span class="token literal-property property">id</span><span class="token operator">:</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">.</span>id<span class="token punctuation">,</span>
-<span class="token literal-property property">heading</span><span class="token operator">:</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">.</span>heading<span class="token punctuation">,</span>
-<span class="token literal-property property">expanded</span><span class="token operator">:</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">.</span>expanded
-<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"Accordion toggled:"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">id</span><span class="token operator">:</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">.</span>id<span class="token punctuation">,</span>
+    <span class="token literal-property property">heading</span><span class="token operator">:</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">.</span>heading<span class="token punctuation">,</span>
+    <span class="token literal-property property">expanded</span><span class="token operator">:</span> event<span class="token punctuation">.</span>detail<span class="token punctuation">.</span>expanded
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
       </div>
     </div>

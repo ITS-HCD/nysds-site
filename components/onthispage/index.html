@@ -46,7 +46,7 @@
 </script>
 
     
-    <!-- Latest Build: 2026-12-30T20:45:44.491Z -->
+    <!-- Latest Build: 2026-12-30T20:48:02.780Z -->
   </head>
   
   <body class="single-page page-onthispage section-components">
@@ -882,7 +882,7 @@
     <aside class="nys-desktop:nys-grid-col-auto nys-order-first">
       <nys-onthispage scope="#onthispage-ignore" headingTracker="h4"></nys-onthispage>
     </aside>
-    <section id="onthispage-ignore">
+    <section nys-desktop:nys-grid-col-fill="" id="onthispage-ignore">
       <h3 id="eligibility-3">Eligibility</h3>
       <div>
         <h4 data-nys-onthispage-ignore="" id="related-links">Related links</h4>
@@ -937,7 +937,7 @@
   <p>Don't hide it on small screens. Put each side navigation in its own <code>&lt;aside&gt;</code> and place the asides before <code>&lt;main&gt;</code> so they sit above the content. Add <code>nys-desktop:nys-order-last</code> to the "on this page" <code>&lt;aside&gt;</code> to move it to the right on desktop.</p>
 </nys-alert>
 <br>
-<p>On mobile and tablet, the navigation stacks above the content. On desktop, it moves to a side column. Use the <a href="/utilities/grid/#order"><code>nys-order-*</code> utility classes</a> to set its visual position.</p>
+<p>On mobile and tablet, the navigation stacks above the content. On desktop, it moves to a side column. Use the <a href="/utilities/grid/#order"><code>nys-order-*</code> utility classes</a> to set its visual position. Use <code>nys-desktop:nys-grid-col-auto</code> on the side columns. A fixed width like <code>col-2</code> is too narrow, so the nav overflows.</p>
 <div class="code-preview-container" data-pagefind-ignore="all">
   <div class="code-preview__source">
     <div class="code-preview__buttons">
