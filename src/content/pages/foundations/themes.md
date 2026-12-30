@@ -73,7 +73,7 @@ For a deeper explanation of token layers and naming conventions, see [Design Tok
 
 Select a theme below to see all seven intensity levels in action. Notice how the full palette shifts when you change themes, while the hierarchy (faint to stronger) stays consistent:
 
-<div id="theme-swatch-demo" style="padding: 1.5rem; border: 1px solid var(--nys-color-border); border-radius: var(--nys-radius-400);">
+<div id="theme-swatch-demo" style="padding: 1.5rem; border: 1px solid var(--nys-color-ink); border-radius: var(--nys-radius-md);">
   <div style="margin-bottom: 1.5rem;">
     <nys-select id="theme-switcher" label="Select a theme" name="theme">
       <option value="default" selected>NY.gov (Default)</option>

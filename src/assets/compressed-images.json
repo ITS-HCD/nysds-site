@@ -256,7 +256,7 @@
   "src/assets/i/2026/release-1.22.0.png": "99ebda2566f9d7156b67679074f3f356d62b62e5b487d632763c6e7a102e889c",
   "src/assets/i/2026/sawteeth-badge.png": "afb7b70f14613ab20dd844f7a65b92ea9f47d90e16d0b83c352fdb10d53cf5b6",
   "src/assets/i/2026/gaad-campaign-article/gaad-thumbnail.jpg": "9e2462e231e9326ae5d1e441b5b71cf9febd33d276847c4c2deabe0db94ee082",
-  "src/assets/img/nys-breakpoints.png": "04465be609200a2b447b40eca8b1d361986e7e16cf45ae5e1c5f74c69f6e443c",
+  "src/assets/img/nys-breakpoints.png": "5b365224a9a96dd2f08bf7c8a013f59d342252b8c62d038c550aad34116aeda7",
   "src/assets/img/page_templates.png": "a85916e909087446847dfe708635148c72de5dd4abaee0d779f771561d893df3",
   "src/assets/img/sections/section-utilities.svg": "6be238f1b47dc4903f3f992fa0849ec678a2b2f37c4846e83ff6aec26a1c8908",
   "src/assets/img/components/tabs.svg": "82b18455cd944976256ed4722ba99464c00fcea252d47ef469bbee1fb7caf42d",
@@ -292,5 +292,8 @@
   "src/assets/img/homepage-designers.svg": "f18c312990d621c0ba360a46ce734076e5f46bca4f15a1fd6f4bbc445536f801",
   "src/assets/img/homepage-developers.svg": "2bea0e8225229efa43b9440f9ad9280165ef9798f57084bf84eb334d4722b706",
   "src/assets/img/nysds_logo_full-white.png": "962268a1683fa1fdd715e0f645604cbc927d0fcec6ac054ef14ce19fe02ceacc",
-  "src/assets/i/2026/wrapped/NYSDS_Wrapped-2026-OG_image.png": "15c38391512652d8b1e6be341c9d0d2617eeb6fe259b86648d3c298144f526ba"
+  "src/assets/i/2026/wrapped/NYSDS_Wrapped-2026-OG_image.png": "15c38391512652d8b1e6be341c9d0d2617eeb6fe259b86648d3c298144f526ba",
+  "src/assets/i/2026/emmons-badge.png": "f482e05b20c820606cf3e2fa8b15cdaee85d4f3b8acea96f12b01f7c17bfea67",
+  "src/assets/i/2026/release-1.25.0-thumbnail.png": "eb85063a69eb5392f10e9975fe7112b8fe53d7125940fed6bea036ceb4d69569",
+  "src/assets/i/2026/release-1.25.0.png": "94ccb156d85d749a5f78d692f07d470d61cc566902f4bc590d0765b5a3673430"
 }

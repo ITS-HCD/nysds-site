@@ -140,6 +140,12 @@ The `bordered` prop is available on `nys-accordion`. When set, all `nys-accordio
 <td><code>nys-accordionitem</code></td>
 </tr>
 <tr>
+<td><code>headingLevel</code></td>
+<td>String</td>
+<td><code>""</code></td>
+<td>both</td>
+</tr>
+<tr>
 <td><code>expanded</code></td>
 <td>boolean</td>
 <td><code>false</code></td>
@@ -149,7 +155,7 @@ The `bordered` prop is available on `nys-accordion`. When set, all `nys-accordio
 <td><code>bordered</code></td>
 <td>boolean</td>
 <td><code>false</code></td>
-<td><code>nys-accordion</code></td>
+<td>both</td>
 </tr>
 <tr>
 <td><code>singleSelect</code></td>
