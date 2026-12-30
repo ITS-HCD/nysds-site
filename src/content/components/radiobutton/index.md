@@ -76,13 +76,13 @@ The `<nys-radiobutton>` component includes the following accessibility-focused f
     label="Sequoia"
     description="Macbook Air"
     value="mac"
-  </nys-radiobutton>
+  ></nys-radiobutton>
   <nys-radiobutton
     name="op-system"
     label="Linux"
-    value="windows"
+    value="linux"
     disabled
-  </nys-radiobutton>
+  ></nys-radiobutton>
 </nys-radiogroup>
 {% endset %}
 {% set backgroundSolid = true %}
@@ -231,28 +231,6 @@ Both `<nys-radiobutton>` and `<nys-radiogroup>` support the description slot.
 {% set code = preview %}
 {% include "partials/code-preview.njk" %}
 
-### Inverted
-
-<nys-alert
-  type="danger"
-  heading="Work in progress"
-  text="Dark mode for `inverted` isn't working yet. Color contrast requirements aren't met, and design is still working on it. Expect mistakes until this is fixed."></nys-alert>
-
-Set the `inverted` on `<nys-radiogroup>` when the component is on a dark background.
-{% set preview %}
-<nys-radiogroup label="What is your primary work location?" inverted>
-  <label slot="description">This is the location you use for your in office days.<a href="https://www.ny.gov/" target="__blank">(slot)</a></label>
-  <nys-radiobutton name="office" label="Albany" description="Upstate New York (prop)" value="albany"></nys-radiobutton>
-  <nys-radiobutton name="office" label="Manhattan" value="manhattan">
-    <label slot="description"> New York City <a href="https://www.ny.gov/" target="__blank">(slot)</a></label>
-  </nys-radiobutton>
-</nys-radiogroup>
-{% endset %}
-{% set backgroundSolid = true %}
-{% set code = preview %}
-{% set inverted = true %}
-{% include "partials/code-preview.njk" %}
-
 {% endblock %}
 
 {% block properties %}
@@ -282,6 +260,18 @@ Set the `inverted` on `<nys-radiogroup>` when the component is on a dark backgro
       <td>String</td>
       <td><code>""</code></td>
       <td>both</td>
+    </tr>
+    <tr>
+      <td><code>labelledby</code></td>
+      <td>String</td>
+      <td><code>""</code></td>
+      <td><code>&lt;radiobutton&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>hideLabel</code></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+      <td><code>&lt;radiobutton&gt;</code></td>
     </tr>
     <tr>
       <td><code>value</code></td>
@@ -323,7 +313,7 @@ Set the `inverted` on `<nys-radiogroup>` when the component is on a dark backgro
       <td><code>required</code></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td><code>&lt;nys-radiogroup&gt;</code></td>
+      <td>both</td>
     </tr>
     <tr>
       <td><code>showError</code></td>
@@ -332,13 +322,25 @@ Set the `inverted` on `<nys-radiogroup>` when the component is on a dark backgro
       <td><code>&lt;nys-radiogroup&gt;</code></td>
     </tr>
     <tr>
+      <td><code>showOtherError</code></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+      <td><code>&lt;nys-radiobutton&gt;</code></td>
+    </tr>
+    <tr>
       <td><code>size</code></td>
       <td><code>"sm"</code>, <code>"md"</code></td>
       <td><code>"md"</code></td>
-      <td><code>&lt;nys-radiogroup&gt;</code></td>
+      <td>both</td>
     </tr>
     <tr>
       <td><code>tile</code></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+      <td>both</td>
+    </tr>
+    <tr>
+      <td><code>tooltip</code></td>
       <td>boolean</td>
       <td><code>false</code></td>
       <td><code>&lt;nys-radiogroup&gt;</code></td>
@@ -353,7 +355,7 @@ Set the `inverted` on `<nys-radiogroup>` when the component is on a dark backgro
       <td><code>form</code></td>
       <td>String, <code>null</code></td>
       <td><code>null</code></td>
-      <td><code>&lt;nys-radiogroup&gt;</code></td>
+      <td>both</td>
     </tr>
   </table>
 </nys-table>
@@ -370,7 +372,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 <nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-radiogroup>` component emits **three** custom Javascript events:
+The `<nys-radiogroup>` component emits **four** custom Javascript events:
 
 ### Event details
 
@@ -402,6 +404,17 @@ The `<nys-radiogroup>` component emits **three** custom Javascript events:
       <td><code>nys-blur</code></td>
       <td>Fired when the radiobutton loses focus.</td>
       <td>—</td>
+    </tr>
+    <tr>
+      <td><code>nys-other-input</code></td>
+      <td>Fired as the "other" free-text input changes.</td>
+      <td>
+        <ul>
+          <li><code>id</code> (string): The id of the radiobutton.</li>
+          <li><code>name</code> (string): The radiobutton group name.</li>
+          <li><code>value</code> (string): The radiobutton's value.</li>
+        </ul>
+      </td>
     </tr>
   </table>
 </nys-table>

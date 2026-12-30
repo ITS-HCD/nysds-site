@@ -202,11 +202,11 @@ Badge conveys intent through color and icon alone, which isn't accessible to scr
     </tr>
     <tr>
         <td><code>intent</code></td>
-        <td><code>"base"</code>, <code>"info"</code>, <code>"warning"</code>, <code>"success"</code>, <code>"danger"</code>, <code>"emergency"</code></td>
+        <td><code>"base"</code>, <code>"info"</code>, <code>"warning"</code>, <code>"success"</code>, <code>"danger"</code>, <code>"emergency"</code>, <code>"error"</code></td>
         <td><code>"base"</code></td>
     </tr>
     <tr>
-        <td><code>string</code></td>
+        <td><code>strong</code></td>
         <td>boolean</td>
         <td><code>false</code></td>
     </tr>

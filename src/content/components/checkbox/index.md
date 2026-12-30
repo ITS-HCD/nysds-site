@@ -199,7 +199,6 @@ Adding the `optional` prop will add an optional flag to the input.
   <nys-checkboxgroup
     label="Select your favorite New York landmarks"
     description="Choose from the options below"
-    inverted
     >
     <nys-checkbox
       label="Adirondacks"
@@ -281,6 +280,18 @@ Adding the `optional` prop will add an optional flag to the input.
       <td>both</td>
     </tr>
     <tr>
+      <td><code>hideLabel</code></td>
+      <td>String</td>
+      <td><code>""</code></td>
+      <td>both</td>
+    </tr>
+    <tr>
+      <td><code>labelledBy</code></td>
+      <td>String</td>
+      <td><code>""</code></td>
+      <td>both</td>
+    </tr>
+    <tr>
       <td><code>optional</code></td>
       <td>boolean</td>
       <td><code>false</code></td>
@@ -322,6 +333,12 @@ Adding the `optional` prop will add an optional flag to the input.
       <td><code>null</code></td>
       <td>both</td>
     </tr>
+    <tr>
+      <td><code>tooltip</code></td>
+      <td>String</td>
+      <td><code>""</code></td>
+      <td>both</td>
+    </tr>
   </table>
 </nys-table>
 
@@ -337,7 +354,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 <nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-checkbox>` component emits **three** custom Javascript events:
+The `<nys-checkbox>` component emits **four** custom Javascript events:
 
 ### Event details
 
@@ -369,6 +386,17 @@ The `<nys-checkbox>` component emits **three** custom Javascript events:
       <td><code>nys-blur</code></td>
       <td>Fired when the checkbox loses focus.</td>
       <td>—</td>
+    </tr>
+    <tr>
+      <td><code>nys-other-input</code></td>
+      <td>Fired when "other" text input value changes.</td>
+      <td>
+        <ul>
+          <li><code>id</code> (string): The id of the checkbox.</li>
+          <li><code>name</code> (string): The checkbox's name attribute (useful in forms).</li>
+          <li><code>value</code> (string): The checkbox's value attribute.</li>
+        </ul>
+      </td>
     </tr>
   </table>
 </nys-table>

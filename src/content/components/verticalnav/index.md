@@ -376,34 +376,36 @@ Call `open()`, `close()`, or `toggle()` on the mobile version of `nys-verticalna
 
 <nys-table striped>
   <table>
-    <thead>
-      <tr>
-        <th scope="col">Property</th>
-        <th scope="col">Type</th>
-        <th scope="col">Default</th>
-        <th scope="col">Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>heading</code></td>
-        <td><code>String</code></td>
-        <td><code>"Page navigation"</code></td>
-        <td>Heading text, and the accessible label when <code>hideHeading</code> is set.</td>
-      </tr>
-      <tr>
-        <td><code>headingLevel</code></td>
-        <td><code>"h1" | "h2" | "h3" | "h4" | "h5" | "h6"</code></td>
-        <td><code>"h2"</code></td>
-        <td>Heading tag used for the auto-generated heading.</td>
-      </tr>
-      <tr>
-        <td><code>hideHeading</code></td>
-        <td><code>Boolean</code></td>
-        <td><code>false</code></td>
-        <td>Hides the visible heading. <code>heading</code> is still used as the nav's accessible label.</td>
-      </tr>
-    </tbody>
+    <tr>
+      <th>Property</th>
+      <th>Type</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td><code>heading</code></td>
+      <td>String</td>
+      <td><code>"Page navigation"</code></td>
+      <td>Heading text, and the accessible label when <code>hideHeading</code> is set.</td>
+    </tr>
+    <tr>
+      <td><code>headingLevel</code></td>
+      <td><code>"h1" | "h2" | "h3" | "h4" | "h5" | "h6"</code></td>
+      <td><code>"h2"</code></td>
+      <td>Heading tag used for the auto-generated heading.</td>
+    </tr>
+    <tr>
+      <td><code>hideHeading</code></td>
+      <td>Boolean</td>
+      <td><code>false</code></td>
+      <td>Hides the visible heading. <code>heading</code> is still used as the nav's accessible label.</td>
+    </tr>
+    <tr>
+      <td><code>expanded</code></td>
+      <td>Boolean</td>
+      <td><code>false</code></td>
+      <td>Opens the group by default.</td>
+    </tr>
   </table>
 </nys-table>
 
@@ -451,7 +453,7 @@ Call `open()`, `close()`, or `toggle()` on the mobile version of `nys-verticalna
 
 <nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-verticalnav>` component emits **one** custom event:
+The `<nys-verticalnav>` component emits **three** custom Javascript event:
 
 ### Event details
 
@@ -471,6 +473,11 @@ The `<nys-verticalnav>` component emits **one** custom event:
           <li><code>expanded</code> (boolean): Whether the nav is now expanded.</li>
         </ul>
       </td>
+    </tr>
+    <tr>
+      <td><code>nys-child-resize</code></td>
+      <td>Fired when the group toggles so ancestor containers (for example nys-accordionitem) can resize.</td>
+      <td></td>
     </tr>
   </table>
 </nys-table>

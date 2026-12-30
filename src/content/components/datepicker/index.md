@@ -279,7 +279,7 @@ Set `disabled` to prevent interaction. The calendar button and input are both di
     <tr>
       <td><code>width</code></td>
       <td><code>"md"</code> | <code>"lg"</code> | <code>"full"</code></td>
-      <td><code>"md"</code></td>
+      <td><code>"full"</code></td>
     </tr>
     <tr>
       <td><code>startDate</code></td>
@@ -322,9 +322,24 @@ Set `disabled` to prevent interaction. The calendar button and input are both di
       <td><code>""</code></td>
     </tr>
     <tr>
+      <td><code>minDate</code></td>
+      <td>string</td>
+      <td><code>""</code></td>
+    </tr>
+    <tr>
+      <td><code>maxDate</code></td>
+      <td>string</td>
+      <td><code>""</code></td>
+    </tr>
+    <tr>
       <td><code>tooltip</code></td>
       <td>string</td>
       <td><code>""</code></td>
+    </tr>
+    <tr>
+      <td><code>type</code></td>
+      <td>string</td>
+      <td><code>"date"</code></td>
     </tr>
     <tr>
       <td><code>inverted</code></td>
@@ -361,7 +376,7 @@ The `form` property associates this component with a `<form>` element by ID, eve
 
 <nys-alert type="info"><span>Some components emit `nys-` events with a `detail` object instead of relying on native events alone. Pick one approach per interaction. Don't mix native and `nys-` listeners for the same thing.</span></nys-alert>
 
-The `<nys-datepicker>` component emits **two** custom JavaScript events:
+The `<nys-datepicker>` component emits **four** custom JavaScript events:
 
 ### Event details
 
@@ -385,6 +400,20 @@ The `<nys-datepicker>` component emits **two** custom JavaScript events:
     <tr>
       <td><code>nys-blur</code></td>
       <td>Fired when the input or calendar loses focus. Triggers validation.</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><code>nys-change</code></td>
+      <td>Fired on committed selection: calendar pick, valid typed date on blur, Today, Clear.</td> 
+      <td> <ul>
+          <li><code>id</code> (string): The id of the datepicker component.</li>
+          <li><code>name</code> (string): The datepicker's name attribute.</li>
+          <li><code>value</code> (Date): The selected date as a <code>Date</code> object.</li>
+        </ul></td>
+    </tr>
+    <tr>
+      <td><code>nys-focus</code></td>
+      <td>Fired when focus enters the component from outside.</td>
       <td>—</td>
     </tr>
   </table>
